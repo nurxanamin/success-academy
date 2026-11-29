@@ -467,5 +467,11 @@
   "WhatsApp или Telegram — хотя бы одно обязательно.": "WhatsApp yoki Telegram — kamida bittasi majburiy.",
   "Сохранить изменения": "Oʻzgarishlarni saqlash",
   "Создать профиль": "Profil yaratish",
-  "Профиль создан": "Profil yaratildi"
+  "Профиль создан": "Profil yaratildi",
+  "Пароль для входа в кабинет": "Kabinetga kirish paroli",
+  "Чтобы входить в свой кабинет с любого устройства (например, с телефона): почта": "Kabinetingizga istalgan qurilmadan (masalan, telefondan) kirish uchun: pochta",
+  "и этот пароль.": "va shu parol.",
+  "Пароль задан": "Parol oʻrnatilgan",
+  "Пароля пока нет": "Hali parol yoʻq",
+  "Задать пароль": "Parol oʻrnatish"
 }

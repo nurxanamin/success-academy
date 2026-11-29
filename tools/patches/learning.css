@@ -7,6 +7,7 @@
 .au-notes{margin-top:18px;display:grid;gap:8px;font-size:14px;color:var(--muted)}
 .au-notes p{margin:0}
 .au-notes a{color:var(--teal-ink)}
+.au-admin{justify-content:center;margin-top:4px}
 .au-logout{opacity:.85}
 .pf-pass{grid-column:1/-1}
 .ln-cert{max-width:1100px;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px #00303330;background:#fffdf7;margin:6px 0 14px}

@@ -40,7 +40,8 @@ function loginScreen(){
       <button class="btn au-submit" type="submit" ${auBusy?'disabled':''}>${esc(aut('enter'))}</button>
     </form>
     <div class="au-notes"><p>🔗 ${esc(aut('noAccount'))}</p><p>🔑 ${esc(aut('forgot'))}</p>
-    <p><a href="#privacy">🔒 ${esc(privT(state.lang).title)}</a> · <a href="/signin?return_to=%2Fadmin">${esc(aut('adminLink'))}</a></p></div>`);
+    <p><a href="#privacy">🔒 ${esc(privT(state.lang).title)}</a></p>
+    <a class="btn ghost au-admin" href="/signin?return_to=%2Fadmin">🛡 ${esc(aut('adminLink'))}</a></div>`);
 }
 async function authAfterSignIn(member,key){
   rememberMember(member,key);

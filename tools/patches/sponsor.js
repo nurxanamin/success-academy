@@ -150,6 +150,7 @@ async function spSend(event){
 let spPolling=false;
 async function spPollReplies(){
   if(spPolling||!online) return;
+  if(typeof authHasCabinet==='function'&&!authHasCabinet()&&!web.admin) return;   // nobody signed in yet
   spPolling=true;
   try{
     const d=await callApi('sponsor-replies',undefined,deviceKey(activeMember()));

@@ -64,6 +64,7 @@ function ntPopup(){
 }
 async function ntLoad(){
   if(!online||ntBusy) return;
+  if(typeof authHasCabinet==='function'&&!authHasCabinet()&&!web.admin) return;   // nobody signed in yet
   ntBusy=true;
   try{
     const d=await callApi('notices',undefined,deviceKey(activeMember()));

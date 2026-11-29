@@ -120,7 +120,8 @@ class Admin:
         if not row:
             return {'owner': None}
         d = public_member(row)
-        d.update({'id': row['id'], 'createdAt': row['created_at']})
+        d.update({'id': row['id'], 'createdAt': row['created_at'],
+                  'hasPassword': bool(row['password_hash']) if 'password_hash' in row.keys() else False})
         return {'owner': d}
 
     # ------------------------------------------------------------ new registrations (admin notifications)

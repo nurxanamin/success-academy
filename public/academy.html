@@ -496,6 +496,7 @@ button.lesson-cover:focus-visible{outline:3px solid var(--teal-action);outline-o
 .au-notes{margin-top:18px;display:grid;gap:8px;font-size:14px;color:var(--muted)}
 .au-notes p{margin:0}
 .au-notes a{color:var(--teal-ink)}
+.au-admin{justify-content:center;margin-top:4px}
 .au-logout{opacity:.85}
 .pf-pass{grid-column:1/-1}
 .ln-cert{max-width:1100px;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px #00303330;background:#fffdf7;margin:6px 0 14px}
@@ -525,7 +526,8 @@ button.lesson-cover:focus-visible{outline:3px solid var(--teal-action);outline-o
 
 
 </head>
-<body><div id="app"></div><div id="overlay"></div><script>
+<body><div id="app"></div><div id="overlay"></div><script>if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};if(!Array.prototype.at)Object.defineProperty(Array.prototype,"at",{value:function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i]},writable:true,configurable:true});
+
 'use strict';
 const KEY='academy_success_preview_v1';
 const T={ru:{products:'Продукция компании',marketing:'Маркетинг-план',dashboard:'Обзор',academy:'Академия',tests:'Тесты',calendar:'Календарь',contacts:'Список контактов',sponsor:'Виртуальный спонсор',ai:'AI',admin:'Администратор',results:'Результаты',hello:'Панель управления',demo:'ДЕМО · локальная версия',newCandidate:'Создать ссылку кандидату',goTests:'Перейти к тестам',users:'Пользователи',responses:'Получено анкет',contactsTotal:'Контактов',events:'Событий',recent:'Последние результаты',testDesc:'Отправляйте кандидатам персональные ссылки на тесты и смотрите ответы.',noData:'Пока нет данных',newContact:'Добавить контакт',newEvent:'Добавить событие',newInvite:'Создать приглашение',preview:'Посмотреть вопросы',createLink:'Ссылка на тест',language:'Язык',role:'Роль',adminRole:'Администратор',userRole:'Пользователь',slogan:'Учимся · Действуем · Растём',privacy:'Результаты доступны отправителю ссылки и администратору.',registered:'Заявка получена!',success:'Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время.'},az:{products:'Şirkətin məhsulları',marketing:'Marketinq planı',dashboard:'İcmal',academy:'Akademiya',tests:'Testlər',calendar:'Təqvim',contacts:'Əlaqələr',sponsor:'Virtual sponsor',ai:'AI',admin:'Administrator',results:'Nəticələr',hello:'İdarəetmə paneli',demo:'DEMO · lokal versiya',newCandidate:'Namizəd üçün keçid',goTests:'Testlərə keç',users:'İstifadəçilər',responses:'Ərizələr',contactsTotal:'Əlaqələr',events:'Tədbirlər',recent:'Son nəticələr',testDesc:'Namizədlərə fərdi test keçidi göndərin və cavabları izləyin.',noData:'Hələ məlumat yoxdur',newContact:'Əlaqə əlavə et',newEvent:'Tədbir əlavə et',newInvite:'Dəvət yarat',preview:'Suallara bax',createLink:'Test keçidi',language:'Dil',role:'Rol',adminRole:'Administrator',userRole:'İstifadəçi',slogan:'Öyrənirik · Edirik · İnkişaf edirik',privacy:'Nəticələr keçidi göndərən istifadəçiyə və administratora görünür.',registered:'Müraciət qəbul edildi!',success:'Müraciətiniz uğurla göndərildi. Tezliklə sizinlə əlaqə saxlayacağıq.'},en:{products:'Company products',marketing:'Marketing plan',dashboard:'Overview',academy:'Academy',tests:'Tests',calendar:'Calendar',contacts:'Contacts',sponsor:'Virtual Sponsor',ai:'AI',admin:'Administrator',results:'Results',hello:'Dashboard',demo:'DEMO · local version',newCandidate:'Create candidate link',goTests:'Open tests',users:'Users',responses:'Submissions',contactsTotal:'Contacts',events:'Events',recent:'Recent results',testDesc:'Send candidates individual test links and review responses.',noData:'No data yet',newContact:'Add contact',newEvent:'Add event',newInvite:'Create invitation',preview:'Preview questions',createLink:'Test link',language:'Language',role:'Role',adminRole:'Administrator',userRole:'User',slogan:'Learn · Act · Grow',privacy:'Results are visible to the sender and administrator.',registered:'Application received!',success:'Your application was submitted successfully. We will contact you soon.'}};
@@ -2918,6 +2920,7 @@ async function spSend(event){
 let spPolling=false;
 async function spPollReplies(){
   if(spPolling||!online) return;
+  if(typeof authHasCabinet==='function'&&!authHasCabinet()&&!web.admin) return;   // nobody signed in yet
   spPolling=true;
   try{
     const d=await callApi('sponsor-replies',undefined,deviceKey(activeMember()));
@@ -2999,6 +3002,7 @@ function ntPopup(){
 }
 async function ntLoad(){
   if(!online||ntBusy) return;
+  if(typeof authHasCabinet==='function'&&!authHasCabinet()&&!web.admin) return;   // nobody signed in yet
   ntBusy=true;
   try{
     const d=await callApi('notices',undefined,deviceKey(activeMember()));
@@ -3605,7 +3609,8 @@ function loginScreen(){
       <button class="btn au-submit" type="submit" ${auBusy?'disabled':''}>${esc(aut('enter'))}</button>
     </form>
     <div class="au-notes"><p>🔗 ${esc(aut('noAccount'))}</p><p>🔑 ${esc(aut('forgot'))}</p>
-    <p><a href="#privacy">🔒 ${esc(privT(state.lang).title)}</a> · <a href="/signin?return_to=%2Fadmin">${esc(aut('adminLink'))}</a></p></div>`);
+    <p><a href="#privacy">🔒 ${esc(privT(state.lang).title)}</a></p>
+    <a class="btn ghost au-admin" href="/signin?return_to=%2Fadmin">🛡 ${esc(aut('adminLink'))}</a></div>`);
 }
 async function authAfterSignIn(member,key){
   rememberMember(member,key);
