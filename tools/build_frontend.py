@@ -663,7 +663,7 @@ function lessonMaterials(key) {""",
     ("<label><input type=\"checkbox\" onchange=\"toggleProgress('${item.key}',this.checked)\" ${done?'checked':''}> ${esc(ui('completed'))}</label>",
      "${lnLessonStatus(item,done)}", 1),
     ("src=\"${esc(url)}\"></video>`);\n}",
-     "src=\"${esc(url)}\"></video>`);\n  document.querySelector('#overlay .modal')?.classList.add('modal-video');\n  if(typeof plFitModal==='function') plFitModal();\n  lnTrackVideo(key);\n  if(typeof plSpeedBar==='function') plSpeedBar(key);\n}", 1),
+     "src=\"${esc(url)}\"></video>`);\n  document.querySelector('#overlay .modal')?.classList.add('modal-video');\n  if(typeof plFitModal==='function') plFitModal(key);\n  lnTrackVideo(key);\n  if(typeof plSpeedBar==='function') plSpeedBar(key);\n}", 1),
     ("callApi('test-links',{testId:id,requestKey:uid()}", "callApi('test-links',{testId:id,requestKey:uid(),self:!!takeNow}", 1),
     ("${navItem('invites','✉')}", "${invNav()}", 1),
     # 39. (patch 39) The referral panel stays locked until the course is completed (first generation: open).
@@ -707,7 +707,7 @@ function lessonMaterials(key) {""",
     ("uiText.cabinetFooter = ['Регистрации и результаты тестов хранятся в общей базе. Контакты и календарь хранятся в этом браузере.',\n  'Qeydiyyatlar və test nəticələri ümumi bazada saxlanılır. Əlaqələr və təqvim bu brauzerdə saxlanılır.',\n  'Registrations and test results are stored in the shared database. Contacts and calendar entries are stored in this browser.',\n  'Kayıtlar ve test sonuçları ortak veritabanında saklanır. Kişiler ve takvim bu tarayıcıda saklanır.'];", "uiText.cabinetFooter = [\"Все данные кабинета хранятся на сервере Академии и доступны с любого устройства.\", \"Kabinetin bütün məlumatları Akademiyanın serverində saxlanılır və istənilən cihazdan əlçatandır.\", \"All cabinet data is kept on the Academy server and is available from any device.\", \"Kabinenin tüm verileri Akademi sunucusunda saklanır ve her cihazdan erişilebilir.\"];", 1),
     ("<div class=\"card stat\"><label>${esc(tx('users'))}</label><strong>${state.role==='admin'?state.users.length:1}</strong><div class=\"sub\">Активные кабинеты · демоданные</div></div>", "${online?dashInvitedStat():`<div class=\"card stat\"><label>${esc(tx('users'))}</label><strong>${state.role==='admin'?state.users.length:1}</strong><div class=\"sub\">Активные кабинеты · демоданные</div></div>`}", 1),
     # 47. (patch 47) A bigger video window (about 2x) and the speed buttons.
-    ('</style>', '.modal.modal-video{max-width:min(1440px,96vw)}.modal.modal-video .modalbody{padding:16px 20px}'
+    ('</style>', '.modal.modal-video{max-width:min(1440px,96vw);transition:opacity .15s}.modal.modal-video.pl-sizing{opacity:0}.modal.modal-video .modalbody{padding:16px 20px}'
                  '.modal.modal-video .lesson-video,.modal.modal-video .pl-wrap video{max-height:calc(92vh - 250px)}'
                  '.pl-speed{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 2px 0}'
                  '.pl-speed-label{font-size:13px;font-weight:700;color:var(--ink);margin-right:4px}'

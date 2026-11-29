@@ -533,6 +533,9 @@
       await wait(1500);   // the site language follows the country right after the start
       setLanguage('ru'); await until(() => state.videoLinks.m1);   // the test video is uploaded for Russian
       openLessonVideo('m1');
+      const widths = [];
+      for (let i = 0; i < 40; i++) { const m = $('#overlay .modal'); if (m && !m.classList.contains('pl-sizing')) widths.push(Math.round(m.getBoundingClientRect().width)); await wait(30); }
+      check('player: the window never opens big and then shrinks', widths.length > 0 && Math.max(...widths) - Math.min(...widths) <= 3, widths.slice(0, 6).join(',') + '…');
       const v = await until(() => $('#overlay video.lesson-video'));
       await until(() => v.readyState >= 1 && isFinite(v.duration), 8000);
       check('player: first viewing has its own bar, no native timeline', !v.controls && !!$('.pl-bar') && !!$('.pl-note'));

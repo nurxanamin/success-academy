@@ -164,13 +164,17 @@ function plSpeedBar(key){
 }
 
 // ---- The video window takes the proportions of the video itself (no black bars) ----
-function plFitModal(){
+// It opens right away in the proportions of the lesson cover and appears once the real video size is known,
+// so it never opens big and then shrinks.
+function plFitModal(key){
   const v=document.querySelector('#overlay video.lesson-video'), m=document.querySelector('#overlay .modal.modal-video');
   if(!v||!m) return;
-  const fit=()=>{
-    if(!v.videoWidth||!document.body.contains(m)) return;
-    const ar=v.videoWidth/v.videoHeight, maxH=Math.max(180,innerHeight*0.92-250);
-    m.style.maxWidth=Math.round(Math.min(innerWidth*0.96,1440,maxH*ar+40))+'px';
-  };
-  v.addEventListener('loadedmetadata',fit); addEventListener('resize',fit); fit();
+  const size=ar=>{ const maxH=Math.max(180,innerHeight*0.92-250); m.style.maxWidth=Math.round(Math.min(innerWidth*0.96,1440,maxH*ar+40))+'px'; };
+  const cover=key&&document.querySelector('[data-lesson="'+key+'"] .lesson-cover img');
+  size(cover&&cover.naturalWidth?cover.naturalWidth/cover.naturalHeight:16/9);
+  m.classList.add('pl-sizing');
+  const reveal=()=>m.classList.remove('pl-sizing');
+  const fit=()=>{ if(!document.body.contains(m)) return; if(v.videoWidth) size(v.videoWidth/v.videoHeight); reveal(); };
+  if(v.readyState>=1) fit(); else { v.addEventListener('loadedmetadata',fit,{once:true}); setTimeout(reveal,900); }
+  addEventListener('resize',()=>{ if(document.body.contains(m)&&v.videoWidth) size(v.videoWidth/v.videoHeight); });
 }
