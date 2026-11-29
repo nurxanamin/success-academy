@@ -286,6 +286,9 @@ class Admin:
                 data['certificate'] = {'number': c['number'], 'issuedAt': c['issued_at']} if c else None
                 from learning import link_open
                 data['linkOpen'] = link_open(conn, row)
+                ex = conn.execute('SELECT COUNT(*) AS n, MAX(score) AS best, MAX(passed) AS passed, MAX(total) AS total '
+                                  'FROM exam_attempts WHERE member_id = ?', (member_id,)).fetchone()
+                data['exam'] = {'attempts': ex['n'], 'best': ex['best'], 'passed': bool(ex['passed']), 'total': ex['total'] or 30}
             except sqlite3.OperationalError:
                 data['progressKeys'], data['certificate'] = [], None
             invs = conn.execute("""SELECT i.*, u.id AS u_id, u.last_name AS u_last_name, u.first_name AS u_first_name,

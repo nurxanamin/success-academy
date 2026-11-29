@@ -307,6 +307,18 @@ class UiTest(unittest.TestCase):
             self.assertTrue(path.exists() and path.stat().st_size > 10000, name)
         print('  screenshots:', SHOTS)
 
+    def test_9_exam_screenshots(self):
+        """The member from test 2 (all lessons watched, exam passed): Academy modules, exam, answers, certificate."""
+        if not (TMP / 'profile-b').exists():
+            self.skipTest('needs the member of test 2')
+        for name, phase, size in (('academy-modules-1440.png', 'shot-academy', (1440, 900)), ('exam-1440.png', 'shot-exam', (1440, 900)),
+                                  ('exam-390.png', 'shot-exam', (500, 1000)), ('exam-review-1440.png', 'shot-review', (1440, 900)),
+                                  ('certificate-1440.png', 'shot-cert', (1440, 900))):
+            path = SHOTS / name
+            path.unlink(missing_ok=True)
+            chrome(f'{self.base}/academy?uitest={phase}', TMP / 'profile-b', dump=False, size=size, shot=path)
+            self.assertTrue(path.exists() and path.stat().st_size > 10000, name)
+
 
 if __name__ == '__main__':
     unittest.main()

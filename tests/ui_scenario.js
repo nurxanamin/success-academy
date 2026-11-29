@@ -291,8 +291,34 @@
       check('sign-in: e-mail + password open the cabinet', !!(await until(() => $('.navarea'))) && activeMember()?.email === 'behruz@example.com');
       setPage('profile'); await until(() => $('#au-pass'));
       check('profile: password change form with the current password', !!$('#au-pass [name=current]') && !!$('#au-pass [name=password2]'));
-      // course completed -> certificate page and menu item
+      // the first viewing goes in order: a lesson further down is turned away, the page goes to the next one
+      setPage('academy'); await wait(60);
+      check('top bar: the invitation line next to the section name', /надёжный бизнес|etibarlı biznes|reliable business/.test($('.top-invite')?.textContent || ''), $('.top-invite')?.textContent);
+      check('academy: red warning above the modules', !!$('.course-modules .exam-warn') && getComputedStyle($('.exam-warn')).color === 'rgb(198, 40, 40)');
+      check('academy: exam card right after module 27, no module number', !!$('[data-lesson="m27"] + .exam-card') && !$('.exam-card .lesson-no') && /\/img\/exam\/\w\w\.jpg$/.test($('.exam-card img')?.src || ''));
+      document.querySelector('.seq-notice')?.remove();
+      openLessonVideo('m5'); await wait(80);
+      check('order: a lesson out of order does not open, a notice points to the next one', !$('.modal video') && !!$('.seq-notice') && !!$('[data-lesson="m1"].seq-flash'), $('.seq-notice')?.textContent);
+      examStart(); await wait(80);
+      check('order: the exam stays closed before all lessons are watched', !$('.ex-modal') && !!$('.seq-notice'));
+      // all lessons watched -> the exam (one question at a time) -> 30/30 -> certificate and the answers table
       await apiRaw('progress', { keys: course.map(c => c.key), done: true }); web.cert = null; lnLoadedFor = ''; await lnLoad(true); closeModal(); await wait(50);
+      setPage('academy'); await wait(60);
+      const KEY = {1:'c14559f9',2:'41f9f20a',3:'e1a2fe2e',4:'c17d862c',5:'c51e7e71',6:'34ecc821',7:'a2158d55',8:'0fbf72e0',9:'10a57b5a',10:'7325ab59',11:'c4c17855',12:'8f968700',13:'b326915b',14:'5057efe7',15:'0789e149',16:'af6e253a',17:'2e20e4b5',18:'e5a658e0',19:'f5e99c65',20:'91b86c78',21:'fc63cab1',22:'5bc5c29b',23:'da6bbc18',24:'e8d3add2',25:'f9864726',26:'c41ce6f6',27:'d855e4fc',28:'a816ba15',29:'c25d1d24',30:'dae156bd'};
+      await until(() => !seqNext());
+      examStart(); await until(() => $('.ex-modal .ex-opt'), 15000);
+      check('exam: one question at a time with four options', $$('.ex-modal .ex-opt').length === 4 && /1/.test($('.ex-top b')?.textContent || ''), JSON.stringify({next: seqNext(), notice: $('.seq-notice')?.textContent, toast: $('.toast')?.textContent, ov: $('#overlay').innerHTML.slice(0, 300), ex: exState && Object.keys(exState)}));
+      for (let i = 0; i < 30; i++) {
+        const opts = $$('.ex-modal .ex-opt'); if (!opts.length) break;
+        const n = +opts[0].dataset.o.match(/-q(\d+)-/)[1];
+        opts.find(o => o.dataset.o.endsWith('-' + KEY[n])).click(); await wait(320);
+      }
+      await until(() => $('.ex-modal [data-fin]:not([disabled])')); $('.ex-modal [data-fin]').click();
+      await until(() => $('#ex-layer .ln-cert svg'), 10000);
+      check('exam: passed -> congratulations with the certificate', !!$('#ex-layer .ln-cert svg') && /TTS INTERNATIONAL/.test($('#ex-layer .ln-cert svg').textContent));
+      $$('#ex-layer .btn').find(b => /examReview/.test(b.getAttribute('onclick') || '')).click(); await until(() => $('.ex-review'), 10000);
+      check('exam: answers table with the correct option marked', $$('.ex-review > li').length === 30 && $$('.ex-review li.ok').length === 30 && !$('.ex-review li.bad'));
+      exClose(); lnLoadedFor = ''; await lnLoad(true); closeModal(); await wait(50);
       setPage('certificate'); await wait(50);
       { const keep = web.linkOpen; web.linkOpen = false; setPage('dashboard'); await wait(30);
         check('referral: locked panel with training progress instead of the link', !!$('.ref-locked') && !$('.ref-value') && !!$('.ref-locked button'));
@@ -428,6 +454,7 @@
       const m2 = $('[data-lesson="m2"]');
       check('academy: external video opens from the card', !!m2.querySelector('button[onclick="openLessonVideo(\'m2\')"]'));
       check('academy: cover from admin panel shown on the card', /\/media\/[0-9a-f]{32}\.png$/.test(m2.querySelector('.lesson-cover img')?.src || '') && !!m2.querySelector('.lesson-play'));
+      { const code = activeMember().code; state.courseProgress[code] = Object.assign(state.courseProgress[code] || {}, {m1: true, m2: true}); }   // m3 is next in order
       openLessonVideo('m3'); await wait(50);
       const v = $('.modal video.lesson-video');
       check('academy: uploaded video plays in the page with the cover as poster', !!v && /\/media\/[0-9a-f]{32}\.mp4$/.test(v.src) && /\/media\/[0-9a-f]{32}\.png$/.test(v.poster), v ? v.outerHTML.slice(0, 200) : 'no video');
@@ -526,6 +553,13 @@
       results.push({ name: 'i18n', ok: true, detail: '' });
       window.__I18N_DUMP = JSON.stringify({ uiText, T, FULL_I18N, moduleTitles, preparatory: preparatory.map(p => p.names), COMPANY_CONTENT, finalTestTranslations, PLAN_TX, CONTACT_TX, SP_TX });
       const pre = document.createElement('pre'); pre.id = 'i18n-dump'; pre.hidden = true; pre.textContent = window.__I18N_DUMP; document.body.append(pre);
+    }
+    if (phase.startsWith('shot-')) {
+      await until(() => web.ready && activeMember() && web.examSummary, 8000); await wait(300); closeModal();
+      if (phase === 'shot-academy') { setPage('academy'); await wait(1500); const st = document.createElement('style'); st.textContent = '.course-part:not(.course-modules),.ln-banner,.course-progress,.lesson-grid > .lesson:not(:nth-last-child(-n+3)){display:none!important}'; document.head.append(st); window.scrollTo(0, 0); await wait(300); }
+      if (phase === 'shot-exam') { setPage('academy'); const d = await examLoad(); exRun(d); await wait(100); document.querySelectorAll('#ex-layer .ex-opt')[1].click(); await wait(150); }
+      if (phase === 'shot-review') { setPage('academy'); await examReview(); await wait(300); }
+      if (phase === 'shot-cert') { setPage('certificate'); await wait(400); }
     }
     if (phase === 'player-shot') { await until(() => web.ready && web.lessons, 8000); await wait(1500); setLanguage('ru'); await until(() => state.videoLinks.m1); openLessonVideo('m1'); const v = await until(() => $('#overlay video.lesson-video')); await until(() => v.readyState >= 2, 8000); v.muted = true; await v.play().catch(() => {}); await wait(2500); v.pause(); await wait(200); }
     if (phase === 'player') {

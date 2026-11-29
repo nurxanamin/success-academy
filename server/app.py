@@ -33,6 +33,7 @@ from learning import Learning  # noqa: E402
 from member_auth import MemberAuth  # noqa: E402
 from member_store import MemberStore  # noqa: E402
 from video_opt import VideoOptimizer  # noqa: E402
+from exam import Exam  # noqa: E402
 from catalog_proxy import CatalogProxy  # noqa: E402
 import re  # noqa: E402
 
@@ -248,7 +249,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.command != 'HEAD':
                 self.wfile.write(data)
             return
-        bm = re.match(r'^/img/(birthday|ai|app)/([a-z0-9\-]{2,12}\.(?:jpg|png))$', path)
+        bm = re.match(r'^/img/(birthday|ai|app|exam)/([a-z0-9\-]{2,12}\.(?:jpg|png))$', path)
         if bm and (APP_FILE.parent / 'img' / bm.group(1) / bm.group(2)).is_file():
             data = (APP_FILE.parent / 'img' / bm.group(1) / bm.group(2)).read_bytes()
             mime = 'image/png' if bm.group(2).endswith('.png') else 'image/jpeg'
@@ -404,6 +405,9 @@ class Handler(BaseHTTPRequestHandler):
             if name in ('invites/badge', 'invites/seen'):
                 member, _ = self.quiz._sender_conn(sess, self.bearer())
                 return self.send_json(200, self.invites.badge(member) if name == 'invites/badge' else self.invites.seen(member))
+            if name == 'exam':
+                member, _ = self.quiz._sender_conn(sess, self.bearer())
+                return self.send_json(200, self.exam.get(member, data) if method == 'GET' else self.exam.submit(member, data))
             if name == 'progress/watch' and method == 'POST':
                 member, _ = self.quiz._sender_conn(sess, self.bearer())
                 return self.send_json(200, self.learning.watch(member, data))
@@ -641,6 +645,9 @@ class Handler(BaseHTTPRequestHandler):
         from urllib.parse import quote
         info = self.admin.media_info(stored) or self.notices.media_info(stored) or self.profile.media_info(stored)
         if not info:
+            new = self.optimizer.replacement(stored) if re.fullmatch(r'[0-9a-f]{32}\.[a-z0-9]{2,5}', stored or '') else None
+            if new:                                    # the original was converted into a light MP4 meanwhile
+                return self._headers(302, 'text/plain', 0, [('Location', '/media/' + new), ('Cache-Control', 'no-store')])
             return self.send_json(404, {'error': 'notFound'})
         path, mime, name, inline = info
         size = path.stat().st_size
@@ -716,6 +723,8 @@ def make_handler(cfg: Config):
     billing = Billing(cfg.db, cfg.billing_env, cfg.public_url)
     profile = Profile(cfg.db, cfg.media_dir, admin)
     learning = Learning(cfg.db, cfg.test_mode)
+    exam = Exam(cfg.db, learning)
+    learning.exam = exam
     quiz.learning = learning
     mstore = MemberStore(cfg.db)
     optimizer = VideoOptimizer(cfg.db, cfg.media_dir)
@@ -726,7 +735,7 @@ def make_handler(cfg: Config):
                                                 'catalog': catalog, 'sponsor': sponsor, 'notices': notices,
                                                 'birthday': birthday, 'billing': billing, 'profile': profile,
                                                 'invites': invites, 'learning': learning, 'auth': auth, 'mstore': mstore,
-                                                'optimizer': optimizer})
+                                                'optimizer': optimizer, 'exam': exam})
     return handler
 
 

@@ -18,6 +18,16 @@ from test_api import Client, profile  # noqa: E402
 TMP = ROOT / '.test-tmp-admin'
 
 
+def exam_answers(lang, wrong=0):
+    """Correct answers of the final exam (the first `wrong` of them replaced by a wrong option)."""
+    import json as _json
+    qs = _json.loads((ROOT / 'server' / 'exam' / f'{lang}.json').read_text(encoding='utf-8'))['questions']
+    ans = {}
+    for i, q in enumerate(qs):
+        ans[q['id']] = next(o['id'] for o in q['options'] if o['id'] != q['correct']) if i < wrong else q['correct']
+    return {'lang': lang, 'answers': ans}
+
+
 class AdminTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -676,9 +686,30 @@ class AdminTest(unittest.TestCase):
         # the sponsor (Budaq) sees Yarpaq's progress in «Мои приглашения»
         y = b.api('invites', bearer=b.issuer)[1]['items'][0]
         self.assertEqual((y['progress']['done'], y['progress']['doneKeys'], y['progress']['total']), (1, ['p2'], total))
-        # everything done -> a numbered certificate
+        # the exam stays closed until every lesson is watched
+        self.assertFalse(c.api('exam?lang=ru', bearer=c.issuer)[1]['available'])
+        self.assertNotIn('questions', c.api('exam?lang=ru', bearer=c.issuer)[1])
+        self.assertEqual(c.api('exam', exam_answers('ru'), bearer=c.issuer), (403, {'error': 'examLocked'}))
+        # everything watched -> no certificate yet, the exam opens (questions without the key)
         import admin as admin_mod
         st, d = c.api('progress', {'keys': admin_mod.LESSON_KEYS, 'done': True}, bearer=c.issuer)
+        self.assertEqual((d['newCertificate'], d['certificate']), (False, None))
+        st, e = c.api('exam?lang=az', bearer=c.issuer)
+        self.assertTrue(e['available']); self.assertEqual((len(e['questions']), e['passMark']), (30, 26))
+        self.assertNotIn('correct', e['questions'][0]); self.assertNotIn('why', e['questions'][0])
+        self.assertEqual(c.api('exam', {'lang': 'ru', 'answers': {}}, bearer=c.issuer), (400, {'error': 'examIncomplete'}))
+        # 25 of 30 is not enough: only the score comes back, no key
+        st, r = c.api('exam', exam_answers('az', wrong=5), bearer=c.issuer)
+        self.assertEqual((st, r['score'], r['passed'], r['newCertificate']), (200, 25, False, False))
+        self.assertNotIn('correct', r['questions'][0])
+        # 26 passes (answers given in another language count the same) -> a numbered certificate and the review table
+        st, d = c.api('exam', exam_answers('en', wrong=4), bearer=c.issuer)
+        self.assertEqual((d['score'], d['passed']), (26, True))
+        self.assertIn('correct', d['questions'][0]); self.assertTrue(d['questions'][0]['why'])
+        wrong = [q for q in d['questions'] if q['mine'] != q['correct']]
+        self.assertEqual(len(wrong), 4)
+        d = dict(d['progress'], newCertificate=d['newCertificate'])
+        self.assertEqual((d['exam']['passed'], d['exam']['attempts'], d['exam']['best']), (True, 2, 26))
         self.assertTrue(d['newCertificate'])
         self.assertRegex(d['certificate']['number'], r'^\d{4}-\d{5}$')
         self.assertIn('Yarpaq', d['certificate']['name'])
@@ -734,13 +765,18 @@ class AdminTest(unittest.TestCase):
             self.server.RequestHandlerClass.learning.test_mode = True
         # watching: skipping to the end does not count; real playback of 90 % does
         self.assertEqual(d.api('progress/watch', {'key': 'p1', 'watched': 50, 'duration': 60}, bearer=d.issuer)[0], 400)  # a test step
-        st, r = d.api('progress/watch', {'key': 'm2', 'watched': 59, 'duration': 60}, bearer=d.issuer)
-        self.assertEqual((st, 'm2' in r['done']), (200, False))       # too fast: the video started just now
+        # the first viewing goes in order: modules 1..27, then the intro lessons
+        self.assertEqual(d.api('progress/watch', {'key': 'm2', 'watched': 5, 'duration': 60}, bearer=d.issuer), (409, {'error': 'outOfOrder'}))
+        self.assertEqual(d.api('progress/watch', {'key': 'p2', 'watched': 5, 'duration': 60}, bearer=d.issuer)[0], 409)
+        st, r = d.api('progress/watch', {'key': 'm1', 'watched': 59, 'duration': 60}, bearer=d.issuer)
+        self.assertEqual((st, 'm1' in r['done']), (200, False))       # too fast: the video started just now
+        self.assertEqual(r['order'][:2] + r['order'][-4:], ['m1', 'm2', 'p2', 'p3', 'p4', 'p5'])
         conn = sqlite3.connect(TMP / 'a.sqlite3')
-        conn.execute("UPDATE lesson_watch SET first_at = '2026-01-01T00:00:00.000Z' WHERE key = 'm2'")
+        conn.execute("UPDATE lesson_watch SET first_at = '2026-01-01T00:00:00.000Z' WHERE key = 'm1'")
         conn.commit(); conn.close()
-        st, r = d.api('progress/watch', {'key': 'm2', 'watched': 40, 'duration': 60}, bearer=d.issuer)
-        self.assertIn('m2', r['done'])        # enough real time has passed and the best playback (59 s) is kept
+        st, r = d.api('progress/watch', {'key': 'm1', 'watched': 40, 'duration': 60}, bearer=d.issuer)
+        self.assertIn('m1', r['done'])        # enough real time has passed and the best playback (59 s) is kept
+        self.assertEqual(d.api('progress/watch', {'key': 'm2', 'watched': 5, 'duration': 60}, bearer=d.issuer)[0], 200)  # next one
         # the course test taken by the member himself completes its step
         tok = d.api('test-links', {'testId': 1, 'requestKey': 'self1', 'self': True}, bearer=d.issuer)[1]['token']
         from quiz import TESTS
@@ -834,7 +870,9 @@ class AdminTest(unittest.TestCase):
         self.assertFalse(A.call(f'/api/admin/members/{gid}')[1]['linkOpen'])
         import admin as admin_mod
         r = g2.api('progress', {'keys': admin_mod.LESSON_KEYS, 'done': True}, bearer=g2.issuer)[1]
-        self.assertTrue(r['linkOpen'] and r['certificate'])
+        self.assertFalse(r['linkOpen'] or r['certificate'])          # all lessons watched, the exam not yet passed
+        r = g2.api('exam', exam_answers('ru'), bearer=g2.issuer)[1]
+        self.assertTrue(r['passed'] and r['progress']['linkOpen'] and r['progress']['certificate'])
         tok2 = g2.api('invitations', {'purpose': 'registration', 'requestKey': 'g2b'}, bearer=g2.issuer)[1]['token']
         self.assertEqual(Client(self.base).api('sponsor?ref=' + tok2)[0], 200)
         # third generation: locked again

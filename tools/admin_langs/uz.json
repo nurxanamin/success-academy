@@ -475,5 +475,11 @@
   "Пароля пока нет": "Hali parol yoʻq",
   "Задать пароль": "Parol oʻrnatish",
   "Готовится для телефонов": "Telefonlar uchun tayyorlanmoqda",
-  "Видео пережимается в лёгкий MP4 для телефонов. Когда будет готово, сайт сам начнёт его использовать.": "Video telefonlar uchun yengil MP4 ga aylantirilmoqda. Tayyor boʻlganda sayt uni oʻzi ishlatadi."
+  "Видео пережимается в лёгкий MP4 для телефонов. Когда будет готово, сайт сам начнёт его использовать.": "Video telefonlar uchun yengil MP4 ga aylantirilmoqda. Tayyor boʻlganda sayt uni oʻzi ishlatadi.",
+  "Экзамен ещё не сдавался": "Imtihon hali topshirilmagan",
+  "Экзамен сдан": "Imtihon topshirildi",
+  "Экзамен пока не сдан": "Imtihon hali topshirilmagan",
+  "Лучший результат": "Eng yaxshi natija",
+  "Попыток": "Urinishlar",
+  "Сохраняется на сервере…": "Serverda saqlanmoqda…"
 }

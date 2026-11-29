@@ -2,8 +2,8 @@
 
 Progress used to live only in the member's browser; now each "completed" tick is stored here, so
 the sponsor sees what each of their own invitees has done (Мои приглашения) and the admin sees the
-totals. When every step of the course is completed the member receives a certificate with a
-number; it stays theirs even if a tick is removed later.
+totals. When every step of the course is completed the final exam opens (exam.py); passing it
+gives the member a certificate with a number, which stays theirs even if a tick is removed later.
 """
 from __future__ import annotations
 
@@ -43,10 +43,17 @@ def course_keys() -> list[str]:
     return [k for k in LESSON_KEYS if k not in TEST_LESSONS]
 
 
+def course_order() -> list[str]:
+    """The order in which a new partner watches the course the first time: the 27 modules first, then the four
+    intro lessons again (financial literacy, presentation, starting conditions, final meeting)."""
+    keys = course_keys()
+    return [k for k in keys if k.startswith('m')] + [k for k in keys if not k.startswith('m')]
+
+
 def link_open(conn, member) -> bool:
     """May this member invite people with their referral link?
     The organiser and the first generation (registered through the organiser's link) always may;
-    everyone after them only once the whole course is completed (the certificate exists)."""
+    everyone after them only once the course is completed and the final exam passed (the certificate exists)."""
     if member is None:
         return False
     if member['account'] is not None:
@@ -73,6 +80,7 @@ REAL_TIME_SHARE = 0.45                     # ... and at least this share of its 
 class Learning:
     def __init__(self, db: Path, test_mode: bool = False):
         self.db, self.test_mode = db, test_mode
+        self.exam = None                      # set by the Exam module (it needs this object too)
         conn = connect(db)
         try:
             conn.executescript(SCHEMA)
@@ -89,16 +97,25 @@ class Learning:
         watch = {r['key']: round(min(1.0, r['watched'] / r['duration']) * 100) if r['duration'] else 0
                  for r in conn.execute('SELECT key, watched, duration FROM lesson_watch WHERE member_id = ?', (member_id,))}
         me = conn.execute('SELECT * FROM members WHERE id = ?', (member_id,)).fetchone()
-        return {'done': done, 'total': len(keys), 'watch': watch, 'linkOpen': link_open(conn, me),
+        exam = self.exam.summary(conn, member_id) if self.exam else None
+        return {'done': done, 'total': len(keys), 'watch': watch, 'linkOpen': link_open(conn, me), 'order': course_order(),
+                'exam': exam,
                 'certificate': {'number': cert['number'], 'issuedAt': cert['issued_at'], 'name': full_name(cert)} if cert else None}
 
-    def complete(self, conn, member_id: int, keys, account: str) -> bool:
-        """Mark course steps done (inside the caller's transaction); issue the certificate when all are done."""
-        for k in keys:
-            conn.execute('INSERT OR IGNORE INTO lesson_progress (member_id, key, done_at) VALUES (?,?,?)', (member_id, k, now_iso()))
+    def course_done(self, conn, member_id: int) -> bool:
         count = conn.execute('SELECT COUNT(*) FROM lesson_progress WHERE member_id = ? AND key IN (%s)'
                              % ','.join('?' * len(course_keys())), (member_id, *course_keys())).fetchone()[0]
-        if count < len(course_keys()) or conn.execute('SELECT 1 FROM certificates WHERE member_id = ?', (member_id,)).fetchone():
+        return count >= len(course_keys())
+
+    def complete(self, conn, member_id: int, keys, account: str) -> bool:
+        """Mark course steps done (inside the caller's transaction). The certificate comes from the exam."""
+        for k in keys:
+            conn.execute('INSERT OR IGNORE INTO lesson_progress (member_id, key, done_at) VALUES (?,?,?)', (member_id, k, now_iso()))
+        return False
+
+    def issue_certificate(self, conn, member_id: int, account: str) -> bool:
+        """The certificate after a passed exam (inside the caller's transaction); False if it already exists."""
+        if conn.execute('SELECT 1 FROM certificates WHERE member_id = ?', (member_id,)).fetchone():
             return False
         cur = conn.execute("INSERT INTO certificates (member_id, number, issued_at) VALUES (?, '', ?)", (member_id, now_iso()))
         number = f'{datetime.now(timezone.utc).year}-{cur.lastrowid:05d}'
@@ -121,6 +138,12 @@ class Learning:
             raise ApiError(400, 'badForm')
         new_cert = False
         with transaction(self.db) as conn:
+            done = {r['key'] for r in conn.execute('SELECT key FROM lesson_progress WHERE member_id = ?', (member['id'],))}
+            order = course_order()
+            if key not in done and not set(order) <= done:     # the first viewing goes strictly in order
+                nxt = next(k for k in order if k not in done)
+                if nxt != key:
+                    raise ApiError(409, 'outOfOrder')
             row = conn.execute('SELECT * FROM lesson_watch WHERE member_id = ? AND key = ?', (member['id'], key)).fetchone()
             if not row:
                 conn.execute('INSERT INTO lesson_watch (member_id, key, first_at, watched, duration) VALUES (?,?,?,0,?)',
@@ -185,17 +208,6 @@ class Learning:
                 else:
                     conn.execute('DELETE FROM lesson_progress WHERE member_id = ? AND key = ?', (member['id'], k))
             conn.execute('UPDATE members SET last_active_at = ? WHERE id = ?', (now_iso(), member['id']))
-            count = conn.execute('SELECT COUNT(*) FROM lesson_progress WHERE member_id = ? AND key IN (%s)'
-                                 % ','.join('?' * len(course_keys())), (member['id'], *course_keys())).fetchone()[0]
-            has = conn.execute('SELECT 1 FROM certificates WHERE member_id = ?', (member['id'],)).fetchone()
-            if count == len(course_keys()) and not has:
-                cur = conn.execute("INSERT INTO certificates (member_id, number, issued_at) VALUES (?, '', ?)",
-                                   (member['id'], now_iso()))
-                number = f'{datetime.now(timezone.utc).year}-{cur.lastrowid:05d}'
-                conn.execute('UPDATE certificates SET number = ? WHERE id = ?', (number, cur.lastrowid))
-                conn.execute('INSERT INTO audit (at, account, action, member_id, detail) VALUES (?,?,?,?,?)',
-                             (now_iso(), f'member:{member["id"]}', 'certificate', member['id'], number))
-                new_cert = True
             out = self._state(conn, member['id'])
         out['newCertificate'] = new_cert
         return out

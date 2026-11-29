@@ -61,6 +61,9 @@ class VideoOptTest(unittest.TestCase):
         self.assertFalse((TMP / 'media' / stored).exists())
         self.assertTrue((TMP / 'media' / new).exists())
         self.assertEqual(opt.pending(), set())
+        # a page opened before the conversion still links the original: it leads to the light copy
+        self.assertEqual(opt.replacement(stored), new)
+        self.assertIsNone(opt.replacement('b' * 32 + '.mov'))
 
     def test_failed_conversion_keeps_the_original(self):
         stored = self.upload()

@@ -22,10 +22,10 @@ async function lnLoad(force){
   lnBusy=true;
   try{
     const r=await apiRaw('progress');           // the server decides what is completed (watched videos, own tests)
-    const before=JSON.stringify(state.courseProgress[code]||{})+JSON.stringify(web.watch||{})+(web.cert?web.cert.number:'')+web.linkOpen;
+    const before=JSON.stringify(state.courseProgress[code]||{})+JSON.stringify(web.watch||{})+(web.cert?web.cert.number:'')+web.linkOpen+JSON.stringify(web.examSummary||null);
     state.courseProgress[code]=Object.fromEntries(Object.keys(r.done).map(k=>[k,true]));
-    web.watch=r.watch||{}; web.cert=r.certificate; web.linkOpen=r.linkOpen!==false; lnLoadedFor=code; lnAt=Date.now(); save();
-    if(before===JSON.stringify(state.courseProgress[code])+JSON.stringify(web.watch)+(web.cert?web.cert.number:'')+web.linkOpen&&!force){ return; }
+    web.watch=r.watch||{}; web.cert=r.certificate; if(typeof exFromProgress==='function') exFromProgress(r); web.linkOpen=r.linkOpen!==false; lnLoadedFor=code; lnAt=Date.now(); save();
+    if(before===JSON.stringify(state.courseProgress[code])+JSON.stringify(web.watch)+(web.cert?web.cert.number:'')+web.linkOpen+JSON.stringify(web.examSummary||null)&&!force){ return; }
     if(r.newCertificate){ if(typeof hpAfterClose==='function') hpAfterClose(()=>lnCelebrate()); else lnCelebrate(); }
     if(['academy','dashboard','profile','certificate','invites'].includes(state.active)){ if(document.getElementById('overlay').innerHTML&&typeof hpAfterClose==='function') hpAfterClose(()=>render()); else render(); }   // never close an open video window
   }catch{}finally{lnBusy=false;}
@@ -49,7 +49,7 @@ function lnEsc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'
 function lnCertSvg(cert){
   const name=(cert&&cert.name)||memberName(activeMember()||{})||'', n=course.length;
   const size=Math.max(46,Math.min(86,Math.floor(1900/Math.max(10,name.length))));
-  const lines=lnWrap(lnt('done',n),78);
+  const lines=lnWrap(lnt('done',n),80), advice=lnt('advice')&&lnt('advice')!=='undefined'?lnWrap('«'+lnt('advice')+'»',88):[];
   const serif="Georgia,'Times New Roman',serif", sans="'Helvetica Neue',Arial,sans-serif";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1131" width="1600" height="1131" role="img" aria-label="${lnEsc(lnt('cert'))} — ${lnEsc(name)}">
   <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9cf7f"/><stop offset=".5" stop-color="#c49a3c"/><stop offset="1" stop-color="#e7c870"/></linearGradient>
@@ -62,21 +62,22 @@ function lnCertSvg(cert){
   ${[[72,72,1,1],[1528,72,-1,1],[72,1059,1,-1],[1528,1059,-1,-1]].map(([x,y,a,b])=>`<path d="M${x} ${y+b*90}v${-b*90}h${a*90}" fill="none" stroke="#0b4f53" stroke-width="7"/><circle cx="${x+a*22}" cy="${y+b*22}" r="7" fill="url(#lg)"/>`).join('')}
   <g transform="translate(800 168)"><circle r="62" fill="#0b4f53"/><circle r="54" fill="none" stroke="url(#lg)" stroke-width="3"/>
     <text y="22" text-anchor="middle" font-family="${serif}" font-size="64" font-weight="700" fill="url(#lg)">A</text></g>
-  <text x="800" y="284" text-anchor="middle" font-family="${sans}" font-size="21" letter-spacing="7" fill="#0b4f53" font-weight="700">${lnEsc(lnt('academy').toUpperCase())}</text>
+  <text x="800" y="284" text-anchor="middle" font-family="${sans}" font-size="21" letter-spacing="7" fill="#0b4f53" font-weight="700">${lnEsc(lnt('academy').toUpperCase())} · TTS INTERNATIONAL</text>
   <text x="800" y="388" text-anchor="middle" font-family="${serif}" font-size="104" font-weight="700" letter-spacing="14" fill="#0b4f53">${lnEsc(lnt('cert'))}</text>
   <text x="800" y="438" text-anchor="middle" font-family="${serif}" font-size="31" font-style="italic" fill="#a07c2c">${lnEsc(lnt('certSub'))}</text>
   <path d="M560 470h480" stroke="url(#lg)" stroke-width="2"/><path d="M790 470l10-8 10 8-10 8z" fill="url(#lg)"/>
   <text x="800" y="536" text-anchor="middle" font-family="${sans}" font-size="26" fill="#556a6b">${lnEsc(lnt('confirms'))}</text>
   <text x="800" y="${600+size*.28}" text-anchor="middle" font-family="${serif}" font-size="${size}" font-weight="700" fill="#123c3f">${lnEsc(name)}</text>
   <path d="M330 ${650+size*.3}h940" stroke="url(#lg)" stroke-width="2.5"/>
-  ${lines.map((l,i)=>`<text x="800" y="${722+size*.3+i*40}" text-anchor="middle" font-family="${sans}" font-size="27" fill="#3d5354">${lnEsc(l)}</text>`).join('')}
+  ${lines.map((l,i)=>`<text x="800" y="${712+size*.3+i*38}" text-anchor="middle" font-family="${sans}" font-size="26" fill="#3d5354">${lnEsc(l)}</text>`).join('')}
+  ${advice.map((l,i)=>`<text x="800" y="${730+size*.3+lines.length*38+i*32}" text-anchor="middle" font-family="${serif}" font-size="24" font-style="italic" fill="#a07c2c">${lnEsc(l)}</text>`).join('')}
   <g font-family="${sans}" fill="#3d5354">
     <text x="300" y="968" text-anchor="middle" font-size="27" font-weight="700" fill="#123c3f">${lnEsc(cert?lnDate(cert.issuedAt):'')}</text>
     <path d="M170 986h260" stroke="#0b4f53" stroke-width="1.6"/><text x="300" y="1018" text-anchor="middle" font-size="20" letter-spacing="2">${lnEsc(lnt('issued').toUpperCase())}</text>
     <text x="1300" y="968" text-anchor="middle" font-size="27" font-weight="700" fill="#123c3f">${lnEsc(cert?cert.number:'')}</text>
     <path d="M1170 986h260" stroke="#0b4f53" stroke-width="1.6"/><text x="1300" y="1018" text-anchor="middle" font-size="20" letter-spacing="2">${lnEsc(lnt('number'))}</text>
   </g>
-  <g transform="translate(800 960)">
+  <g transform="translate(800 995) scale(.8)">
     ${Array.from({length:24},(_,i)=>`<path d="M0 -92 L9 -76 L-9 -76Z" fill="url(#lg)" transform="rotate(${i*15})"/>`).join('')}
     <circle r="78" fill="url(#lg)"/><circle r="66" fill="#0b4f53"/><circle r="59" fill="none" stroke="url(#lg)" stroke-width="2"/>
     <text y="-14" text-anchor="middle" font-family="${sans}" font-size="13" font-weight="700" letter-spacing="2" fill="#e9cf7f">ACADEMY</text>
@@ -147,6 +148,8 @@ function refLockState(){
 }
 function refLockedHtml(){
   const done=Object.keys(state.courseProgress[activeMember()?.code]||{}).length, total=course.length;
+  if(done>=total&&typeof examCard==='function') return `<div class="ref-locked"><p>📝 ${esc(ext('linkExam',26,30))}</p>
+    <button type="button" class="btn" onclick="setPage('academy');setTimeout(()=>{document.getElementById('exam-card')?.scrollIntoView({behavior:'smooth',block:'center'});examStart();},150)">${esc(ext('start'))} →</button></div>`;
   return `<div class="ref-locked"><div class="ref-lock-top">🔒 <b>${done} / ${total}</b><span class="ref-lock-bar"><i style="width:${Math.round(100*done/total)}%"></i></span></div>
     <button type="button" class="btn" onclick="setPage('academy')">${esc(ui('academy'))} →</button></div>`;
 }

@@ -1,0 +1,817 @@
+{
+ "language": "uz",
+ "title": "Muvaffaqiyat akademiyasi imtihoni",
+ "intro": "Har bir savol uchun bitta javobni tanlang. Har bir to‘g‘ri javob 1 ball. Eng yuqori natija 30 ball.",
+ "questions": [
+  {
+   "id": "uz-exam-q01",
+   "n": 1,
+   "lesson": "Kirish ma’ruzasi 1",
+   "lessonTitle": "Moliyaviy savodxonlik",
+   "q": "Usta o‘z ustaxonasini ochdi. Qaysi holatda u o‘zini o‘zi band qilishdan biznes egasining daromad modeliga o‘tgan bo‘ladi?",
+   "options": [
+    {
+     "id": "uz-exam-q01-20a3ab5e",
+     "t": "Bir oylik haqni oldindan olib, buyurtmalarni shaxsan bajaradi."
+    },
+    {
+     "id": "uz-exam-q01-a9a1d344",
+     "t": "Buyurtmalarni o‘zi bajarib, xizmat narxini oshirish orqali ko‘proq topadi."
+    },
+    {
+     "id": "uz-exam-q01-93af96d0",
+     "t": "Yirik mijozlarga o‘zi xizmat ko‘rsatib, yillik shartnoma asosida haq oladi."
+    },
+    {
+     "id": "uz-exam-q01-c14559f9",
+     "t": "U yo‘qligida ham buyurtmalarni bajaradigan jamoa tuzdi."
+    }
+   ],
+   "correct": "uz-exam-q01-c14559f9",
+   "why": "Mezon — daromad ustaning shaxsiy ish soatlariga bog‘liqligi. Oldindan to‘lov yoki yuqori narxning o‘zi bu bog‘liqlikni o‘zgartirmaydi."
+  },
+  {
+   "id": "uz-exam-q02",
+   "n": 2,
+   "lesson": "Kirish ma’ruzasi 2",
+   "lessonTitle": "TTS International taqdimoti",
+   "q": "Hamkor buyurtma bermoqchi, hisoblangan mukofotni tekshirmoqchi va uchrashuv o‘tkazishni o‘rganmoqchi. U tartib bilan qayerga murojaat qiladi?",
+   "options": [
+    {
+     "id": "uz-exam-q02-41f9f20a",
+     "t": "Internet-do‘kon, shaxsiy kabinet, Muvaffaqiyat akademiyasi."
+    },
+    {
+     "id": "uz-exam-q02-db0b267f",
+     "t": "Muvaffaqiyat akademiyasi, shaxsiy kabinet, internet-do‘kon."
+    },
+    {
+     "id": "uz-exam-q02-f9772705",
+     "t": "Internet-do‘kon, Muvaffaqiyat akademiyasi, shaxsiy kabinet."
+    },
+    {
+     "id": "uz-exam-q02-d1b616a4",
+     "t": "Shaxsiy kabinet, internet-do‘kon, Muvaffaqiyat akademiyasi."
+    }
+   ],
+   "correct": "uz-exam-q02-41f9f20a",
+   "why": "Buyurtma do‘konda beriladi, mukofot hisoboti kabinetda ko‘riladi, ta’lim esa Akademiyada o‘tiladi."
+  },
+  {
+   "id": "uz-exam-q03",
+   "n": 3,
+   "lesson": "Kirish ma’ruzasi 3",
+   "lessonTitle": "Biznesni boshlash shartlari",
+   "q": "Nomzod savatidagi mahsulotlar hajmi 600 PV. Buyurtma qaysi boshlang‘ich pozitsiya va chegirmaga mos?",
+   "options": [
+    {
+     "id": "uz-exam-q03-3fb58cc6",
+     "t": "To‘rtinchi pozitsiya va 40% chegirmaga."
+    },
+    {
+     "id": "uz-exam-q03-177a2172",
+     "t": "Ikkinchi pozitsiya va 30% chegirmaga."
+    },
+    {
+     "id": "uz-exam-q03-722a231b",
+     "t": "Uchinchi pozitsiya va 20% chegirmaga."
+    },
+    {
+     "id": "uz-exam-q03-e1a2fe2e",
+     "t": "Uchinchi pozitsiya va 30% chegirmaga."
+    }
+   ],
+   "correct": "uz-exam-q03-e1a2fe2e",
+   "why": "Pozitsiyalar hajmi mos ravishda 100, 250, 600 va 1 000 PV, chegirmalar esa 10%, 20%, 30% va 40%."
+  },
+  {
+   "id": "uz-exam-q04",
+   "n": 4,
+   "lesson": "Kirish ma’ruzasi 4",
+   "lessonTitle": "Yakuniy uchrashuv",
+   "q": "Aleks ishni boshlashga qaror qildi. Yakuniy uchrashuvda dastlabki qadamlarning qanday tartibi ko‘rsatildi?",
+   "options": [
+    {
+     "id": "uz-exam-q04-dd2b1f68",
+     "t": "O‘qishni tugatish, ilk uchrashuvlarni o‘tkazish, pozitsiya tanlash, ro‘yxat tuzib baholash."
+    },
+    {
+     "id": "uz-exam-q04-c17d862c",
+     "t": "Pozitsiya va mahsulotlarni tanlash, o‘qishni tugatish, ro‘yxat tuzib baholash, taklif qilishni boshlash."
+    },
+    {
+     "id": "uz-exam-q04-dea40716",
+     "t": "Ro‘yxat tuzib baholash, ikki kishini taklif qilish, pozitsiya tanlash, o‘qishni tugatish."
+    },
+    {
+     "id": "uz-exam-q04-cf421a08",
+     "t": "Pozitsiya va mahsulotlarni tanlash, ro‘yxat tuzib baholash, uchrashuvlar o‘tkazish, o‘qishni tugatish."
+    }
+   ],
+   "correct": "uz-exam-q04-c17d862c",
+   "why": "Pozitsiya tanlangach, hamkor o‘qiydi, ro‘yxat tayyorlaydi va odamlarni taklif qiladi. Keyinchalik buni yangi hamkorlarga ham o‘rgatadi."
+  },
+  {
+   "id": "uz-exam-q05",
+   "n": 5,
+   "lesson": "Modul 1",
+   "lessonTitle": "Kirish",
+   "q": "Yangi hamkor ilk modullarni ko‘rdi va bugunoq tanishini taklif qilmoqchi. Ustoz amaliyotga o‘tishni qanday tashkil etishi kerak?",
+   "options": [
+    {
+     "id": "uz-exam-q05-4531e0be",
+     "t": "Tayyor taklif matnini berish, yaqinlardan boshlash va qolgan modullarni birga davom ettirish."
+    },
+    {
+     "id": "uz-exam-q05-88ebf4a5",
+     "t": "Avval hamkorga ustoz bilan birga uchrashuv o‘tkazishni topshirish, keyin modullarga qaytish."
+    },
+    {
+     "id": "uz-exam-q05-c51e7e71",
+     "t": "Savollarni muhokama qilib, modullarni jadval bo‘yicha tugatish, keyin haqiqiy takliflarga o‘tish."
+    },
+    {
+     "id": "uz-exam-q05-39da858c",
+     "t": "Qo‘ng‘iroqni mashq qilib, tanishni darhol taklif qilish, qolgan modullarni suhbatga qarab o‘rganish."
+    }
+   ],
+   "correct": "uz-exam-q05-c51e7e71",
+   "why": "O‘quv mashqlari haqiqiy nomzodlar bilan ishlashdan oldin keladi. Hamkor dasturni tugatib, so‘ng ustoz bilan amalda qo‘llaydi."
+  },
+  {
+   "id": "uz-exam-q06",
+   "n": 6,
+   "lesson": "Modul 2",
+   "lessonTitle": "Tarmoq marketingining kuchi",
+   "q": "Tarmoq marketingida hamkor qanday qilib noldan korxona qurmay turib o‘z ishini rivojlantira oladi?",
+   "options": [
+    {
+     "id": "uz-exam-q06-203f9a28",
+     "t": "Kompaniya ta’minot va hisobni yuritadi, biznes asosan bitta sotuvchining qo‘shimcha ish soatlari hisobiga o‘sadi."
+    },
+    {
+     "id": "uz-exam-q06-34ecc821",
+     "t": "Kompaniya ta’minot va hisobni yuritadi, tarmoqda esa xaridlar va o‘qitilgan hamkorlar mehnati birlashadi."
+    },
+    {
+     "id": "uz-exam-q06-fe48ec2b",
+     "t": "Hamkorlar vaqt va mehnatni birlashtiradi, lekin har biri buyurtma va mukofot tizimini avval o‘zi quradi."
+    },
+    {
+     "id": "uz-exam-q06-6d08fafa",
+     "t": "Hamkorlar buyurtmalarni birlashtiradi, lekin har bir tarmoq rahbari ishlab chiqarish va yetkazishni o‘zi yo‘lga qo‘yadi."
+    }
+   ],
+   "correct": "uz-exam-q06-34ecc821",
+   "why": "Tayyor infratuzilma ko‘plab odamlarning talabi va mehnatini birlashtirib, pul, vaqt va tarmoq imkoniyatlaridan foydalanishga yo‘l ochadi."
+  },
+  {
+   "id": "uz-exam-q07",
+   "n": 7,
+   "lesson": "Modul 3",
+   "lessonTitle": "Muvaffaqiyat akademiyasining ish tizimi",
+   "q": "Ikki homiy bir xil shartlarni turlicha tushuntiryapti. Aniqlikni saqlab, har bir nomzodga yordam berish uchun nima qilish kerak?",
+   "options": [
+    {
+     "id": "uz-exam-q07-355b56a7",
+     "t": "Umumiy materiallarni saqlab, majburiy bosqichlar tartibini har bir homiyning o‘ziga qoldirish."
+    },
+    {
+     "id": "uz-exam-q07-a2158d55",
+     "t": "Umumiy materiallarni belgilangan tartibda berib, savollarni har bir nomzod bilan alohida muhokama qilish."
+    },
+    {
+     "id": "uz-exam-q07-502487c1",
+     "t": "Bitta suhbat ssenariysini tanlab, materialni ko‘rish-ko‘rmaslikni nomzodga qoldirish."
+    },
+    {
+     "id": "uz-exam-q07-9700ce18",
+     "t": "Mavzularni kelishib olib, izohlarni homiylarning shaxsiy hikoyalari bilan almashtirish."
+    }
+   ],
+   "correct": "uz-exam-q07-a2158d55",
+   "why": "Bir xil material va tartib mazmunni saqlaydi. Homiy jarayonni tashkil etib, nomzodga tushunarsiz joylarni anglashda yordam beradi."
+  },
+  {
+   "id": "uz-exam-q08",
+   "n": 8,
+   "lesson": "Modul 4",
+   "lessonTitle": "TTS International mahsulotlari",
+   "q": "Xaridor uchta plastirni solishtiryapti. Mahsulotlar sharhida ularning nomi va asosiy yo‘nalishi qanday bog‘langan?",
+   "options": [
+    {
+     "id": "uz-exam-q08-28e0719e",
+     "t": "Smart Patch — bo‘g‘imlar, Power Patch — uyqu, Pineal Patch — tetiklik."
+    },
+    {
+     "id": "uz-exam-q08-19ac4c65",
+     "t": "Smart Patch — uyqu, Power Patch — tetiklik, Pineal Patch — bo‘g‘imlar."
+    },
+    {
+     "id": "uz-exam-q08-636e5a96",
+     "t": "Smart Patch — tetiklik, Power Patch — bo‘g‘imlar, Pineal Patch — uyqu."
+    },
+    {
+     "id": "uz-exam-q08-0fbf72e0",
+     "t": "Smart Patch — bo‘g‘imlar, Power Patch — tetiklik, Pineal Patch — uyqu."
+    }
+   ],
+   "correct": "uz-exam-q08-0fbf72e0",
+   "why": "Smart Patch bo‘g‘im va biriktiruvchi to‘qima, Power Patch tetiklik, Pineal Patch uyqu bo‘limida keltirilgan."
+  },
+  {
+   "id": "uz-exam-q09",
+   "n": 9,
+   "lesson": "Modul 5",
+   "lessonTitle": "TTS International mukofotlash rejasi",
+   "q": "Chap va o‘ng tarmoqning barcha pog‘onalari bo‘yicha aylanma hisobga olinib, ikki tomonda mos kelgan savdo hajmidan qaysi bonus hisoblanadi?",
+   "options": [
+    {
+     "id": "uz-exam-q09-10a57b5a",
+     "t": "Binar bonus."
+    },
+    {
+     "id": "uz-exam-q09-a2bbd727",
+     "t": "Referal bonus."
+    },
+    {
+     "id": "uz-exam-q09-7239ac0a",
+     "t": "Xizmat safari bonusi."
+    },
+    {
+     "id": "uz-exam-q09-55ad639d",
+     "t": "Matching Bonus."
+    }
+   ],
+   "correct": "uz-exam-q09-10a57b5a",
+   "why": "Binar bonusda ikki tarmoq hajmi solishtiriladi. Matching Bonus reja belgilagan liniyalardagi hamkorlarning binar mukofotidan hisoblanadi."
+  },
+  {
+   "id": "uz-exam-q10",
+   "n": 10,
+   "lesson": "Modul 6",
+   "lessonTitle": "Kontaktlar ro‘yxati",
+   "q": "Yaqin do‘st ishni kamdan-kam oxiriga yetkazadi, unchalik yaqin bo‘lmagan tanish esa maqsadlariga izchil erishadi. Aloqa navbati qanday belgilanadi?",
+   "options": [
+    {
+     "id": "uz-exam-q10-7325ab59",
+     "t": "Har birining ishonch darajasi va salohiyatini baholab, tizim tavsiya qilgan ustuvorlikni hisobga olish orqali."
+    },
+    {
+     "id": "uz-exam-q10-4fbb6fbb",
+     "t": "Ishni tugatish qobiliyatiga qarab saralab, yaqinlikni faqat salohiyat teng bo‘lganda hisobga olish orqali."
+    },
+    {
+     "id": "uz-exam-q10-1696cbc4",
+     "t": "Yaqinlikka qarab saralab, salohiyatni faqat yaqinlik teng bo‘lganda hisobga olish orqali."
+    },
+    {
+     "id": "uz-exam-q10-accbcd53",
+     "t": "Ikkalasiga moslik testini berib, yuqori ball olganini oldin taklif qilish orqali."
+    }
+   ],
+   "correct": "uz-exam-q10-7325ab59",
+   "why": "Ustuvorlik yaqinlik va salohiyat uyg‘unligiga asoslanadi. Bu hamkorning o‘z ro‘yxati bilan ishlash vositasidir."
+  },
+  {
+   "id": "uz-exam-q11",
+   "n": 11,
+   "lesson": "Modul 7",
+   "lessonTitle": "Taklif qilish",
+   "q": "Tanish kishi birinchi qo‘ng‘iroqda taklifga qiziqdi. Suhbatning qaysi natijasi taklif qilish maqsadiga mos?",
+   "options": [
+    {
+     "id": "uz-exam-q11-5041ae6f",
+     "t": "Taklifni qisqacha tushuntirish, uchrashuvni kelishish va moslik testini taqdimotdan keyinga qoldirish."
+    },
+    {
+     "id": "uz-exam-q11-c4c17855",
+     "t": "Taklifni qisqacha tushuntirish, moslik testini izohlash va o‘tish balini olsa, uchrashuvni kelishish."
+    },
+    {
+     "id": "uz-exam-q11-c03b8c28",
+     "t": "Mukofotlash rejasini tushuntirish, qatnashish qarorini olish va tanishuv uchrashuvini belgilash."
+    },
+    {
+     "id": "uz-exam-q11-85779be6",
+     "t": "Boshlang‘ich pozitsiyalarni muhokama qilish, ilk buyurtmani kelishish va keyin testni yuborish."
+    }
+   ],
+   "correct": "uz-exam-q11-c4c17855",
+   "why": "Taklif biznes bilan tanishishga yo‘l ochadi. Suhbatga o‘tishni moslik testi belgilaydi; ishtirok qarori keyin qabul qilinadi."
+  },
+  {
+   "id": "uz-exam-q12",
+   "n": 12,
+   "lesson": "Modul 8",
+   "lessonTitle": "Test sinovlari",
+   "q": "Nomzod moslik testidan 9 ball, taqdimotdan keyingi yakuniy testdan 18 ball oldi. U qaysi bosqichlarga o‘ta oladi?",
+   "options": [
+    {
+     "id": "uz-exam-q12-a47f8b8a",
+     "t": "Birinchi testni qayta topshirish kerak, ikkinchisi boshlash shartlariga o‘tishga yetadi."
+    },
+    {
+     "id": "uz-exam-q12-6be5f8d2",
+     "t": "Birinchi natija suhbatga, ikkinchisi boshlash shartlariga o‘tishga yetadi."
+    },
+    {
+     "id": "uz-exam-q12-00d7eaf6",
+     "t": "Birinchi testni qayta topshirish kerak, ikkinchisidan keyin yakuniy uchrashuv belgilanadi."
+    },
+    {
+     "id": "uz-exam-q12-8f968700",
+     "t": "Birinchi natija suhbatga yetadi, ikkinchisi boshlash shartlariga o‘tishga yetmaydi."
+    }
+   ],
+   "correct": "uz-exam-q12-8f968700",
+   "why": "Suhbatga o‘tish uchun kamida 9 ball, boshlash shartlariga o‘tish uchun kamida 19 ball zarur."
+  },
+  {
+   "id": "uz-exam-q13",
+   "n": 13,
+   "lesson": "Modul 9",
+   "lessonTitle": "Biznes suhbati",
+   "q": "Nomzod biznes suhbatiga qo‘yildi. Yakuniy testdan o‘tsa, birinchi kun qaysi tartibda o‘tadi?",
+   "options": [
+    {
+     "id": "uz-exam-q13-b326915b",
+     "t": "Moliyaviy savodxonlik, taqdimot, yakuniy test, boshlash shartlari."
+    },
+    {
+     "id": "uz-exam-q13-1b7e9b45",
+     "t": "Taqdimot, moliyaviy savodxonlik, yakuniy test, boshlash shartlari."
+    },
+    {
+     "id": "uz-exam-q13-4c82044f",
+     "t": "Moliyaviy savodxonlik, taqdimot, boshlash shartlari, yakuniy test."
+    },
+    {
+     "id": "uz-exam-q13-862ea66b",
+     "t": "Moliyaviy savodxonlik, yakuniy test, taqdimot, boshlash shartlari."
+    }
+   ],
+   "correct": "uz-exam-q13-b326915b",
+   "why": "Moliyaviy savodxonlik va taqdimotdan so‘ng nomzod shaklni mustaqil to‘ldiradi. Yetarli ball olsa, boshlash shartlari ko‘rsatiladi."
+  },
+  {
+   "id": "uz-exam-q14",
+   "n": 14,
+   "lesson": "Modul 10",
+   "lessonTitle": "Yakuniy uchrashuv va qaror",
+   "q": "Yakuniy videodan so‘ng nomzod ishga qiziqdi, lekin boshlang‘ich xarid unga mosligiga ishonmayapti. Suhbatni qanday davom ettirish kerak?",
+   "options": [
+    {
+     "id": "uz-exam-q14-af4d2f22",
+     "t": "Yakuniy testni qayta o‘tkazib, ballga qarab boshlang‘ich pozitsiyani tanlash."
+    },
+    {
+     "id": "uz-exam-q14-8aaf2a38",
+     "t": "Eng kichik buyurtmani taklif qilib rasmiylashtirishni boshlash, yakuniy tanlovni to‘lovgacha qoldirish."
+    },
+    {
+     "id": "uz-exam-q14-5057efe7",
+     "t": "Xarid haqidagi savollarini muhokama qilish, ma’lumot yetarlimi deb so‘rash va qarorini tinglash."
+    },
+    {
+     "id": "uz-exam-q14-fa4e862a",
+     "t": "Uch kunlik ta’limni belgilab, xarid qarorini mashg‘ulotlardan keyinga qoldirish."
+    }
+   ],
+   "correct": "uz-exam-q14-5057efe7",
+   "why": "Yakuniy uchrashuvda qolgan savollar va budjet muhokama qilinadi. Rasmiylashtirish nomzod qo‘shilishga o‘zi qaror qilgach boshlanadi."
+  },
+  {
+   "id": "uz-exam-q15",
+   "n": 15,
+   "lesson": "Modul 11",
+   "lessonTitle": "Xarid va hamkorni ishga tushirish",
+   "q": "Yangi hamkor mahsulotlarni tanladi. Ustoz ilk xaridni ish boshlash bilan qanday bog‘laydi?",
+   "options": [
+    {
+     "id": "uz-exam-q15-1bf72998",
+     "t": "Savatni tekshiradi, hamkor uchun to‘lovni o‘zi qiladi va uni mashg‘ulotga chaqiradi."
+    },
+    {
+     "id": "uz-exam-q15-d98f0dce",
+     "t": "Buyurtma va to‘lovni tekshiradi, takliflarga o‘tadi va ta’limni birinchi uchrashuvdan keyin belgilaydi."
+    },
+    {
+     "id": "uz-exam-q15-0789e149",
+     "t": "Jami summani tekshiradi, hamkor to‘lovni o‘zi qiladi va ular amaliy mashg‘ulot vaqtini kelishadi."
+    },
+    {
+     "id": "uz-exam-q15-7e69e010",
+     "t": "Hamkor to‘laydi, ustoz videolarni yuboradi va ularni ko‘rishni ishga tushirish uchun yetarli deb hisoblaydi."
+    }
+   ],
+   "correct": "uz-exam-q15-0789e149",
+   "why": "Hamkor shaxsan to‘laydi. Ustoz rasmiylashtirishga yordam beradi, ta’limni rejalaydi va ko‘nikmani amalda tekshiradi."
+  },
+  {
+   "id": "uz-exam-q16",
+   "n": 16,
+   "lesson": "Modul 12",
+   "lessonTitle": "Vazifalarni topshirish va mustaqil jamoa",
+   "q": "Rahbar kundalik jamoa ishlarini qachon asta-sekin topshirishi mumkin?",
+   "options": [
+    {
+     "id": "uz-exam-q16-5eb5b25a",
+     "t": "Bir tarmoqda ikki mustaqil yetakchi bo‘lib, ikkinchisining ishini rahbar bajarganda."
+    },
+    {
+     "id": "uz-exam-q16-75ae1b11",
+     "t": "Har ikki tarmoqda ro‘yxatdan o‘tgan hamkor uchrashuvlarni hali rahbar bilan birga o‘tkazganda."
+    },
+    {
+     "id": "uz-exam-q16-fb6188a7",
+     "t": "Ikki tarmoqda savdo o‘sib, barcha yangi hamkorlarga hali ham rahbar ta’lim berganda."
+    },
+    {
+     "id": "uz-exam-q16-af6e253a",
+     "t": "Har ikki tarmoqda uchrashuvni o‘zi o‘tkazadigan va yangi hamkorlarni tayyorlaydigan yetakchi bo‘lganda."
+    }
+   ],
+   "correct": "uz-exam-q16-af6e253a",
+   "why": "Mezon — har bir tarmoqda mustaqil va malakali yetakchi bo‘lishi. Ro‘yxatdan o‘tish, aylanma yoki o‘tgan vaqtning o‘zi yetarli emas."
+  },
+  {
+   "id": "uz-exam-q17",
+   "n": 17,
+   "lesson": "Modul 13",
+   "lessonTitle": "Nomzod bilan qayta aloqa",
+   "q": "Maks bir oy oldin qarorni kechiktirgan va suhbatga qaytishga rozi bo‘lgan. Qayta aloqani qanday o‘tkazish ma’qul?",
+   "options": [
+    {
+     "id": "uz-exam-q17-cf8096bc",
+     "t": "Mumkin natijani erishilgan natijadek aytish va qo‘shilishga tayyormi deb so‘rash."
+    },
+    {
+     "id": "uz-exam-q17-c10a59e3",
+     "t": "Dastlabki qiziqishini eslatish va suhbat paytidayoq boshlang‘ich pozitsiyani tanlashni so‘rash."
+    },
+    {
+     "id": "uz-exam-q17-2e20e4b5",
+     "t": "Shu oyda bosilgan haqiqiy qadamni aytish, Maks nimaga qiziqishini bilish va davomini kelishish."
+    },
+    {
+     "id": "uz-exam-q17-c4ab117c",
+     "t": "Oldingi taqdimotni to‘liq qaytarish va qaror yana kechiksa, yangi uchrashuv belgilash."
+    }
+   ],
+   "correct": "uz-exam-q17-2e20e4b5",
+   "why": "Haqiqiy tajriba qayta suhbat uchun asos bo‘ladi. Keyingi qadam insonning qiziqishiga bog‘liq va u bilan kelishiladi."
+  },
+  {
+   "id": "uz-exam-q18",
+   "n": 18,
+   "lesson": "Modul 14",
+   "lessonTitle": "Muvofiqlashtirish",
+   "q": "Nomzod uchrashuvda majburiy shaklni ocha olmadi. Tartibni saqlab, unga qanday yordam berish kerak?",
+   "options": [
+    {
+     "id": "uz-exam-q18-a0c14c8b",
+     "t": "Keyingi materialga o‘tish va shaklni barcha uchrashuvlardan keyin yuborish."
+    },
+    {
+     "id": "uz-exam-q18-e5e8b9aa",
+     "t": "Savollarni og‘zaki ko‘rib chiqish, nomzod uchun javob tanlash va keyin shaklga kiritish."
+    },
+    {
+     "id": "uz-exam-q18-e5a658e0",
+     "t": "Sababini topib, shaklni ochishga yordam berish va bosqichni nomzod mustaqil tugatishiga imkon berish."
+    },
+    {
+     "id": "uz-exam-q18-91cdf1ff",
+     "t": "Shaklni suhbat bilan almashtirish va umumiy taassurotga qarab ruxsat berish."
+    }
+   ],
+   "correct": "uz-exam-q18-e5a658e0",
+   "why": "Yordam aniq to‘siqqa mos tanlanadi. Majburiy bosqich ham, nomzodning mustaqilligi ham saqlanadi."
+  },
+  {
+   "id": "uz-exam-q19",
+   "n": 19,
+   "lesson": "Modul 15",
+   "lessonTitle": "Qadriyatlar",
+   "q": "Nomzod: «Ta’limga vaqt ajratsam, sen nima va’da qila olasan?» deb so‘raydi. Qaysi javob modulga mos?",
+   "options": [
+    {
+     "id": "uz-exam-q19-f5e99c65",
+     "t": "«Ta’limni o‘tishingga va ilk qadamlarga tayyorlanishingga yordam beraman. Vaqtni kelishamizmi?»"
+    },
+    {
+     "id": "uz-exam-q19-78bb5868",
+     "t": "«Ilk darslardan keyin senga yetakchi o‘rnini beraman. Avval maqomni rasmiylashtiraylik»."
+    },
+    {
+     "id": "uz-exam-q19-9007d423",
+     "t": "«Birinchi takliflaringni o‘zim qilaman. Ta’limni hamkorlaring paydo bo‘lganda boshlaymiz»."
+    },
+    {
+     "id": "uz-exam-q19-a9980f9a",
+     "t": "«Ta’lim tugaguncha istagan daromadingga chiqishingga yordam beraman. Summani belgilaylik»."
+    }
+   ],
+   "correct": "uz-exam-q19-f5e99c65",
+   "why": "Taklifning qadri sherik bera oladigan aniq yordam va o‘zaro kelishilgan ishda namoyon bo‘ladi."
+  },
+  {
+   "id": "uz-exam-q20",
+   "n": 20,
+   "lesson": "Modul 16",
+   "lessonTitle": "Ilhom bilan ishlash",
+   "q": "Hamkor taklif matnini biladi, ammo uni qiziqishsiz aytadi. Chin dildan gapirishga nima yordam beradi?",
+   "options": [
+    {
+     "id": "uz-exam-q20-bb0a6d95",
+     "t": "Eng muvaffaqiyatli ustozning maqsadini tanlab, suhbatni uning istaklariga qurish."
+    },
+    {
+     "id": "uz-exam-q20-a69ed423",
+     "t": "Matnni saqlab, hissiy urg‘ularni yetakchining nutqiga qarab mashq qilish."
+    },
+    {
+     "id": "uz-exam-q20-6ce5efe8",
+     "t": "Jamoaning eng ta’sirli natijasini suhbatning bosh mavzusiga aylantirish."
+    },
+    {
+     "id": "uz-exam-q20-91b86c78",
+     "t": "Ish o‘z maqsadiga qanday bog‘liqligini va taklifini nega qadrlashini anglash."
+    }
+   ],
+   "correct": "uz-exam-q20-91b86c78",
+   "why": "Ilhom shaxsan muhim maqsadga, taklifni tushunishga va o‘z tajribasiga tayanadi."
+  },
+  {
+   "id": "uz-exam-q21",
+   "n": 21,
+   "lesson": "Modul 17",
+   "lessonTitle": "Yuz foiz tayyor bo‘lish",
+   "q": "Aleks birinchi qo‘ng‘iroqdan oldin uchrashuv maqsadini tushunadi, ammo rejadagi barcha raqamlarni eslolmaydi. To‘liq tayyorligini qanday ko‘rsatadi?",
+   "options": [
+    {
+     "id": "uz-exam-q21-229fb9d6",
+     "t": "Barcha raqamlarni yordamsiz ayta olguncha takliflarni kechiktiradi."
+    },
+    {
+     "id": "uz-exam-q21-3541512c",
+     "t": "Kuzatish orqali ishonchi ortguncha barcha qo‘ng‘iroqlarni ustozga topshiradi."
+    },
+    {
+     "id": "uz-exam-q21-fc63cab1",
+     "t": "Taklifni mashq qiladi, qo‘ng‘iroq qiladi va kerak bo‘lsa reja tafsilotlarini aniqlashtiradi."
+    },
+    {
+     "id": "uz-exam-q21-83291777",
+     "t": "Ishonchli eshitilish uchun taklif qila boshlaydi va stavkalarni yoddan aytadi."
+    }
+   ],
+   "correct": "uz-exam-q21-fc63cab1",
+   "why": "Tayyorlik ongli harakat va axborot aniqligiga mas’uliyatda ko‘rinadi. Ilk qadamni va tafsilotni qayerdan tekshirishni bilish kifoya."
+  },
+  {
+   "id": "uz-exam-q22",
+   "n": 22,
+   "lesson": "Modul 18",
+   "lessonTitle": "Tasavvur qilish",
+   "q": "Hamkor oilasi bilan o‘z xonadoniga ko‘chayotganini tasavvur qiladi. Bu obrazdan qanday foydalanishi kerak?",
+   "options": [
+    {
+     "id": "uz-exam-q22-43d05209",
+     "t": "Har kuni tasavvur qilishni asosiy ko‘rsatkich deb olib, natijani shu bilan o‘lchash."
+    },
+    {
+     "id": "uz-exam-q22-5bc5c29b",
+     "t": "Bugun uchun bir harakat tanlab, uni xonadon oilaga nima berishi bilan bog‘lash."
+    },
+    {
+     "id": "uz-exam-q22-9b3c149a",
+     "t": "Obraz qachon yetarlicha yorqin bo‘lishini belgilab, ilk qadamni faqat shunda qo‘yish."
+    },
+    {
+     "id": "uz-exam-q22-89b0edfd",
+     "t": "Jamoa yetakchisining maqsadiga mos obraz tanlab, shaxsiy yo‘nalishlarni unga solishtirish."
+    }
+   ],
+   "correct": "uz-exam-q22-5bc5c29b",
+   "why": "Tasavvur muhim maqsadni yodda saqlashga yordam beradi. Unga rejalangan va bajarilgan ishlar yaqinlashtiradi."
+  },
+  {
+   "id": "uz-exam-q23",
+   "n": 23,
+   "lesson": "Modul 19",
+   "lessonTitle": "Duplikatsiya",
+   "q": "Guruhdagi barcha yangi hamkorlar bir xil videolarni ko‘rdi. Duplikatsiya ishlayotganini nima ko‘rsatadi?",
+   "options": [
+    {
+     "id": "uz-exam-q23-1767ca7c",
+     "t": "Hamkorlar videoni qayta aytib beradi, keyingi ishtirokchilar uchun uchrashuvni ustoz olib boradi."
+    },
+    {
+     "id": "uz-exam-q23-9b299090",
+     "t": "Hamkorlar yangi kishilarni taklif qiladi, barcha pog‘onalarda ta’lim uchun bir rahbar javob beradi."
+    },
+    {
+     "id": "uz-exam-q23-c8768948",
+     "t": "Hamkorlar bir xil havolalarni yuboradi, uchrashuvlar tartibini esa har bir yangi kishi o‘zi belgilaydi."
+    },
+    {
+     "id": "uz-exam-q23-da6bbc18",
+     "t": "Hamkorlar yangi kishini bosqichlardan o‘zlari olib o‘tadi va unga shu ishni keyingi ishtirokchi bilan bajarishni o‘rgatadi."
+    }
+   ],
+   "correct": "uz-exam-q23-da6bbc18",
+   "why": "Duplikatsiya — ish mazmuni va tartibini saqlagan holda mustaqil ko‘nikmani jamoaning keyingi avlodiga uzatish."
+  },
+  {
+   "id": "uz-exam-q24",
+   "n": 24,
+   "lesson": "Modul 20",
+   "lessonTitle": "Tanishtirish",
+   "q": "Devid homiyning ismini aytdi, kasbiy tajribasini ta’rifladi va savollarga sabr bilan javob berishini ta’kidladi. Tanishtirishda nima qoldi?",
+   "options": [
+    {
+     "id": "uz-exam-q24-1633d61c",
+     "t": "U ko‘rib chiqadigan mavzularni sanash."
+    },
+    {
+     "id": "uz-exam-q24-485a833f",
+     "t": "Uning chiqishi qancha davom etishini aytish."
+    },
+    {
+     "id": "uz-exam-q24-e8d3add2",
+     "t": "Uning yordamini shaxsan nega qadrlashini aytish."
+    },
+    {
+     "id": "uz-exam-q24-3c4c6ebf",
+     "t": "Malakasiga yana bir misol keltirish."
+    }
+   ],
+   "correct": "uz-exam-q24-e8d3add2",
+   "why": "To‘rtinchi qism — tanishtirayotgan kishining shaxsiy munosabati. Ism, kasbiy va shaxsiy sifatlar allaqachon aytildi."
+  },
+  {
+   "id": "uz-exam-q25",
+   "n": 25,
+   "lesson": "Modul 21",
+   "lessonTitle": "Savol berish mahorati",
+   "q": "Nomzod: «Hali ikkilanayapman», dedi. Qaysi savol taxminni singdirmay, sababni bilishga yordam beradi?",
+   "options": [
+    {
+     "id": "uz-exam-q25-046040d1",
+     "t": "«Birinchi xaridorlarni topa olishingizga shubha qilyapsizmi?»"
+    },
+    {
+     "id": "uz-exam-q25-f9864726",
+     "t": "«Taklifning aynan qaysi jihati sizni ikkilantiryapti?»"
+    },
+    {
+     "id": "uz-exam-q25-940e8a6c",
+     "t": "«Sizni ko‘proq birinchi xarid narxi tashvishlantiryaptimi?»"
+    },
+    {
+     "id": "uz-exam-q25-3ae273d8",
+     "t": "«Hozir vaqtingiz yetmayapti, deb to‘g‘ri tushundimmi?»"
+    }
+   ],
+   "correct": "uz-exam-q25-f9864726",
+   "why": "Ochiq savol sababni nomzodning o‘zi aytishiga imkon beradi. Qolgan savollar oldindan bildirilgan taxminlarni tekshiradi."
+  },
+  {
+   "id": "uz-exam-q26",
+   "n": 26,
+   "lesson": "Modul 22",
+   "lessonTitle": "Hikoya qilish mahorati",
+   "q": "Hamkor tajribasi haqida qisqa hikoya tayyorlayapti. Qaysi tartib natija va uning shaxsiy ahamiyatini ochadi?",
+   "options": [
+    {
+     "id": "uz-exam-q26-c41ce6f6",
+     "t": "Dastlabki holatni, o‘z harakatini, o‘zgarishni va unga munosabatini aytish."
+    },
+    {
+     "id": "uz-exam-q26-8f45566d",
+     "t": "Dastlabki holatni tasvirlash, maqsadni aytish, rejani tushuntirish va natijani taxmin qilish."
+    },
+    {
+     "id": "uz-exam-q26-834596e4",
+     "t": "Natijani aytish, o‘rtacha ko‘rsatkichga solishtirish, shartlarni sanash va takrorlashni taklif qilish."
+    },
+    {
+     "id": "uz-exam-q26-4f194bfa",
+     "t": "Maqsadni aytish, ustozni tanishtirish, malakasini tasvirlash va uchrashuv taklif qilish."
+    }
+   ],
+   "correct": "uz-exam-q26-c41ce6f6",
+   "why": "Hikoyaning to‘rt bo‘g‘ini: avval nima edi, odam nima qildi, nima o‘zgardi va bu unga nega muhim."
+  },
+  {
+   "id": "uz-exam-q27",
+   "n": 27,
+   "lesson": "Modul 23",
+   "lessonTitle": "Qachon sukut saqlashni bilish",
+   "q": "Homiy uchrashuvni olib borayotganda Devid yaxshi misolni esladi. Nomzod diqqat bilan tinglayapti, Devidga so‘z berilmadi. U nima qilsin?",
+   "options": [
+    {
+     "id": "uz-exam-q27-d855e4fc",
+     "t": "Fikrni yozib olib, homiy qo‘shimcha uchun so‘z berganda aytsin."
+    },
+    {
+     "id": "uz-exam-q27-8ade0fa9",
+     "t": "Nomzod mavzuni tinglayotganida birinchi qisqa tanaffusda misolni aytsin."
+    },
+    {
+     "id": "uz-exam-q27-b4e4bf1d",
+     "t": "Misol haqida nomzodga savol berib, qisqa muhokamadan keyin so‘zni homiyga qaytarsin."
+    },
+    {
+     "id": "uz-exam-q27-b7cb5670",
+     "t": "Homiy tushuntirayotgan paytda misolni nomzodga shaxsiy xabarda yuborsin."
+    }
+   ],
+   "correct": "uz-exam-q27-d855e4fc",
+   "why": "Taklif qilgan hamkor nomzodning diqqatini va uchrashuv tartibini asraydi. Misolni muhokama vaqtida aytish mumkin."
+  },
+  {
+   "id": "uz-exam-q28",
+   "n": 28,
+   "lesson": "Modul 24",
+   "lessonTitle": "E’tirozlar bilan ishlash",
+   "q": "Nomzod: «Mukofotga pul qayerdan keladi?» deb so‘raydi. E’tirozni qanday muhokama qilish ma’qul?",
+   "options": [
+    {
+     "id": "uz-exam-q28-058f6e7b",
+     "t": "Bir hamkorning to‘lovini ko‘rsatish va bu summa kompaniya haqidagi fikrini o‘zgartiradimi deb so‘rash."
+    },
+    {
+     "id": "uz-exam-q28-a26d1d9e",
+     "t": "Bonuslarni va stavkalarni sanash, qaysi misol tushunarliroq ekanini so‘rash."
+    },
+    {
+     "id": "uz-exam-q28-a816ba15",
+     "t": "Nima tashvishlantirishini aniqlash, manbani material asosida izohlash va nima noaniq qolganini so‘rash."
+    },
+    {
+     "id": "uz-exam-q28-50201bd4",
+     "t": "Do‘kon assortimentini ko‘rsatish va nomzod tovar borligini tasdiqlasa, rasmiylashtirishga o‘tish."
+    }
+   ],
+   "correct": "uz-exam-q28-a816ba15",
+   "why": "Savol to‘lov manbai haqida. Savdo va hisoblash shartlarini tushuntirib, odamning dastlabki savoliga qaytish kerak."
+  },
+  {
+   "id": "uz-exam-q29",
+   "n": 29,
+   "lesson": "Modul 25",
+   "lessonTitle": "Rejalashtirish",
+   "q": "Hamkor bir yilga maqsad qo‘ydi. Uni ish davomida yangilash mumkin bo‘lgan rejaga qanday aylantiradi?",
+   "options": [
+    {
+     "id": "uz-exam-q29-5f4ee29f",
+     "t": "Yil oxiridagi jamoa sonini yozadi va faqat bo‘sh vaqt topilganda uchrashuv belgilaydi."
+    },
+    {
+     "id": "uz-exam-q29-c25d1d24",
+     "t": "Maqsadni harakatlarga bo‘ladi, taqvimda vaqt ajratadi va hisobni o‘z natijalariga qarab yangilaydi."
+    },
+    {
+     "id": "uz-exam-q29-26387d09",
+     "t": "O‘quv misolidagi uchrashuvlar sonini olib, o‘z natijalaridan qat’i nazar yil bo‘yi saqlaydi."
+    },
+    {
+     "id": "uz-exam-q29-ce5abaa0",
+     "t": "Istalgan daromadni o‘n ikkiga bo‘ladi va faqat oylik to‘lovni kuzatadi."
+    }
+   ],
+   "correct": "uz-exam-q29-c25d1d24",
+   "why": "Reja maqsad va muddatni haftalik va kunlik amallarga bog‘laydi. O‘z statistikasi ularning miqdorini aniqlashtiradi."
+  },
+  {
+   "id": "uz-exam-q30",
+   "n": 30,
+   "lesson": "Modul 26",
+   "lessonTitle": "Statistika va rivojlanish sur’ati",
+   "q": "Birinchi haftada 10 suhbatdan 2 uchrashuv, ikkinchisida 20 suhbatdan 4 uchrashuv bo‘ldi. Suhbatdan uchrashuvga o‘tish qanday o‘zgardi?",
+   "options": [
+    {
+     "id": "uz-exam-q30-dae156bd",
+     "t": "Sur’at oshdi, uchrashuv ulushi 20% qoldi. Uchrashuvdan keyingi bosqichni alohida ko‘rish kerak."
+    },
+    {
+     "id": "uz-exam-q30-ed41b4c2",
+     "t": "Ulush bir xil bo‘lgani uchun sur’at o‘zgarmadi. Suhbatlar sonini oshirish kerak."
+    },
+    {
+     "id": "uz-exam-q30-70c8915c",
+     "t": "Sur’at oshdi, lekin uchrashuvsiz suhbatlar ko‘paygani uchun ulush pasaydi. Taklifni o‘zgartirish kerak."
+    },
+    {
+     "id": "uz-exam-q30-6fa7a794",
+     "t": "Sur’at oshdi, uchrashuv ulushi 40% ga yetdi. Yangi taklif usulini mustahkamlash kerak."
+    }
+   ],
+   "correct": "uz-exam-q30-dae156bd",
+   "why": "Bir haftadagi suhbatlar va uchrashuvlar soni ikki baravar oshdi. Har ikki haftada ulush 20%; son va ulush ishning turli jihatlarini ko‘rsatadi."
+  }
+ ]
+}

@@ -71,6 +71,23 @@ class VideoOptimizer:
         finally:
             conn.close()
 
+    def replacement(self, stored: str) -> str | None:
+        """The light copy that replaced an original (a page opened before the conversion still links the old name)."""
+        conn = connect(self.db)
+        try:
+            seen = set()
+            while stored and stored not in seen:
+                seen.add(stored)
+                row = conn.execute("SELECT new_file FROM video_jobs WHERE file = ? AND status = 'done'", (stored,)).fetchone()
+                if not row or not row[0] or row[0] == stored:
+                    break
+                stored = row[0]
+                if (self.media / stored).is_file():
+                    return stored
+            return None
+        finally:
+            conn.close()
+
     # ------------------------------------------------------------ worker
     def _loop(self):
         while True:
