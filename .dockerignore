@@ -8,3 +8,4 @@ tests/
 *.pyc
 .DS_Store
 *копия*.md
+.deploy-key/

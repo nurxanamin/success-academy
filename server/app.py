@@ -239,10 +239,11 @@ class Handler(BaseHTTPRequestHandler):
             if self.command != 'HEAD':
                 self.wfile.write(data)
             return
-        if path in ('/manifest.webmanifest', '/sw.js'):          # installable on a phone (PWA)
+        if path in ('/manifest.webmanifest', '/sw.js', '/favicon.ico'):   # installable on a phone (PWA) + tab icon
             data = (APP_FILE.parent / path.lstrip('/')).read_bytes()
-            mime = 'application/manifest+json' if path.endswith('webmanifest') else 'text/javascript; charset=utf-8'
-            self._headers(HTTPStatus.OK, mime, len(data), [('Cache-Control', 'no-cache')])
+            mime = {'webmanifest': 'application/manifest+json', 'js': 'text/javascript; charset=utf-8',
+                    'ico': 'image/x-icon'}[path.rsplit('.', 1)[1]]
+            self._headers(HTTPStatus.OK, mime, len(data), [('Cache-Control', 'no-cache' if not path.endswith('.ico') else 'public, max-age=86400')])
             if self.command != 'HEAD':
                 self.wfile.write(data)
             return

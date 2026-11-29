@@ -637,7 +637,7 @@ function lessonMaterials(key) {""",
     # 35. (patch 35) Installable on a phone: manifest, icons, service worker.
     ('<meta name="viewport" content="width=device-width, initial-scale=1">',
      '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-     '<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/img/app/icon-32.png">'
+     '<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/app/icon-32.png">'
      '<link rel="apple-touch-icon" href="/img/app/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">'
      '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Академия">'
      '<meta name="apple-mobile-web-app-status-bar-style" content="default">', 1),

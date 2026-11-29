@@ -14,7 +14,8 @@ import sqlite3, sys
 src = sqlite3.connect('$APP/data/academy.sqlite3'); dst = sqlite3.connect('$DEST/$STAMP/academy.sqlite3')
 src.backup(dst); dst.close(); src.close()
 "
-tar -C "$APP/data" -czf "$DEST/$STAMP/media.tar.gz" media
+# unfinished uploads (.part-*) are skipped; a file changing while it is read does not stop the backup (tar exit 1)
+tar -C "$APP/data" --exclude='.part-*' -czf "$DEST/$STAMP/media.tar.gz" media || [ $? -eq 1 ]
 cp "$APP/config.env" "$DEST/$STAMP/config.env"
 chmod -R go-rwx "$DEST"
 find "$DEST" -mindepth 1 -maxdepth 1 -type d -mtime +14 -exec rm -rf {} +
