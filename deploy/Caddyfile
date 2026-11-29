@@ -1,0 +1,30 @@
+# Caddy: HTTPS certificate (Let's Encrypt) is obtained and renewed automatically.
+# Replace YOUR-DOMAIN.com (2 places), then: sudo cp deploy/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy
+
+YOUR-DOMAIN.com {
+	encode gzip zstd
+
+	# security headers
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# large video uploads from the admin panel (up to 10 GB) and long downloads
+	request_body {
+		max_size 10500MB
+	}
+	reverse_proxy 127.0.0.1:8080 {
+		transport http {
+			read_timeout 4h
+			write_timeout 4h
+		}
+	}
+}
+
+# www -> main address
+www.YOUR-DOMAIN.com {
+	redir https://YOUR-DOMAIN.com{uri} permanent
+}

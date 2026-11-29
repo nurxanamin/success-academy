@@ -1,0 +1,16 @@
+config.env
+data/
+__pycache__/
+*.pyc
+.test-tmp/
+.test-tmp-ui/
+.test-tmp-admin/
+.test-tmp-quiz/
+.test-tmp-shot/
+.test-tmp-catalog/
+data/catalog-cache/
+release/
+.DS_Store
+tests/screenshots/
+*копия*.md
+.test-tmp*/

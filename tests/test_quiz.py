@@ -1,0 +1,140 @@
+"""Candidate tests over the server: links, server-side scoring, privacy, admin view."""
+import shutil
+import sys
+import threading
+import unittest
+from pathlib import Path
+from urllib.parse import urlencode
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'server'))
+sys.path.insert(0, str(ROOT / 'tests'))
+import app  # noqa: E402
+from test_api import Client, profile  # noqa: E402
+
+TMP = ROOT / '.test-tmp-quiz'
+D4 = [3, 3, 3, 3]
+FULL2 = [1, 2, 3, 0, 0, 0, 0, 3, 0]
+
+
+class QuizTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        shutil.rmtree(TMP, ignore_errors=True)
+        TMP.mkdir()
+        cfg = app.Config({'ACADEMY_PORT': '0', 'ACADEMY_DB': str(TMP / 'q.sqlite3'), 'ACADEMY_TEST_MODE': '1', 'ACADEMY_ADMIN_PASSWORD': 'x'})
+        cls.server = app.make_server(cfg)
+        cls.base = f'http://127.0.0.1:{cls.server.server_address[1]}'
+        cfg.public_url = cls.base
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.admin = Client(cls.base)
+        cls.admin.login('owner', True)
+        cls.admin.api('owner-profile', dict(profile(1, lastName='Kök', instagram='@k'), sponsorCode='', submissionKey='o', issuerKey=cls.admin.issuer))
+        cls.b = cls.member(2, 'Budaq')
+        cls.c = cls.member(3, 'Çinar')
+
+    @classmethod
+    def member(cls, n, last):
+        token = cls.admin.api('invitations', {'purpose': 'registration', 'requestKey': f'k{n}'})[1]['token']
+        c = Client(cls.base)
+        st, d = c.api('register', dict(profile(n, lastName=last, tiktok='@t'), sponsorCode=token, submissionKey=f's{n}', issuerKey=c.issuer))
+        assert st == 200, d
+        return c
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        shutil.rmtree(TMP, ignore_errors=True)
+
+    def link(self, sender, test_id, key):
+        st, d = sender.api('test-links', {'testId': test_id, 'requestKey': key}, bearer=sender.issuer)
+        self.assertEqual(st, 200, d)
+        return d['token']
+
+    def submit(self, token, picks, **extra):
+        body = {'token': token, 'picks': picks, 'name': 'Namizəd Bir', 'phone': '+994 50 111 22 33', 'consent': True}
+        body.update(extra)
+        return Client(self.base).api('test-submit', body)
+
+    def test_01_who_can_send(self):
+        self.assertEqual(Client(self.base).api('test-links', {'testId': 1, 'requestKey': 'g'})[0], 401)
+        user = Client(self.base)
+        user.login('someone', False)
+        self.assertEqual(user.api('test-links', {'testId': 1, 'requestKey': 'g'})[0], 403)
+        self.assertEqual(self.b.api('test-links', {'testId': 3, 'requestKey': 'bad'}, bearer=self.b.issuer)[1], {'error': 'badForm'})
+        t1 = self.link(self.b, 1, 'same')
+        self.assertEqual(self.link(self.b, 1, 'same'), t1)        # retry -> same link
+        self.assertEqual(self.admin.api('test-links', {'testId': 2, 'requestKey': 'adm'})[0], 200)   # admin's own profile
+
+    def test_02_take_and_server_side_score(self):
+        token = self.link(self.b, 1, 'take-1')
+        anon = Client(self.base)                                # candidate on another device, no cookies
+        self.assertEqual(anon.api('test-take?token=' + token), (200, {'testId': 1, 'used': False}))
+        self.assertEqual(anon.api('test-take?token=nope-nope-nope'), (404, {'error': 'invalidReferral'}))
+        # the browser cannot set the score: 'score' fields in texts are ignored
+        st, d = self.submit(token, D4, texts=[{'q': 'Sual', 'o': 'D', 'score': 99}] * 4)
+        self.assertEqual((st, d), (200, {'ok': True}))         # candidate never gets the score
+        self.assertEqual(anon.api('test-take?token=' + token)[1]['used'], True)
+        self.assertEqual(self.submit(token, D4), (409, {'error': 'inviteUsed'}))
+        rows = self.b.api('test-results', bearer=self.b.issuer)[1]['rows']
+        r = next(x for x in rows if x['testId'] == 1)
+        self.assertEqual((r['score'], r['max'], len(r['answers'])), (16, 16, 4))
+
+    def test_03_final_test_scores(self):
+        expected = {tuple(FULL2): 36, tuple([0] * 9): 0 + 0 + 0 + 4 + 4 + 4 + 4 + 1 + 4, tuple([3] * 9): 0 + 0 + 4 + 1 + 1 + 1 + 1 + 4 + 1}
+        for picks, want in expected.items():
+            token = self.link(self.c, 2, 'f-' + ''.join(map(str, picks)))
+            self.assertEqual(self.submit(token, list(picks))[0], 200)
+            got = next(r for r in self.c.api('test-results', bearer=self.c.issuer)[1]['rows'] if r['answers'][0]['pick'] == picks[0]
+                       and [a['pick'] for a in r['answers']] == list(picks))
+            self.assertEqual((got['score'], got['max']), (want, 36), picks)
+
+    def test_04_bad_submissions(self):
+        token = self.link(self.b, 1, 'bad-1')
+        for picks in ([3, 3, 3], [3, 3, 3, 4], [3, 3, 3, -1], ['3', 3, 3, 3], [True, 3, 3, 3]):
+            self.assertEqual(self.submit(token, picks), (400, {'error': 'badForm'}), picks)
+        self.assertEqual(self.submit(token, D4, consent=False), (400, {'error': 'badForm'}))
+        self.assertEqual(self.submit(token, D4, name='A'), (400, {'error': 'badForm'}))
+        self.assertEqual(self.submit(token, D4, phone=''), (400, {'error': 'badForm'}))
+        self.assertEqual(self.submit(token, D4)[0], 200)     # still usable after rejected attempts
+
+    def test_05_privacy_between_senders(self):
+        token = self.link(self.c, 1, 'priv')
+        self.submit(token, [0, 1, 2, 3], name='Gizli Namizəd')
+        b_names = [r['name'] for r in self.b.api('test-results', bearer=self.b.issuer)[1]['rows']]
+        c_names = [r['name'] for r in self.c.api('test-results', bearer=self.c.issuer)[1]['rows']]
+        self.assertNotIn('Gizli Namizəd', b_names)
+        self.assertIn('Gizli Namizəd', c_names)
+        self.assertEqual(Client(self.base).api('test-results')[0], 401)
+        links = self.c.api('test-links', bearer=self.c.issuer)[1]['rows']
+        self.assertTrue(any(l['token'] == token and l['used'] for l in links))
+
+    def test_06_admin_view(self):
+        token = self.link(self.b, 2, 'adm-view')
+        self.submit(token, FULL2, name='Admin Görsün', texts=[{'q': 'Вопрос', 'o': 'Ответ', 'qAz': 'Sual', 'oAz': 'Cavab'}] * 9)
+        st, d = self.admin.call('/api/admin/test-results?' + urlencode({'test': 2, 'q': 'admin görsün'}))
+        self.assertEqual(st, 200)
+        self.assertEqual(len(d['rows']), 1)
+        r = d['rows'][0]
+        self.assertEqual((r['score'], r['max'], r['testName']), (36, 36, 'Yekun test'))
+        self.assertEqual(r['sender']['name'].split()[0], 'Budaq')
+        detail = self.admin.call(f"/api/admin/test-results/{r['id']}")[1]
+        self.assertEqual(detail['answers'][0]['questionAz'], 'Sual')
+        b_id = r['sender']['id']
+        member = self.admin.call(f'/api/admin/members/{b_id}')[1]
+        self.assertTrue(any(t['name'] == 'Admin Görsün' for t in member['testResults']))
+        user = Client(self.base)
+        user.login('someone', False)
+        self.assertEqual(user.call('/api/admin/test-results')[0], 403)
+        self.assertGreaterEqual(self.admin.call('/api/admin/stats')[1]['testResults'], 1)
+
+    def test_07_blocked_sender(self):
+        c_id = next(r['id'] for r in self.admin.call('/api/admin/members?' + urlencode({'q': 'Çinar'}))[1]['rows'])
+        self.admin.call(f'/api/admin/members/{c_id}', body={'status': 'blocked'})
+        self.assertEqual(self.c.api('test-links', {'testId': 1, 'requestKey': 'blk'}, bearer=self.c.issuer)[0], 403)
+        self.admin.call(f'/api/admin/members/{c_id}', body={'status': 'active'})
+
+
+if __name__ == '__main__':
+    unittest.main()

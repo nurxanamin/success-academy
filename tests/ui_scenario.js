@@ -1,0 +1,604 @@
+/* In-page UI acceptance scenario. Loaded only by tests (file:// test copy, or the server
+   with ACADEMY_TEST_MODE=1 and ?uitest=<phase>). Writes JSON results to #ui-test-results. */
+(async () => {
+  const phase = new URLSearchParams(location.search).get('uitest');
+  if (!phase) return;
+  const results = [];
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  let done = false;
+  const publish = () => {
+    let pre = document.getElementById('ui-test-results');
+    if (!pre) { pre = document.createElement('pre'); pre.id = 'ui-test-results'; pre.hidden = true; pre.setAttribute('data-preserve', ''); document.body.append(pre); }
+    pre.textContent = JSON.stringify({ phase, results, hash: location.hash, done });
+    if (window.parent !== window) window.parent.postMessage({ uitest: pre.textContent }, location.origin);
+  };
+  const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok), detail: String(detail).slice(0, 300) }); publish(); };
+  const until = async (fn, ms = 6000) => { const end = Date.now() + ms; while (Date.now() < end) { try { const v = fn(); if (v) return v; } catch {} await wait(50); } return null; };
+  const fill = (form, values) => { for (const [k, v] of Object.entries(values)) { const el = form.elements[k]; if (el.type === 'checkbox') el.checked = v; else el.value = v; } };
+  const go = async hash => { location.hash = hash; await wait(80); };
+  const finish = () => { done = true; publish(); };
+  const toastText = () => $('.toast')?.textContent || '';
+
+  async function answerTest(id, picks) {
+    createTestLink(id, true);
+    await wait(80);
+    const token = new URLSearchParams(location.hash.slice(1)).get('take');
+    for (let i = 0; i < picks.length; i++) {
+      if (i === 1) {
+        // "Next" needs an answer; "Back" shows the previous choice.
+        $('button[onclick="nextQuestion()"]').click();
+        check(`test${id}: next without answer is blocked`, window.__answerDraft.index === 1 && /Выберите ответ/.test(toastText()), toastText());
+        $('button[onclick="prevQuestion()"]').click();
+        check(`test${id}: back keeps previous choice`, $(`input[name=quiz][value="${picks[0]}"]`)?.checked);
+        $('button[onclick="nextQuestion()"]').click();
+      }
+      $(`input[name=quiz][value="${picks[i]}"]`).click();
+      $('button[onclick="nextQuestion()"]').click();
+    }
+    const form = $('form[onsubmit^="submitCandidate"]');
+    const before = state.results.length;
+    fill(form, { name: `Namizəd ${id}`, phone: '+994500000000' });
+    form.querySelector('input[type=checkbox]').checked = true;
+    form.requestSubmit();
+    const result = state.results.at(-1);
+    const screen = $('#app').textContent;
+    check(`test${id}: one report saved`, state.results.length === before + 1);
+    check(`test${id}: confirmation hides score`, !screen.includes(String(result.score)) && !/балл|bal|point/i.test(screen), screen.slice(0, 120));
+    await go('');
+    await go('take=' + token);
+    check(`test${id}: used link does not create a second report`, state.results.length === before + 1 && state.testLinks.find(l => l.token === token).used);
+    await go('');
+    return result;
+  }
+
+  try {
+    await wait(300);
+
+    if (phase === '1') {
+      // Clean local start
+      check('clean start: ru + dashboard + one demo user', state.lang === 'ru' && state.active === 'dashboard' && state.users.length === 1 && state.users[0].id === 'u1',
+        JSON.stringify({ lang: state.lang, active: state.active, users: state.users.length }));
+      check('dashboard: four counters', $$('.grid .stat').length === 4);
+      check('storage key and schema v3', JSON.parse(localStorage.getItem('academy_success_preview_v1')).version === 3);
+
+      // Languages
+      const seen = {};
+      for (const lang of ['az', 'en', 'tr', 'ru']) {
+        setLanguage(lang); await wait(30);
+        seen[lang] = { title: document.title, nav: $('.navbutton')?.textContent.trim(), lang: document.documentElement.lang };
+      }
+      const titles = new Set(Object.values(seen).map(v => v.title)), navs = new Set(Object.values(seen).map(v => v.nav));
+      check('language switch updates title and menu (4 languages)', titles.size === 4 && navs.size === 4, JSON.stringify(seen));
+
+      // Academy
+      setPage('academy'); await wait(20);
+      check('academy: 6 intro steps', $$('.prep-grid .lesson').length === 6, $$('.prep-grid .lesson').length);
+      check('academy: 27 modules', $$('.lesson-grid:not(.prep-grid) .lesson:not(.tech-lesson)').length === 27);
+      check('academy: p-final is 4th and opens test 2', preparatory[3].key === 'p-final' && $$('.prep-grid .lesson')[3].innerHTML.includes('createTestLink(2,true)'));
+      check('academy: starts at 0 / 31', $('.course-progress strong').textContent.trim() === '0 / 31');
+      $('input[onchange*="\'m26\'"]').click(); await wait(20);
+      check('academy: m26 ticked -> 1 / 31', $('.course-progress strong').textContent.trim() === '1 / 31', $('.course-progress strong').textContent);
+
+      // Admin video URL for m4
+      setRole('admin'); setPage('admin'); await wait(20);
+      check('admin: 31 video URL fields', $$('form[onsubmit^="saveVideos"] input[type=url]').length === 31, $$('form[onsubmit^="saveVideos"] input[type=url]').length);
+      $('input[name=m4]').value = 'https://example.com/module-4';
+      $('form[onsubmit^="saveVideos"]').requestSubmit(); await wait(20);
+      setPage('academy'); await wait(20);
+      const m4 = $('input[onchange*="\'m4\'"]').closest('.lesson');
+      check('academy: m4 card shows video button', !!m4.querySelector('button[onclick="openLessonVideo(\'m4\')"]') && state.videoLinks.m4 === 'https://example.com/module-4');
+      const m5 = $('input[onchange*="\'m5\'"]').closest('.lesson');
+      check('academy: empty URL card keeps only the checkbox', !m5.querySelector('a,button'));
+
+      // Tests
+      const r1 = await answerTest(1, [3, 3, 3, 3]);
+      check('test 1: D,D,D,D -> 16/16', r1.score === 16 && r1.max === 16, `${r1.score}/${r1.max}`);
+      const r2 = await answerTest(2, [1, 2, 3, 0, 0, 0, 0, 3, 0]);
+      check('test 2: B,C,D,A,A,A,A,D,A -> 36/36', r2.score === 36 && r2.max === 36, `${r2.score}/${r2.max}`);
+      setPage('results'); await wait(20);
+      openReport(r1.id); check('report test 1 shows 4 answers', $$('.modal .reportrow').length === 4); closeModal();
+      openReport(r2.id); check('report test 2 shows 9 answers', $$('.modal .reportrow').length === 9);
+      const realConfirm = window.confirm, openBefore = window.open; const shareCalls = [], confirmCalls = [];
+      window.confirm = (...a) => { confirmCalls.push(a); return true; }; window.open = (...a) => { shareCalls.push(a); return {}; };
+      $('.modal button[onclick*="\'whatsapp\'"]').click(); await wait(20);
+      check('share: no browser confirm(), in-page confirmation instead', confirmCalls.length === 0 && shareCalls.length === 0 && $('#share-confirm #share-yes'));
+      $('#share-yes').click(); await wait(20);
+      check('share: WhatsApp opens after confirming in the page', shareCalls.length === 1 && /^https:\/\/wa\.me\/\?text=/.test(shareCalls[0][0]), shareCalls[0]?.[0]?.slice(0, 40));
+      $('.modal button[onclick*="\'telegram\'"]').click(); await wait(20); $('#share-no').click();
+      check('share: cancel sends nothing', shareCalls.length === 1 && !$('#share-confirm'));
+      { let calls = 0; const rc = window.confirm; window.confirm = () => { calls++; return true; };
+        spClear(); await wait(20);
+        check('dialogs: clearing the chat asks in the page, not the browser confirm()', calls === 0 && !!$('.site-dialog .modal'));
+        $('.site-dialog [data-d="0"]').click(); await wait(10);
+        check('dialogs: cancel keeps the dialog closed', !$('.site-dialog'));
+        prompt('Скопируйте ссылку', 'https://example.org/x'); await wait(10);
+        check('dialogs: the copy fallback shows the link in the page', $('.site-dialog input')?.value === 'https://example.org/x');
+        $('.site-dialog [data-d="0"]').click(); window.confirm = rc; }
+      window.confirm = realConfirm; window.open = openBefore;
+      check('report has print and share buttons', $('.modal button[onclick="window.print()"]') && $('.modal').innerHTML.includes("'telegram'") && $('.modal').innerHTML.includes("'whatsapp'"));
+      closeModal();
+      await go('take=not-a-real-token');
+      check('unknown #take shows invalid-link screen', /Ссылка недействительна/.test($('#app').textContent));
+      await go('');
+
+      // Contacts: colour boundaries with 100 contacts
+      setPage('contacts'); await wait(20);
+      state.contacts = Array.from({ length: 100 }, (_, i) => ({ id: 'c' + i, owner: owner(), name: 'C' + String(i + 1).padStart(3, '0'), phone: '', status: 'Новый', note: '', stars: [3, 3, 3, 3] }));
+      save(); render(); await wait(20);
+      const kinds = $$('.priority-table tbody tr, table tbody tr[data-contact-id]').map(tr => (tr.querySelector('.rank-tag').className.match(/rank-(green|teal|yellow|red|pending)/) || [])[1]);
+      check('contacts: colour changes at 25/26, 50/51, 75/76',
+        kinds.length === 100 && kinds[24] === 'green' && kinds[25] === 'teal' && kinds[49] === 'teal' && kinds[50] === 'yellow' && kinds[74] === 'yellow' && kinds[75] === 'red',
+        [kinds.length, kinds[24], kinds[25], kinds[49], kinds[50], kinds[74], kinds[75]].join(','));
+      addContact(); await wait(20);
+      check('contacts: 101st shows limit message', /максимум 100/.test(toastText()) && !$('#contactForm'), toastText());
+
+      // Contacts: add via form, partial stars, ranking, delete with confirmation
+      state.contacts = []; save(); render();
+      addContact();
+      fill($('#contactForm'), { name: 'Yarımçıq Kontakt', phone: '+994 50 111 22 33', status: 'Приглашён', note: 'qeyd' });
+      $('#contactForm').requestSubmit(); await wait(20);
+      check('contacts: saving does not open rating (rate the list later)', !$('.modal'));
+      evaluateContact(state.contacts.find(c => c.name === 'Yarımçıq Kontakt').id); await wait(20);
+      check('contacts: single rating still available', /вопрос 1 из 4/.test($('.modal')?.textContent || ''));
+      $$('.ratingarea button')[1].click(); await wait(20);   // answer 2 on question 1, saved immediately
+      closeModal();
+      const partial = state.contacts.find(c => c.name === 'Yarımçıq Kontakt');
+      check('contacts: half-done stars kept after closing', partial.stars.join() === '2,0,0,0' && partial.status === 'Приглашён');
+      state.contacts.push({ id: 'x', owner: owner(), name: 'Bəşir', phone: '', status: 'Новый', note: '', stars: [5, 5, 3, 4] });
+      state.contacts.push({ id: 'y', owner: owner(), name: 'Zaur', phone: '', status: 'Новый', note: '', stars: [4, 4, 4, 4] });
+      state.contacts.push({ id: 'z', owner: owner(), name: 'Silinəcək', phone: '', status: 'Новый', note: '', stars: [1, 1, 1, 1] });
+      save(); render(); await wait(20);
+      const order = rankedContacts().map(c => c.name);
+      check('contacts: priority = sum of answer points 1/3/6/10/15 (46 above 40)', contactPriority(state.contacts.find(c => c.id === 'y')) === 40 && contactPriority(state.contacts.find(c => c.id === 'x')) === 46 && order[0] === 'Bəşir' && order[1] === 'Zaur', order.join(','));
+      check('contacts: not a plain sum (5,5,1,1 = 32 beats 3,3,3,3 = 24)', contactPriority({ stars: [5, 5, 1, 1], status: 'Новый' }) === 32 && contactPriority({ stars: [3, 3, 3, 3], status: 'Новый' }) === 24);
+      check('contacts: points total is not shown anywhere', !/\/ 60/.test($('tr[data-contact-id="x"]')?.textContent || '') && !$$('.priority-table th').some(th => /Баллы/.test(th.textContent)));
+      check('contacts: unrated go last', order.at(-1) === 'Yarımçıq Kontakt');
+      requestContactRemoval('z'); await wait(20);
+      check('contacts: delete asks with the name', $('.remove-name')?.textContent === 'Silinəcək');
+      $('#confirm-remove').click(); await wait(20);
+      check('contacts: deleted after confirm', !state.contacts.some(c => c.id === 'z') && !$('tr[data-contact-id="z"]'));
+
+      // Contacts: rate the whole list one contact at a time, then four equal groups
+      const keptContacts = state.contacts.slice();
+      state.contacts = Array.from({ length: 8 }, (_, i) => ({ id: 'L' + i, owner: owner(), name: 'Siyahı ' + (i + 1), phone: '', status: 'Новый', note: '', stars: [0, 0, 0, 0] }));
+      save(); render(); await wait(20);
+      $('#rateList').click(); await wait(20);
+      check('list rating: opens on contact 1 of 8 with 4 questions', /Контакт 1 из 8/.test($('.modal')?.textContent || '') && $$('.ev-q').length === 4 && $('#evNext').disabled);
+      for (let i = 0; i < 8; i++) {
+        const v = 5 - Math.floor(i / 2);   // pairs score 20, 16, 12, 8
+        for (let q = 0; q < 4; q++) { $$(`.ev-q[data-q="${q}"] .ev-opt`)[v - 1].click(); await wait(5); }
+        if (i === 0) check('list rating: next enabled after 4 answers', !$('#evNext').disabled && /Отвечено: 4 из 4/.test($('#evAnswered').textContent));
+        if (i === 7) check('list rating: last button says Оценить', $('#evNext').textContent.trim() === 'Оценить');
+        $('#evNext').click(); await wait(20);
+      }
+      const groups = $$('.priority-table tbody tr').map(tr => (tr.querySelector('.rank-tag').className.match(/rank-(green|teal|yellow|red|pending)/) || [])[1]);
+      check('list rating: 8 contacts -> 2 green, 2 turquoise, 2 yellow, 2 red', !$('.modal') && groups.join() === 'green,green,teal,teal,yellow,yellow,red,red', groups.join());
+      check('list rating: scores 60,40,24,12 (1-3-6-10-15 points)', rankedContacts().map(contactPriority).join() === '60,60,40,40,24,24,12,12');
+      state.contacts = keptContacts; save(); render();
+
+      // Calendar
+      setPage('calendar'); await wait(20);
+      addEvent(); let f = $('.modal form');
+      fill(f, { title: '', date: '2030-05-02T10:00' }); f.requestSubmit();
+      check('calendar: title required', state.events.length === 0);
+      fill(f, { title: 'Gec görüş', date: '2030-05-02T10:00', note: '' }); f.requestSubmit(); await wait(20);
+      addEvent(); f = $('.modal form');
+      fill(f, { title: 'Erkən görüş', date: '2030-05-01T09:00', note: 'qeyd' }); f.requestSubmit(); await wait(20);
+      check('calendar: earlier event first', $$('.card .step h3').map(h => h.textContent).join('|') === 'Erkən görüş|Gec görüş', $$('.card .step h3').map(h => h.textContent).join('|'));
+
+      // Products and marketing
+      const opened = []; const realOpen = window.open;
+      window.open = (...args) => { opened.push(args); return {}; };
+      setLanguage('az'); await wait(20);
+      $$('.navbutton').find(b => b.getAttribute('onclick') === "setPage('products')").click(); await wait(20);
+      window.open = realOpen;
+      const frame = $('#app iframe.products-embed');
+      check('products: catalogue embedded in the page (no redirect)', state.active === 'products' && frame && opened.length === 0, frame?.src);
+      check('products: catalogue language follows the Academy (az)', frame?.src === 'https://catalog.tts.international/tr/az', frame?.src);
+      setLanguage('ru'); await wait(20);
+      check('products: switching language switches the catalogue (ru)', $('#app iframe.products-embed')?.src === 'https://catalog.tts.international/tr/ru');
+      setLanguage('en'); await wait(20);
+      check('products: catalogue in English', $('#app iframe.products-embed')?.src === 'https://catalog.tts.international/tr/en');
+      setLanguage('ru'); await wait(20);
+      check('lang: 10 buttons under the logo, none in the top bar', $$('.side .side-lang button').length === 10 && !$('.topcontrols select[onchange*="setLanguage"]') && $('.side-lang button[aria-pressed="true"]')?.textContent === 'RU');
+      $$('.side-lang button').find(b => b.textContent === 'AZ').click(); await wait(20);
+      check('lang: sidebar button switches to AZ', state.lang === 'az' && $('.side-lang button[aria-pressed="true"]')?.textContent === 'AZ');
+      $$('.side-lang button').find(b => b.textContent === 'KA').click(); await wait(20);
+      check('lang: sidebar button switches to Georgian', state.lang === 'ka' && /მიმოხილვა/.test($('.side').textContent) && /წარმატების აკადემია/.test(document.title), document.title);
+      $$('.side-lang button').find(b => b.textContent === 'UK').click(); await wait(20);
+      check('lang: the switch sets the language of the whole site', localStorage.getItem('academy-lang') === 'uk');
+      window.dispatchEvent(new StorageEvent('storage', { key: 'academy-lang', newValue: 'ka' })); await wait(20);
+      check('lang: a change in the admin panel (other tab) switches the cabinet', state.lang === 'ka' && /მიმოხილვა/.test($('.side').textContent));
+      { const saved = web.lessons; web.lessons = { m1: { cover: '/r.png', covers: { ru: '/r.png', en: '/e.png', uk: '/u.png', tr: '/t.png' } } };
+        const pick = l => { const k = state.lang; state.lang = l; const c = coverOf(web.lessons.m1); state.lang = k; return c; };
+        check('covers: own language, then the owner\'s fallback', pick('uk') === '/u.png' && pick('ka') === '/r.png' && pick('az') === '/t.png' && pick('en') === '/e.png' && pick('ru') === '/r.png');
+        web.lessons = saved; }
+      { const k = 'Тестовая фраза без перевода'; FULL_I18N[k] = { en: 'Test phrase in English', az: 'AZ' }; const keep = state.lang; state.lang = 'ka';
+        check('lang: a missing translation shows English', translatedText(k) === 'Test phrase in English'); state.lang = keep; FULL_I18N[k] = undefined; }
+      $$('.side-lang button').find(b => b.textContent === 'UK').click(); await wait(20);
+      check('lang: sidebar button switches to Ukrainian', state.lang === 'uk' && /Огляд/.test($('.side').textContent) && /Академія успіху/.test(document.title), document.title);
+      $$('.side-lang button').find(b => b.textContent === 'RU').click(); await wait(20);
+      check('products: open-in-new-tab link kept', $('#app .products-embed-head a[target=_blank]')?.href === 'https://catalog.tts.international/tr/ru');
+      const logo = $('.academy-sidebar-logo'); await until(() => logo.complete && logo.naturalWidth, 60000);
+      check('logo: original 512x512', logo.naturalWidth === 512 && logo.naturalHeight === 512, `${logo.naturalWidth}x${logo.naturalHeight}`);
+      setPage('marketing'); await wait(20);
+      check('plan: renamed to План вознаграждения', $('h1')?.textContent === 'План вознаграждения' && document.body.innerText.includes('План вознаграждения') && !/Маркетинг-план/i.test(document.body.innerText));
+      const row600 = $$('.plan-discounts tbody tr[data-pv="600"] td').map(td => td.textContent.trim());
+      check('plan: 600 PV -> 35% discount, 11% binary', row600[1] === '35%' && row600[2] === '11%', JSON.stringify(row600));
+      const ranks = $$('.plan-career tbody tr');
+      check('plan: 11 career ranks, World Star 20 000 $, Double World Star 50 000 $', ranks.length === 11 && /World Star/.test(ranks[9].textContent) && ranks[9].textContent.includes('20\u00a0000') && /Double World Star/.test(ranks[10].textContent) && ranks[10].textContent.includes('50\u00a0000'));
+      check('plan: 9 matching levels, level 9 has five lines', $$('.plan-matching tbody tr').length === 9 && $$('.plan-matching tbody tr')[8].querySelectorAll('.plan-rates span').length === 5);
+      check('plan: nine bonus sections and five photos', $$('[id^="plan-b"]').length === 9 && $$('.plan-photo').length === 5);
+
+      // Future modules
+      setPage('ai'); await wait(20);
+      check('ai: the course card picture', !!$('.ai-hero img'));
+      setPage('sponsor'); await wait(20);
+      check('sponsor: chat page; local copy explains that the server is needed', !!$('.sp-chat') && /сервер/.test($('.sp-blocked')?.textContent || ''));
+
+      // Leave state for the reload check
+      setPage('academy'); setLanguage('az'); await wait(20);
+    }
+
+    if (phase === '2') {
+      // A new browser process on the same profile = a reload
+      check('reload: language restored (az)', state.lang === 'az' && document.documentElement.lang === 'az');
+      check('reload: page restored (academy)', state.active === 'academy');
+      check('reload: m26 still ticked -> 1 / 31', $('.course-progress strong')?.textContent.trim() === '1 / 31');
+      check('reload: m4 video kept', state.videoLinks.m4 === 'https://example.com/module-4');
+      check('reload: half-done stars kept', state.contacts.find(c => c.name === 'Yarımçıq Kontakt')?.stars.join() === '2,0,0,0');
+      check('reload: 2 reports, 2 events kept', state.results.length === 2 && state.events.length === 2);
+    }
+
+    if (phase === 'register') {
+      // Server mode, separate browser profile, opened from an invitation link.
+      const form = await until(() => $('#registration-form'));
+      check('invite link: form opens with sponsor', form && $('.sponsor-picked strong')?.textContent.trim().length > 3, $('.sponsor-picked')?.textContent);
+      check('registration: birthday, country and city fields', form.elements.birthDay && form.elements.birthMonth && form.elements.birthYear && form.elements.country && form.elements.city && !form.elements.city.required);
+      check('registration: required consent with the privacy policy link', !!form.elements.consent && form.elements.consent.required && !!form.querySelector('.priv-consent a'));
+      privOpen('az'); await wait(20);
+      check('privacy: policy opens in the chosen language', /Məxfilik siyasəti/.test($('.modal')?.textContent || '') && $$('.modal .priv h3').length === 11);
+      closeModal(); await wait(10);
+      check('registration: password and repeat fields', !!form.elements.password && !!form.elements.password2 && form.elements.password.type === 'password');
+      fill(form, { lastName: 'Brauzerov', firstName: 'Bəhruz', middleName: 'Elşən', phone: '+994 70 555 44 33', email: 'behruz@example.com', birthDay: '31', birthMonth: '2', birthYear: '1990', country: 'AZ', password: 'Brauzer-2026', password2: 'Brauzer-2026', consent: true });
+      const picker = $('.reg-head select');   // the registration page's own language picker
+      picker.value = 'en'; picker.dispatchEvent(new Event('change')); await wait(50);
+      const kept = $('#registration-form').elements.firstName.value;
+      check('registration: typed values survive language change', kept === 'Bəhruz', kept);
+      $('#registration-form').requestSubmit(); await wait(50);
+      check('registration: WhatsApp or Telegram required', /WhatsApp/.test($('#registration-error').textContent), $('#registration-error').textContent);
+      $('#registration-form').elements.telegram.value = '@behruz_test';
+      $('#registration-form').requestSubmit(); await wait(50);
+      check('registration: 31 February rejected', $('#registration-error').textContent.length > 5, $('#registration-error').textContent);
+      $('#registration-form').elements.birthDay.value = '28';
+      $('#registration-form').requestSubmit();
+      const done = await until(() => location.hash === '#registered' && $('[data-invitation-panel]'));
+      check('registration: success screen with own invitation panel', done);
+      $('[data-invitation-panel] button.btn')?.click();
+      const link = await until(() => $('.ref-value')?.value);
+      check('registration: new member can create own invitation', link && link.includes('#ref='), link);
+      results.push({ name: 'invite-link', ok: true, detail: link || '' });
+      // sign out, then back in with the e-mail and the password from the registration form
+      await authLogout(); await wait(80);
+      check('sign-in: after sign-out the site shows the sign-in screen', !!$('#au-login') && !$('.navarea'));
+      const lf = $('#au-login');
+      lf.email.value = 'behruz@example.com'; lf.password.value = 'wrong-password'; lf.requestSubmit();
+      await until(() => $('#au-err')?.textContent);
+      check('sign-in: wrong password is refused', !!$('#au-err').textContent && !$('.navarea'), $('#au-err')?.textContent);
+      $('#au-login').password.value = 'Brauzer-2026'; $('#au-login').requestSubmit();
+      check('sign-in: e-mail + password open the cabinet', !!(await until(() => $('.navarea'))) && activeMember()?.email === 'behruz@example.com');
+      setPage('profile'); await until(() => $('#au-pass'));
+      check('profile: password change form with the current password', !!$('#au-pass [name=current]') && !!$('#au-pass [name=password2]'));
+      // course completed -> certificate page and menu item
+      await apiRaw('progress', { keys: course.map(c => c.key), done: true }); web.cert = null; lnLoadedFor = ''; await lnLoad(true); closeModal(); await wait(50);
+      setPage('certificate'); await wait(50);
+      { const keep = web.linkOpen; web.linkOpen = false; setPage('dashboard'); await wait(30);
+        check('referral: locked panel with training progress instead of the link', !!$('.ref-locked') && !$('.ref-value') && !!$('.ref-locked button'));
+        web.linkOpen = keep; setPage('certificate'); await wait(30); }
+      check('certificate: page with the named certificate', !!$('.ln-cert svg') && /Brauzerov/.test($('.ln-cert svg').textContent) && /\b\d{4}-\d{5}\b/.test($('.ln-cert svg').textContent) && $$('.navbutton').some(b => /setPage\('certificate'\)/.test(b.getAttribute('onclick'))));
+    }
+
+    if (phase === 'measure' || phase === 'measure-contacts' || phase === 'measure-marketing') {
+      if (phase === 'measure-contacts') {
+        state.contacts = Array.from({ length: 6 }, (_, i) => ({ id: 'c' + i, owner: owner(), name: 'Kontakt ' + (i + 1), phone: '+994 50 000 00 0' + i, status: 'Новый', note: '', stars: [4, 4, 4, 4] }));
+        save(); setPage('contacts'); await wait(50);
+      }
+      if (phase === 'measure-marketing') { setPage('marketing'); await wait(50); }
+      const de = document.documentElement;
+      const m = { inner: innerWidth, client: de.clientWidth, scroll: de.scrollWidth,
+        navScroll: $('.navarea')?.scrollWidth, navClient: $('.navarea')?.clientWidth,
+        tableCards: $('.priority-table') ? getComputedStyle($('.priority-table tbody tr') || de).display : null };
+      check('no horizontal page scroll', m.scroll <= m.client, JSON.stringify(m));
+      if (innerWidth <= 750) check('phone: menu scrolls horizontally', m.navScroll > m.navClient, JSON.stringify(m));
+      if (phase === 'measure-contacts' && innerWidth <= 750) check('phone: contact table turns into cards', m.tableCards !== 'table-row', m.tableCards);
+      if (phase === 'measure-marketing') {
+        const wide = $$('.plan-card, .plan-banner, .plan-photo, .plan-index button').filter(el => el.getBoundingClientRect().right > de.clientWidth + 1).length;
+        check('plan: no card sticks out of the page', wide === 0, String(wide));
+        if (innerWidth <= 750) check('phone: plan cards in one column', getComputedStyle($('.plan-cards.c3')).gridTemplateColumns.split(' ').length === 1);
+      }
+    }
+    if (phase === 'registry') {
+      // Admin browser session, server mode, #registry
+      await until(() => web.ready);
+      check('admin: role from server session', web.admin === true && state.role === 'admin');
+      check('menu: no Administrator item in the member cabinet', !$$('.navbutton').some(b => /Администратор|Administrator|Yönetici|Адміністратор|ადმინისტრატორი/.test(b.textContent)));
+      { const keep = ntRows, page = state.active; ntLoaded = true; ntOpenId = 0;
+        ntRows = [{id: 901, title: 'Salam hamıya', text: 'Sabah görüş var', image: '', createdAt: new Date().toISOString(), shown: false}];
+        render(); await wait(10);
+        check('notices: menu item with a counter of new ones', $$('.navbutton').some(b => /Уведомления|Bildirişlər|Notifications|Bildirimler|Сповіщення|შეტყობინებები/.test(b.textContent)) && $('.nt-badge')?.textContent === '1');
+        ntPopup(); await wait(10);
+        check('notices: a new notification pops up on the screen', !!$('.nt-pop') && /Salam hamıya/.test($('.nt-pop').textContent));
+        $('.nt-pop [data-nt-close]').click(); await wait(30);
+        check('notices: closed with × it is shown once and no longer new', !$('.nt-pop') && !$('.nt-badge') && ntRows[0].shown);
+        ntPopup(); await wait(10);
+        check('notices: it does not pop up again', !$('.nt-pop'));
+        setPage('notices'); await wait(20);
+        check('notices: it stays in the Notifications section', /Salam hamıya/.test($('.main').textContent) && /Sabah görüş var/.test($('.main').textContent));
+        ntRows = keep; state.active = page; render(); await wait(10); }
+      { const page = state.active;
+        check('billing: no Subscription item in the menu, Profile item is last', !$$('.navbutton').some(b => /Подписка|Abunəlik|Subscription|Abonelik/.test(b.textContent)) && /Профиль|Profil|Profile/.test($$('.navbutton').pop()?.textContent));
+        blState = {enabled: false, price: '0.00', currency: 'USD', state: 'free', exempt: false, needsPayment: false, providerReady: false, payments: []};
+        pfData = {lastName: 'Kök', firstName: 'Ad', middleName: 'Ata', phone: '+994 50 000 0001', whatsapp: '', telegram: '@k', email: 'k@k.az', birthDate: '1990-05-17', country: 'AZ', city: '', photo: '', code: 'M1', sponsor: '', createdAt: new Date().toISOString(), locked: ['sponsor', 'code', 'createdAt']};
+        setPage('profile'); await wait(20);
+        check('profile: photo, editable form with birth date and country, subscription inside', !!$('#pf-file') && !!$('#pf-form [name=lastName]') && $('#pf-form [name=birthYear]')?.value === '1990' && $('#pf-form [name=country]')?.value === 'AZ' && !!$('.pf-sub .bl-plan'));
+        check('billing: free access shown, Visa/Mastercard marks, no payment screen', !!$('.bl-plan .bl-free') && !!$('.bl-plan .bl-visa') && !$('.bl-wall'));
+        blState = {...blState, enabled: true, price: '9.90', state: 'unpaid', needsPayment: true}; web.admin = false; blWall(); await wait(10);
+        check('billing: unpaid member sees the payment screen', !!$('.bl-wall') && /9\.90/.test($('.bl-wall').textContent));
+        web.admin = true; blWall(); await wait(10);
+        check('billing: the admin is never blocked', !$('.bl-wall'));
+        blState = null; pfData = null; state.active = page; render(); await wait(10); }
+      { const page = state.active, lang = state.lang;
+        const item = {video: '/media/ru.mp4', videos: {ru: '/media/ru.mp4', en: '/media/en.mp4', kk: '/media/kk.mp4'}};
+        const rt = {videos: {ru: '/r', tr: '/t'}};
+        check('lessons: own video first, then the owner\'s fallback (UZ->RU, AZ->TR, EN none)', lessonVideoFor(item, 'kk') === '/media/kk.mp4' && lessonVideoFor(rt, 'uz') === '/r' && lessonVideoFor(rt, 'ka') === '/r' && lessonVideoFor(rt, 'az') === '/t' && lessonVideoFor(rt, 'en') === '' && lessonVideoFor({videos: {ru: '/r'}}, 'tr') === '' && lessonVideoFor({video: '/r'}, 'mn') === '/r');
+        const mats = [{name: 'r', lang: 'ru'}, {name: 'k', lang: 'kk'}];
+        check('lessons: materials of the site language, Russian when there are none', lessonMaterialsFor(mats, 'kk').map(m => m.name).join() === 'k' && lessonMaterialsFor(mats, 'uk').map(m => m.name).join() === 'r' && lessonMaterialsFor(mats, 'en').length === 0 && lessonMaterialsFor(mats, 'az').length === 0);
+        check('invites: menu item under the contacts list', (() => { const b = $$('.navbutton'); const i = b.findIndex(x => /setPage\('contacts'\)/.test(x.getAttribute('onclick'))); return i >= 0 && /setPage\('invites'\)/.test(b[i + 1]?.getAttribute('onclick') || ''); })());
+        invData = {items: [{code: 'M9', lastName: 'Test', firstName: 'Ann', middleName: 'B', phone: '+994501112233', whatsapp: '+994501112233', telegram: '@ann', email: 'a@b.az', birthDate: '1990-05-04', country: 'AZ', city: 'Baku', createdAt: '2026-01-02T10:00:00Z', note: 'hello', hidden: false, photo: ''}], total: 1, hidden: 0};
+        setPage('invites'); await wait(20);
+        check('invites: the page shows the invitee, contacts and the note', $$('.inv-card').length === 1 && /Test Ann B/.test($('.inv-card h3').textContent) && !!$('.inv-card a[href^="https://wa.me/994501112233"]') && $('.inv-card textarea').value === 'hello' && !!$('[data-inv-hide="M9"]'));
+        invData = null;
+        setPage('ai'); await wait(20);
+        web.blocked = true; render(); await wait(10);
+        check('blocked: the cabinet shows only the blocked screen', !!$('.blk-box') && !$('.navarea') && /заблокирован|bloklanıb|blocked|engellendi|заблоковано|დაბლოკილია|bloklangan|бұғатталған|хаагдсан|бөгөттөлгөн/i.test($('.blk-box h1').textContent));
+        web.blocked = false; render(); await wait(10);
+        check('blocked: unblocked cabinet is back', !$('.blk-box') && !!$('.navarea'));
+        check('ai: the course card in the site language', /\/img\/ai\/(ru|az|en|tr|uk|ka|uz|kk|mn|ky)\.jpg$/.test($('.ai-hero img')?.getAttribute('src') || '') && $('.ai-hero img').getAttribute('src').includes('/' + (state.lang) + '.jpg'));
+        state.active = page; render(); await wait(10); }
+      await until(() => $$('.registry-table tbody tr').length);
+      const names = () => $$('.registry-table tbody tr .registry-profile span').map(e => e.textContent);
+      check('list: newest registration first', names()[0]?.startsWith('Sonuncu'), names().join(' | '));
+      check('list: columns date, participant, contacts, sponsor', $$('.registry-table thead th').length === 4 && $('.registry-table time'));
+      for (let i = 0; i < 5 && $('#registry-more-list-0'); i++) {
+        $('#registry-more-list-0').click();
+        await until(() => !registry.pages.get('list:0').busy); await wait(100);
+      }
+      check('list: "more" adds rows without repeats', names().length === new Set(names()).size && names().length === registry.total, names().length + ' / ' + registry.total);
+      const budaq = $$('.registry-table .registry-profile').find(b => b.textContent.startsWith('Budaqov'));
+      budaq.click(); await wait(50);
+      check('member card opens with contacts', $('.modal') && /WhatsApp/.test($('.modal').textContent));
+      const accessBtn = $('.modal [onclick^="makeInvitation("]');
+      check('member card offers access link (needsInviteAccess)', accessBtn);
+      accessBtn?.click();
+      const accessLink = await until(() => $('.modal .ref-value')?.value);
+      check('access link created', accessLink && accessLink.includes('#access='), accessLink);
+      results.push({ name: 'access-link', ok: true, detail: accessLink || '' });
+      closeModal();
+      location.hash = 'registry=tree'; await wait(100);
+      await until(() => $('.registry-tree [data-root]'));
+      const expand = async () => { for (const b of $$('.registry-branch-toggle[aria-expanded="false"]')) { b.click(); await wait(200); } };
+      await expand(); await wait(200); await expand(); await wait(300);
+      const levels = $$('.registry-branch').map(li => li.dataset.depth + ':' + li.querySelector('.registry-profile span').textContent);
+      check('tree: A level 1, B level 2, C level 3', levels.some(l => l.startsWith('1:Kökov')) && levels.some(l => l.startsWith('2:Budaqov')) && levels.some(l => l.startsWith('3:Yarpaqov')), levels.join(' | '));
+      const level2 = levels.filter(l => l.startsWith('2:')).map(l => l.slice(2));
+      check('tree: oldest first inside a branch', level2[0]?.startsWith('Budaqov'), level2.join(' | '));
+      const budaqRow = $$('.registry-branch').find(li => li.textContent.includes('Budaqov'));
+      check('tree: direct-invite count shown', /· 1(?!\d)/.test(budaqRow?.textContent || ''), budaqRow?.textContent);
+    }
+    if (phase === 'sponsor' || phase === 'sponsor-shot') {
+      await until(() => web.ready);
+      setPage('sponsor'); await wait(50);
+      if (phase === 'sponsor') {
+        check('sponsor: chat with greeting and 4 example questions', !!$('.sp-chat #spLog') && $$('.sp-chip').length === 4 && $('h1').textContent === 'Виртуальный спонсор', $('h1')?.textContent);
+        check('sponsor: no "in development" stub', !$('.locked'));
+        $('#spInput').value = 'Как составить список контактов?'; $('.sp-form').requestSubmit();
+        await until(() => $('.sp-ans'));
+        check('sponsor: answer from the knowledge base, no source or lecture shown', /Запишите всех знакомых/.test($('.sp-ans').textContent) && !$('.sp-src') && !$('.sp-more') && !$('.sp-note') && !/Лекция|лекци/i.test($('.sp-chat').textContent) && !/лекци/i.test($('.lead').textContent), $('.sp-chat')?.textContent);
+        $('#spInput').value = 'Какая погода в Баку?'; $('.sp-form').requestSubmit();
+        await until(() => $('.sp-none'));
+        check('sponsor: honest reply when the lectures have no answer', /специалисты в скором времени/.test($('.sp-none').textContent));
+        setLanguage('az'); await wait(50);
+        check('sponsor: AZ interface, history kept', $('h1').textContent === 'Virtual sponsor' && $('#spInput').getAttribute('placeholder') === 'Sualınızı yazın…' && !/Mənbə|mühazirə/i.test($('#app').textContent) && $$('.sp-msg.me').length === 2);
+        check('sponsor: answer text itself not machine-translated', /Запишите всех знакомых/.test($('.sp-ans').textContent));
+        setLanguage('ru'); await wait(20);
+      } else {
+        $('#spInput').value = 'Как составить список контактов?'; $('.sp-form').requestSubmit();
+        await until(() => $('.sp-ans')); await wait(300);
+      }
+    }
+    if (phase === 'materials') {
+      await until(() => web.lessons);
+      setPage('academy'); await wait(100);
+      const card = $('[data-lesson="m4"]');
+      check('academy: material uploaded in admin panel is visible', /Təqdimat\.pdf/.test(card.querySelector('.lesson-materials')?.textContent || ''), card.innerHTML.slice(0, 200));
+      check('academy: material link points to /media/', /\/media\/[0-9a-f]{32}\.pdf$/.test(card.querySelector('.lesson-materials a')?.href || ''));
+      check('academy: technical knowledge after the modules — 6 cards, outside the progress', $$('.tech-part .tech-lesson').length === 6 && !!$('.tech-part h2') && /\/ 31/.test($('.course-progress strong').textContent));
+      const m2 = $('[data-lesson="m2"]');
+      check('academy: external video opens from the card', !!m2.querySelector('button[onclick="openLessonVideo(\'m2\')"]'));
+      check('academy: cover from admin panel shown on the card', /\/media\/[0-9a-f]{32}\.png$/.test(m2.querySelector('.lesson-cover img')?.src || '') && !!m2.querySelector('.lesson-play'));
+      openLessonVideo('m3'); await wait(50);
+      const v = $('.modal video.lesson-video');
+      check('academy: uploaded video plays in the page with the cover as poster', !!v && /\/media\/[0-9a-f]{32}\.mp4$/.test(v.src) && /\/media\/[0-9a-f]{32}\.png$/.test(v.poster), v ? v.outerHTML.slice(0, 200) : 'no video');
+      closeModal();
+    }
+    if (phase === 'send-test') {
+      await until(() => web.ready && activeMember());
+      setPage('tests'); await wait(100);
+      check('tests page: local-only note hidden online', !/только для пользователей этого браузера/.test($('#app').textContent));
+      $('button[onclick="createTestLink(1)"]').click();
+      const url = await until(() => $('.modal .linktext')?.textContent);
+      check('send-test: personal test link created on the server', url && /#take=/.test(url), url);
+      results.push({ name: 'test-link', ok: true, detail: url || '' });
+      closeModal(); await wait(100);
+      check('send-test: link listed as waiting', await until(() => /Ожидает|Gözləyir|Pending|Bekliyor/.test($('#app').textContent)), ($('#app table')?.textContent || 'NO TABLE: ' + $('#app').textContent.slice(-200)));
+    }
+    if (phase === 'take-online') {
+      const first = await until(() => $('input[name=quiz]'));
+      check('candidate: test opens on another device', !!first);
+      for (let i = 0; i < 4; i++) {
+        $('input[name=quiz][value="3"]').click();
+        $('button[onclick="nextQuestion()"]').click(); await wait(30);
+      }
+      const form = await until(() => $('form[onsubmit^="submitCandidate"]'));
+      fill(form, { name: 'Namizəd Onlayn', phone: '+994 55 444 33 22' });
+      form.querySelector('input[type=checkbox]').checked = true;
+      form.requestSubmit();
+      const doneScreen = await until(() => /✓/.test($('#app').textContent) && $('#app').textContent);
+      check('candidate: confirmation shown', !!doneScreen, $('#app').textContent.slice(0, 150));
+      check('candidate: score not shown', doneScreen && !/16/.test(doneScreen) && !/балл|bal\b|point/i.test(doneScreen), (doneScreen || '').slice(0, 150));
+      check('candidate: nothing stored only locally', state.results.length === 0);
+    }
+    if (phase === 'see-results') {
+      await until(() => web.ready && activeMember());
+      setPage('results'); await wait(100);
+      const row = await until(() => $$('#app tbody tr').find(tr => tr.textContent.includes('Namizəd Onlayn')));
+      check('results: filter buttons (all / test 1 / test 2)', $$('.results-filter .filter-btn').length === 3 && $('.filter-btn.active')?.getAttribute('onclick').includes("'all'"));
+      $$('.filter-btn')[2].click(); await wait(50);
+      check('results: final-test filter hides compliance results', !$$('#app tbody tr').some(tr => tr.textContent.includes('Namizəd Onlayn')) && $('.filter-btn.active')?.getAttribute('onclick').includes("'2'"));
+      $$('.filter-btn')[1].click(); await wait(50);
+      check('results: compliance filter shows it', $$('#app tbody tr').some(tr => tr.textContent.includes('Namizəd Onlayn')));
+      $$('.filter-btn')[0].click(); await wait(50);
+      check('results: demo-example button hidden online', !$('#app button[onclick="makeDemoResult()"]'));
+      check('sender: sees candidate result from the server', row && /16\s*\/\s*16/.test(row.textContent), row?.textContent);
+      row?.querySelector('button')?.click(); await wait(100);
+      check('sender: report shows 4 answers', $$('.modal .reportrow').length === 4);
+      closeModal();
+      setPage('tests'); await wait(100);
+      check('sender: link now marked as completed', await until(() => /Пройден|Tamamlanıb|Completed|Tamamlandı/.test($('#app').textContent)));
+    }
+    if (phase === 'scan-i18n') {
+      window.confirm = () => true; window.prompt = () => null; window.open = () => ({});
+      const found = {};
+      const CYR = /[А-Яа-яЁё]/;
+      const collect = (lang, where) => {
+        for (const root of [document.getElementById('app'), document.getElementById('overlay'), document.querySelector('.toast')]) {
+          if (!root) continue;
+          const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          while (w.nextNode()) {
+            const n = w.currentNode, t = n.nodeValue.trim();
+            if (!t || !CYR.test(t) || n.parentElement.closest('script,style,[data-preserve],textarea,select')) continue;
+            if (lang === 'ru' || lang === 'uk') { (raw[lang] ||= {})[t] = where; continue; }
+            (found[lang] ||= {})[t] = where;
+          }
+          for (const el of root.querySelectorAll('[placeholder],[title],[aria-label]'))
+            for (const a of ['placeholder', 'title', 'aria-label']) { const v = el.getAttribute(a); if (v && CYR.test(v) && !el.closest('[data-preserve]')) ((lang === 'ru' || lang === 'uk') ? (raw[lang] ||= {}) : (found[lang] ||= {}))['@' + a + ': ' + v] = where; }
+        }
+      };
+      state.contacts = [{ id: 'c1', owner: owner(), name: 'Test', phone: '', status: 'Новый', note: '', stars: [3, 3, 3, 3] }];
+      makeDemoResult(); save();
+      const pages = ['dashboard', 'registrations', 'academy', 'products', 'marketing', 'tests', 'results', 'calendar', 'contacts', 'sponsor', 'ai', 'admin'];
+      const RU_ONLY = /[ЫыЭэЪъЁё]/, raw = {};
+      for (const lang of ['az', 'en', 'tr', 'ka', 'ru', 'uk']) {
+        setLanguage(lang); await wait(30);
+        for (const pg of pages) { setPage(pg); await wait(30); collect(lang, pg); }
+        setPage('contacts'); addContact(); await wait(20); collect(lang, 'addContact'); closeModal();
+        evaluateContact('c1'); await wait(20); collect(lang, 'evaluate'); closeModal();
+        startListEvaluation(); await wait(20); collect(lang, 'listEvaluate'); closeModal();
+        setPage('calendar'); addEvent(); await wait(20); collect(lang, 'addEvent'); closeModal();
+        setPage('tests'); for (const id of [1, 2]) { previewTest(id); await wait(20); collect(lang, 'preview' + id); closeModal(); }
+        createTestLink(1); await wait(20); collect(lang, 'testLinkModal'); closeModal();
+        setPage('results'); openReport(state.results.at(-1).id); await wait(20); collect(lang, 'report'); closeModal();
+        createTestLink(2, true); await wait(60);
+        for (let i = 0; i < 10; i++) { collect(lang, 'take'); const r = document.querySelector('input[name=quiz]'); if (!r) break; r.click(); document.querySelector('button[onclick="nextQuestion()"]').click(); await wait(20); }
+        collect(lang, 'take-form'); location.hash = ''; await wait(40);
+        location.hash = 'take=nope'; await wait(40); collect(lang, 'take-invalid'); location.hash = ''; await wait(40);
+        location.hash = 'register'; await wait(40); collect(lang, 'register'); location.hash = ''; await wait(40);
+      }
+      // Ukrainian: flag Russian-only letters, or text that is exactly the same as on the Russian pages.
+      const SAME_OK = /^(\d+\. )?(← )?(Модуль( \d+)?( · Промоушен)?|Тест( \d+)?|Дата|Статус|Телефон|Контакт:?|Кандидат|Анкета кандидата|Доставка|Маркетплейс|Матчинг(-бонус)?|Промоушен|Пройдено|Ваш бонус|Назад|до [\d %$]+|[\d\s.,:/%$+–—-]*)$/;
+      for (const [t, where] of Object.entries(raw.uk || {})) if (RU_ONLY.test(t) || ((raw.ru || {})[t] && !SAME_OK.test(t))) (found.uk ||= {})[t] = where;
+      const pre = document.createElement('pre'); pre.id = 'i18n-scan'; pre.hidden = true; pre.textContent = JSON.stringify(found); document.body.append(pre);
+      results.push({ name: 'scan', ok: true, detail: '' });
+    }
+    if (phase === 'dump-i18n') {
+      results.push({ name: 'i18n', ok: true, detail: '' });
+      window.__I18N_DUMP = JSON.stringify({ uiText, T, FULL_I18N, moduleTitles, preparatory: preparatory.map(p => p.names), COMPANY_CONTENT, finalTestTranslations, PLAN_TX, CONTACT_TX, SP_TX });
+      const pre = document.createElement('pre'); pre.id = 'i18n-dump'; pre.hidden = true; pre.textContent = window.__I18N_DUMP; document.body.append(pre);
+    }
+    if (phase === 'player-shot') { await until(() => web.ready && web.lessons, 8000); await wait(1500); setLanguage('ru'); await until(() => state.videoLinks.m1); openLessonVideo('m1'); const v = await until(() => $('#overlay video.lesson-video')); await until(() => v.readyState >= 2, 8000); v.muted = true; await v.play().catch(() => {}); await wait(2500); v.pause(); await wait(200); }
+    if (phase === 'player') {
+      await until(() => web.ready && web.lessons && state.videoLinks.m1, 8000);
+      await wait(1500);   // the site language follows the country right after the start
+      setLanguage('ru'); await until(() => state.videoLinks.m1);   // the test video is uploaded for Russian
+      openLessonVideo('m1');
+      const v = await until(() => $('#overlay video.lesson-video'));
+      await until(() => v.readyState >= 1 && isFinite(v.duration), 8000);
+      check('player: first viewing has its own bar, no native timeline', !v.controls && !!$('.pl-bar') && !!$('.pl-note'));
+      v.muted = true; await v.play().catch(() => {}); await wait(2500); v.pause();
+      const at = v.currentTime;
+      v.currentTime = 30; await wait(400);
+      check('player: jumping forward is sent back to the furthest watched point', v.currentTime < at + 2, at + ' -> ' + v.currentTime);
+      v.currentTime = Math.max(0, at - 1); await wait(300);
+      check('player: going back is allowed', Math.abs(v.currentTime - Math.max(0, at - 1)) < 0.6, v.currentTime);
+      closeModal(); await wait(50);
+      await apiRaw('progress', { key: 'm1', done: true }); lnAt = 0; await lnLoad(true); await wait(50);
+      openLessonVideo('m1');
+      const v2 = await until(() => $('#overlay video.lesson-video'));
+      await until(() => v2.readyState >= 1, 8000);
+      v2.currentTime = 30; await wait(400);
+      check('player: after the lesson is completed the normal player with free seeking returns', v2.controls && !$('.pl-bar') && v2.currentTime > 25, v2.currentTime);
+      closeModal();
+    }
+    if (phase === 'scan-online') {
+      // every cabinet page in every language: no letters of another language's alphabet left on screen
+      await until(() => web.ready && web.lessons, 8000); await wait(1500);
+      const CYR = /[А-Яа-яЁёІіЇїЄєҐґӘәҒғҚқҢңӨөҰұҮүҺһ]/, GEO = /[Ⴀ-ჿ]/, AZTR = /[ƏəĞğİıŞş]/;
+      const RULES = {
+        az: t => CYR.test(t) || GEO.test(t), tr: t => CYR.test(t) || GEO.test(t) || /[Əə]/.test(t),
+        en: t => CYR.test(t) || GEO.test(t) || AZTR.test(t), uz: t => CYR.test(t) || GEO.test(t) || AZTR.test(t),
+        ka: t => CYR.test(t) || AZTR.test(t),
+        ru: t => GEO.test(t) || AZTR.test(t) || /[ІіЇїЄєҐґӘәҒғҚқҢңӨөҰұҮүҺһ]/.test(t),
+        uk: t => GEO.test(t) || AZTR.test(t) || /[ЫыЭэЪъЁёӘәҒғҚқҢңӨөҰұҮүҺһ]/.test(t),
+        kk: t => GEO.test(t) || AZTR.test(t) || /[ЇїЄєҐґ]/.test(t),
+        mn: t => GEO.test(t) || AZTR.test(t) || /[ІіЇїЄєҐґӘәҒғҚқҢңҰұҺһ]/.test(t),
+        ky: t => GEO.test(t) || AZTR.test(t) || /[ІіЇїЄєҐґӘәҒғҚқҰұҺһ]/.test(t),
+      };
+      const found = {};
+      const collect = (lang, where) => {
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n; (n = w.nextNode());) {
+          const el = n.parentElement, t = n.nodeValue.trim();
+          if (!t || !el || el.closest('script,style,[data-preserve],.side-lang,.registration-language,.ref-value,#ui-test-results,.lang-switch,svg')) continue;
+          if (getComputedStyle(el).display === 'none' || el.closest('[hidden]')) continue;
+          if (RULES[lang](t)) ((found[lang] ||= {})[t.slice(0, 120)] = where);
+        }
+      };
+      const pages = ['dashboard','academy','marketing','tests','results','calendar','contacts','invites','sponsor','ai','profile','certificate','notices'];
+      const ref = new URLSearchParams(location.search).get('ref');
+      for (const lang of ['ru','az','en','tr','uk','ka','uz','kk','mn','ky']) {
+        setLanguage(lang); await wait(80);
+        for (const p of pages) { setPage(p); await wait(120); collect(lang, p); }
+        privOpen(lang); await wait(40); collect(lang, 'privacy-modal'); closeModal();
+        loginScreen(); await wait(40); collect(lang, 'login');
+        location.hash = 'ref=' + ref; await wait(400); collect(lang, 'registration');
+        location.hash = ''; await wait(80);
+      }
+      const pre = document.createElement('pre'); pre.id = 'i18n-online'; pre.hidden = true; pre.textContent = JSON.stringify(found); document.body.append(pre);
+      results.push({ name: 'scan-online', ok: true, detail: '' });
+    }
+    if (phase.startsWith('page-')) { await until(() => web.ready); setPage(phase.slice(5)); await wait(800); }
+    if (phase === 'goto-results') { await until(() => web.ready); setPage('results'); await wait(800); }
+    if (phase === 'products') { setPage('products'); await wait(50); }
+    if (phase === 'products-az') { setLanguage('az'); setPage('products'); await wait(50); }
+    if (phase === 'marketing') { setPage('marketing'); await wait(50); }
+    if (phase === 'contacts') {
+      state.contacts = Array.from({ length: 6 }, (_, i) => ({ id: 'c' + i, owner: owner(), name: 'Kontakt ' + (i + 1), phone: '+994 50 000 00 0' + i, status: 'Новый', note: '', stars: i < 4 ? [5 - i % 3, 4, 3 + i % 2, 4] : [0, 0, 0, 0] }));
+      save(); setPage('contacts'); await wait(50);
+    }
+  } catch (err) {
+    check('scenario crashed', false, err && (err.stack || err.message));
+  }
+  finish();
+})();
