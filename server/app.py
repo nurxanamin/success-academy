@@ -69,6 +69,7 @@ class Config:
         self.trust_proxy = env.get('ACADEMY_TRUST_PROXY', '') == '1'
         self.org_name = env.get('ACADEMY_ORG_NAME', '').strip()      # empty: the Academy's name in the site language
         self.privacy_email = env.get('ACADEMY_PRIVACY_EMAIL', '').strip()
+        self.demo = env.get('ACADEMY_DEMO', '') == '1'      # Vercel preview: data is not kept, a notice is shown
         self.page_size = max(1, int(env.get('ACADEMY_PAGE_SIZE', '50')))
         self.secure_cookie = env.get('ACADEMY_SECURE_COOKIE', '1' if self.public_url.startswith('https') else '0') == '1'
         media = Path(env.get('ACADEMY_MEDIA_DIR', '')) if env.get('ACADEMY_MEDIA_DIR') else self.db.parent / 'media'
@@ -83,8 +84,13 @@ class Config:
 def page_with_config(cfg: Config) -> bytes:
     text = APP_FILE.read_text(encoding='utf-8')
     conf = json.dumps({'origin': cfg.public_url, 'signin': '/signin', 'signout': '/signout',
-                       'productsUrl': cfg.products_url, 'orgName': cfg.org_name, 'privacyEmail': cfg.privacy_email}).replace('<', '\\u003c')
+                       'productsUrl': cfg.products_url, 'orgName': cfg.org_name, 'privacyEmail': cfg.privacy_email,
+                       'demo': cfg.demo}).replace('<', '\\u003c')
     tag = f'<script>window.ACADEMY_CONFIG={conf};</script>\n'
+    if cfg.demo:
+        tag += ('<style>.demo-bar{position:sticky;top:0;z-index:99;background:#b7740f;color:#fff;text-align:center;font:600 13px/1.4 -apple-system,Arial,sans-serif;padding:7px 12px}</style>'
+                '<script>document.addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.className="demo-bar";'
+                'd.textContent="DEMO · Данные не сохраняются · Məlumatlar saxlanmır · Data is not saved";document.body.prepend(d);});</script>\n')
     return text.replace('<script>', tag + '<script>', 1).encode('utf-8')
 
 
@@ -684,9 +690,10 @@ class Handler(BaseHTTPRequestHandler):
         self.redirect(target, [self.session_cookie(token)])
 
 
-def make_server(cfg: Config) -> ThreadingHTTPServer:
+def make_handler(cfg: Config):
     if not APP_FILE.exists():
         raise SystemExit('public/academy.html is missing - run: python3 -I tools/build_frontend.py')
+    cfg.db.parent.mkdir(parents=True, exist_ok=True)
     store = Store(cfg.db, cfg.page_size)
     admin = Admin(cfg.db, cfg.media_dir)
     quiz = Quiz(cfg.db)   # learning is attached below
@@ -705,6 +712,11 @@ def make_server(cfg: Config) -> ThreadingHTTPServer:
                                                 'catalog': catalog, 'sponsor': sponsor, 'notices': notices,
                                                 'birthday': birthday, 'billing': billing, 'profile': profile,
                                                 'invites': invites, 'learning': learning, 'auth': auth, 'mstore': mstore})
+    return handler
+
+
+def make_server(cfg: Config) -> ThreadingHTTPServer:
+    handler = make_handler(cfg)
     server = ThreadingHTTPServer((cfg.host, cfg.port), handler)
     server.daemon_threads = True
     return server
