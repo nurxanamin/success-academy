@@ -849,6 +849,7 @@ function openLessonVideo(key){
   const poster=coverOf(l)?` poster="${esc(new URL(coverOf(l),location.href).href)}"`:'';
   showModal(item?lessonName(item):ui('video'),`<video class="lesson-video" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"${poster} src="${esc(url)}"></video>`);
   document.querySelector('#overlay .modal')?.classList.add('modal-video');
+  if(typeof plFitModal==='function') plFitModal();
   lnTrackVideo(key);
   if(typeof plSpeedBar==='function') plSpeedBar(key);
 }
@@ -4184,6 +4185,18 @@ function plSpeedBar(key){
   v.addEventListener('ratechange',paint);
   v.addEventListener('pl-unlocked',()=>{ setLocked(false); const w=document.querySelector('#overlay .pl-wrap'); (w||v).after(bar); });
   paint();
+}
+
+// ---- The video window takes the proportions of the video itself (no black bars) ----
+function plFitModal(){
+  const v=document.querySelector('#overlay video.lesson-video'), m=document.querySelector('#overlay .modal.modal-video');
+  if(!v||!m) return;
+  const fit=()=>{
+    if(!v.videoWidth||!document.body.contains(m)) return;
+    const ar=v.videoWidth/v.videoHeight, maxH=Math.max(180,innerHeight*0.92-250);
+    m.style.maxWidth=Math.round(Math.min(innerWidth*0.96,1440,maxH*ar+40))+'px';
+  };
+  v.addEventListener('loadedmetadata',fit); addEventListener('resize',fit); fit();
 }
 
 // ---- Contact list and calendar kept on the server (same on every device) ----

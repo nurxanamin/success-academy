@@ -162,3 +162,15 @@ function plSpeedBar(key){
   v.addEventListener('pl-unlocked',()=>{ setLocked(false); const w=document.querySelector('#overlay .pl-wrap'); (w||v).after(bar); });
   paint();
 }
+
+// ---- The video window takes the proportions of the video itself (no black bars) ----
+function plFitModal(){
+  const v=document.querySelector('#overlay video.lesson-video'), m=document.querySelector('#overlay .modal.modal-video');
+  if(!v||!m) return;
+  const fit=()=>{
+    if(!v.videoWidth||!document.body.contains(m)) return;
+    const ar=v.videoWidth/v.videoHeight, maxH=Math.max(180,innerHeight*0.92-250);
+    m.style.maxWidth=Math.round(Math.min(innerWidth*0.96,1440,maxH*ar+40))+'px';
+  };
+  v.addEventListener('loadedmetadata',fit); addEventListener('resize',fit); fit();
+}

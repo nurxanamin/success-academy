@@ -32,6 +32,7 @@ from invites import Invites  # noqa: E402
 from learning import Learning  # noqa: E402
 from member_auth import MemberAuth  # noqa: E402
 from member_store import MemberStore  # noqa: E402
+from video_opt import VideoOptimizer  # noqa: E402
 from catalog_proxy import CatalogProxy  # noqa: E402
 import re  # noqa: E402
 
@@ -511,6 +512,7 @@ class Handler(BaseHTTPRequestHandler):
                 if name == 'lessons':
                     data = adm.lessons()
                     data['limits'] = {'video': self.cfg.max_video, 'material': self.cfg.max_material, 'cover': self.cfg.max_cover}
+                    data['optimizing'] = ['/media/' + f for f in self.optimizer.pending()]
                     return self.send_json(200, data)
                 if name == 'session':
                     return self.send_json(200, self.store.session_info(sess))
@@ -604,7 +606,10 @@ class Handler(BaseHTTPRequestHandler):
         lang = self.admin._cover_lang(self.headers.get('X-Lesson-Lang') or self.headers.get('X-Cover-Lang') or 'ru')
         if action == 'video':
             stored, name, _ = self.admin.save_upload(self.rfile, length, filename, VIDEO_EXT, self.cfg.max_video)
-            return self.send_json(200, self.admin.set_video_file(key, stored, name, account, lang))
+            out = self.admin.set_video_file(key, stored, name, account, lang)
+            self.optimizer.enqueue(stored)                 # a light phone-friendly MP4 is made in the background
+            out['optimizing'] = ['/media/' + f for f in self.optimizer.pending()]
+            return self.send_json(200, out)
         if action == 'cover':
             stored, name, _ = self.admin.save_upload(self.rfile, length, filename, COVER_EXT, self.cfg.max_cover)
             return self.send_json(200, self.admin.set_cover_file(key, stored, name, account, lang))
@@ -651,7 +656,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._headers(416, 'text/plain', 0, [('Content-Range', f'bytes */{size}')])
             status = 206
         disp = ('inline' if inline else 'attachment') + f"; filename*=UTF-8''{quote(name)}"
-        extra = [('Accept-Ranges', 'bytes'), ('Cache-Control', 'private, max-age=3600'), ('Content-Disposition', disp)]
+        extra = [('Accept-Ranges', 'bytes'), ('Cache-Control', 'private, max-age=31536000, immutable'), ('Content-Disposition', disp)]
         if status == 206:
             extra.append(('Content-Range', f'bytes {start}-{end}/{size}'))
         self._headers(status, mime, end - start + 1, extra)
@@ -713,12 +718,15 @@ def make_handler(cfg: Config):
     learning = Learning(cfg.db, cfg.test_mode)
     quiz.learning = learning
     mstore = MemberStore(cfg.db)
+    optimizer = VideoOptimizer(cfg.db, cfg.media_dir)
+    optimizer.start()
     invites = Invites(cfg.db, learning)
     auth = MemberAuth(cfg.db)
     handler = type('BoundHandler', (Handler,), {'cfg': cfg, 'store': store, 'admin': admin, 'quiz': quiz,
                                                 'catalog': catalog, 'sponsor': sponsor, 'notices': notices,
                                                 'birthday': birthday, 'billing': billing, 'profile': profile,
-                                                'invites': invites, 'learning': learning, 'auth': auth, 'mstore': mstore})
+                                                'invites': invites, 'learning': learning, 'auth': auth, 'mstore': mstore,
+                                                'optimizer': optimizer})
     return handler
 
 

@@ -663,7 +663,7 @@ function lessonMaterials(key) {""",
     ("<label><input type=\"checkbox\" onchange=\"toggleProgress('${item.key}',this.checked)\" ${done?'checked':''}> ${esc(ui('completed'))}</label>",
      "${lnLessonStatus(item,done)}", 1),
     ("src=\"${esc(url)}\"></video>`);\n}",
-     "src=\"${esc(url)}\"></video>`);\n  document.querySelector('#overlay .modal')?.classList.add('modal-video');\n  lnTrackVideo(key);\n  if(typeof plSpeedBar==='function') plSpeedBar(key);\n}", 1),
+     "src=\"${esc(url)}\"></video>`);\n  document.querySelector('#overlay .modal')?.classList.add('modal-video');\n  if(typeof plFitModal==='function') plFitModal();\n  lnTrackVideo(key);\n  if(typeof plSpeedBar==='function') plSpeedBar(key);\n}", 1),
     ("callApi('test-links',{testId:id,requestKey:uid()}", "callApi('test-links',{testId:id,requestKey:uid(),self:!!takeNow}", 1),
     ("${navItem('invites','✉')}", "${invNav()}", 1),
     # 39. (patch 39) The referral panel stays locked until the course is completed (first generation: open).

@@ -15,3 +15,4 @@ tests/screenshots/
 *копия*.md
 .test-tmp*/
 .deploy-key/
+.test-tmp-video/

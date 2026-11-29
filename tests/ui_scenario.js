@@ -536,7 +536,9 @@
       const v = await until(() => $('#overlay video.lesson-video'));
       await until(() => v.readyState >= 1 && isFinite(v.duration), 8000);
       check('player: first viewing has its own bar, no native timeline', !v.controls && !!$('.pl-bar') && !!$('.pl-note'));
-      check('player: big window (about 2x)', $('#overlay .modal').classList.contains('modal-video') && $('#overlay .modal').getBoundingClientRect().width > 900, $('#overlay .modal').getBoundingClientRect().width);
+      await wait(100);
+      { const box = v.getBoundingClientRect(); check('player: window takes the video proportions (no black bars)', Math.abs(box.width / box.height - v.videoWidth / v.videoHeight) < 0.06, (box.width / box.height).toFixed(3) + ' vs ' + (v.videoWidth / v.videoHeight).toFixed(3)); }
+      check('player: big window (about 2x)', $('#overlay .modal').classList.contains('modal-video') && $('#overlay .modal').getBoundingClientRect().width > 700, $('#overlay .modal').getBoundingClientRect().width);
       check('player: speed fixed at 1x on the first viewing', $$('.pl-speed [data-rate]').length === 5 && $('.pl-speed [data-rate="1.5"]').disabled && !$('.pl-speed [data-rate="1"]').disabled);
       v.muted = true; await v.play().catch(() => {}); await wait(2500); v.pause();
       const at = v.currentTime;
