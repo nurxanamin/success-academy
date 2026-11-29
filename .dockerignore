@@ -1,0 +1,10 @@
+.git
+config.env
+data/
+release/
+tests/
+.test-tmp*/
+**/__pycache__
+*.pyc
+.DS_Store
+*копия*.md

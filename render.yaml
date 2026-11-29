@@ -1,0 +1,25 @@
+# Render blueprint: Dashboard → New → Blueprint → pick this GitHub repository.
+# A persistent disk keeps the database and the uploaded videos (Render disks need a paid instance).
+services:
+  - type: web
+    name: success-academy
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: academy-data
+      mountPath: /data
+      sizeGB: 50            # videos take space: raise it to the total size of your videos (all languages) with room to spare
+    envVars:
+      - key: ACADEMY_PUBLIC_URL      # the site address, e.g. https://success-academy.onrender.com or your own domain
+        sync: false
+      - key: ACADEMY_ADMIN_LOGIN
+        sync: false
+      - key: ACADEMY_ADMIN_PASSWORD  # long password; it can be changed later in the admin panel
+        sync: false
+      - key: ACADEMY_ORG_NAME
+        sync: false
+      - key: ACADEMY_PRIVACY_EMAIL
+        sync: false
+      - key: ACADEMY_MAX_VIDEO_MB
+        value: "10240"

@@ -48,7 +48,7 @@ MAX_KB_FILE = 25 * 1024 * 1024
 class Config:
     def __init__(self, env=os.environ):
         self.host = env.get('ACADEMY_HOST', '127.0.0.1')
-        self.port = int(env.get('ACADEMY_PORT', '8080'))
+        self.port = int(env.get('ACADEMY_PORT') or env.get('PORT') or '8080')   # PORT: set by hosting platforms (Render, Railway)
         self.public_url = env.get('ACADEMY_PUBLIC_URL', f'http://localhost:{self.port}').rstrip('/')
         db = Path(env.get('ACADEMY_DB', 'data/academy.sqlite3'))
         self.db = db if db.is_absolute() else ROOT / db
