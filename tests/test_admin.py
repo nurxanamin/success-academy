@@ -842,5 +842,20 @@ class AdminTest(unittest.TestCase):
         g3.api('register', dict(profile(71, email='nesil3@mail.az'), sponsorCode=tok2, submissionKey='g71', issuerKey=g3.issuer))
         self.assertEqual(g3.api('invitations', {'purpose': 'registration', 'requestKey': 'g3'}, bearer=g3.issuer), (403, {'error': 'linkLocked'}))
 
+    def test_39_organiser_profile_from_the_admin_panel(self):
+        A = self.admin
+        self.assertEqual(A.call('/api/admin/owner')[1]['owner']['lastName'], 'Kök')
+        # a second admin account without a profile creates it right in the admin panel
+        second = Client(self.base); second.login('second-admin', True)
+        self.assertEqual(second.call('/api/admin/owner')[1], {'owner': None})
+        self.assertEqual(second.api('invitations', {'purpose': 'registration', 'requestKey': 'x'})[0], 403)
+        data = {k: v for k, v in profile(90, lastName='Rəhbər', email='rehber@mail.az').items() if k not in ('password', 'consent')}
+        st, d = second.call('/api/admin/owner', body=data)
+        self.assertEqual((st, d['owner']['lastName']), (200, 'Rəhbər'))
+        self.assertEqual(second.call('/api/admin/invite', body={'requestKey': 'r'})[0], 200)   # the referral link is ready
+        self.assertEqual(second.call('/api/admin/owner', body=data)[1], {'error': 'accessUnavailable'})   # only one profile
+        st, d = second.call('/api/admin/members/' + str(d['owner']['id']), body={'city': 'Gəncə'})
+        self.assertEqual(second.call('/api/admin/owner')[1]['owner']['city'], 'Gəncə')
+
 if __name__ == '__main__':
     unittest.main()

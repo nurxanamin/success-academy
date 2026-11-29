@@ -98,6 +98,8 @@
         check('theme: day / night switch in the admin panel', document.documentElement.dataset.theme !== before && getComputedStyle(document.body).backgroundColor !== '' && !!$('.side-foot .logout'));
         $('.side-foot [data-theme-toggle]').click(); await wait(20); }
       setLang('ru'); await wait(30); check('theme: switch label follows the panel language', /режим/.test($('.side-foot [data-theme-toggle]').textContent), $('.side-foot [data-theme-toggle]').textContent); setLang('az'); await wait(30);
+      go('profile'); await until(() => $('#op-form'));
+      check('profile: organiser data and the referral link in the admin panel', !!(await until(() => /#ref=/.test($('#op-link')?.value || ''))) && $('#op-form [name=lastName]').value.length > 0);
       go('account'); await until(() => $('#acc-form'));
       check('account: own password form', !!$('#acc-form [name=current]') && !!$('#acc-form [name=password2]'));
       go('invites');
@@ -261,7 +263,7 @@
           const v = el.getAttribute(at); if (v && RULES[lang](v)) ((found[lang] ||= {})['@' + at + ': ' + v.slice(0, 100)] = where);
         }
       };
-      const views = ['overview','newregs','users','tree','invites','tests','lessons','sponsor','notices','billing','account'];
+      const views = ['overview','newregs','users','tree','invites','tests','lessons','sponsor','notices','billing','profile','account'];
       for (const lang of ['ru','az','en','tr','uk','ka','uz','kk','mn','ky']) {
         setLang(lang); await wait(80);
         for (const v of views) { go(v); await wait(500); collect(lang, v); }
@@ -271,6 +273,7 @@
       const pre = document.createElement('pre'); pre.id = 'i18n-admin'; pre.hidden = true; pre.textContent = JSON.stringify(found); document.body.append(pre);
       results.push({ name: 'scan-admin', ok: true, detail: '' });
     }
+    if (phase === 'profile-shot') { setLang('ru'); go('profile'); await until(() => /#ref=/.test($('#op-link')?.value || '')); await wait(100); }
     if (phase === 'tree-shot') { go('tree'); await until(() => $$('#tree-g .node').length >= 5); await wait(200); fitTree();
       node('Yarpaqov')?.dispatchEvent(new PointerEvent('pointermove', centre(node('Yarpaqov')))); }
     if (phase === 'tree-all') { go('tree'); await until(() => $$('#tree-g .node').length); $('#t-expand').click(); await wait(100); }

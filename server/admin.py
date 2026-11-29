@@ -110,6 +110,19 @@ class Admin:
         })
         return data
 
+    # ------------------------------------------------------------ the organiser profile (root of the tree)
+    def owner(self, account: str) -> dict:
+        conn = self.conn()
+        try:
+            row = conn.execute('SELECT * FROM members WHERE account = ?', (account,)).fetchone()
+        finally:
+            conn.close()
+        if not row:
+            return {'owner': None}
+        d = public_member(row)
+        d.update({'id': row['id'], 'createdAt': row['created_at']})
+        return {'owner': d}
+
     # ------------------------------------------------------------ new registrations (admin notifications)
     def new_registrations(self, q: dict) -> dict:
         conn = self.conn()

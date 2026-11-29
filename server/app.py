@@ -475,6 +475,8 @@ class Handler(BaseHTTPRequestHandler):
             if method == 'GET':
                 if name == 'stats':
                     return self.send_json(200, adm.stats())
+                if name == 'owner':                      # the organiser profile of this admin account (or null)
+                    return self.send_json(200, adm.owner(acc))
                 if name == 'charts':
                     return self.send_json(200, self.learning.charts())
                 if name == 'badge':
@@ -549,6 +551,10 @@ class Handler(BaseHTTPRequestHandler):
                 km = re.match(r'^kb/(\d+)/delete$', name)
                 if km:
                     return self.send_json(200, self.sponsor.delete(int(km.group(1)), acc))
+                if name == 'owner':                      # create the organiser profile right from the admin panel
+                    body = dict(data, sponsorCode='', submissionKey='owner-' + secrets.token_hex(8), issuerKey=secrets.token_hex(32))
+                    self.store.owner_profile(sess, body)
+                    return self.send_json(200, adm.owner(acc))
                 if name == 'new-registrations/seen':
                     return self.send_json(200, adm.mark_seen(data))
                 if name == 'my-password':
