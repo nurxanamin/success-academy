@@ -82,7 +82,7 @@ function lnTrackVideo(key){
     ['timeupdate','play','pause','loadedmetadata','seeked'].forEach(ev=>v.addEventListener(ev,paint));
   }
   function unlock(){
-    unlocked=true; v.controls=true;
+    unlocked=true; v.controls=true; v.dispatchEvent(new Event('pl-unlocked'));
     const wrap=v.closest('.pl-wrap'); if(wrap){ wrap.parentNode.insertBefore(v,wrap); wrap.remove(); }
     document.querySelector('#overlay .pl-note')?.remove(); bar=null;
   }
@@ -97,7 +97,7 @@ function lnTrackVideo(key){
     if(unlocked||!bits) return;
     if(v.currentTime>maxOk+1){ v.currentTime=maxOk; if(!warned){ warned=true; toast('🔒 '+plt('noSkip')); } }
   });
-  v.addEventListener('ratechange',()=>{ if(!unlocked&&v.playbackRate>2) v.playbackRate=2; });
+  v.addEventListener('ratechange',()=>{ if(!unlocked&&v.playbackRate!==1) v.playbackRate=1; });
   async function push(){
     ensure(); if(!bits||busy) return;
     const c=count(); if(c===sentCount&&!v.ended) return;
@@ -130,4 +130,35 @@ function hpAfterClose(fn){
   hpPending=fn;
   const tick=()=>{ if(document.getElementById('overlay').innerHTML){ setTimeout(tick,700); return; } const f=hpPending; hpPending=null; if(f) f(); };
   tick();
+}
+
+// ---- Playback speed (1x … 2x, like YouTube): free after the lesson is completed, 1x on the first viewing ----
+const PL_SPEEDS=[1,1.25,1.5,1.75,2];
+const PL_SP_TX={"ru": ["Скорость", "Скорость откроется после первого полного просмотра урока"], "az": ["Sürət", "Sürət dərsə ilk tam baxışdan sonra açılacaq"], "en": ["Speed", "Speed unlocks after the first full viewing of the lesson"], "tr": ["Hız", "Hız, dersin ilk tam izlenmesinden sonra açılır"], "uk": ["Швидкість", "Швидкість відкриється після першого повного перегляду уроку"], "ka": ["სიჩქარე", "სიჩქარე გაიხსნება გაკვეთილის პირველი სრული ნახვის შემდეგ"], "uz": ["Tezlik", "Tezlik darsni birinchi toʻliq koʻrgandan keyin ochiladi"], "kk": ["Жылдамдық", "Жылдамдық сабақты алғаш толық көргеннен кейін ашылады"], "mn": ["Хурд", "Хурд хичээлийг анх бүрэн үзсэний дараа нээгдэнэ"], "ky": ["Ылдамдык", "Ылдамдык сабакты биринчи толук көргөндөн кийин ачылат"]};
+function plSpeedBar(key){
+  const v=document.querySelector('#overlay video.lesson-video'); if(!v) return;
+  const tx=PL_SP_TX[state.lang]||PL_SP_TX.en;
+  const counted=!course.some(c=>c.key===key)||!!currentProgress()[key]||!online;   // technical videos and completed lessons
+  let saved=1; try{ saved=+localStorage.getItem('academy:speed')||1; }catch{}
+  if(!PL_SPEEDS.includes(saved)) saved=1;
+  const bar=document.createElement('div'); bar.className='pl-speed'; bar.setAttribute('role','group'); bar.setAttribute('aria-label',tx[0]);
+  bar.innerHTML=`<span class="pl-speed-label">⏩ ${esc(tx[0])}</span>${PL_SPEEDS.map(r=>`<button type="button" data-rate="${r}">${r}x</button>`).join('')}<span class="pl-speed-lock small muted"></span>`;
+  (v.closest('.pl-wrap')||v).after(bar);
+  const paint=()=>bar.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rate===v.playbackRate)));
+  const setLocked=locked=>{
+    bar.classList.toggle('pl-locked',locked);
+    bar.querySelectorAll('[data-rate]').forEach(b=>{ b.disabled=locked&&b.dataset.rate!=='1'; });
+    bar.querySelector('.pl-speed-lock').textContent=locked?'🔒 '+tx[1]:'';
+  };
+  setLocked(!counted);
+  if(counted){ v.playbackRate=saved; v.defaultPlaybackRate=saved; }
+  bar.addEventListener('click',e=>{
+    const b=e.target.closest('[data-rate]'); if(!b||b.disabled) return;
+    const r=+b.dataset.rate; v.playbackRate=r; v.defaultPlaybackRate=r;
+    try{ localStorage.setItem('academy:speed',String(r)); }catch{}
+    paint();
+  });
+  v.addEventListener('ratechange',paint);
+  v.addEventListener('pl-unlocked',()=>{ setLocked(false); const w=document.querySelector('#overlay .pl-wrap'); (w||v).after(bar); });
+  paint();
 }

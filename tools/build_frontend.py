@@ -663,7 +663,7 @@ function lessonMaterials(key) {""",
     ("<label><input type=\"checkbox\" onchange=\"toggleProgress('${item.key}',this.checked)\" ${done?'checked':''}> ${esc(ui('completed'))}</label>",
      "${lnLessonStatus(item,done)}", 1),
     ("src=\"${esc(url)}\"></video>`);\n}",
-     "src=\"${esc(url)}\"></video>`);\n  lnTrackVideo(key);\n}", 1),
+     "src=\"${esc(url)}\"></video>`);\n  document.querySelector('#overlay .modal')?.classList.add('modal-video');\n  lnTrackVideo(key);\n  if(typeof plSpeedBar==='function') plSpeedBar(key);\n}", 1),
     ("callApi('test-links',{testId:id,requestKey:uid()}", "callApi('test-links',{testId:id,requestKey:uid(),self:!!takeNow}", 1),
     ("${navItem('invites','✉')}", "${invNav()}", 1),
     # 39. (patch 39) The referral panel stays locked until the course is completed (first generation: open).
@@ -706,6 +706,14 @@ function lessonMaterials(key) {""",
     # 45. (patch 45) Overview: the first card counts the member's own invitees; the footer says where the data really is.
     ("uiText.cabinetFooter = ['Регистрации и результаты тестов хранятся в общей базе. Контакты и календарь хранятся в этом браузере.',\n  'Qeydiyyatlar və test nəticələri ümumi bazada saxlanılır. Əlaqələr və təqvim bu brauzerdə saxlanılır.',\n  'Registrations and test results are stored in the shared database. Contacts and calendar entries are stored in this browser.',\n  'Kayıtlar ve test sonuçları ortak veritabanında saklanır. Kişiler ve takvim bu tarayıcıda saklanır.'];", "uiText.cabinetFooter = [\"Все данные кабинета хранятся на сервере Академии и доступны с любого устройства.\", \"Kabinetin bütün məlumatları Akademiyanın serverində saxlanılır və istənilən cihazdan əlçatandır.\", \"All cabinet data is kept on the Academy server and is available from any device.\", \"Kabinenin tüm verileri Akademi sunucusunda saklanır ve her cihazdan erişilebilir.\"];", 1),
     ("<div class=\"card stat\"><label>${esc(tx('users'))}</label><strong>${state.role==='admin'?state.users.length:1}</strong><div class=\"sub\">Активные кабинеты · демоданные</div></div>", "${online?dashInvitedStat():`<div class=\"card stat\"><label>${esc(tx('users'))}</label><strong>${state.role==='admin'?state.users.length:1}</strong><div class=\"sub\">Активные кабинеты · демоданные</div></div>`}", 1),
+    # 47. (patch 47) A bigger video window (about 2x) and the speed buttons.
+    ('</style>', '.modal.modal-video{max-width:min(1440px,96vw)}.modal.modal-video .modalbody{padding:16px 20px}'
+                 '.modal.modal-video .lesson-video,.modal.modal-video .pl-wrap video{max-height:calc(92vh - 250px)}'
+                 '.pl-speed{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 2px 0}'
+                 '.pl-speed-label{font-size:13px;font-weight:700;color:var(--ink);margin-right:4px}'
+                 '.pl-speed button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}'
+                 '.pl-speed button[aria-pressed="true"]{background:var(--teal-action);border-color:var(--teal-action);color:#fff}'
+                 '.pl-speed button:disabled{opacity:.4;cursor:not-allowed}.pl-speed-lock{flex-basis:100%;margin-top:2px}</style>', 1),
     # 46. (patch 46) Older iPhones (iOS before 15.4) lack Object.hasOwn / Array.prototype.at: small stand-ins so the page works there.
     ('<div id="overlay"></div><script>', '<div id="overlay"></div><script>if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};if(!Array.prototype.at)Object.defineProperty(Array.prototype,"at",{value:function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i]},writable:true,configurable:true});\n', 1),
     # 38. (patch 38) Academy: "Technical knowledge" — 6 extra video slots after the modules, outside the progress.
