@@ -169,12 +169,19 @@ function plSpeedBar(key){
 function plFitModal(key){
   const v=document.querySelector('#overlay video.lesson-video'), m=document.querySelector('#overlay .modal.modal-video');
   if(!v||!m) return;
-  const size=ar=>{ const maxH=Math.max(180,innerHeight*0.92-250); m.style.maxWidth=Math.round(Math.min(innerWidth*0.96,1440,maxH*ar+40))+'px'; };
+  // as big as the screen allows: the height left after the window's own title, padding and speed buttons (measured)
+  const size=ar=>{
+    const vh=v.getBoundingClientRect().height, mh=m.getBoundingClientRect().height;
+    const chrome=vh>40&&mh>vh?mh-vh:190;
+    const maxH=Math.max(180,innerHeight-36-chrome);
+    v.style.maxHeight=Math.round(maxH)+'px';
+    m.style.maxWidth=Math.round(Math.min(innerWidth-32,1900,maxH*ar+40))+'px';
+  };
   const cover=key&&document.querySelector('[data-lesson="'+key+'"] .lesson-cover img');
   size(cover&&cover.naturalWidth?cover.naturalWidth/cover.naturalHeight:16/9);
   m.classList.add('pl-sizing');
   const reveal=()=>m.classList.remove('pl-sizing');
-  const fit=()=>{ if(!document.body.contains(m)) return; if(v.videoWidth) size(v.videoWidth/v.videoHeight); reveal(); };
+  const fit=()=>{ if(!document.body.contains(m)) return; if(v.videoWidth){ size(v.videoWidth/v.videoHeight); size(v.videoWidth/v.videoHeight); } reveal(); };
   if(v.readyState>=1) fit(); else { v.addEventListener('loadedmetadata',fit,{once:true}); setTimeout(reveal,900); }
   addEventListener('resize',()=>{ if(document.body.contains(m)&&v.videoWidth) size(v.videoWidth/v.videoHeight); });
 }
