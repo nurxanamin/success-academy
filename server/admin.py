@@ -20,7 +20,9 @@ from store import (EMAIL_RE, MESSENGERS, REQUIRED, SOCIAL, TEXT_LIMITS, ApiError
 LESSON_KEYS = ['p1', 'p2', 'p3', 'p-final', 'p4', 'p5'] + [f'm{i}' for i in range(1, 28)]
 TEST_LESSONS = {'p1', 'p-final'}           # these open a test; no video
 TECH_KEYS = [f't{i}' for i in range(1, 7)]   # "Technical knowledge": extra video slots, not part of the course progress
-MEDIA_KEYS = LESSON_KEYS + TECH_KEYS
+EXAM_KEY = 'exam'                            # the final exam card after module 27: its cover per language
+MEDIA_KEYS = LESSON_KEYS + [EXAM_KEY] + TECH_KEYS
+NO_VIDEO = TEST_LESSONS | {EXAM_KEY}
 COVER_LANGS = ('ru', 'az', 'en', 'tr', 'uk', 'ka', 'uz', 'kk', 'mn', 'ky')   # one cover per lesson and site language; Russian is lessons.cover_file
 VIDEO_EXT = {'mp4': 'video/mp4', 'webm': 'video/webm', 'm4v': 'video/mp4', 'mov': 'video/quicktime'}
 MATERIAL_EXT = {
@@ -517,7 +519,7 @@ class Admin:
         for k, v in lessons.items():
             v['videoFileUrl'] = ('/media/' + v['videoFile']) if v['videoFile'] else None
             v['coverUrl'] = ('/media/' + v['coverFile']) if v['coverFile'] else None
-            v['hasVideo'] = k not in TEST_LESSONS
+            v['hasVideo'] = k not in NO_VIDEO
         return lessons
 
     def lessons(self, public=False, preview=False) -> dict:
@@ -538,7 +540,7 @@ class Admin:
 
     def set_video_url(self, key, body, account):
         self._key(key)
-        if key in TEST_LESSONS:
+        if key in NO_VIDEO:
             raise ApiError(400, 'badForm')
         url = body.get('videoUrl', '')
         if not isinstance(url, str) or len(url) > 1000 or (url and not re.match(r'^https?://\S+$', url.strip(), re.I)):
@@ -591,7 +593,7 @@ class Admin:
 
     def set_video_file(self, key, stored, name, account, lang='ru'):
         self._key(key)
-        if key in TEST_LESSONS:
+        if key in NO_VIDEO:
             self._remove_file(stored)
             raise ApiError(400, 'badForm')
         lang = self._cover_lang(lang)
@@ -691,7 +693,7 @@ class Admin:
         try:
             self._key(key)
             lang = self._cover_lang(lang)
-            if kind == 'video' and key in TEST_LESSONS:
+            if kind == 'video' and key in NO_VIDEO:
                 raise ApiError(400, 'badForm')
         except ApiError:
             self._remove_file(file)

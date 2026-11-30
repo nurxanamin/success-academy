@@ -906,8 +906,6 @@ class AdminTest(unittest.TestCase):
         st, d = second.call('/api/admin/members/' + str(d['owner']['id']), body={'city': 'Gəncə'})
         self.assertEqual(second.call('/api/admin/owner')[1]['owner']['city'], 'Gəncə')
 
-if __name__ == '__main__':
-    unittest.main()
 
     def test_40_drafts_and_the_owners_test_cabinet(self):
         A = self.admin
@@ -968,3 +966,33 @@ if __name__ == '__main__':
             self.assertNotIn('ac_preview', {c.name for c in self.b.jar})
         finally:
             self.cfg.preview_token = ''
+
+    def test_41_exam_block_in_the_admin_panel(self):
+        A = self.admin
+        png = b'\x89PNG\r\n\x1a\n' + b'e' * 64
+        # the exam has its own place among the lessons: a cover per language, no video
+        self.assertIn('exam', A.call('/api/admin/lessons')[1]['lessons'])
+        self.assertFalse(A.call('/api/admin/lessons')[1]['lessons']['exam']['hasVideo'])
+        self.assertEqual(self.upload(A, 'exam', 'video', 'x.mp4', b'\x00\x00\x00\x18ftypmp42', publish=False)[0], 400)
+        self.assertEqual(A.call('/api/admin/lessons/exam', body={'videoUrl': 'https://x.az/v'})[0], 400)
+        st, d = self.upload(A, 'exam', 'cover', 'imtahan-kk.png', png, {'X-Cover-Lang': 'kk'}, publish=False)
+        self.assertEqual(st, 200, d)
+        self.assertEqual(d['lessons']['exam']['drafts'][0]['kind'], 'cover')
+        self.assertNotIn('exam', Client(self.base).api('lessons')[1]['lessons'])        # a draft until published
+        self.assertTrue(A.api('lessons')[1]['lessons']['exam']['draft'])
+        A.call('/api/admin/drafts/publish-all', body={})
+        pub = Client(self.base).api('lessons')[1]['lessons']['exam']
+        self.assertEqual(list(pub['covers']), ['kk'])
+        st, d = A.call('/api/admin/lessons/exam/cover-delete', body={'lang': 'kk'})
+        self.assertEqual(d['lessons']['exam']['covers'], {})
+        # the numbers and the questions of a language with the correct answers
+        st, x = A.call('/api/admin/exam?lang=kk')
+        self.assertEqual(st, 200, x)
+        self.assertEqual((x['total'], x['passMark'], x['lang'], len(x['questions'])), (30, 26, 'kk', 30))
+        self.assertTrue(all(any(o['id'] == q['correct'] for o in q['options']) for q in x['questions']))
+        self.assertGreaterEqual(x['attempts'], x['people'])
+        self.assertEqual(self.b.call('/api/admin/exam')[0], 401)
+
+
+if __name__ == '__main__':
+    unittest.main()

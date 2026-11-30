@@ -539,6 +539,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(200, data)
                 if name == 'session':
                     return self.send_json(200, self.store.session_info(sess))
+                if name == 'exam':
+                    return self.send_json(200, self.exam.admin_view(data))
                 if name == 'test-results':
                     return self.send_json(200, self.quiz.admin_results(data))
                 if name.startswith('test-results/') and name[13:].isdigit():

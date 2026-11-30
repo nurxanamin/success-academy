@@ -63,6 +63,21 @@ class Exam:
         finally:
             conn.close()
 
+    def admin_view(self, data: dict) -> dict:
+        """The admin panel's exam block: the numbers, and the questions of one language with the correct answers."""
+        lang = data.get('lang') if data.get('lang') in LANGS else 'ru'
+        ex = self._exam(lang)
+        conn = connect(self.db)
+        try:
+            row = conn.execute('SELECT COUNT(*) AS n, COUNT(DISTINCT member_id) AS people, '
+                               'COUNT(DISTINCT CASE WHEN passed THEN member_id END) AS passed FROM exam_attempts').fetchone()
+        finally:
+            conn.close()
+        return {'total': self.total, 'passMark': PASS_MARK, 'lang': lang, 'langs': sorted(self.exams),
+                'title': ex.get('title', ''), 'attempts': row['n'], 'people': row['people'], 'passed': row['passed'],
+                'questions': [{'n': q['n'], 'q': q['q'], 'lessonTitle': q.get('lessonTitle', ''), 'correct': q['correct'],
+                               'options': [{'id': o['id'], 't': o['t']} for o in q['options']]} for q in ex['questions']]}
+
     def _exam(self, lang):
         return self.exams.get(lang) or self.exams.get('ru') or {'questions': []}
 

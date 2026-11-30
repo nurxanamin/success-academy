@@ -492,5 +492,15 @@
  "Удалить черновик?": "Qoralama oʻchirilsinmi?",
  "Черновик удалён": "Qoralama oʻchirildi",
  "Опубликовать все черновики? Их сразу увидят все участники.": "Barcha qoralamalar eʼlon qilinsinmi? Ularni darhol barcha ishtirokchilar koʻradi.",
- "Открыть в новой вкладке": "Yangi oynada ochish"
+ "Открыть в новой вкладке": "Yangi oynada ochish",
+ "Итоговый экзамен": "Yakuniy imtihon",
+ "Экзамен": "Imtihon",
+ "Экзамен идёт после 27-го модуля и открывается, когда просмотрены все уроки. Здесь можно сменить обложку для каждого языка и проверить вопросы.": "Imtihon 27-moduldan keyin keladi va barcha darslar koʻrilgach ochiladi. Bu yerda har bir til uchun muqovani almashtirish va savollarni tekshirish mumkin.",
+ "вопросов": "savol",
+ "проходной балл": "oʻtish bali",
+ "Сдавали": "Topshirganlar",
+ "Сдали": "Oʻtganlar",
+ "Показана стандартная обложка.": "Standart muqova koʻrsatilmoqda.",
+ "Показать вопросы": "Savollarni koʻrsatish",
+ "Скрыть вопросы": "Savollarni yashirish"
 }

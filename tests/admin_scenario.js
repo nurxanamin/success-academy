@@ -107,10 +107,15 @@
 
       go('lessons');
       await until(() => $$('.lesson').length);
-      check('lessons: 33 lessons + 6 technical slots listed', $$('.lesson').length === 39, $$('.lesson').length);
+      check('lessons: 33 lessons + the exam + 6 technical slots listed', $$('.lesson').length === 40, $$('.lesson').length);
       check('lessons: test steps need no video', $$('.lesson')[0].textContent.includes('video tələb olunmur'));
       check('lessons: uploaded material visible', /Təqdimat\.pdf/.test($('#l-body').textContent));
       check('lessons: uploads wait as drafts (explained at the top)', !!$('.draft-note') && !$('.draft-bar'));
+      { const blocks = $$('#l-body > .lesson, #l-body > .exam-head, #l-body > .tech-head'), iExam = blocks.indexOf($('.exam-head')), iM27 = blocks.indexOf($('[data-up-video="m27"]')?.closest('.lesson'));
+        check('lessons: the exam block sits between module 27 and the technical knowledge', iExam > iM27 && iExam < blocks.indexOf($('.tech-head')) && !!$('.exam-block [data-up-cover="exam"]') && /\/img\/exam\/\w\w\.jpg$/.test($('.exam-block .cover-thumb img')?.src || ''), iM27 + ' / ' + iExam);
+        await until(() => $('.exam-nums')); $('[data-exam-toggle]').click(); await until(() => $$('.exam-qs > li').length);
+        check('lessons: the exam questions with the correct answers', $$('.exam-qs > li').length === 30 && $$('.exam-qs li.ok').length === 30 && /26/.test($('.exam-nums').textContent));
+        $('[data-exam-toggle]').click(); await wait(30); }
       { const bax = $('[data-video-del="m3"]')?.parentElement.querySelector('a.btn'); bax?.scrollIntoView({block: 'center'}); await wait(30);
         const r = bax?.getBoundingClientRect(), top = r && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
         check('lessons: the "view" button of an uploaded video is clickable', !!bax && /\/media\//.test(bax.getAttribute('href')) && bax.target === '_blank' && !!top && (top === bax || bax.contains(top)), top ? top.outerHTML.slice(0, 160) : 'no button'); }

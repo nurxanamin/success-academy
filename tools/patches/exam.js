@@ -209,7 +209,8 @@ function seqBlock(key){
 
 // ---- the exam card after module 27 ----
 let exState=null, exBusy=false;
-function exCover(){ return `/img/exam/${['ru','az','en','tr','uk','ka','uz','kk','mn','ky'].includes(state.lang)?state.lang:'en'}.jpg`; }
+// the cover uploaded in the admin panel for this language, otherwise the built-in cover of the language
+function exCover(){ const own=(((web.lessons||{}).exam||{}).covers||{})[state.lang]; return own||`/img/exam/${['ru','az','en','tr','uk','ka','uz','kk','mn','ky'].includes(state.lang)?state.lang:'en'}.jpg`; }
 function exSummary(){ return (web.examSummary)||null; }
 function examCard(){
   if(!online||!authHasCabinet()) return '';
@@ -223,7 +224,7 @@ function examCard(){
     line=done<total?`<span class="hp-hint">🔒 ${esc(ext('lockedLine',done,total))}</span>`:(s&&s.attempts?`<span class="hp-hint">${esc(ext('lastLine',s.last,qn,mark))}</span>`:`<span class="hp-hint">${esc(ext('sub',qn,mark))}</span>`);
     btns=`<button type="button" class="btn sm${done<total?' ghost':''}" onclick="examStart()">${esc(ext(s&&s.attempts?'retry':'start'))}</button>`;
   }
-  return `<article class="lesson exam-card${passed?' lesson-done':''}" data-lesson="exam" id="exam-card"><button type="button" class="lesson-cover" onclick="${passed?'examReview()':'examStart()'}" aria-label="${esc(ext('title'))}"><img src="${exCover()}" alt="" loading="lazy" decoding="async"></button>
+  return `<article class="lesson exam-card${passed?' lesson-done':''}" data-lesson="exam" id="exam-card"><button type="button" class="lesson-cover" onclick="${passed?'examReview()':'examStart()'}" aria-label="${esc(ext('title'))}"><img src="${esc(exCover())}" alt="" loading="lazy" decoding="async">${((web.lessons||{}).exam||{}).draft?`<span class="ln-draft ln-draft-cover">${esc(DRAFT_TX[state.lang]||DRAFT_TX.en)}</span>`:''}</button>
     <h3>${esc(ext('title'))}</h3><p class="small muted" style="margin:0 0 8px">${esc(ext('sub',qn,mark))}</p><div class="lesson-foot exam-foot">${line}<span class="ln-btns">${btns}</span></div></article>`;
 }
 async function examStart(){
