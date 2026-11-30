@@ -171,7 +171,7 @@ function plFitModal(key){
   if(!v||!m) return;
   // as big as the screen allows: the height left after the window's own title, padding and speed buttons (measured)
   const size=ar=>{
-    const vh=v.getBoundingClientRect().height, mh=m.getBoundingClientRect().height;
+    const vh=v.getBoundingClientRect().height, mh=m.scrollHeight;   // the full content, also when the window is cut by the screen
     const chrome=vh>40&&mh>vh?mh-vh:190;
     const maxH=Math.max(180,innerHeight-36-chrome);
     v.style.maxHeight=Math.round(maxH)+'px';
@@ -184,4 +184,6 @@ function plFitModal(key){
   const fit=()=>{ if(!document.body.contains(m)) return; if(v.videoWidth){ size(v.videoWidth/v.videoHeight); size(v.videoWidth/v.videoHeight); } reveal(); };
   if(v.readyState>=1) fit(); else { v.addEventListener('loadedmetadata',fit,{once:true}); setTimeout(reveal,900); }
   addEventListener('resize',()=>{ if(document.body.contains(m)&&v.videoWidth) size(v.videoWidth/v.videoHeight); });
+  // the player bar, the speed buttons and the notes are added after the window opens: measure again when they appear
+  if(window.ResizeObserver){ const ro=new ResizeObserver(()=>{ if(!document.body.contains(m)){ ro.disconnect(); return; } if(v.videoWidth&&m.scrollHeight>m.clientHeight+1) size(v.videoWidth/v.videoHeight); }); ro.observe(m.querySelector('.modalbody')||m); }
 }

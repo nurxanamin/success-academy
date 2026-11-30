@@ -570,10 +570,10 @@
       if (phase === 'shot-review') { setPage('academy'); await examReview(); await wait(300); }
       if (phase === 'shot-cert') { setPage('certificate'); await wait(400); }
     }
-    if (phase === 'player-shot') { await until(() => web.ready && web.lessons, 8000); await wait(1500); setLanguage('ru'); await until(() => state.videoLinks.m1); openLessonVideo('m1'); const v = await until(() => $('#overlay video.lesson-video')); await until(() => v.readyState >= 2, 8000); v.muted = true; await v.play().catch(() => {}); await wait(2500); v.pause(); await wait(200);
+    if (phase === 'player-shot' || phase === 'player-shot-locked') { await until(() => web.ready && web.lessons, 8000); await wait(1500); setLanguage('ru'); await until(() => state.videoLinks.m1); if (phase === 'player-shot-locked') web.lnFree = false; openLessonVideo('m1'); const v = await until(() => $('#overlay video.lesson-video')); await until(() => v.readyState >= 2, 8000); v.muted = true; await v.play().catch(() => {}); await wait(2500); v.pause(); await wait(200);
       const vb = v.getBoundingClientRect(), mb = $('#overlay .modal').getBoundingClientRect();
       check('player: no black bars (window in the video proportions)', Math.abs(vb.width / vb.height - v.videoWidth / v.videoHeight) < 0.03, (vb.width / vb.height).toFixed(3) + ' vs ' + (v.videoWidth / v.videoHeight).toFixed(3));
-      check('player: the whole window fits on the screen', mb.top >= 0 && mb.bottom <= innerHeight + 1, Math.round(mb.top) + '..' + Math.round(mb.bottom) + ' / ' + innerHeight);
+      check('player: the whole window fits on the screen, nothing cut at the bottom', mb.top >= 0 && mb.bottom <= innerHeight + 1 && $('#overlay .modal').scrollHeight <= $('#overlay .modal').clientHeight + 1, Math.round(mb.top) + '..' + Math.round(mb.bottom) + ' / ' + innerHeight);
       check('player: size ' + Math.round(vb.width) + 'x' + Math.round(vb.height) + ' in ' + innerWidth + 'x' + innerHeight, true); }
     if (phase === 'player') {
       await until(() => web.ready && web.lessons && state.videoLinks.m1, 8000);
