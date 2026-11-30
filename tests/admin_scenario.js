@@ -98,6 +98,9 @@
         check('theme: day / night switch in the admin panel', document.documentElement.dataset.theme !== before && getComputedStyle(document.body).backgroundColor !== '' && !!$('.side-foot .logout'));
         $('.side-foot [data-theme-toggle]').click(); await wait(20); }
       setLang('ru'); await wait(30); check('theme: switch label follows the panel language', /режим/.test($('.side-foot [data-theme-toggle]').textContent), $('.side-foot [data-theme-toggle]').textContent); setLang('az'); await wait(30);
+      { const side = document.querySelector('aside'), foot = document.querySelector('.side-foot');
+        if (getComputedStyle(side).position === 'sticky') { side.scrollTop = side.scrollHeight; await wait(30); const fr = foot.getBoundingClientRect(), sr = side.getBoundingClientRect();
+          check('sidebar: scrolls by itself, the bottom links (theme, Academy site, sign out) are reachable', getComputedStyle(side).overflowY === 'auto' && fr.bottom <= sr.bottom + 1 && fr.top >= sr.top - 1, Math.round(fr.bottom) + ' / ' + Math.round(sr.bottom)); side.scrollTop = 0; } }
       go('newregs'); await until(() => $('[data-nr-tab="exams"]'));
       $('[data-nr-tab="exams"]').click(); await until(() => $('.ex-item') || $('#nr-body .empty'));
       check('notifications: exam results tab with score, level, sponsor and contacts', !!$('.ex-item') && /\d+ \/ 30/.test($('.ex-item .ex-score').textContent) && !!$('.ex-item .ex-sponsor') && !!$('.ex-item [data-member]'), $('#nr-body').textContent.slice(0, 160));

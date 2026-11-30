@@ -66,12 +66,12 @@ function lnCertView(cert){
 const CERT_CSS=`.ac-sheet,.ac-sheet *{box-sizing:border-box}
 .ac-sheet{container-type:inline-size;width:min(100%,1080px);margin:0 auto;padding:clamp(18px,3.6vw,42px);background:white;color:#184f4d;font-family:Arial,sans-serif;text-align:center}
 .ac-frame{min-height:0;aspect-ratio:1.49;border:6px double #195754;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:4% 4.5%}
-.ac-frame p,.ac-frame h1{margin:0}.ac-logo{width:68px;height:68px}.ac-brand{font-weight:700;font-size:14px;letter-spacing:.08em;white-space:pre-wrap}
+.ac-frame p,.ac-frame h1{margin:0}.ac-logo{height:76px;width:auto;max-width:40%}.ac-brand{font-weight:700;font-size:14px;letter-spacing:.08em;white-space:pre-wrap}
 .ac-frame h1{font:700 clamp(28px,5.5vw,60px)/1.1 Georgia,serif;color:#184f4d}.ac-sub{font:italic 23px Georgia,serif;color:#89703e}
 .ac-name{font:700 clamp(24px,4vw,44px)/1.15 Georgia,serif;overflow-wrap:anywhere}
 .ac-body{font-size:17px;line-height:1.4;color:#384547}.ac-status{font:700 clamp(17px,2.3vw,24px)/1.3 Georgia,serif;font-size:clamp(12px,1.85cqi,24px)}.ac-status strong{color:#87682f}
 .ac-foot{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;color:#184f4d;font:16px Georgia,serif;overflow-wrap:anywhere}.ac-foot small{display:block;margin-top:5px;font:10px Arial,sans-serif;color:#68625a;letter-spacing:.07em}.ac-seal{width:65px;height:65px}
-@container (max-width:520px){.ac-status{font-size:15px}}@media(max-width:520px){.ac-frame{aspect-ratio:auto;gap:15px}.ac-sheet{padding:8px}.ac-foot{font-size:13px}.ac-logo,.ac-seal{width:48px;height:48px}.ac-body br,.ac-status br{display:none}}`;
+@container (max-width:520px){.ac-status{font-size:15px}}@media(max-width:520px){.ac-frame{aspect-ratio:auto;gap:15px}.ac-sheet{padding:8px}.ac-foot{font-size:13px}.ac-logo{height:54px;width:auto}.ac-seal{width:48px;height:48px}.ac-body br,.ac-status br{display:none}}`;
 const CERT_PRINT_CSS=`@page{size:A4 landscape;margin:0}
 @media print{html,body{margin:0;padding:0}.ac-sheet{width:297mm;height:210mm;padding:7mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.ac-frame{width:100%;height:196mm;aspect-ratio:auto;break-inside:avoid;padding:8mm 12mm}.ac-name{font-size:32pt}.ac-frame h1{font-size:42pt}.ac-status{font-size:15pt}}`;
 (function(){ const st=document.createElement('style'); st.textContent=CERT_CSS+'.ln-cert{background:#fff}.ln-cert .ac-sheet{width:100%}.ln-cert svg.ac-seal,.ln-cert .ac-seal{width:65px;height:65px;display:block}@media(max-width:520px){.ln-cert svg.ac-seal,.ln-cert .ac-seal{width:48px;height:48px}}'; document.head.append(st); })();
@@ -86,7 +86,7 @@ function lnCertSvg(cert){
   <rect width="${W}" height="1131" fill="#fff"/>
   <rect x="46" y="46" width="1508" height="1039" fill="none" stroke="#195754" stroke-width="3"/>
   <rect x="55" y="55" width="1490" height="1021" fill="none" stroke="#195754" stroke-width="3"/>
-  <image href="${CERT_LOGO}" xlink:href="${CERT_LOGO}" x="750" y="96" width="100" height="100"/>
+  <image href="${CERT_LOGO}" xlink:href="${CERT_LOGO}" x="725" y="92" width="150" height="108"/>
   <text x="800" y="246" text-anchor="middle" font-family="${sans}" font-size="21" font-weight="700" letter-spacing="2.5" fill="#184f4d" xml:space="preserve">${lnEsc(certBrand())}</text>
   <text x="800" y="348" text-anchor="middle" font-family="${serif}" font-size="${fit(lnt('cert'),88,.7,1200)}" font-weight="700" fill="#184f4d">${lnEsc(lnt('cert'))}</text>
   <text x="800" y="402" text-anchor="middle" font-family="${serif}" font-size="34" font-style="italic" fill="#89703e">${lnEsc(lnt('certSub'))}</text>
