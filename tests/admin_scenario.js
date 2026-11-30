@@ -111,6 +111,12 @@
       check('lessons: test steps need no video', $$('.lesson')[0].textContent.includes('video tələb olunmur'));
       check('lessons: uploaded material visible', /Təqdimat\.pdf/.test($('#l-body').textContent));
       check('lessons: uploads wait as drafts (explained at the top)', !!$('.draft-note') && !$('.draft-bar'));
+      { const bax = $('[data-video-del="m3"]')?.parentElement.querySelector('a.btn'); bax?.scrollIntoView({block: 'center'}); await wait(30);
+        const r = bax?.getBoundingClientRect(), top = r && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        check('lessons: the "view" button of an uploaded video is clickable', !!bax && /\/media\//.test(bax.getAttribute('href')) && bax.target === '_blank' && !!top && (top === bax || bax.contains(top)), top ? top.outerHTML.slice(0, 160) : 'no button'); }
+      { $('[data-video-del="m3"]').parentElement.querySelector('[data-play]').click(); await wait(60);
+        check('lessons: "view" plays the video inside the admin panel', /\/media\//.test($('#vplay video')?.getAttribute('src') || ''));
+        $('#vplay [data-vclose]').click(); await wait(30); check('lessons: the video window closes', !$('#vplay')); }
       // covers are per content language: the Russian cover shows as the fallback in UK, and can be replaced in RU
       $('.clang-btn[data-clang="uk"]').click(); await wait(30);
       check('lessons: cover preview (Russian fallback in UK)', !!$('[data-up-cover="m2"]') && /\/media\//.test($('[data-up-cover="m2"]').closest('.lesson').querySelector('.cover-thumb img')?.src || '') && !$('[data-cover-del="m2"]') && /RU/.test($('[data-up-cover="m2"]').closest('.lesson').textContent));
