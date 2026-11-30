@@ -68,6 +68,12 @@ def link_open(conn, member) -> bool:
         return False
 
 
+def free_member(member) -> bool:
+    """The organiser's own cabinet (the one opened from the admin panel) is the owner's test cabinet: no course
+    restrictions there - lessons in any order, seeking at once, the exam at any time."""
+    return bool(member) and member['account'] is not None
+
+
 def full_name(r, p='') -> str:
     return ' '.join(x for x in (r[p + 'last_name'], r[p + 'first_name'], r[p + 'middle_name']) if x)
 
@@ -99,7 +105,7 @@ class Learning:
         me = conn.execute('SELECT * FROM members WHERE id = ?', (member_id,)).fetchone()
         exam = self.exam.summary(conn, member_id) if self.exam else None
         return {'done': done, 'total': len(keys), 'watch': watch, 'linkOpen': link_open(conn, me), 'order': course_order(),
-                'exam': exam,
+                'exam': exam, 'free': free_member(me),
                 'certificate': {'number': cert['number'], 'issuedAt': cert['issued_at'], 'name': full_name(cert)} if cert else None}
 
     def course_done(self, conn, member_id: int) -> bool:
@@ -140,7 +146,7 @@ class Learning:
         with transaction(self.db) as conn:
             done = {r['key'] for r in conn.execute('SELECT key FROM lesson_progress WHERE member_id = ?', (member['id'],))}
             order = course_order()
-            if key not in done and not set(order) <= done:     # the first viewing goes strictly in order
+            if key not in done and not set(order) <= done and not free_member(member):   # the first viewing goes strictly in order
                 nxt = next(k for k in order if k not in done)
                 if nxt != key:
                     raise ApiError(409, 'outOfOrder')

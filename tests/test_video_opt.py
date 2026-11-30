@@ -75,6 +75,33 @@ class VideoOptTest(unittest.TestCase):
         self.assertEqual(sqlite3.connect(self.db).execute("SELECT video_file FROM lessons WHERE key = 'm1'").fetchone()[0], stored)
         self.assertTrue((TMP / 'media' / stored).exists())
 
+    def test_draft_video_is_converted_and_skipped_jobs_come_back(self):
+        stored = 'c' * 32 + '.mov'
+        (TMP / 'media' / stored).write_bytes(b'x' * 5000)
+        self.admin.add_draft('video', 'm2', 'ru', 'test', file=stored, name='draft.mov')
+        fake_ffmpeg(TMP / 'ffmpeg', True)
+        opt = VideoOptimizer(self.db, TMP / 'media', {'ACADEMY_FFMPEG': str(TMP / 'ffmpeg')})
+        opt.start()
+        status, new = self.wait_status(opt, stored)
+        self.assertEqual(status, 'done')
+        conn = sqlite3.connect(self.db)
+        self.assertEqual(conn.execute('SELECT file FROM lesson_drafts').fetchone()[0], new)     # the draft follows the light copy
+        # a job an older copy of the site skipped ("no longer used") is queued again after publishing
+        conn.execute("INSERT INTO video_jobs (file, status, detail, created_at, updated_at) VALUES ('d.mov', 'kept', 'file no longer used', '', '')")
+        conn.execute("UPDATE lessons SET video_file = 'd.mov' WHERE key = 'm2'") if conn.execute("SELECT 1 FROM lessons WHERE key = 'm2'").fetchone() else conn.execute("INSERT INTO lessons (key, video_file) VALUES ('m2', 'd.mov')")
+        conn.commit()
+        # a copy without a worker, so nothing picks the job up while it is checked
+        VideoOptimizer(self.db, TMP / 'media', {'ACADEMY_FFMPEG': str(TMP / 'missing'), 'ACADEMY_BACKGROUND': '0'}).requeue_used()
+        self.assertEqual(conn.execute("SELECT status FROM video_jobs WHERE file = 'd.mov'").fetchone()[0], 'queued')
+
+    def test_preview_copy_does_not_convert(self):
+        stored = self.upload()
+        fake_ffmpeg(TMP / 'ffmpeg', True)
+        opt = VideoOptimizer(self.db, TMP / 'media', {'ACADEMY_FFMPEG': str(TMP / 'ffmpeg'), 'ACADEMY_BACKGROUND': '0'})
+        opt.start()
+        time.sleep(0.5)
+        self.assertIn(stored, opt.pending())
+
     def test_without_ffmpeg_jobs_wait(self):
         stored = self.upload()
         opt = VideoOptimizer(self.db, TMP / 'media', {'ACADEMY_FFMPEG': str(TMP / 'missing')})

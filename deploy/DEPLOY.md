@@ -205,3 +205,17 @@ sudo sh deploy/install.sh ВАШ-ДОМЕН       # обновит код; data/
 | «Слишком много попыток» при входе | Защита от подбора пароля: подождите 15 минут или перезапустите службу |
 
 Порт программы — 8080, только на `127.0.0.1`. Снаружи доступны только 80 и 443 через Caddy.
+
+## Preview copy (the owner sees new code first)
+
+A second copy of the code runs in `/opt/academy-preview` on port 8081 with the same data
+(`/opt/academy-preview/data` is a link to `/opt/academy/data`) and the same `config.env`, plus
+`/opt/academy-preview/preview.env`:
+
+    ACADEMY_PORT=8081
+    ACADEMY_BACKGROUND=0
+
+`ACADEMY_PREVIEW_TOKEN` in `config.env` is a random secret. The admin's browser receives it as the cookie
+`ac_preview` (after signing in to the admin panel, or once through `https://<domain>/__preview/<token>`), and Caddy
+sends requests with that cookie to port 8081 (falling back to 8080 if the preview copy is down). Everybody else
+always reaches the main copy. New code goes to the preview copy first; "release" copies it to the main one.

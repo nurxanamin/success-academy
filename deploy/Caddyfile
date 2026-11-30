@@ -16,10 +16,32 @@ YOUR-DOMAIN.com {
 	request_body {
 		max_size 10500MB
 	}
-	reverse_proxy 127.0.0.1:8080 {
-		transport http {
-			read_timeout 4h
-			write_timeout 4h
+	# Preview copy (optional, see DEPLOY.md): PREVIEW-TOKEN = ACADEMY_PREVIEW_TOKEN from config.env.
+	# One-time link that puts the owner's browser on the preview copy:
+	handle /__preview/PREVIEW-TOKEN {
+		header Set-Cookie "ac_preview=PREVIEW-TOKEN; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax"
+		redir * /admin 302
+	}
+	# the admin's browser (cookie ac_preview) sees the preview copy; if it is down, the main one
+	@preview header_regexp Cookie ac_preview=PREVIEW-TOKEN
+	handle @preview {
+		reverse_proxy 127.0.0.1:8081 127.0.0.1:8080 {
+			lb_policy first
+			lb_try_duration 5s
+			fail_duration 30s
+			transport http {
+				read_timeout 4h
+				write_timeout 4h
+			}
+		}
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:8080 {
+			transport http {
+				read_timeout 4h
+				write_timeout 4h
+			}
 		}
 	}
 }

@@ -110,6 +110,7 @@
       check('lessons: 33 lessons + 6 technical slots listed', $$('.lesson').length === 39, $$('.lesson').length);
       check('lessons: test steps need no video', $$('.lesson')[0].textContent.includes('video tələb olunmur'));
       check('lessons: uploaded material visible', /Təqdimat\.pdf/.test($('#l-body').textContent));
+      check('lessons: uploads wait as drafts (explained at the top)', !!$('.draft-note') && !$('.draft-bar'));
       // covers are per content language: the Russian cover shows as the fallback in UK, and can be replaced in RU
       $('.clang-btn[data-clang="uk"]').click(); await wait(30);
       check('lessons: cover preview (Russian fallback in UK)', !!$('[data-up-cover="m2"]') && /\/media\//.test($('[data-up-cover="m2"]').closest('.lesson').querySelector('.cover-thumb img')?.src || '') && !$('[data-cover-del="m2"]') && /RU/.test($('[data-up-cover="m2"]').closest('.lesson').textContent));

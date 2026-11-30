@@ -41,12 +41,19 @@ class VideoOptimizer:
         if self.ffmpeg and not Path(self.ffmpeg).is_file():
             self.ffmpeg = ''
         self._wake = threading.Event()
+        # the preview copy of the site (ACADEMY_BACKGROUND=0) shares the database: only the main copy converts
+        self.worker = env.get('ACADEMY_BACKGROUND', '1') != '0'
         with transaction(db) as conn:
             conn.execute(SCHEMA.strip().rstrip(';'))
-            conn.execute("UPDATE video_jobs SET status = 'queued', updated_at = ? WHERE status = 'running'", (now_iso(),))
+            if self.worker:
+                conn.execute("UPDATE video_jobs SET status = 'queued', updated_at = ? WHERE status = 'running'", (now_iso(),))
             # lesson videos uploaded before this module existed get optimized too
+            conn.execute('''CREATE TABLE IF NOT EXISTS lesson_drafts (
+              id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, key TEXT NOT NULL, lang TEXT NOT NULL,
+              file TEXT, name TEXT, mime TEXT, size INTEGER, url TEXT, created_at TEXT NOT NULL)''')
             for (f,) in conn.execute('SELECT video_file FROM lessons WHERE video_file IS NOT NULL UNION '
-                                     'SELECT video_file FROM lesson_videos WHERE video_file IS NOT NULL').fetchall():
+                                     'SELECT video_file FROM lesson_videos WHERE video_file IS NOT NULL UNION '
+                                     "SELECT file FROM lesson_drafts WHERE kind = 'video' AND file IS NOT NULL").fetchall():
                 conn.execute("INSERT OR IGNORE INTO video_jobs (file, status, created_at, updated_at) VALUES (?, 'queued', ?, ?)",
                              (f, now_iso(), now_iso()))
 
@@ -55,12 +62,28 @@ class VideoOptimizer:
         return bool(self.ffmpeg)
 
     def start(self):
+        if not self.worker:
+            return
         threading.Thread(target=self._loop, name='video-optimizer', daemon=True).start()
 
     def enqueue(self, stored: str):
         with transaction(self.db) as conn:
             conn.execute("INSERT OR IGNORE INTO video_jobs (file, status, created_at, updated_at) VALUES (?, 'queued', ?, ?)",
                          (stored, now_iso(), now_iso()))
+        self._wake.set()
+
+    def requeue_used(self):
+        """After drafts are published: every lesson video gets a job again if an older copy of the site skipped it
+        as 'no longer used' (it did not know about drafts) or never queued it."""
+        with transaction(self.db) as conn:
+            files = [r[0] for r in conn.execute('SELECT video_file FROM lessons WHERE video_file IS NOT NULL UNION '
+                                                'SELECT video_file FROM lesson_videos WHERE video_file IS NOT NULL UNION '
+                                                "SELECT file FROM lesson_drafts WHERE kind = 'video' AND file IS NOT NULL")]
+            for f in files:
+                conn.execute("INSERT INTO video_jobs (file, status, created_at, updated_at) VALUES (?, 'queued', ?, ?) "
+                             "ON CONFLICT(file) DO UPDATE SET status = 'queued', detail = '', updated_at = excluded.updated_at "
+                             "WHERE video_jobs.status = 'kept' AND video_jobs.detail = 'file no longer used'",
+                             (f, now_iso(), now_iso()))
         self._wake.set()
 
     def pending(self) -> set[str]:
@@ -101,7 +124,7 @@ class VideoOptimizer:
             if job:
                 self._run(job[0])
             else:
-                self._wake.wait(300)
+                self._wake.wait(60)            # jobs queued by the preview copy are picked up within a minute
                 self._wake.clear()
 
     def _set(self, file, status, new_file=None, detail=''):
@@ -110,8 +133,9 @@ class VideoOptimizer:
                          (status, new_file, detail[:500], now_iso(), file))
 
     def _still_used(self, conn, file) -> bool:
-        return bool(conn.execute('SELECT 1 FROM lessons WHERE video_file = ? UNION SELECT 1 FROM lesson_videos WHERE video_file = ?',
-                                 (file, file)).fetchone())
+        return bool(conn.execute('SELECT 1 FROM lessons WHERE video_file = ? UNION SELECT 1 FROM lesson_videos WHERE video_file = ? '
+                                 "UNION SELECT 1 FROM lesson_drafts WHERE kind = 'video' AND file = ?",
+                                 (file, file, file)).fetchone())
 
     def _run(self, file: str):
         src = self.media / file
@@ -152,6 +176,7 @@ class VideoOptimizer:
                 return
             conn.execute('UPDATE lessons SET video_file = ? WHERE video_file = ?', (new, file))
             conn.execute('UPDATE lesson_videos SET video_file = ? WHERE video_file = ?', (new, file))
+            conn.execute("UPDATE lesson_drafts SET file = ? WHERE kind = 'video' AND file = ?", (new, file))
             conn.execute("UPDATE video_jobs SET status = 'done', new_file = ?, detail = ?, updated_at = ? WHERE file = ?",
                          (new, f'{round(time.time() - started)} s', now_iso(), file))
             conn.execute("INSERT OR IGNORE INTO video_jobs (file, status, created_at, updated_at) VALUES (?, 'done', ?, ?)",

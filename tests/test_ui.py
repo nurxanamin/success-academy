@@ -196,6 +196,7 @@ class UiTest(unittest.TestCase):
             for key in ('m2', 'm3'):
                 owner.call(f'/api/admin/lessons/{key}/cover', raw=png, ctype='image/png', headers={'X-File-Name': quote('cover.png')})
             owner.call('/api/admin/lessons/m3/video', raw=b'mp4-bytes', ctype='video/mp4', headers={'X-File-Name': quote('m3.mp4')})
+            owner.call('/api/admin/drafts/publish-all', body={})      # uploads wait as drafts until published
             owner.call('/api/admin/kb/text', body={'title': 'Лекция 2', 'text': 'Как составить список контактов?\n'
                        'Запишите всех знакомых: родственников, друзей, коллег и соседей. Минимум сто человек.'})
             self.assert_scenario(scenario_results(chrome(f'{base}/__test/login?account=owner&admin=1&next=/academy%3Fuitest%3Dmaterials',

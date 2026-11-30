@@ -459,6 +459,15 @@
       const v = $('.modal video.lesson-video');
       check('academy: uploaded video plays in the page with the cover as poster', !!v && /\/media\/[0-9a-f]{32}\.mp4$/.test(v.src) && /\/media\/[0-9a-f]{32}\.png$/.test(v.poster), v ? v.outerHTML.slice(0, 200) : 'no video');
       closeModal();
+      // the organiser's own cabinet is the owner's test cabinet: marked on screen, no order, the normal player at once
+      await until(() => $('#free-mark'));
+      check('test cabinet: marked on screen, lessons in any order', /Тестовый кабинет|Test kabineti|Test cabinet/.test($('#free-mark')?.textContent || '') && web.lnFree === true && seqBlock('m9') === false, $('#free-mark')?.textContent);
+      openLessonVideo('m3'); await wait(80);
+      check('test cabinet: the player has the full timeline at once', !!$('.modal video.lesson-video')?.controls && !$('.modal .pl-bar'));
+      closeModal();
+      setLanguage('en'); await wait(80);
+      check('test cabinet: the mark follows the site language', /Test cabinet/.test($('#free-mark')?.textContent || ''), $('#free-mark')?.textContent);
+      setLanguage('ru'); await wait(50);
     }
     if (phase === 'send-test') {
       await until(() => web.ready && activeMember());

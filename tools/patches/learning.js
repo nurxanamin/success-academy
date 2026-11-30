@@ -24,7 +24,7 @@ async function lnLoad(force){
     const r=await apiRaw('progress');           // the server decides what is completed (watched videos, own tests)
     const before=JSON.stringify(state.courseProgress[code]||{})+JSON.stringify(web.watch||{})+(web.cert?web.cert.number:'')+web.linkOpen+JSON.stringify(web.examSummary||null);
     state.courseProgress[code]=Object.fromEntries(Object.keys(r.done).map(k=>[k,true]));
-    web.watch=r.watch||{}; web.cert=r.certificate; if(typeof exFromProgress==='function') exFromProgress(r); web.linkOpen=r.linkOpen!==false; lnLoadedFor=code; lnAt=Date.now(); save();
+    web.watch=r.watch||{}; web.cert=r.certificate; web.lnFree=!!r.free; if(typeof lnFreeMark==='function') lnFreeMark(); if(typeof exFromProgress==='function') exFromProgress(r); web.linkOpen=r.linkOpen!==false; lnLoadedFor=code; lnAt=Date.now(); save();
     if(before===JSON.stringify(state.courseProgress[code])+JSON.stringify(web.watch)+(web.cert?web.cert.number:'')+web.linkOpen+JSON.stringify(web.examSummary||null)&&!force){ return; }
     if(r.newCertificate){ if(typeof hpAfterClose==='function') hpAfterClose(()=>lnCelebrate()); else lnCelebrate(); }
     if(['academy','dashboard','profile','certificate','invites'].includes(state.active)){ if(document.getElementById('overlay').innerHTML&&typeof hpAfterClose==='function') hpAfterClose(()=>render()); else render(); }   // never close an open video window

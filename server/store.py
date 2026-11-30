@@ -180,6 +180,10 @@ def migrate(conn: sqlite3.Connection) -> None:
     conn.execute('''CREATE TABLE IF NOT EXISTS lesson_videos (
       key TEXT NOT NULL, lang TEXT NOT NULL, video_url TEXT NOT NULL DEFAULT '', video_file TEXT, video_name TEXT,
       updated_at TEXT, PRIMARY KEY (key, lang))''')
+    # drafts: what the admin uploaded but has not published yet - seen only in the organiser's test cabinet
+    conn.execute('''CREATE TABLE IF NOT EXISTS lesson_drafts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, key TEXT NOT NULL, lang TEXT NOT NULL,
+      file TEXT, name TEXT, mime TEXT, size INTEGER, url TEXT, created_at TEXT NOT NULL)''')
     # covers in the other site languages (the Russian cover stays in lessons.cover_file)
     conn.execute('''CREATE TABLE IF NOT EXISTS lesson_covers (
       key TEXT NOT NULL, lang TEXT NOT NULL, file TEXT NOT NULL, name TEXT, updated_at TEXT,

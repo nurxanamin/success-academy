@@ -170,7 +170,15 @@ uiText.linkLocked=['Ваша реферальная ссылка откроет�
 
 // ---- the order of the first viewing: modules 1..27, then the four intro lessons again ----
 const SEQ_ORDER=[...modules.map(m=>m.key),'p2','p3','p4','p5'];
-function seqRuleOn(){ return online&&typeof authHasCabinet==='function'&&authHasCabinet(); }
+function seqRuleOn(){ return online&&typeof authHasCabinet==='function'&&authHasCabinet()&&!web.lnFree; }
+// the organiser's own cabinet (opened from the admin panel) is the owner's test cabinet: no restrictions, marked on screen
+const FREE_TX={ru:'Тестовый кабинет · без ограничений',az:'Test kabineti · məhdudiyyətsiz',en:'Test cabinet · no restrictions',tr:'Test kabini · kısıtlamasız',uk:'Тестовий кабінет · без обмежень',ka:'სატესტო კაბინეტი · შეზღუდვების გარეშე',uz:'Test kabineti · cheklovlarsiz',kk:'Тест кабинеті · шектеусіз',mn:'Туршилтын кабинет · хязгаарлалтгүй',ky:'Тест кабинети · чектөөсүз'};
+function lnFreeMark(){
+  let el=document.getElementById('free-mark');
+  if(!web.lnFree||!online){ el?.remove(); return; }
+  if(!el){ el=document.createElement('div'); el.id='free-mark'; el.className='free-mark'; el.setAttribute('role','status'); document.body.append(el); }
+  el.textContent='🧪 '+(FREE_TX[state.lang]||FREE_TX.en);
+}
 function seqNext(){ const p=currentProgress(); return SEQ_ORDER.find(k=>!p[k])||null; }
 function seqItem(key){ return [...preparatory,...modules].find(x=>x.key===key); }
 function seqName(key){ const it=seqItem(key); return it?`${ui(it.key[0]==='m'?'module':'step')} ${it.number} · ${lessonName(it)}`:key; }
@@ -205,7 +213,7 @@ function exCover(){ return `/img/exam/${['ru','az','en','tr','uk','ka','uz','kk'
 function exSummary(){ return (web.examSummary)||null; }
 function examCard(){
   if(!online||!authHasCabinet()) return '';
-  const p=currentProgress(), done=SEQ_ORDER.filter(k=>p[k]).length, total=SEQ_ORDER.length, s=exSummary();
+  const p=currentProgress(), total=SEQ_ORDER.length, done=web.lnFree?total:SEQ_ORDER.filter(k=>p[k]).length, s=exSummary();
   const passed=!!(s&&s.passed)||!!web.cert, mark=(s&&s.passMark)||26, qn=(s&&s.total)||30;
   let line, btns;
   if(passed){
@@ -219,10 +227,12 @@ function examCard(){
     <h3>${esc(ext('title'))}</h3><p class="small muted" style="margin:0 0 8px">${esc(ext('sub',qn,mark))}</p><div class="lesson-foot exam-foot">${line}<span class="ln-btns">${btns}</span></div></article>`;
 }
 async function examStart(){
-  if(!seqRuleOn()) return;
+  if(!online||typeof authHasCabinet!=='function'||!authHasCabinet()) return;
+  if(!web.lnFree){
   if(seqNext()&&typeof lnLoad==='function'){ lnLoadedFor=''; await lnLoad(true); }   // the last lesson may have been counted a moment ago
   const next=seqNext();
   if(next){ seqGoTo(next, next[0]==='p'&&SEQ_ORDER.slice(0,27).every(k=>currentProgress()[k]) ? ext('orderIntro',lessonName(seqItem(next))) : ext('examLocked',seqName(next))); return; }
+  }
   examLoad().then(d=>{ if(!d) return; if(d.passed) return examReview(); if(!d.available||!d.questions) return toast(ext('error')); exRun(d); });
 }
 async function examLoad(){
@@ -289,3 +299,14 @@ async function examReview(){
 }
 // the progress answer carries the exam summary; keep it for the card
 function exFromProgress(r){ if(r&&r.exam) web.examSummary=r.exam; }
+if(typeof render==='function'){ const renderPlainFree=render; render=function(...a){ const r=renderPlainFree.apply(this,a); try{ lnFreeMark(); }catch{} return r; }; }
+// ---- drafts from the admin panel: only the organiser's test cabinet receives them, marked on the lesson cover ----
+const DRAFT_TX={ru:'Черновик',az:'Qaralama',en:'Draft',tr:'Taslak',uk:'Чернетка',ka:'მონახაზი',uz:'Qoralama',kk:'Жоба',mn:'Ноорог',ky:'Долбоор'};
+if(typeof lessonCover==='function'){
+  const lessonCoverPlain=lessonCover;
+  lessonCover=function(key,item){
+    const html=lessonCoverPlain(key,item), l=(web.lessons||{})[key];
+    if(!html||!l||!l.draft) return html;
+    return html.replace(/<\/(button|div)>$/,`<span class="ln-draft ln-draft-cover">${esc(DRAFT_TX[state.lang]||DRAFT_TX.en)}</span></$1>`);
+  };
+}

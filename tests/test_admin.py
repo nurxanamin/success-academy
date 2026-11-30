@@ -36,6 +36,7 @@ class AdminTest(unittest.TestCase):
         cfg = app.Config({'ACADEMY_PORT': '0', 'ACADEMY_DB': str(TMP / 'a.sqlite3'), 'ACADEMY_TEST_MODE': '1',
                           'ACADEMY_ADMIN_PASSWORD': 'x', 'ACADEMY_MAX_MATERIAL_MB': '1'})
         cls.server = app.make_server(cfg)
+        cls.cfg = cfg
         cls.base = f'http://127.0.0.1:{cls.server.server_address[1]}'
         cfg.public_url = cls.base
         cls.media = cfg.media_dir
@@ -68,10 +69,20 @@ class AdminTest(unittest.TestCase):
         cls.server.server_close()
         shutil.rmtree(TMP, ignore_errors=True)
 
-    def upload(self, client, key, kind, name, data, headers=None):
+    def upload(self, client, key, kind, name, data, headers=None, publish=True):
+        """Upload as the admin does; the upload waits as a draft, so by default it is published right away."""
         h = {'X-File-Name': quote(name)}
         h.update(headers or {})
-        return client.call(f'/api/admin/lessons/{key}/{kind}', raw=data, ctype='application/octet-stream', headers=h)
+        st, d = client.call(f'/api/admin/lessons/{key}/{kind}', raw=data, ctype='application/octet-stream', headers=h)
+        if publish and st == 200:
+            return client.call('/api/admin/drafts/publish-all', body={})
+        return st, d
+
+    def link(self, client, key, body):
+        st, d = client.call(f'/api/admin/lessons/{key}', body=body)
+        if st == 200 and body.get('videoUrl'):
+            return client.call('/api/admin/drafts/publish-all', body={})
+        return st, d
 
     # ------------------------------------------------------------------
     def test_01_access(self):
@@ -164,7 +175,7 @@ class AdminTest(unittest.TestCase):
     def test_08_lessons_video_and_materials(self):
         self.assertEqual(self.admin.call('/api/admin/lessons/m4', body={'videoUrl': 'javascript:alert(1)'})[1], {'error': 'badForm'})
         self.assertEqual(self.admin.call('/api/admin/lessons/p1', body={'videoUrl': 'https://x.az/v'})[1], {'error': 'badForm'})
-        st, d = self.admin.call('/api/admin/lessons/m2', body={'videoUrl': 'https://video.example/m2'})
+        st, d = self.link(self.admin, 'm2', {'videoUrl': 'https://video.example/m2'})
         self.assertEqual(d['lessons']['m2']['videoUrl'], 'https://video.example/m2')
         video = bytes(range(256)) * 40
         st, d = self.upload(self.admin, 'm4', 'video', 'Modul 4 dərs.mp4', video)
@@ -578,7 +589,7 @@ class AdminTest(unittest.TestCase):
         st, d = self.upload(A, 'm3', 'video', 'kk.mp4', mp4, {'X-Lesson-Lang': 'kk'})
         self.assertEqual(st, 200, d)
         self.assertEqual(d['lessons']['m3']['videos']['kk']['name'], 'kk.mp4')
-        st, d = A.call('/api/admin/lessons/m3', body={'videoUrl': 'https://example.com/en-m3', 'lang': 'en'})
+        st, d = self.link(A, 'm3', {'videoUrl': 'https://example.com/en-m3', 'lang': 'en'})
         self.assertEqual(d['lessons']['m3']['videos']['en']['url'], 'https://example.com/en-m3')
         st, d = self.upload(A, 'm3', 'materials', 'kk.pdf', b'%PDF-1.4 kk', {'X-Lesson-Lang': 'kk'})
         self.assertEqual(st, 200, d)
@@ -897,3 +908,63 @@ class AdminTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+    def test_40_drafts_and_the_owners_test_cabinet(self):
+        A = self.admin
+        mp4 = b'\x00\x00\x00\x18ftypmp42' + b'5' * 64
+        # an upload waits as a draft: the admin panel lists it, only the admin's own cabinet shows it
+        st, d = self.upload(A, 'm5', 'video', 'draft.mp4', mp4, publish=False)
+        self.assertEqual(st, 200, d)
+        dr = d['lessons']['m5']['drafts']
+        self.assertEqual([(x['kind'], x['lang'], x['name']) for x in dr], [('video', 'ru', 'draft.mp4')])
+        self.assertNotIn('ru', d['lessons']['m5']['videos'])
+        self.assertGreaterEqual(d['drafts'], 1)
+        self.assertNotIn('m5', Client(self.base).api('lessons')[1]['lessons'])
+        self.assertNotIn('m5', self.b.api('lessons', bearer=self.b.issuer)[1]['lessons'])
+        mine = A.api('lessons')[1]['lessons']['m5']
+        self.assertTrue(mine['draft'])
+        self.assertEqual(mine['videos']['ru'], dr[0]['url'])
+        self.assertEqual(Client(self.base).call(dr[0]['url'])[0], 200)
+        # a link, a cover and a material are drafts too; a draft can be thrown away (its file goes)
+        st, d = A.call('/api/admin/lessons/m6', body={'videoUrl': 'https://video.example/draft', 'lang': 'en'})
+        self.assertEqual(d['lessons']['m6']['drafts'][0]['url'], 'https://video.example/draft')
+        st, d = self.upload(A, 'm5', 'materials', 'draft.pdf', b'%PDF-1.4 d', publish=False)
+        mat = next(x for x in d['lessons']['m5']['drafts'] if x['kind'] == 'material')
+        st, d = A.call(f"/api/admin/drafts/{mat['id']}/delete", body={})
+        self.assertEqual(st, 200, d)
+        self.assertEqual(Client(self.base).call(mat['url'])[0], 404)
+        # a second video draft replaces the first one
+        st, d = self.upload(A, 'm5', 'video', 'draft2.mp4', mp4 + b'2', publish=False)
+        self.assertEqual([x['name'] for x in d['lessons']['m5']['drafts']], ['draft2.mp4'])
+        self.assertEqual(Client(self.base).call(dr[0]['url'])[0], 404)
+        # publishing one draft, then all: everybody sees them
+        vid = d['lessons']['m5']['drafts'][0]
+        st, d = A.call(f"/api/admin/drafts/{vid['id']}/publish", body={})
+        self.assertEqual(d['lessons']['m5']['drafts'], [])
+        self.assertEqual(Client(self.base).api('lessons')[1]['lessons']['m5']['videos']['ru'], vid['url'])
+        st, d = A.call('/api/admin/drafts/publish-all', body={})
+        self.assertEqual(d['drafts'], 0)
+        self.assertEqual(Client(self.base).api('lessons')[1]['lessons']['m6']['videos']['en'], 'https://video.example/draft')
+        self.assertEqual(A.call('/api/admin/drafts/999999/publish', body={})[0], 404)
+        self.assertEqual(self.b.call('/api/admin/drafts/publish-all', body={})[0], 401)
+        # the organiser's own cabinet has no course restrictions; an ordinary member keeps them
+        fresh = self.reg(A, 81, 'Yeniyev')
+        self.assertTrue(A.api('progress')[1]['free'])
+        self.assertFalse(fresh.api('progress', bearer=fresh.issuer)[1]['free'])
+        self.assertEqual(A.api('progress/watch', {'key': 'm20', 'watched': 0, 'duration': 60})[0], 200)
+        self.assertEqual(fresh.api('progress/watch', {'key': 'm20', 'watched': 0, 'duration': 60}, bearer=fresh.issuer),
+                         (409, {'error': 'outOfOrder'}))
+        ex = A.api('exam?lang=ru')[1]
+        self.assertTrue(ex['available'])
+        self.assertEqual(len(ex['questions']), 30)
+        self.assertFalse(fresh.api('exam?lang=ru', bearer=fresh.issuer)[1]['available'])
+        # the admin's browser gets the cookie that leads to the preview copy (only when one is configured)
+        self.assertNotIn('ac_preview', {c.name for c in A.jar})
+        self.cfg.preview_token = 'pv-test-token'
+        try:
+            self.assertEqual(A.call('/admin')[0], 200)
+            self.assertEqual({c.name: c.value for c in A.jar}.get('ac_preview'), 'pv-test-token')
+            self.assertEqual(self.b.call('/admin')[0], 303)
+            self.assertNotIn('ac_preview', {c.name for c in self.b.jar})
+        finally:
+            self.cfg.preview_token = ''

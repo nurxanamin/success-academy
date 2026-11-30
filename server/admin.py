@@ -460,7 +460,7 @@ class Admin:
         return {'ok': True}
 
     # ------------------------------------------------------------ lessons & media
-    def _lessons(self, conn, public: bool) -> dict:
+    def _lessons(self, conn, public: bool, preview: bool = False) -> dict:
         lessons = {k: {'videoUrl': '', 'videoFile': None, 'videoName': None, 'coverFile': None, 'materials': []} for k in MEDIA_KEYS}
         for r in conn.execute('SELECT * FROM lessons'):
             if r['key'] in lessons:
@@ -485,8 +485,27 @@ class Admin:
                 lessons[r['key']]['videos'][r['lang']] = {'url': r['video_url'] or '',
                                                           'file': ('/media/' + r['video_file']) if r['video_file'] else None,
                                                           'name': r['video_name']}
+        drafts = conn.execute('SELECT * FROM lesson_drafts ORDER BY id').fetchall()
+        for k, v in lessons.items():
+            v['drafts'] = []
+        for d in drafts:
+            if d['key'] not in lessons:
+                continue
+            v, file = lessons[d['key']], ('/media/' + d['file']) if d['file'] else None
+            v['drafts'].append({'id': d['id'], 'kind': d['kind'], 'lang': d['lang'], 'name': d['name'] or d['url'] or '',
+                                'url': file or d['url'] or '', 'size': d['size'], 'createdAt': d['created_at']})
+            if preview:                      # the organiser's test cabinet sees the drafts in place
+                v['draft'] = True
+                if d['kind'] == 'video':
+                    v['videos'][d['lang']] = {'url': d['url'] or '', 'file': file, 'name': d['name']}
+                elif d['kind'] == 'cover' and file:
+                    v['covers'][d['lang']] = file
+                elif d['kind'] == 'material' and file:
+                    v['materials'].append({'id': None, 'name': d['name'], 'url': file, 'size': d['size'],
+                                           'createdAt': d['created_at'], 'lang': d['lang']})
         if public:
-            return {k: {'video': ('/media/' + v['videoFile']) if v['videoFile'] else v['videoUrl'],
+            return {k: {'draft': bool(v.get('draft')),
+                        'video': ('/media/' + v['videoFile']) if v['videoFile'] else v['videoUrl'],
                         # the site picks videos[its language], then English, then Russian (the same for materials)
                         'videos': {lg: (x['file'] or x['url']) for lg, x in v['videos'].items()},
                         # the site picks covers[its language], then English, then this one
@@ -501,10 +520,13 @@ class Admin:
             v['hasVideo'] = k not in TEST_LESSONS
         return lessons
 
-    def lessons(self, public=False) -> dict:
+    def lessons(self, public=False, preview=False) -> dict:
         conn = self.conn()
         try:
-            return {'lessons': self._lessons(conn, public)}
+            out = {'lessons': self._lessons(conn, public, preview)}
+            if not public:
+                out['drafts'] = conn.execute('SELECT COUNT(*) FROM lesson_drafts').fetchone()[0]
+            return out
         finally:
             conn.close()
 
@@ -662,6 +684,72 @@ class Admin:
             self._remove_file(old['cover_file'])
         return self.lessons()
 
+    # ------------------------------------------------------------ drafts
+    def add_draft(self, kind, key, lang, account, file=None, name=None, mime=None, size=None, url=None):
+        """An upload (or a video link) waits as a draft: only the organiser's test cabinet shows it until it is published.
+        A lesson has at most one video draft and one cover draft per language; materials add up."""
+        try:
+            self._key(key)
+            lang = self._cover_lang(lang)
+            if kind == 'video' and key in TEST_LESSONS:
+                raise ApiError(400, 'badForm')
+        except ApiError:
+            self._remove_file(file)
+            raise
+        old = []
+        with transaction(self.db) as conn:
+            if kind in ('video', 'cover'):
+                old = [r['file'] for r in conn.execute('SELECT file FROM lesson_drafts WHERE kind = ? AND key = ? AND lang = ?',
+                                                       (kind, key, lang))]
+                conn.execute('DELETE FROM lesson_drafts WHERE kind = ? AND key = ? AND lang = ?', (kind, key, lang))
+            conn.execute('INSERT INTO lesson_drafts (kind, key, lang, file, name, mime, size, url, created_at) VALUES (?,?,?,?,?,?,?,?,?)',
+                         (kind, key, lang, file, name, mime, size, url, now_iso()))
+            self.log(conn, account, 'draft-' + kind, None, f'{key} [{lang}]: {name or url}')
+        for f in old:
+            self._remove_file(f)
+        return self.lessons()
+
+    def publish_draft(self, draft_id, account):
+        conn = self.conn()
+        try:
+            d = conn.execute('SELECT * FROM lesson_drafts WHERE id = ?', (draft_id,)).fetchone()
+        finally:
+            conn.close()
+        if not d:
+            raise ApiError(404, 'notFound')
+        if d['kind'] == 'video' and d['file']:
+            self.set_video_file(d['key'], d['file'], d['name'], account, d['lang'])
+        elif d['kind'] == 'video':
+            self.set_video_url(d['key'], {'videoUrl': d['url'] or '', 'lang': d['lang']}, account)
+        elif d['kind'] == 'cover':
+            self.set_cover_file(d['key'], d['file'], d['name'], account, d['lang'])
+        else:
+            self.add_material(d['key'], d['file'], d['name'], d['mime'], d['size'], account, d['lang'])
+        with transaction(self.db) as conn:
+            conn.execute('DELETE FROM lesson_drafts WHERE id = ?', (draft_id,))
+            self.log(conn, account, 'draft-publish', None, f"{d['key']} [{d['lang']}]: {d['kind']} {d['name'] or d['url']}")
+        return self.lessons()
+
+    def publish_all(self, account):
+        conn = self.conn()
+        try:
+            ids = [r[0] for r in conn.execute('SELECT id FROM lesson_drafts ORDER BY id')]
+        finally:
+            conn.close()
+        for i in ids:
+            self.publish_draft(i, account)
+        return self.lessons()
+
+    def discard_draft(self, draft_id, account):
+        with transaction(self.db) as conn:
+            d = conn.execute('SELECT * FROM lesson_drafts WHERE id = ?', (draft_id,)).fetchone()
+            if not d:
+                raise ApiError(404, 'notFound')
+            conn.execute('DELETE FROM lesson_drafts WHERE id = ?', (draft_id,))
+            self.log(conn, account, 'draft-delete', None, f"{d['key']} [{d['lang']}]: {d['kind']} {d['name'] or d['url']}")
+        self._remove_file(d['file'])
+        return self.lessons()
+
     def add_material(self, key, stored, name, mime, size, account, lang='ru'):
         self._key(key)
         lang = self._cover_lang(lang)
@@ -696,6 +784,11 @@ class Admin:
                  or conn.execute('SELECT video_name FROM lesson_videos WHERE video_file = ?', (stored,)).fetchone())
             c = (conn.execute('SELECT cover_name FROM lessons WHERE cover_file = ?', (stored,)).fetchone()
                  or conn.execute('SELECT name AS cover_name FROM lesson_covers WHERE file = ?', (stored,)).fetchone())
+            d = conn.execute('SELECT kind, name FROM lesson_drafts WHERE file = ?', (stored,)).fetchone()
+            if d and not (m or v or c):
+                m = {'name': d['name']} if d['kind'] == 'material' else None
+                v = {'video_name': d['name']} if d['kind'] == 'video' else None
+                c = {'cover_name': d['name']} if d['kind'] == 'cover' else None
         finally:
             conn.close()
         if not m and not v and not c:

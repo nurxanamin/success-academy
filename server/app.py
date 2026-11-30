@@ -68,6 +68,9 @@ class Config:
             if login and password:
                 self.users[login.strip()] = password.strip()
         self.test_mode = env.get('ACADEMY_TEST_MODE', '') == '1'
+        # The owner's preview of new code: the admin's browser gets this cookie, and the web server (Caddy) sends
+        # requests carrying it to the preview copy of the site. Empty: no preview copy.
+        self.preview_token = env.get('ACADEMY_PREVIEW_TOKEN', '').strip()
         self.trust_proxy = env.get('ACADEMY_TRUST_PROXY', '') == '1'
         self.org_name = env.get('ACADEMY_ORG_NAME', '').strip()      # empty: the Academy's name in the site language
         self.privacy_email = env.get('ACADEMY_PRIVACY_EMAIL', '').strip()
@@ -182,6 +185,22 @@ class Handler(BaseHTTPRequestHandler):
             parts.append('Secure')
         return ('Set-Cookie', '; '.join(parts))
 
+    def preview_cookie(self):
+        """The cookie that routes the admin's browser to the preview copy (only when one is configured)."""
+        if not self.cfg.preview_token:
+            return []
+        jar = SimpleCookie()
+        try:
+            jar.load(self.headers.get('Cookie') or '')
+        except Exception:
+            pass
+        if 'ac_preview' in jar and hmac.compare_digest(jar['ac_preview'].value, self.cfg.preview_token):
+            return []
+        parts = [f'ac_preview={self.cfg.preview_token}', 'Path=/', 'HttpOnly', 'SameSite=Lax', f'Max-Age={365 * 86400}']
+        if self.cfg.secure_cookie:
+            parts.append('Secure')
+        return [('Set-Cookie', '; '.join(parts))]
+
     def client_ip(self):
         if self.cfg.trust_proxy:                    # behind the HTTPS proxy (Caddy / nginx) on the same server
             fwd = self.headers.get('X-Forwarded-For', '').split(',')[0].strip()
@@ -230,7 +249,7 @@ class Handler(BaseHTTPRequestHandler):
             page = ADMIN_FILE.read_bytes()
             if self.cfg.test_mode and 'uitest=' in url.query:
                 page = page.replace(b'</body>', b'<script src="/__test/admin_scenario.js"></script></body>')
-            return self.send_html(200, page)
+            return self.send_html(200, page, self.preview_cookie())
         if path.startswith('/img/plan/'):
             name = path[len('/img/plan/'):]
             target = PLAN_IMG_DIR / name
@@ -369,8 +388,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(200, self.quiz.create_link(sess, self.bearer(), data))
             if method == 'POST' and name == 'test-submit':
                 return self.send_json(200, self.quiz.submit(data))
-            if method == 'GET' and name == 'lessons':
-                return self.send_json(200, self.admin.lessons(public=True))
+            if method == 'GET' and name == 'lessons':       # the admin's own cabinet also sees the unpublished drafts
+                return self.send_json(200, self.admin.lessons(public=True, preview=bool(sess and sess['admin'])))
             if method == 'POST' and name == 'sponsor-ask':
                 member, asker = self.quiz._sender_conn(sess, self.bearer())
                 return self.send_json(200, self.sponsor.ask(asker, member and member['id'], data,
@@ -584,9 +603,26 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(200, adm.revoke(int(m.group(2)), acc))
                 if m and m.group(1) == 'materials' and m.group(2).isdigit() and m.group(3) == 'delete':
                     return self.send_json(200, adm.delete_material(int(m.group(2)), acc))
+                if name == 'drafts/publish-all':
+                    out = adm.publish_all(acc)
+                    self.optimizer.requeue_used()
+                    out['optimizing'] = ['/media/' + f for f in self.optimizer.pending()]
+                    return self.send_json(200, out)
+                dm = re.match(r'^drafts/(\d+)/(publish|delete)$', name)
+                if dm:
+                    fn = adm.publish_draft if dm.group(2) == 'publish' else adm.discard_draft
+                    out = fn(int(dm.group(1)), acc)
+                    self.optimizer.requeue_used()
+                    out['optimizing'] = ['/media/' + f for f in self.optimizer.pending()]
+                    return self.send_json(200, out)
                 if m and m.group(1) == 'lessons':
                     key, action = m.group(2), m.group(3)
                     if action is None:
+                        url = (data or {}).get('videoUrl', '')
+                        if isinstance(url, str) and url.strip():     # a new link waits as a draft like an upload
+                            if len(url) > 1000 or not re.match(r'^https?://\S+$', url.strip(), re.I):
+                                raise ApiError(400, 'badForm')
+                            return self.send_json(200, adm.add_draft('video', key, data.get('lang') or 'ru', acc, url=url.strip()))
                         return self.send_json(200, adm.set_video_url(key, data, acc))
                     if action == 'video-delete':
                         return self.send_json(200, adm.delete_video_file(key, acc, (data or {}).get('lang') or 'ru'))
@@ -610,15 +646,15 @@ class Handler(BaseHTTPRequestHandler):
         lang = self.admin._cover_lang(self.headers.get('X-Lesson-Lang') or self.headers.get('X-Cover-Lang') or 'ru')
         if action == 'video':
             stored, name, _ = self.admin.save_upload(self.rfile, length, filename, VIDEO_EXT, self.cfg.max_video)
-            out = self.admin.set_video_file(key, stored, name, account, lang)
+            out = self.admin.add_draft('video', key, lang, account, file=stored, name=name)
             self.optimizer.enqueue(stored)                 # a light phone-friendly MP4 is made in the background
             out['optimizing'] = ['/media/' + f for f in self.optimizer.pending()]
             return self.send_json(200, out)
         if action == 'cover':
             stored, name, _ = self.admin.save_upload(self.rfile, length, filename, COVER_EXT, self.cfg.max_cover)
-            return self.send_json(200, self.admin.set_cover_file(key, stored, name, account, lang))
+            return self.send_json(200, self.admin.add_draft('cover', key, lang, account, file=stored, name=name))
         stored, name, mime = self.admin.save_upload(self.rfile, length, filename, MATERIAL_EXT, self.cfg.max_material)
-        return self.send_json(200, self.admin.add_material(key, stored, name, mime, length, account, lang))
+        return self.send_json(200, self.admin.add_draft('material', key, lang, account, file=stored, name=name, mime=mime, size=length))
 
     def send_catalog(self, path, query):
         try:
@@ -706,7 +742,7 @@ class Handler(BaseHTTPRequestHandler):
             time.sleep(0.6)
             return self.signin_page(target, 'Login və ya parol yanlışdır.', login, 401)
         token = self.store.create_session(login, admin)
-        self.redirect(target, [self.session_cookie(token)])
+        self.redirect(target, [self.session_cookie(token)] + (self.preview_cookie() if admin else []))
 
 
 def make_handler(cfg: Config):

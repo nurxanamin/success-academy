@@ -1,0 +1,27 @@
+# systemd service: the owner's preview copy of the site (new code before it goes to everybody).
+# Same data and settings as the main site; only the admin's browser is sent here (cookie ac_preview, see Caddyfile).
+# Install: see deploy/DEPLOY.md, section "Preview copy".
+[Unit]
+Description=TTS Academy preview copy (seen only from the admin's browser)
+After=network-online.target academy.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=academy
+Group=academy
+WorkingDirectory=/opt/academy-preview
+EnvironmentFile=/opt/academy/config.env
+# port 8081, no background video conversion (the main copy does it)
+EnvironmentFile=/opt/academy-preview/preview.env
+ExecStart=/usr/bin/python3 -I server/app.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/academy/data
+
+[Install]
+WantedBy=multi-user.target

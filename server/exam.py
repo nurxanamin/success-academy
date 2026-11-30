@@ -15,6 +15,7 @@ import json
 import re
 from pathlib import Path
 
+from learning import free_member
 from store import ApiError, connect, now_iso, transaction
 
 PASS_MARK = 26
@@ -88,7 +89,7 @@ class Exam:
         conn = connect(self.db)
         try:
             s = self._summary(conn, member['id'])
-            available = self.learning.course_done(conn, member['id'])
+            available = free_member(member) or self.learning.course_done(conn, member['id'])
         finally:
             conn.close()
         out = {'available': available, 'total': self.total, 'passMark': PASS_MARK, 'lang': ex.get('language', lang),
@@ -127,7 +128,7 @@ class Exam:
         passed = score >= PASS_MARK
         new_cert = False
         with transaction(self.db) as conn:
-            if not self.learning.course_done(conn, member['id']):
+            if not free_member(member) and not self.learning.course_done(conn, member['id']):
                 raise ApiError(403, 'examLocked')
             conn.execute('INSERT INTO exam_attempts (member_id, lang, score, total, passed, answers, at) VALUES (?,?,?,?,?,?,?)',
                          (member['id'], lang, score, self.total, int(passed),
