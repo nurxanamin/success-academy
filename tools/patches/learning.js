@@ -138,7 +138,7 @@ function lnInviteeBlock(p){
 }
 Object.assign(T.ru,{certificate:'Мой сертификат'});Object.assign(T.az,{certificate:'Sertifikatım'});Object.assign(T.en,{certificate:'My certificate'});Object.assign(T.tr,{certificate:'Sertifikam'});
 
-// ---- Referral link opens after the whole course (the organiser and the first generation: always open) ----
+// ---- Referral link opens after the course and the exam (only the organiser's test cabinet: always open) ----
 Object.assign(uiText,{"linkLocked": ["Ваша реферальная ссылка откроется, когда вы полностью пройдёте обучение в Академии: все видеоуроки — вводные и модули (каждое видео — минимум 90%).", "Referal keçidiniz Akademiyada təhsili tam bitirdikdə açılacaq: bütün video dərslər — giriş dərsləri və modullar (hər video ən azı 90%).", "Your referral link opens once you complete the whole Academy training: every video lesson — intro lessons and modules (each video at least 90%).", "Referans bağlantınız, Akademi eğitimini tamamen bitirdiğinizde açılır: tüm video dersler — giriş dersleri ve modüller (her video en az %90)."], "sponsorLocked": ["Эта реферальная ссылка пока не активна: её владелец ещё не завершил обучение в Академии. Попросите ссылку немного позже.", "Bu referal keçid hələ aktiv deyil: sahibi Akademiyada təhsili hələ bitirməyib. Keçidi bir az sonra istəyin.", "This referral link is not active yet: its owner has not finished the Academy training. Please ask for the link a little later.", "Bu referans bağlantısı henüz aktif değil: sahibi Akademi eğitimini henüz bitirmedi. Bağlantıyı biraz sonra isteyin."]});
 function refLockState(){
   if(!online||web.admin) return 'open';

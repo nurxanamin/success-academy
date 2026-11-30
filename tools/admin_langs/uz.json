@@ -502,5 +502,19 @@
  "Сдали": "Oʻtganlar",
  "Показана стандартная обложка.": "Standart muqova koʻrsatilmoqda.",
  "Показать вопросы": "Savollarni koʻrsatish",
- "Скрыть вопросы": "Savollarni yashirish"
+ "Скрыть вопросы": "Savollarni yashirish",
+ "Регистрации и экзамены": "Roʻyxatdan oʻtishlar va imtihonlar",
+ "Здесь появляется каждая новая регистрация и каждая попытка сдать экзамен. Когда вы открываете вкладку, уведомления считаются просмотренными.": "Har bir yangi roʻyxatdan oʻtish va har bir imtihon urinishi shu yerda koʻrinadi. Varaqni ochganingizda bildirishnomalar koʻrilgan hisoblanadi.",
+ "Результаты экзамена": "Imtihon natijalari",
+ "Только сдавшие": "Faqat topshirganlar",
+ "Сдал(а)": "Topshirdi",
+ "Не сдал(а)": "Topshirmadi",
+ "Попытка": "Urinish",
+ "Уровень в дереве": "Daraxtdagi daraja",
+ "Ответы": "Javoblar",
+ "Скрыть ответы": "Javoblarni yashirish",
+ "Ответ участника": "Ishtirokchining javobi",
+ "Правильный ответ": "Toʻgʻri javob",
+ "Экзамен ещё никто не сдавал.": "Hali hech kim imtihon topshirmagan.",
+ "🔔 Регистрации и экзамены": "🔔 Roʻyxatdan oʻtishlar va imtihonlar"
 }

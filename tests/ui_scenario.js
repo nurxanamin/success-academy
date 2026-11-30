@@ -276,10 +276,9 @@
       $('#registration-form').requestSubmit();
       const done = await until(() => location.hash === '#registered' && $('[data-invitation-panel]'));
       check('registration: success screen with own invitation panel', done);
-      $('[data-invitation-panel] button.btn')?.click();
-      const link = await until(() => $('.ref-value')?.value);
-      check('registration: new member can create own invitation', link && link.includes('#ref='), link);
-      results.push({ name: 'invite-link', ok: true, detail: link || '' });
+      // the first generation invites only after the course and the exam, like every cabinet except the test cabinet
+      await wait(300);
+      check('registration: the first generation sees the locked referral panel, no link before the exam', !$('.ref-value') && (!!$('.ref-locked') || /экзамен|imtahan|exam/i.test($('[data-invitation-panel]')?.textContent || '')), ($('[data-invitation-panel]')?.textContent || '').slice(0, 120));
       // sign out, then back in with the e-mail and the password from the registration form
       await authLogout(); await wait(80);
       check('sign-in: after sign-out the site shows the sign-in screen', !!$('#au-login') && !$('.navarea'));
@@ -297,7 +296,7 @@
       check('academy: red warning above the modules', !!$('.course-modules .exam-warn') && getComputedStyle($('.exam-warn')).color === 'rgb(198, 40, 40)');
       check('academy: exam card right after module 27, no module number', !!$('[data-lesson="m27"] + .exam-card') && !$('.exam-card .lesson-no') && /\/img\/exam\/\w\w\.jpg$/.test($('.exam-card img')?.src || ''));
       document.querySelector('.seq-notice')?.remove();
-      openLessonVideo('m5'); await wait(80);
+      openLessonVideo('m5'); await until(() => $('[data-lesson="m1"].seq-flash'), 3000);
       check('order: a lesson out of order does not open, a notice points to the next one', !$('.modal video') && !!$('.seq-notice') && !!$('[data-lesson="m1"].seq-flash'), $('.seq-notice')?.textContent);
       examStart(); await wait(80);
       check('order: the exam stays closed before all lessons are watched', !$('.ex-modal') && !!$('.seq-notice'));
@@ -314,8 +313,8 @@
         opts.find(o => o.dataset.o.endsWith('-' + KEY[n])).click(); await wait(320);
       }
       await until(() => $('.ex-modal [data-fin]:not([disabled])')); $('.ex-modal [data-fin]').click();
-      await until(() => $('#ex-layer .ln-cert svg'), 10000);
-      check('exam: passed -> congratulations with the certificate', !!$('#ex-layer .ln-cert svg') && /TTS INTERNATIONAL/.test($('#ex-layer .ln-cert svg').textContent));
+      await until(() => $('#ex-layer .ln-cert .ac-sheet'), 10000);
+      check('exam: passed -> congratulations with the certificate', !!$('#ex-layer .ln-cert .ac-sheet') && /TTS INTERNATIONAL/.test($('#ex-layer .ln-cert .ac-brand').textContent));
       $$('#ex-layer .btn').find(b => /examReview/.test(b.getAttribute('onclick') || '')).click(); await until(() => $('.ex-review'), 10000);
       check('exam: answers table with the correct option marked', $$('.ex-review > li').length === 30 && $$('.ex-review li.ok').length === 30 && !$('.ex-review li.bad'));
       exClose(); lnLoadedFor = ''; await lnLoad(true); closeModal(); await wait(50);
@@ -323,7 +322,22 @@
       { const keep = web.linkOpen; web.linkOpen = false; setPage('dashboard'); await wait(30);
         check('referral: locked panel with training progress instead of the link', !!$('.ref-locked') && !$('.ref-value') && !!$('.ref-locked button'));
         web.linkOpen = keep; setPage('certificate'); await wait(30); }
-      check('certificate: page with the named certificate', !!$('.ln-cert svg') && /Brauzerov/.test($('.ln-cert svg').textContent) && /\b\d{4}-\d{5}\b/.test($('.ln-cert svg').textContent) && $$('.navbutton').some(b => /setPage\('certificate'\)/.test(b.getAttribute('onclick'))));
+      check('certificate: page with the named certificate', !!$('.ln-cert .ac-sheet') && /Brauzerov/.test($('.ln-cert .ac-name').textContent) && /\d{4}-\d{5}/.test($('.ln-cert .ac-foot').textContent) && $$('.navbutton').some(b => /setPage\('certificate'\)/.test(b.getAttribute('onclick'))), ($('.ln-cert .ac-name')?.textContent || 'no name') + ' | ' + ($('.ln-cert .ac-foot')?.textContent || 'no foot'));
+      { const c = web.cert, nm = $('.ln-cert .ac-name').textContent.trim();
+        check('certificate: "First Last", the status block, the date in words, the number', nm === (c.firstName + ' ' + c.lastName).trim() && /:/.test($('.ac-status strong').textContent) && !/\{\{/.test($('.ln-cert').innerHTML) && /20\d\d/.test($('.ac-foot div').textContent) && !/M\d/.test($('.ac-foot div').textContent), nm + ' | ' + $('.ac-foot').textContent);
+        const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(c)); await new Promise(r => { img.onload = r; img.onerror = r; setTimeout(r, 3000); });
+        let png = ''; try { const cv = document.createElement('canvas'); cv.width = 1600; cv.height = 1131; cv.getContext('2d').drawImage(img, 0, 0); png = cv.toDataURL('image/png'); } catch (e) { png = 'error ' + e; }
+        check('certificate: the PNG download draws (logo and seal inside)', img.naturalWidth === 1600 && png.startsWith('data:image/png') && png.length > 30000, img.naturalWidth + ' ' + png.slice(0, 40));
+        for (const lang of ['az', 'en', 'tr', 'uk', 'ka', 'uz', 'kk', 'mn', 'ky']) { setLanguage(lang); await wait(40);
+          if (!$('.ln-cert .ac-status') || $('.ln-cert .ac-status').textContent === '' || /undefined/.test($('.ln-cert').textContent)) { check('certificate: translated (' + lang + ')', false, $('.ln-cert')?.textContent.slice(0, 120)); } }
+        check('certificate: every language filled in', true);
+        setLanguage('az'); await wait(40); }
+      // after the exam the member's own referral link opens
+      lnLoadedFor = ''; await lnLoad(true); setPage('dashboard'); await wait(120);
+      $('[data-invitation-panel] button.btn')?.click();
+      const link = await until(() => $('.ref-value')?.value);
+      check('referral: after the exam the member creates their own invitation', link && link.includes('#ref='), link);
+      results.push({ name: 'invite-link', ok: true, detail: link || '' });
     }
 
     if (phase === 'measure' || phase === 'measure-contacts' || phase === 'measure-marketing') {
@@ -569,6 +583,11 @@
       if (phase === 'shot-exam') { setPage('academy'); const d = await examLoad(); exRun(d); await wait(100); document.querySelectorAll('#ex-layer .ex-opt')[1].click(); await wait(150); }
       if (phase === 'shot-review') { setPage('academy'); await examReview(); await wait(300); }
       if (phase === 'shot-cert') { setPage('certificate'); await wait(400); }
+      if (phase === 'shot-cert-png' || phase === 'shot-cert-print') { await wait(1500); setLanguage('ru'); await wait(300); await lnLoad(true);
+        if (phase === 'shot-cert-png') { document.body.innerHTML = '<img style="width:1600px;display:block" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(web.cert)) + '">'; }
+        else { document.open(); document.write('<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}' + CERT_CSS + CERT_PRINT_CSS + '</style></head><body>' + lnCertView(web.cert) + '</body></html>'); document.close(); }
+        await wait(500); }
+      else if (phase.startsWith('shot-cert-')) { await wait(1500); setLanguage(phase.slice(10)); await wait(300); setPage('certificate'); await wait(600); window.scrollTo(0, document.querySelector('.ln-cert')?.offsetTop - 10 || 0); await wait(200); }
     }
     if (phase === 'player-shot' || phase === 'player-shot-locked') { await until(() => web.ready && web.lessons, 8000); await wait(1500); setLanguage('ru'); await until(() => state.videoLinks.m1); if (phase === 'player-shot-locked') web.lnFree = false; openLessonVideo('m1'); const v = await until(() => $('#overlay video.lesson-video')); await until(() => v.readyState >= 2, 8000); v.muted = true; await v.play().catch(() => {}); await wait(2500); v.pause(); await wait(200);
       const vb = v.getBoundingClientRect(), mb = $('#overlay .modal').getBoundingClientRect();

@@ -60,8 +60,27 @@ class Client:
         except ValueError:
             return text
 
+    # Every cabinet except the organiser's test cabinet invites only after the course and the exam. Tests that build
+    # invitation chains let such a member pass first (auto_graduate); tests about the lock itself switch it off.
+    auto_graduate = True
+
     def api(self, name, body=None, **kw):
-        return self.call('/api/academy/' + name, body, **kw)
+        res = self.call('/api/academy/' + name, body, **kw)
+        if (self.auto_graduate and name == 'invitations' and res == (403, {'error': 'linkLocked'})
+                and isinstance(body, dict) and body.get('purpose') == 'registration'):
+            self.graduate(kw.get('bearer'))
+            res = self.call('/api/academy/' + name, body, **kw)
+        return res
+
+    def graduate(self, bearer=None):
+        """Watch every lesson (test mode) and pass the final exam."""
+        root = Path(__file__).resolve().parent.parent
+        import sys as _sys
+        _sys.path.insert(0, str(root / 'server'))
+        from learning import course_keys
+        self.call('/api/academy/progress', {'keys': course_keys(), 'done': True}, bearer=bearer)
+        qs = json.loads((root / 'server' / 'exam' / 'ru.json').read_text(encoding='utf-8'))['questions']
+        return self.call('/api/academy/exam', {'lang': 'ru', 'answers': {q['id']: q['correct'] for q in qs}}, bearer=bearer)
 
     def login(self, account, admin):
         status, _ = self.api('test-session', {'account': account, 'admin': admin})

@@ -52,16 +52,12 @@ def course_order() -> list[str]:
 
 def link_open(conn, member) -> bool:
     """May this member invite people with their referral link?
-    The organiser and the first generation (registered through the organiser's link) always may;
-    everyone after them only once the course is completed and the final exam passed (the certificate exists)."""
+    The organiser's own cabinet (the test cabinet) always may; every other cabinet - the first generation too -
+    only once the course is completed and the final exam passed (the certificate exists)."""
     if member is None:
         return False
     if member['account'] is not None:
         return True
-    if member['sponsor_id']:
-        sp = conn.execute('SELECT account FROM members WHERE id = ?', (member['sponsor_id'],)).fetchone()
-        if sp and sp['account'] is not None:
-            return True
     try:
         return bool(conn.execute('SELECT 1 FROM certificates WHERE member_id = ?', (member['id'],)).fetchone())
     except Exception:
@@ -106,7 +102,8 @@ class Learning:
         exam = self.exam.summary(conn, member_id) if self.exam else None
         return {'done': done, 'total': len(keys), 'watch': watch, 'linkOpen': link_open(conn, me), 'order': course_order(),
                 'exam': exam, 'free': free_member(me),
-                'certificate': {'number': cert['number'], 'issuedAt': cert['issued_at'], 'name': full_name(cert)} if cert else None}
+                'certificate': {'number': cert['number'], 'issuedAt': cert['issued_at'], 'name': full_name(cert),
+                                'firstName': cert['first_name'] or '', 'lastName': cert['last_name'] or ''} if cert else None}
 
     def course_done(self, conn, member_id: int) -> bool:
         count = conn.execute('SELECT COUNT(*) FROM lesson_progress WHERE member_id = ? AND key IN (%s)'

@@ -148,6 +148,8 @@ class UiTest(unittest.TestCase):
             reg(owner, 14, 'İkinciov')
             reg(owner, 15, 'Sonuncuov')
             import admin as admin_mod
+            # Budaqov passed the exam to invite Yarpaqov; for the progress colour he is set back to about half
+            b.api('progress', {'keys': [k for k in admin_mod.LESSON_KEYS if k not in admin_mod.TEST_LESSONS], 'done': False}, bearer=b.issuer)
             b.api('progress', {'keys': [k for k in admin_mod.LESSON_KEYS if k not in admin_mod.TEST_LESSONS][:16], 'done': True}, bearer=b.issuer)   # Budaqov: about half
             url = f'{base}/__test/login?account=owner&admin=1&next=' + '/admin%3Fuitest%3Dstructure'
             data = scenario_results(chrome(url, TMP / 'profile-admin'))
@@ -176,6 +178,8 @@ class UiTest(unittest.TestCase):
             owner.login('owner', True)
             owner.api('owner-profile', dict(profile(21, lastName='Kökov', instagram='@kokov', email='kokov@mail.az'),
                                             sponsorCode='', submissionKey='s', issuerKey=owner.issuer))
+            from test_admin import exam_answers
+            owner.api('exam', exam_answers('ru', wrong=3))      # an attempt for the "Exam results" tab (the test cabinet may take it)
 
             def reg(inviter, n, last, bearer=None):
                 token = inviter.api('invitations', {'purpose': 'registration', 'requestKey': f'k{n}'}, bearer=bearer)[1]['token']

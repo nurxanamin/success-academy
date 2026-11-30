@@ -279,7 +279,7 @@ async function exSubmit(ans){
   exState=r; web.examSummary={passed:r.passed,passedScore:r.passedScore,attempts:r.attempts,last:r.last,best:r.best,total:r.total,passMark:r.passMark};
   if(r.progress){ web.cert=r.progress.certificate; web.linkOpen=r.progress.linkOpen!==false; }
   if(r.passed){
-    exModal('🎓 '+lnt('congrats'),`<p class="ex-score ok">${esc(ext('passText',r.score,r.total))}</p><p>${esc(lnt('congratsText'))}</p>${web.cert?`<div class="ln-cert ln-cert-modal">${lnCertSvg(web.cert)}</div>`:''}
+    exModal('🎓 '+lnt('congrats'),`<p class="ex-score ok">${esc(ext('passText',r.score,r.total))}</p><p>${esc(lnt('congratsText'))}</p>${web.cert?`<div class="ln-cert ln-cert-modal">${lnCertView(web.cert)}</div>`:''}
       <div class="ln-btns"><button type="button" class="btn" onclick="exClose();setPage('certificate')">${esc(lnt('open'))}</button><button type="button" class="btn ghost" onclick="examReview()">${esc(ext('answers'))}</button></div>`);
     if(typeof lnLoad==='function') setTimeout(()=>{ lnLoadedFor=''; lnLoad(true); },400);
   } else if(box) {

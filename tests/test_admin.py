@@ -807,17 +807,17 @@ class AdminTest(unittest.TestCase):
     def test_34_new_registration_notifications(self):
         A = self.admin
         A.call('/api/admin/new-registrations/seen', body={})
-        self.assertEqual(A.call('/api/admin/badge')[1], {'newRegistrations': 0})
+        self.assertEqual(A.call('/api/admin/badge')[1]['newRegistrations'], 0)
         token = A.api('invitations', {'purpose': 'registration', 'requestKey': 'nr'})[1]['token']
         c = Client(self.base)
         st, rr = c.api('register', dict(profile(61, email='teze.qeydiyyat@mail.az', city='Sumqayıt'), sponsorCode=token, submissionKey='n61', issuerKey=c.issuer))
         self.assertEqual(st, 200, rr)
-        self.assertEqual(A.call('/api/admin/badge')[1], {'newRegistrations': 1})
+        self.assertEqual(A.call('/api/admin/badge')[1]['newRegistrations'], 1)
         d = A.call('/api/admin/new-registrations')[1]
         first = d['rows'][0]
         self.assertEqual((d['unseen'], first['email'], first['seen'], first['country'], first['city']), (1, 'teze.qeydiyyat@mail.az', False, 'AZ', 'Sumqayıt'))
         self.assertEqual(first['sponsor']['name'].split()[0], 'Kök')
-        self.assertEqual(A.call('/api/admin/new-registrations/seen', body={})[1], {'newRegistrations': 0})
+        self.assertEqual(A.call('/api/admin/new-registrations/seen', body={})[1]['newRegistrations'], 0)
         # the sponsor's "new" badge on My invitations
         self.assertGreaterEqual(A.api('invites/badge')[1]['new'], 1)
         A.api('invites/seen', {})
@@ -866,20 +866,27 @@ class AdminTest(unittest.TestCase):
         self.assertEqual(self.d.api('progress/watch', {'key': 't1', 'watched': 60, 'duration': 60}, bearer=self.d.issuer)[0], 400)
 
     def test_38_referral_link_opens_after_the_course(self):
-        A, b = self.admin, self.b
-        # first generation (registered through the organiser's link): the link is open at once
-        self.assertEqual(b.api('invitations', {'purpose': 'registration', 'requestKey': 'g1'}, bearer=b.issuer)[0], 200)
-        self.assertTrue(b.api('progress', bearer=b.issuer)[1]['linkOpen'])
+        A = self.admin
+        import admin as admin_mod
+        # the organiser's own cabinet (the test cabinet) always has its link
+        self.assertTrue(A.api('progress')[1]['linkOpen'])
+        # first generation (registered through the organiser's link): locked like everybody until the exam is passed
+        b = self.reg(A, 69, 'Birinci')
+        b.auto_graduate = False
+        self.assertFalse(b.api('progress', bearer=b.issuer)[1]['linkOpen'])
+        self.assertEqual(b.api('invitations', {'purpose': 'registration', 'requestKey': 'g1'}, bearer=b.issuer), (403, {'error': 'linkLocked'}))
+        b.api('progress', {'keys': admin_mod.LESSON_KEYS, 'done': True}, bearer=b.issuer)
+        self.assertTrue(b.api('exam', exam_answers('ru'), bearer=b.issuer)[1]['progress']['linkOpen'])
         # second generation: locked until the whole course is completed
         tok = b.api('invitations', {'purpose': 'registration', 'requestKey': 'g1b'}, bearer=b.issuer)[1]['token']
         g2 = Client(self.base)
+        g2.auto_graduate = False
         st, d = g2.api('register', dict(profile(70, email='nesil2@mail.az'), sponsorCode=tok, submissionKey='g70', issuerKey=g2.issuer))
         self.assertEqual(st, 200, d)
         self.assertFalse(g2.api('progress', bearer=g2.issuer)[1]['linkOpen'])
         self.assertEqual(g2.api('invitations', {'purpose': 'registration', 'requestKey': 'g2'}, bearer=g2.issuer), (403, {'error': 'linkLocked'}))
         gid = next(n['id'] for n in A.call('/api/admin/tree')[1]['nodes'] if n['email'] == 'nesil2@mail.az')
         self.assertFalse(A.call(f'/api/admin/members/{gid}')[1]['linkOpen'])
-        import admin as admin_mod
         r = g2.api('progress', {'keys': admin_mod.LESSON_KEYS, 'done': True}, bearer=g2.issuer)[1]
         self.assertFalse(r['linkOpen'] or r['certificate'])          # all lessons watched, the exam not yet passed
         r = g2.api('exam', exam_answers('ru'), bearer=g2.issuer)[1]
@@ -888,6 +895,7 @@ class AdminTest(unittest.TestCase):
         self.assertEqual(Client(self.base).api('sponsor?ref=' + tok2)[0], 200)
         # third generation: locked again
         g3 = Client(self.base)
+        g3.auto_graduate = False
         g3.api('register', dict(profile(71, email='nesil3@mail.az'), sponsorCode=tok2, submissionKey='g71', issuerKey=g3.issuer))
         self.assertEqual(g3.api('invitations', {'purpose': 'registration', 'requestKey': 'g3'}, bearer=g3.issuer), (403, {'error': 'linkLocked'}))
 
@@ -992,6 +1000,43 @@ class AdminTest(unittest.TestCase):
         self.assertTrue(all(any(o['id'] == q['correct'] for o in q['options']) for q in x['questions']))
         self.assertGreaterEqual(x['attempts'], x['people'])
         self.assertEqual(self.b.call('/api/admin/exam')[0], 401)
+
+
+    def test_42_exam_results_in_the_admin_panel(self):
+        A, c = self.admin, self.c
+        A.call('/api/admin/exam-results/seen', body={})
+        self.assertEqual(A.call('/api/admin/badge')[1]['newExams'], 0)
+        # Yarpaq (level 3: organiser -> Budaq -> Yarpaq) watches everything and takes the exam with 2 wrong answers
+        from learning import course_keys
+        st, r = c.api('progress', {'keys': course_keys(), 'done': True}, bearer=c.issuer)
+        self.assertEqual(st, 200, r)
+        st, r = c.api('exam', exam_answers('az', wrong=2), bearer=c.issuer)
+        self.assertEqual((st, r['score'], r['passed']), (200, 28, True), r)
+        self.assertEqual(A.call('/api/admin/badge')[1]['newExams'], 1)
+        st, d = A.call('/api/admin/exam-results')
+        self.assertEqual(st, 200, d)
+        row = d['rows'][0]
+        self.assertEqual((row['score'], row['total'], row['passed'], row['lang'], row['seen']), (28, 30, True, 'az', False))
+        self.assertEqual(row['member']['level'], 3)
+        self.assertIn('Yarpaq', row['member']['name'])
+        self.assertTrue(row['member']['phone'] and row['member']['email'])
+        self.assertIn('Budaq', row['sponsor']['name'])
+        self.assertEqual(row['sponsor']['level'], 2)
+        self.assertTrue(row['sponsor']['phone'] and row['sponsor']['email'])
+        # the answers question by question: two wrong ones show the correct option
+        st, a = A.call(f"/api/admin/exam-results/{row['id']}")
+        self.assertEqual(len(a['items']), 30)
+        self.assertEqual(sum(1 for i in a['items'] if not i['ok']), 2)
+        self.assertTrue(all(i['mine'] and i['correct'] for i in a['items']))
+        self.assertEqual(A.call('/api/admin/exam-results/999999')[0], 404)
+        # only passed / opening the tab marks them seen; members cannot read it
+        self.assertTrue(all(x['passed'] for x in A.call('/api/admin/exam-results?passed=1')[1]['rows']))
+        self.assertEqual(A.call('/api/admin/exam-results/seen', body={})[1]['newExams'], 0)
+        self.assertEqual(A.call('/api/admin/badge')[1]['newExams'], 0)
+        self.assertEqual(self.b.call('/api/admin/exam-results')[0], 401)
+        # the certificate record carries first and last name for the "First Last" line
+        cert = c.api('progress', bearer=c.issuer)[1]['certificate']
+        self.assertEqual((cert['firstName'] != '', cert['lastName']), (True, 'Yarpaq'))
 
 
 if __name__ == '__main__':

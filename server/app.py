@@ -504,7 +504,11 @@ class Handler(BaseHTTPRequestHandler):
                 if name == 'charts':
                     return self.send_json(200, self.learning.charts())
                 if name == 'badge':
-                    return self.send_json(200, adm.badge())
+                    return self.send_json(200, dict(adm.badge(), newExams=self.exam.unseen()))
+                if name == 'exam-results':
+                    return self.send_json(200, self.exam.admin_attempts(data))
+                if name.startswith('exam-results/') and name[13:].isdigit():
+                    return self.send_json(200, self.exam.admin_attempt(int(name[13:])))
                 if name == 'new-registrations':
                     return self.send_json(200, adm.new_registrations(data))
                 if name == 'members':
@@ -583,7 +587,10 @@ class Handler(BaseHTTPRequestHandler):
                     self.store.owner_profile(sess, body)
                     return self.send_json(200, adm.owner(acc))
                 if name == 'new-registrations/seen':
-                    return self.send_json(200, adm.mark_seen(data))
+                    return self.send_json(200, dict(adm.mark_seen(data), newExams=self.exam.unseen()))
+                if name == 'exam-results/seen':
+                    self.exam.admin_seen()
+                    return self.send_json(200, dict(adm.badge(), newExams=0))
                 if name == 'my-password':
                     return self.send_json(200, self.auth.admin_change(acc, data, self.cfg.admin_password))
                 if name == 'invite':

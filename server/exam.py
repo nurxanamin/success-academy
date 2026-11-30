@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 
 from learning import free_member
-from store import ApiError, connect, now_iso, transaction
+from store import ApiError, connect, now_iso, public_member, transaction
 
 PASS_MARK = 26
 EXAM_DIR = Path(__file__).resolve().parent / 'exam'
@@ -60,6 +60,9 @@ class Exam:
         conn = connect(db)
         try:
             conn.executescript(SCHEMA)
+            if 'admin_seen' not in {r[1] for r in conn.execute('PRAGMA table_info(exam_attempts)')}:
+                # 0 = the admin panel has not shown this attempt yet (the "Passed the exam" tab counts them)
+                conn.execute('ALTER TABLE exam_attempts ADD COLUMN admin_seen INTEGER NOT NULL DEFAULT 1')
         finally:
             conn.close()
 
@@ -77,6 +80,69 @@ class Exam:
                 'title': ex.get('title', ''), 'attempts': row['n'], 'people': row['people'], 'passed': row['passed'],
                 'questions': [{'n': q['n'], 'q': q['q'], 'lessonTitle': q.get('lessonTitle', ''), 'correct': q['correct'],
                                'options': [{'id': o['id'], 't': o['t']} for o in q['options']]} for q in ex['questions']]}
+
+    # ------------------------------------------------------------ the admin panel: who took the exam
+    @staticmethod
+    def _contacts(r, p=''):
+        keys = ('phone', 'whatsapp', 'telegram', 'instagram', 'tiktok', 'facebook', 'email', 'country', 'city')
+        return {k: (r[p + k] if (p + k) in r.keys() else '') or '' for k in keys}
+
+    def admin_attempts(self, data: dict) -> dict:
+        """Every exam attempt, newest first, with the member's contacts, their level in the tree and their sponsor."""
+        from admin import Admin, full_name
+        only_passed = str(data.get('passed', '')) in ('1', 'true')
+        conn = connect(self.db)
+        try:
+            _, _, depth, _ = Admin._structure(conn)
+            unseen = conn.execute('SELECT COUNT(*) FROM exam_attempts WHERE admin_seen = 0').fetchone()[0]
+            rows = conn.execute(f"""SELECT a.id AS a_id, a.score, a.total, a.passed, a.lang AS a_lang, a.at, a.admin_seen,
+                       (SELECT COUNT(*) FROM exam_attempts x WHERE x.member_id = a.member_id AND x.id <= a.id) AS attempt_no,
+                       m.*, s.id AS s_id, s.last_name AS s_last_name, s.first_name AS s_first_name, s.middle_name AS s_middle_name,
+                       s.phone AS s_phone, s.whatsapp AS s_whatsapp, s.telegram AS s_telegram, s.instagram AS s_instagram,
+                       s.tiktok AS s_tiktok, s.facebook AS s_facebook, s.email AS s_email, s.country AS s_country, s.city AS s_city
+                FROM exam_attempts a JOIN members m ON m.id = a.member_id LEFT JOIN members s ON s.id = m.sponsor_id
+                {'WHERE a.passed = 1' if only_passed else ''} ORDER BY a.admin_seen, a.id DESC LIMIT 300""").fetchall()
+        finally:
+            conn.close()
+        out = []
+        for r in rows:
+            out.append({'id': r['a_id'], 'at': r['at'], 'score': r['score'], 'total': r['total'], 'passed': bool(r['passed']),
+                        'passMark': PASS_MARK, 'lang': r['a_lang'], 'attempt': r['attempt_no'], 'seen': bool(r['admin_seen']),
+                        'member': dict(self._contacts(r), id=r['id'], name=full_name(r), level=depth.get(r['id'])),
+                        'sponsor': dict(self._contacts(r, 's_'), id=r['s_id'], name=full_name(r, 's_'),
+                                        level=depth.get(r['s_id'])) if r['s_id'] else None})
+        return {'unseen': unseen, 'rows': out}
+
+    def admin_attempt(self, attempt_id: int) -> dict:
+        """One attempt question by question: the member's answer and the correct one (in the language it was taken in)."""
+        conn = connect(self.db)
+        try:
+            a = conn.execute('SELECT * FROM exam_attempts WHERE id = ?', (attempt_id,)).fetchone()
+        finally:
+            conn.close()
+        if not a:
+            raise ApiError(404, 'notFound')
+        chosen = json.loads(a['answers'] or '{}')
+        items = []
+        for q in self._exam(a['lang'])['questions']:
+            mine = chosen.get(str(q['n']))
+            pick = next((o for o in q['options'] if _suffix(o['id']) == mine), None)
+            right = next((o for o in q['options'] if o['id'] == q['correct']), None)
+            items.append({'n': q['n'], 'q': q['q'], 'ok': bool(pick) and pick['id'] == q['correct'],
+                          'mine': pick['t'] if pick else '', 'correct': right['t'] if right else ''})
+        return {'id': a['id'], 'score': a['score'], 'total': a['total'], 'passed': bool(a['passed']), 'lang': a['lang'], 'items': items}
+
+    def admin_seen(self) -> int:
+        with transaction(self.db) as conn:
+            conn.execute('UPDATE exam_attempts SET admin_seen = 1 WHERE admin_seen = 0')
+        return 0
+
+    def unseen(self) -> int:
+        conn = connect(self.db)
+        try:
+            return conn.execute('SELECT COUNT(*) FROM exam_attempts WHERE admin_seen = 0').fetchone()[0]
+        finally:
+            conn.close()
 
     def _exam(self, lang):
         return self.exams.get(lang) or self.exams.get('ru') or {'questions': []}
@@ -145,7 +211,7 @@ class Exam:
         with transaction(self.db) as conn:
             if not free_member(member) and not self.learning.course_done(conn, member['id']):
                 raise ApiError(403, 'examLocked')
-            conn.execute('INSERT INTO exam_attempts (member_id, lang, score, total, passed, answers, at) VALUES (?,?,?,?,?,?,?)',
+            conn.execute('INSERT INTO exam_attempts (member_id, lang, score, total, passed, answers, at, admin_seen) VALUES (?,?,?,?,?,?,?,0)',
                          (member['id'], lang, score, self.total, int(passed),
                           json.dumps({str(n): v for n, v in chosen.items()}), now_iso()))
             conn.execute('INSERT INTO audit (at, account, action, member_id, detail) VALUES (?,?,?,?,?)',

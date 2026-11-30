@@ -740,6 +740,10 @@ function lessonMaterials(key) {""",
     #     viewing strictly in order (modules 1..27, then the intro lessons), the invitation line on top of every
     #     page, the warning above the modules, a stronger blur behind the video window, a real full screen.
     ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'exam.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    # 49. (patch 49) The certificate from the approved template (page and print in HTML, PNG in SVG), all languages.
+    ('function renderPage(){', 'const CERT_LOGO="data:image/png;base64,' + __import__('base64').b64encode((ROOT / 'tools' / 'cert' / 'logo.png').read_bytes()).decode() + '";\n'
+     + 'const CERT_SEAL_RU="data:image/png;base64,' + __import__('base64').b64encode((ROOT / 'tools' / 'cert' / 'seal_ru.png').read_bytes()).decode() + '";\n'
+     + (ROOT / 'tools' / 'patches' / 'cert.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
     ('<div class="topnote"><span class="chip green">● ${esc(tx(state.active))}</span></div>',
      '<div class="topnote"><span class="chip green">● ${esc(tx(state.active))}</span>${typeof ext===\'function\'?`<span class="top-invite">${esc(ext(\'invite\'))}</span>`:\'\'}</div>', 1),
     ("<section class=\"course-part\"><h2>${esc(ui('modules'))} <small>${modules.length}</small></h2><div class=\"lesson-grid\">${modules.map(item=>renderLesson(item,true)).join('')}</div></section>",

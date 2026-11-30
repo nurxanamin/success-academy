@@ -93,11 +93,18 @@
       check('overview: learning, countries and top-sponsor charts', !!(await until(() => $('#ov-charts .hb'))) && /Sertifikat|Сертификат|Certified/.test($('#ov-charts').textContent));
       go('newregs'); await until(() => $('#nr-body .nr-item'));
       check('new registrations: list with country, sponsor and contacts', $$('#nr-body .nr-item').length >= 3 && !!$('#nr-body .nr-item [data-member]'));
-      check('new registrations: the bell badge clears after viewing', !!(await until(() => $('#nr-badge').hidden)));
+      check('new registrations: the bell badge clears after viewing', !!(await until(() => $('#nr-tab-badge')?.hidden)));
       { const before = document.documentElement.dataset.theme; $('.side-foot [data-theme-toggle]').click(); await wait(20);
         check('theme: day / night switch in the admin panel', document.documentElement.dataset.theme !== before && getComputedStyle(document.body).backgroundColor !== '' && !!$('.side-foot .logout'));
         $('.side-foot [data-theme-toggle]').click(); await wait(20); }
       setLang('ru'); await wait(30); check('theme: switch label follows the panel language', /режим/.test($('.side-foot [data-theme-toggle]').textContent), $('.side-foot [data-theme-toggle]').textContent); setLang('az'); await wait(30);
+      go('newregs'); await until(() => $('[data-nr-tab="exams"]'));
+      $('[data-nr-tab="exams"]').click(); await until(() => $('.ex-item') || $('#nr-body .empty'));
+      check('notifications: exam results tab with score, level, sponsor and contacts', !!$('.ex-item') && /\d+ \/ 30/.test($('.ex-item .ex-score').textContent) && !!$('.ex-item .ex-sponsor') && !!$('.ex-item [data-member]'), $('#nr-body').textContent.slice(0, 160));
+      $('.ex-item [data-ex-answers]').click(); await until(() => $('.ex-qa li'));
+      check('notifications: the answers of the attempt question by question', $('.ex-qa').children.length === 30);
+      $('[data-nr-tab="regs"]').click(); await until(() => $('.nr-item:not(.ex-item)'));
+      check('notifications: the registrations tab is still there', !!$('.nr-item:not(.ex-item)'));
       go('profile'); await until(() => $('#op-form'));
       check('profile: organiser data and the referral link in the admin panel', !!(await until(() => /#ref=/.test($('#op-link')?.value || ''))) && $('#op-form [name=lastName]').value.length > 0);
       go('account'); await until(() => $('#acc-form'));
