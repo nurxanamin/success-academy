@@ -89,8 +89,8 @@ function lnDownload(){
   if(!web.cert) return;
   const svg=lnCertSvg(web.cert), img=new Image();
   img.onload=()=>{
-    const c=document.createElement('canvas'); c.width=1080; c.height=1920;   // story format 9:16
-    const g=c.getContext('2d'); g.drawImage(img,0,0,1080,1920);
+    const c=document.createElement('canvas'); c.width=1920; c.height=1080;   // 16:9
+    const g=c.getContext('2d'); g.drawImage(img,0,0,1920,1080);
     c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`certificate-${web.cert.number}.png`; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500); },'image/png');
   };
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);

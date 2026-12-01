@@ -327,8 +327,8 @@
       { const c = web.cert, nm = $('.ln-cert .ac-name').textContent.trim();
         check('certificate: "First Last", the status block, the date in words, the number', nm === (c.firstName + ' ' + c.lastName).trim() && /:/.test($('.ac-status strong').textContent) && !/\{\{/.test($('.ln-cert').innerHTML) && /20\d\d/.test($('.ac-foot div').textContent) && !/M\d/.test($('.ac-foot div').textContent), nm + ' | ' + $('.ac-foot').textContent);
         const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(c)); await new Promise(r => { img.onload = r; img.onerror = r; setTimeout(r, 3000); });
-        let png = ''; try { const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; cv.getContext('2d').drawImage(img, 0, 0); png = cv.toDataURL('image/png'); } catch (e) { png = 'error ' + e; }
-        check('certificate: the PNG download draws (logo and seal inside, 1080x1920)', img.naturalWidth === 1080 && img.naturalHeight === 1920 && png.startsWith('data:image/png') && png.length > 30000, img.naturalWidth + ' ' + png.slice(0, 40));
+        let png = ''; try { const cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080; cv.getContext('2d').drawImage(img, 0, 0); png = cv.toDataURL('image/png'); } catch (e) { png = 'error ' + e; }
+        check('certificate: the PNG download draws (logo and seal inside, 1920x1080)', img.naturalWidth === 1920 && img.naturalHeight === 1080 && png.startsWith('data:image/png') && png.length > 30000, img.naturalWidth + ' ' + png.slice(0, 40));
         for (const lang of ['az', 'en', 'tr', 'uk', 'ka', 'uz', 'kk', 'mn', 'ky']) { setLanguage(lang); await wait(40);
           if (!$('.ln-cert .ac-status') || $('.ln-cert .ac-status').textContent === '' || /undefined/.test($('.ln-cert').textContent)) { check('certificate: translated (' + lang + ')', false, $('.ln-cert')?.textContent.slice(0, 120)); } }
         check('certificate: every language filled in', true);
@@ -604,7 +604,7 @@
         lpLoad = async () => {}; setPage('dashboard'); await wait(400); document.getElementById('free-mark')?.remove(); window.scrollTo(0, 0); }
       if (phase === 'shot-cards') { await wait(1500); setLanguage('ru'); await wait(200); setPage('academy'); await wait(600); window.scrollTo(0, (document.querySelector('.lesson-grid')?.getBoundingClientRect().top || 0) + scrollY - 20); await wait(200); }
       if (phase.startsWith('shot-cert-png') || phase === 'shot-cert-print') { await wait(1500); setLanguage(phase.startsWith('shot-cert-png-') ? phase.slice(14) : 'ru'); await wait(300); await lnLoad(true);
-        if (phase.startsWith('shot-cert-png')) { document.body.innerHTML = '<img style="width:1080px;display:block" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(web.cert)) + '">'; }
+        if (phase.startsWith('shot-cert-png')) { document.body.innerHTML = '<img style="width:1920px;display:block" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(web.cert)) + '">'; }
         else { document.open(); document.write('<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}' + CERT_CSS + CERT_PRINT_CSS + '</style></head><body>' + lnCertView(web.cert) + '</body></html>'); document.close(); }
         await wait(500); }
       else if (phase.startsWith('shot-cert-')) { await wait(1500); setLanguage(phase.slice(10)); await wait(300); setPage('certificate'); await wait(600); window.scrollTo(0, document.querySelector('.ln-cert')?.offsetTop - 10 || 0); await wait(200); }
