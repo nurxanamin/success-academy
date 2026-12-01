@@ -583,6 +583,7 @@
       if (phase === 'shot-exam') { setPage('academy'); const d = await examLoad(); exRun(d); await wait(100); document.querySelectorAll('#ex-layer .ex-opt')[1].click(); await wait(150); }
       if (phase === 'shot-review') { setPage('academy'); await examReview(); await wait(300); }
       if (phase === 'shot-cert') { setPage('certificate'); await wait(400); }
+      if (phase === 'shot-cards') { await wait(1500); setLanguage('ru'); await wait(200); setPage('academy'); await wait(600); window.scrollTo(0, (document.querySelector('.lesson-grid')?.getBoundingClientRect().top || 0) + scrollY - 20); await wait(200); }
       if (phase === 'shot-cert-png' || phase === 'shot-cert-print') { await wait(1500); setLanguage('ru'); await wait(300); await lnLoad(true);
         if (phase === 'shot-cert-png') { document.body.innerHTML = '<img style="width:1600px;display:block" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(web.cert)) + '">'; }
         else { document.open(); document.write('<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}' + CERT_CSS + CERT_PRINT_CSS + '</style></head><body>' + lnCertView(web.cert) + '</body></html>'); document.close(); }
