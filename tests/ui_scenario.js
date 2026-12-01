@@ -278,6 +278,7 @@
       check('registration: success screen with own invitation panel', done);
       // the first generation invites only after the course and the exam, like every cabinet except the test cabinet
       await wait(300);
+      check('user cabinet: no link to the admin panel', !$('a.au-admin'));
       check('registration: the first generation sees the locked referral panel, no link before the exam', !$('.ref-value') && (!!$('.ref-locked') || /экзамен|imtahan|exam/i.test($('[data-invitation-panel]')?.textContent || '')), ($('[data-invitation-panel]')?.textContent || '').slice(0, 120));
       // sign out, then back in with the e-mail and the password from the registration form
       await authLogout(); await wait(80);
@@ -473,6 +474,7 @@
       const v = $('.modal video.lesson-video');
       check('academy: uploaded video plays in the page with the cover as poster', !!v && /\/media\/[0-9a-f]{32}\.mp4$/.test(v.src) && /\/media\/[0-9a-f]{32}\.png$/.test(v.poster), v ? v.outerHTML.slice(0, 200) : 'no video');
       closeModal();
+      check('test cabinet: a link back to the admin panel in the menu', $('a.au-admin')?.getAttribute('href') === '/admin' && /Admin|Админ|Yönetim/.test($('a.au-admin').textContent), $('a.au-admin')?.outerHTML);
       // the organiser's own cabinet is the owner's test cabinet: marked on screen, no order, the normal player at once
       await until(() => $('#free-mark'));
       check('test cabinet: marked on screen, lessons in any order', /Тестовый кабинет|Test kabineti|Test cabinet/.test($('#free-mark')?.textContent || '') && web.lnFree === true && seqBlock('m9') === false, $('#free-mark')?.textContent);

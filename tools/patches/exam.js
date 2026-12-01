@@ -311,3 +311,12 @@ if(typeof lessonCover==='function'){
     return html.replace(/<\/(button|div)>$/,`<span class="ln-draft ln-draft-cover">${esc(DRAFT_TX[state.lang]||DRAFT_TX.en)}</span></$1>`);
   };
 }
+// ---- the test cabinet (opened from the admin panel): a way back to the admin panel above "Sign out" ----
+const ADMIN_LINK_TX={ru:'← Админ-панель',az:'← Admin paneli',en:'← Admin panel',tr:'← Yönetim paneli',uk:'← Адмін-панель',ka:'← ადმინ-პანელი',uz:'← Admin paneli',kk:'← Әкімші панелі',mn:'← Админ самбар',ky:'← Админ панели'};
+if(typeof authLogoutBtn==='function'){
+  const authLogoutBtnPlain=authLogoutBtn;
+  authLogoutBtn=function(){
+    const back=online&&web.admin?`<a class="navbutton au-admin" href="/admin"><span class="ic">⚙</span>${esc(ADMIN_LINK_TX[state.lang]||ADMIN_LINK_TX.en)}</a>`:'';
+    return back+authLogoutBtnPlain();
+  };
+}
