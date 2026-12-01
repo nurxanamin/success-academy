@@ -463,7 +463,10 @@ class Store:
                 if not link_open(conn, member):          # the link opens after the whole course (except the first generation)
                     raise ApiError(403, 'linkLocked')
                 conn.execute('UPDATE members SET last_active_at = ? WHERE id = ?', (now_iso(), member['id']))
-                return {'token': self.permanent_link(conn, member['id'], f"member:{member['id']}"), 'permanent': True}
+                if member['account'] is not None:        # the organiser's test cabinet: one unlimited link
+                    return {'token': self.permanent_link(conn, member['id'], f"member:{member['id']}"), 'permanent': True}
+                from linkpacks import LinkPacks           # every other cabinet: one-time links from its pack of five
+                return {'token': LinkPacks.next_token(conn, member, req), 'permanent': False}
             elif purpose == 'access':
                 if not sess:
                     raise ApiError(401, 'restricted')

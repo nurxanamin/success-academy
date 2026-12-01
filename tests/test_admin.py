@@ -1039,5 +1039,89 @@ class AdminTest(unittest.TestCase):
         self.assertEqual((cert['firstName'] != '', cert['lastName']), (True, 'Yarpaq'))
 
 
+    def test_43_link_packs_of_five_one_time_links(self):
+        A = self.admin
+        import admin as admin_mod
+        # the test cabinet keeps its one unlimited link
+        self.assertTrue(A.api('link-pack')[1]['unlimited'])
+        t1 = A.api('invitations', {'purpose': 'registration', 'requestKey': 'o1'})[1]
+        self.assertTrue(t1['permanent'])
+        # an ordinary member: 5 links, closed (no tokens) before the exam
+        m = self.reg(A, 140, 'Paketov')
+        m.auto_graduate = False
+        d = m.api('link-pack', bearer=m.issuer)[1]
+        self.assertEqual((len(d['links']), d['open'], d['allUsed']), (5, False, False))
+        self.assertTrue(all(x['token'] is None for x in d['links']))
+        self.assertEqual(m.api('link-pack/copied', {'slot': 1}, bearer=m.issuer)[0], 403)
+        m.graduate(m.issuer)
+        d = m.api('link-pack', bearer=m.issuer)[1]
+        self.assertTrue(d['open'] and all(x['token'] for x in d['links']) and not any(x['copied'] for x in d['links']))
+        self.assertEqual((d['profile']['lastName'], d['profile']['sponsorLastName']), ('Paketov', 'Kök'))
+        # copying marks the link; it can be copied again
+        d = m.api('link-pack/copied', {'slot': 1}, bearer=m.issuer)[1]
+        self.assertEqual([x['copied'] for x in d['links']], [True, False, False, False, False])
+        self.assertEqual(m.api('link-pack/copied', {'slot': 9}, bearer=m.issuer)[0], 400)
+        # one person per link: the second registration with the same link is refused
+        tok = d['links'][0]['token']
+        c1 = Client(self.base)
+        st, r = c1.api('register', dict(profile(141, lastName='Birinciyev', email='p91@mail.az'), sponsorCode=tok, submissionKey='p91', issuerKey=c1.issuer))
+        self.assertEqual(st, 200, r)
+        c2 = Client(self.base)
+        st, r = c2.api('register', dict(profile(142, email='p92@mail.az'), sponsorCode=tok, submissionKey='p92', issuerKey=c2.issuer))
+        self.assertEqual((st, r), (409, {'error': 'inviteUsed'}))
+        d = m.api('link-pack', bearer=m.issuer)[1]
+        self.assertTrue(d['links'][0]['used'] and d['links'][0]['token'] is None and 'Birinciyev' in d['links'][0]['usedBy'])
+        # the request opens only when all five are used
+        form = {'firstName': 'Ad90', 'lastName': 'Paketov', 'sponsorFirstName': 'Ad1', 'sponsorLastName': 'Kök',
+                'phone': '+994 50 000 0090', 'whatsapp': '', 'telegram': '@paketov', 'rank': 'Bronze Star', 'partners': 4}
+        self.assertEqual(m.api('link-pack/request', form, bearer=m.issuer), (409, {'error': 'packNotUsed'}))
+        for i, x in enumerate(d['links'][1:], start=143):
+            c = Client(self.base)
+            st, r = c.api('register', dict(profile(i, email=f'p{i}@mail.az'), sponsorCode=x['token'], submissionKey=f'p{i}', issuerKey=c.issuer))
+            self.assertEqual(st, 200, r)
+        d = m.api('link-pack', bearer=m.issuer)[1]
+        self.assertTrue(d['allUsed'])
+        self.assertEqual(m.api('invitations', {'purpose': 'registration', 'requestKey': 'more'}, bearer=m.issuer), (409, {'error': 'packEmpty'}))
+        self.assertEqual(m.api('link-pack/request', dict(form, telegram=''), bearer=m.issuer), (400, {'error': 'messengerRequired'}))
+        self.assertEqual(m.api('link-pack/request', dict(form, rank='Boss'), bearer=m.issuer)[0], 400)
+        self.assertEqual(m.api('link-pack/request', dict(form, partners=7), bearer=m.issuer)[0], 400)
+        A.call('/api/admin/link-requests/seen', body={})
+        d = m.api('link-pack/request', form, bearer=m.issuer)[1]
+        self.assertTrue(d['pending'])
+        self.assertEqual(m.api('link-pack/request', form, bearer=m.issuer), (409, {'error': 'requestPending'}))
+        # the admin sees the request with the form, the level and the pack, and grants a new pack with one button
+        self.assertEqual(A.call('/api/admin/badge')[1]['newLinkRequests'], 1)
+        req = A.call('/api/admin/link-requests')[1]['rows'][0]
+        self.assertEqual((req['status'], req['form']['rank'], req['form']['partners'], req['member']['level'], req['pack']['used']),
+                         ('new', 'Bronze Star', 4, 2, 5))
+        st, g = A.call(f"/api/admin/link-packs/{req['member']['id']}/grant", body={'requestId': req['id']})
+        self.assertEqual(st, 200, g)
+        d = m.api('link-pack', bearer=m.issuer)[1]
+        self.assertEqual((d['used'], d['allUsed'], d['pending'], d['packsGranted']), (0, False, None, 1))
+        self.assertTrue(all(x['token'] and not x['copied'] for x in d['links']))
+        self.assertEqual(A.call('/api/admin/link-requests')[1]['rows'][0]['status'], 'granted')
+        self.assertEqual(A.call('/api/admin/link-requests/seen', body={})[1]['newLinkRequests'], 0)
+        # the people registered with the old links stay in the member's team
+        kids = [n for n in A.call('/api/admin/tree')[1]['nodes'] if n.get('lastName') == 'Birinciyev']
+        self.assertEqual(len(kids), 1)
+        self.assertEqual(self.b.call('/api/admin/link-requests')[0], 401)
+        owner_id = next(n['id'] for n in A.call('/api/admin/tree')[1]['nodes'] if n['lastName'] == 'Kök')
+        self.assertEqual(A.call(f'/api/admin/link-packs/{owner_id}/grant', body={})[0], 409)
+
+    def test_44_old_unlimited_member_links_stop_working(self):
+        import sqlite3
+        from linkpacks import LinkPacks
+        m = self.reg(self.admin, 160, 'Kohneyev')
+        mid = next(n['id'] for n in self.admin.call('/api/admin/tree')[1]['nodes'] if n['lastName'] == 'Kohneyev')
+        db = self.cfg.db
+        conn = sqlite3.connect(db)
+        conn.execute("INSERT INTO invitations (token, purpose, owner_member_id, issuer, request_key, created_at, permanent) "
+                     "VALUES ('old-unlimited-token-xyz', 'registration', ?, 'x', 'old-perm', '2026-01-01', 1)", (mid,))
+        conn.commit()
+        LinkPacks(db)
+        self.assertIsNotNone(conn.execute("SELECT revoked_at FROM invitations WHERE token = 'old-unlimited-token-xyz'").fetchone()[0])
+        self.assertEqual(Client(self.base).api('sponsor?ref=old-unlimited-token-xyz')[0], 404)
+
+
 if __name__ == '__main__':
     unittest.main()

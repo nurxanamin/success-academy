@@ -338,6 +338,13 @@
       $('[data-invitation-panel] button.btn')?.click();
       const link = await until(() => $('.ref-value')?.value);
       check('referral: after the exam the member creates their own invitation', link && link.includes('#ref='), link);
+      { await until(() => $$('.lp-row').length === 5);
+        check('link pack: five one-time links, the first marked as copied (✕), the others not yet (✓)', $$('.lp-row').length === 5 && $$('.lp-mark')[0].textContent === '✕' && $$('.lp-mark').slice(1).every(m => m.textContent === '✓'), $$('.lp-mark').map(m => m.textContent).join(''));
+        check('link pack: a menu item of its own', $$('.navbutton').some(b => /setPage\('linkpack'\)/.test(b.getAttribute('onclick') || '')));
+        setPage('linkpack'); await wait(150);
+        const btn = $$('.lp-card button.btn').find(b => /lpForm/.test(b.getAttribute('onclick') || ''));
+        check('link pack: the request button is inactive while links are left', !!btn && btn.disabled && !!$('.lp-why'), btn ? btn.outerHTML.slice(0, 120) : 'no button');
+        setPage('dashboard'); await wait(60); }
       results.push({ name: 'invite-link', ok: true, detail: link || '' });
     }
 
@@ -474,6 +481,9 @@
       const v = $('.modal video.lesson-video');
       check('academy: uploaded video plays in the page with the cover as poster', !!v && /\/media\/[0-9a-f]{32}\.mp4$/.test(v.src) && /\/media\/[0-9a-f]{32}\.png$/.test(v.poster), v ? v.outerHTML.slice(0, 200) : 'no video');
       closeModal();
+      setPage('linkpack'); await wait(100);
+      check('test cabinet: the link-pack page shows an example (mixed marks, an active request button)', !!$('.lp-demo') && $$('.lp-row').length === 5 && $$('.lp-used').length === 2 && !!$$('.lp-card button.btn').find(b => !b.disabled));
+      setPage('academy'); await wait(60);
       check('test cabinet: a link back to the admin panel in the menu', $('a.au-admin')?.getAttribute('href') === '/admin' && /Admin|Админ|Yönetim/.test($('a.au-admin').textContent), $('a.au-admin')?.outerHTML);
       // the organiser's own cabinet is the owner's test cabinet: marked on screen, no order, the normal player at once
       await until(() => $('#free-mark'));
@@ -585,6 +595,7 @@
       if (phase === 'shot-exam') { setPage('academy'); const d = await examLoad(); exRun(d); await wait(100); document.querySelectorAll('#ex-layer .ex-opt')[1].click(); await wait(150); }
       if (phase === 'shot-review') { setPage('academy'); await examReview(); await wait(300); }
       if (phase === 'shot-cert') { setPage('certificate'); await wait(400); }
+      if (phase === 'shot-linkpack' || phase === 'shot-linkpack-form') { await wait(1500); setLanguage('ru'); await wait(200); setPage('linkpack'); await wait(400); if (phase === 'shot-linkpack-form') { web.lpForm = true; render(); await wait(300); window.scrollTo(0, 400); } }
       if (phase === 'shot-cards') { await wait(1500); setLanguage('ru'); await wait(200); setPage('academy'); await wait(600); window.scrollTo(0, (document.querySelector('.lesson-grid')?.getBoundingClientRect().top || 0) + scrollY - 20); await wait(200); }
       if (phase === 'shot-cert-png' || phase === 'shot-cert-print') { await wait(1500); setLanguage('ru'); await wait(300); await lnLoad(true);
         if (phase === 'shot-cert-png') { document.body.innerHTML = '<img style="width:1600px;display:block" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(web.cert)) + '">'; }

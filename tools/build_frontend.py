@@ -744,6 +744,11 @@ function lessonMaterials(key) {""",
     ('function renderPage(){', 'const CERT_LOGO="data:image/png;base64,' + __import__('base64').b64encode((ROOT / 'tools' / 'cert' / 'logo.png').read_bytes()).decode() + '";\n'
      + 'const CERT_SEAL_RU="data:image/png;base64,' + __import__('base64').b64encode((ROOT / 'tools' / 'cert' / 'seal_ru.png').read_bytes()).decode() + '";\n'
      + (ROOT / 'tools' / 'patches' / 'cert.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    # 50. (patch 50) Referral links in packs of five one-time links; the "New link pack" page with the request form.
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'linkpack.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    ("case'certificate':return renderCertificate();", "case'certificate':return renderCertificate();case'linkpack':return renderLinkPack();", 1),
+    ("${lnCertNav()}", "${lnCertNav()}${lpNav()}", 1),
+    ('</style>', '.lp-links{display:grid;gap:8px;width:100%;max-width:640px}.lp-count{margin:0 0 2px}.lp-row{display:flex;gap:10px;align-items:center}.lp-row .lp-value{flex:1;min-width:0}.lp-mark{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;color:#0b6b66;background:#e2f5f3;border:2px solid #18a39a}.lp-used .lp-text{color:var(--muted);font-size:13px}.lp-used .lp-mark{opacity:.55}.lp-card{margin-bottom:16px}.lp-pending{padding:12px 14px;border-left:4px solid #18a39a;background:#e2f5f3;color:#0b6b66;border-radius:8px;font-weight:700}.lp-why{margin:8px 0 0}.lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.lp-form select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.btn[disabled]{opacity:.5;cursor:not-allowed}' + '</style>', 1),
     ('<div class="topnote"><span class="chip green">● ${esc(tx(state.active))}</span></div>',
      '<div class="topnote">${typeof ext===\'function\'?`<span class="top-invite">${esc(ext(\'invite\'))}</span>`:\'\'}</div>', 1),   # the section name pill is gone: the invitation line comes first
     ("<section class=\"course-part\"><h2>${esc(ui('modules'))} <small>${modules.length}</small></h2><div class=\"lesson-grid\">${modules.map(item=>renderLesson(item,true)).join('')}</div></section>",

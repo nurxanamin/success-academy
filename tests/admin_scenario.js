@@ -108,12 +108,14 @@
       check('notifications: the answers of the attempt question by question', $('.ex-qa').children.length === 30);
       $('[data-nr-tab="regs"]').click(); await until(() => $('.nr-item:not(.ex-item)'));
       check('notifications: the registrations tab is still there', !!$('.nr-item:not(.ex-item)'));
+      go('linkpacks'); await until(() => $('#lp-requests h2') && $('#lp-search'));
+      check('link packs section: requests list and member search', !!$('#lp-requests h2') && !!$('#lp-search input[name=q]'));
       go('profile'); await until(() => $('#op-form'));
       check('profile: organiser data and the referral link in the admin panel', !!(await until(() => /#ref=/.test($('#op-link')?.value || ''))) && $('#op-form [name=lastName]').value.length > 0);
       go('account'); await until(() => $('#acc-form'));
       check('account: own password form', !!$('#acc-form [name=current]') && !!$('#acc-form [name=password2]'));
       go('invites');
-      check('invites: permanent links show how many joined', await until(() => $$('#i-body .chip.permanent').length >= 2 && /\d/.test($('#i-body td[data-label="Qoşulan"] b')?.textContent || '')));
+      check('invites: the test cabinet link (unlimited) shows how many joined', await until(() => $$('#i-body .chip.permanent').length >= 1 && /\d/.test($('#i-body td[data-label="Qoşulan"] b')?.textContent || '')));
 
       go('lessons');
       await until(() => $$('.lesson').length);

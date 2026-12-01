@@ -33,7 +33,8 @@ from learning import Learning  # noqa: E402
 from member_auth import MemberAuth  # noqa: E402
 from member_store import MemberStore  # noqa: E402
 from video_opt import VideoOptimizer  # noqa: E402
-from exam import Exam  # noqa: E402
+from exam import Exam
+from linkpacks import LinkPacks  # noqa: E402
 from catalog_proxy import CatalogProxy  # noqa: E402
 import re  # noqa: E402
 
@@ -427,6 +428,14 @@ class Handler(BaseHTTPRequestHandler):
             if name == 'exam':
                 member, _ = self.quiz._sender_conn(sess, self.bearer())
                 return self.send_json(200, self.exam.get(member, data) if method == 'GET' else self.exam.submit(member, data))
+            if name in ('link-pack', 'link-pack/copied', 'link-pack/request'):
+                member, _ = self.quiz._sender_conn(sess, self.bearer())
+                if method == 'GET' and name == 'link-pack':
+                    return self.send_json(200, self.linkpacks.mine(member))
+                if method == 'POST' and name == 'link-pack/copied':
+                    return self.send_json(200, self.linkpacks.copied(member, data))
+                if method == 'POST' and name == 'link-pack/request':
+                    return self.send_json(200, self.linkpacks.request(member, data))
             if name == 'progress/watch' and method == 'POST':
                 member, _ = self.quiz._sender_conn(sess, self.bearer())
                 return self.send_json(200, self.learning.watch(member, data))
@@ -504,7 +513,11 @@ class Handler(BaseHTTPRequestHandler):
                 if name == 'charts':
                     return self.send_json(200, self.learning.charts())
                 if name == 'badge':
-                    return self.send_json(200, dict(adm.badge(), newExams=self.exam.unseen()))
+                    return self.send_json(200, dict(adm.badge(), newExams=self.exam.unseen(), newLinkRequests=self.linkpacks.unseen()))
+                if name == 'link-requests':
+                    return self.send_json(200, self.linkpacks.admin_requests(data))
+                if name.startswith('link-packs/') and name[11:].isdigit():
+                    return self.send_json(200, self.linkpacks.admin_member(int(name[11:])))
                 if name == 'exam-results':
                     return self.send_json(200, self.exam.admin_attempts(data))
                 if name.startswith('exam-results/') and name[13:].isdigit():
@@ -588,6 +601,13 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(200, adm.owner(acc))
                 if name == 'new-registrations/seen':
                     return self.send_json(200, dict(adm.mark_seen(data), newExams=self.exam.unseen()))
+                if name == 'link-requests/seen':
+                    self.linkpacks.seen()
+                    return self.send_json(200, dict(adm.badge(), newExams=self.exam.unseen(), newLinkRequests=0))
+                lg = re.match(r'^link-packs/(\d+)/grant$', name)
+                if lg:
+                    rid = (data or {}).get('requestId')
+                    return self.send_json(200, self.linkpacks.grant(int(lg.group(1)), acc, rid if isinstance(rid, int) else None))
                 if name == 'exam-results/seen':
                     self.exam.admin_seen()
                     return self.send_json(200, dict(adm.badge(), newExams=0))
@@ -769,6 +789,7 @@ def make_handler(cfg: Config):
     profile = Profile(cfg.db, cfg.media_dir, admin)
     learning = Learning(cfg.db, cfg.test_mode)
     exam = Exam(cfg.db, learning)
+    linkpacks = LinkPacks(cfg.db)
     learning.exam = exam
     quiz.learning = learning
     mstore = MemberStore(cfg.db)
@@ -780,7 +801,7 @@ def make_handler(cfg: Config):
                                                 'catalog': catalog, 'sponsor': sponsor, 'notices': notices,
                                                 'birthday': birthday, 'billing': billing, 'profile': profile,
                                                 'invites': invites, 'learning': learning, 'auth': auth, 'mstore': mstore,
-                                                'optimizer': optimizer, 'exam': exam})
+                                                'optimizer': optimizer, 'exam': exam, 'linkpacks': linkpacks})
     return handler
 
 
