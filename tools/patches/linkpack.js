@@ -106,3 +106,13 @@ function lpDemo(){
     <section class="card lp-card"><h2>${esc(lpDemoT(1))}</h2><p class="small muted">${esc(lpt('hint'))}</p>${list}</section>
     <section class="card lp-card"><h2>${esc(lpDemoT(2))}</h2>${action}</section>`;
 }
+// the referral panel of a partner: the heading and the text speak about the five one-time links (not the one unlimited link)
+const LP_TITLE={ru:'Мои реферальные ссылки',az:'Referal keçidlərim',en:'My referral links',tr:'Referans bağlantılarım',uk:'Мої реферальні посилання',ka:'ჩემი რეფერალური ბმულები',uz:'Referal havolalarim',kk:'Менің рефералдық сілтемелерім',mn:'Миний урилгын холбоосууд',ky:'Менин рефералдык шилтемелерим'};
+if(typeof referralPanel==='function'){
+  const referralPanelPlain=referralPanel;
+  referralPanel=function(){
+    const h=referralPanelPlain();
+    if(!online||web.lnFree||!h.includes('lp-links')) return h;
+    return h.replace(/<h2>[^<]*<\/h2><p>[^<]*<\/p>/,`<h2>${esc(LP_TITLE[state.lang]||LP_TITLE.en)}</h2><p>${esc(lpt('hint'))}</p>`);
+  };
+}

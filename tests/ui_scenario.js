@@ -340,6 +340,7 @@
       check('referral: after the exam the member creates their own invitation', link && link.includes('#ref='), link);
       { await until(() => $$('.lp-row').length === 5);
         check('link pack: five one-time links, the first marked as copied (✕), the others not yet (✓)', $$('.lp-row').length === 5 && $$('.lp-mark')[0].textContent === '✕' && $$('.lp-mark').slice(1).every(m => m.textContent === '✓'), $$('.lp-mark').map(m => m.textContent).join(''));
+        check('link pack: the panel speaks about five one-time links, not one permanent link', /Мои реферальные ссылки|Referal keçidlərim|My referral links/.test($('[data-invitation-panel] h2').textContent) && /5/.test($('[data-invitation-panel] p').textContent), $('[data-invitation-panel] h2').textContent + ' | ' + $('[data-invitation-panel] p').textContent.slice(0, 80));
         check('link pack: a menu item of its own', $$('.navbutton').some(b => /setPage\('linkpack'\)/.test(b.getAttribute('onclick') || '')));
         setPage('linkpack'); await wait(150);
         const btn = $$('.lp-card button.btn').find(b => /lpForm/.test(b.getAttribute('onclick') || ''));
@@ -596,6 +597,10 @@
       if (phase === 'shot-review') { setPage('academy'); await examReview(); await wait(300); }
       if (phase === 'shot-cert') { setPage('certificate'); await wait(400); }
       if (phase === 'shot-linkpack' || phase === 'shot-linkpack-form') { await wait(1500); setLanguage('ru'); await wait(200); setPage('linkpack'); await wait(400); if (phase === 'shot-linkpack-form') { web.lpForm = true; render(); await wait(300); window.scrollTo(0, 400); } }
+      if (phase === 'shot-user-links' || phase === 'shot-user-links-390') { await wait(1500); setLanguage('ru'); await wait(200);
+        web.lnFree = false; web.linkOpen = true; document.getElementById('free-mark')?.remove();
+        web.lp = {open: true, pack: 5, used: 2, allUsed: false, pending: null, packsGranted: 0, links: [{slot: 1, used: true, usedBy: 'Aysel Məmmədova'}, {slot: 2, used: true, usedBy: 'Rauf Həsənov'}, {slot: 3, token: 'Xk3pQ9vLmT2aR8wZ', copied: true}, {slot: 4, token: 'Hn7cB1sYdF4gJ6eU'}, {slot: 5, token: 'Pq2rV5tWzK9mN3xA'}]};
+        lpLoad = async () => {}; setPage('dashboard'); await wait(400); document.getElementById('free-mark')?.remove(); window.scrollTo(0, 0); }
       if (phase === 'shot-cards') { await wait(1500); setLanguage('ru'); await wait(200); setPage('academy'); await wait(600); window.scrollTo(0, (document.querySelector('.lesson-grid')?.getBoundingClientRect().top || 0) + scrollY - 20); await wait(200); }
       if (phase === 'shot-cert-png' || phase === 'shot-cert-print') { await wait(1500); setLanguage('ru'); await wait(300); await lnLoad(true);
         if (phase === 'shot-cert-png') { document.body.innerHTML = '<img style="width:1600px;display:block" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(web.cert)) + '">'; }
