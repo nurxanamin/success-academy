@@ -745,7 +745,7 @@ function lessonMaterials(key) {""",
      + 'const CERT_SEAL_RU="data:image/png;base64,' + __import__('base64').b64encode((ROOT / 'tools' / 'cert' / 'seal_ru.png').read_bytes()).decode() + '";\n'
      + (ROOT / 'tools' / 'patches' / 'cert.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
     ('<div class="topnote"><span class="chip green">● ${esc(tx(state.active))}</span></div>',
-     '<div class="topnote"><span class="chip green">● ${esc(tx(state.active))}</span>${typeof ext===\'function\'?`<span class="top-invite">${esc(ext(\'invite\'))}</span>`:\'\'}</div>', 1),
+     '<div class="topnote">${typeof ext===\'function\'?`<span class="top-invite">${esc(ext(\'invite\'))}</span>`:\'\'}</div>', 1),   # the section name pill is gone: the invitation line comes first
     ("<section class=\"course-part\"><h2>${esc(ui('modules'))} <small>${modules.length}</small></h2><div class=\"lesson-grid\">${modules.map(item=>renderLesson(item,true)).join('')}</div></section>",
      "<section class=\"course-part course-modules\"><h2>${esc(ui('modules'))} <small>${modules.length}</small></h2><p class=\"exam-warn\" role=\"note\">⚠️ ${esc(ext('warn'))}</p><div class=\"lesson-grid\">${modules.map(item=>renderLesson(item,true)).join('')}${examCard()}</div></section>", 1),
     ("function openLessonVideo(key){\n  const url=state.videoLinks[key]||'';",
