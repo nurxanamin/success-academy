@@ -143,7 +143,10 @@ class Learning:
         with transaction(self.db) as conn:
             done = {r['key'] for r in conn.execute('SELECT key FROM lesson_progress WHERE member_id = ?', (member['id'],))}
             order = course_order()
-            if key not in done and not set(order) <= done and not free_member(member):   # the first viewing goes strictly in order
+            certified = conn.execute('SELECT 1 FROM certificates WHERE member_id = ?', (member['id'],)).fetchone()
+            # the first viewing goes strictly in order; after the course and the exam (certificate) every video is free,
+            # in every site language (progress is kept per lesson, not per language)
+            if key not in done and not set(order) <= done and not free_member(member) and not certified:
                 nxt = next(k for k in order if k not in done)
                 if nxt != key:
                     raise ApiError(409, 'outOfOrder')

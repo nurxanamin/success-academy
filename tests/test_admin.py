@@ -1123,5 +1123,19 @@ class AdminTest(unittest.TestCase):
         self.assertEqual(Client(self.base).api('sponsor?ref=old-unlimited-token-xyz')[0], 404)
 
 
+    def test_45_after_the_exam_every_video_is_free_in_every_language(self):
+        A = self.admin
+        import sqlite3
+        m = self.reg(A, 170, 'Dilov')
+        m.graduate(m.issuer)                          # the whole course and the exam (in Russian)
+        mid = next(n['id'] for n in A.call('/api/admin/tree')[1]['nodes'] if n['lastName'] == 'Dilov')
+        # progress is per lesson, not per language: switching the site language changes nothing
+        self.assertEqual(m.api('progress', bearer=m.issuer)[1]['total'], len(m.api('progress', bearer=m.issuer)[1]['done']))
+        # even if a tick is taken back later, the certificate keeps every video free
+        A.call(f'/api/admin/members/{mid}/progress', body={'key': 'm5', 'done': False})
+        self.assertEqual(m.api('progress/watch', {'key': 'm20', 'watched': 0, 'duration': 60}, bearer=m.issuer)[0], 200)
+        self.assertTrue(m.api('progress', bearer=m.issuer)[1]['certificate'])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -170,7 +170,7 @@ uiText.linkLocked=['Ваша реферальная ссылка откроет�
 
 // ---- the order of the first viewing: modules 1..27, then the four intro lessons again ----
 const SEQ_ORDER=[...modules.map(m=>m.key),'p2','p3','p4','p5'];
-function seqRuleOn(){ return online&&typeof authHasCabinet==='function'&&authHasCabinet()&&!web.lnFree; }
+function seqRuleOn(){ return online&&typeof authHasCabinet==='function'&&authHasCabinet()&&!web.lnFree&&!web.cert; }
 // the organiser's own cabinet (opened from the admin panel) is the owner's test cabinet: no restrictions, marked on screen
 const FREE_TX={ru:'Тестовый кабинет · без ограничений',az:'Test kabineti · məhdudiyyətsiz',en:'Test cabinet · no restrictions',tr:'Test kabini · kısıtlamasız',uk:'Тестовий кабінет · без обмежень',ka:'სატესტო კაბინეტი · შეზღუდვების გარეშე',uz:'Test kabineti · cheklovlarsiz',kk:'Тест кабинеті · шектеусіз',mn:'Туршилтын кабинет · хязгаарлалтгүй',ky:'Тест кабинети · чектөөсүз'};
 function lnFreeMark(){

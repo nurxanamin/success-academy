@@ -47,7 +47,7 @@ function lnTrackVideo(key){
   if(!v||!online||typeof authHasCabinet!=='function'||!authHasCabinet()||!course.some(c=>c.key===key)) return;   // technical videos are not counted
   let seen=''; try{ seen=localStorage.getItem(hpMapKey(key))||''; }catch{}
   let bits=null, last=null, sentCount=0, busy=false, maxOk=0, warned=false;
-  let unlocked=!!currentProgress()[key]||!!web.lnFree;   // the organiser's test cabinet: no restrictions
+  let unlocked=!!currentProgress()[key]||!!web.lnFree||!!web.cert;   // the certificate frees every video in every language   // the organiser's test cabinet: no restrictions
   const count=()=>bits?bits.reduce((a,b)=>a+b,0):0;
   const prefix=()=>{ if(!bits) return 0; let i=0; while(i<bits.length&&bits[i]) i++; return i; };
   const ensure=()=>{ if(bits||!isFinite(v.duration)||!v.duration) return; const n=Math.ceil(v.duration); bits=new Uint8Array(n); for(let i=0;i<Math.min(n,seen.length);i++) bits[i]=seen.charCodeAt(i)===49?1:0; sentCount=count(); maxOk=Math.max(maxOk,prefix()); };
@@ -138,7 +138,7 @@ const PL_SP_TX={"ru": ["Скорость", "Скорость откроется 
 function plSpeedBar(key){
   const v=document.querySelector('#overlay video.lesson-video'); if(!v) return;
   const tx=PL_SP_TX[state.lang]||PL_SP_TX.en;
-  const counted=!course.some(c=>c.key===key)||!!currentProgress()[key]||!online||!!web.lnFree;   // technical videos and completed lessons
+  const counted=!course.some(c=>c.key===key)||!!currentProgress()[key]||!online||!!web.lnFree||!!web.cert;   // technical videos and completed lessons
   let saved=1; try{ saved=+localStorage.getItem('academy:speed')||1; }catch{}
   if(!PL_SPEEDS.includes(saved)) saved=1;
   const bar=document.createElement('div'); bar.className='pl-speed'; bar.setAttribute('role','group'); bar.setAttribute('aria-label',tx[0]);
