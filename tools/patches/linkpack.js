@@ -46,7 +46,7 @@ if(typeof issuerControls==='function'){
     return lpLinksHtml();
   };
 }
-function lpNav(){ return online&&typeof authHasCabinet==='function'&&authHasCabinet()?navItem('linkpack','🔗'):''; }   // the test cabinet sees an example
+function lpNav(){ return ''; }   // the request lives on the Overview banner now (no menu item)
 function lpField(name,label,value,req,type='text'){ return `<label class="field"><span>${esc(label)}${req?' *':''}</span><input name="${name}" type="${type}" maxlength="120" value="${esc(value||'')}"${req?' required':''}></label>`; }
 function renderLinkPack(){
   const head=`<h1>🔗 ${esc(lpt('menu'))}</h1><p class="lead">${esc(lpt('lead'))}</p>`;
@@ -115,4 +115,23 @@ if(typeof referralPanel==='function'){
     if(!online||web.lnFree||!h.includes('lp-links')) return h;
     return h.replace(/<h2>[^<]*<\/h2><p>[^<]*<\/p>/,`<h2>${esc(LP_TITLE[state.lang]||LP_TITLE.en)}</h2><p>${esc(lpt('hint'))}</p>`);
   };
+}
+
+// ---- the Overview banner: "New pack of referral links" with the request button (active once all five are used) ----
+const LP_BANNER={ru:'Новый пакет реферальных ссылок',az:'Yeni referal keçid paketi',en:'New pack of referral links',tr:'Yeni referans bağlantı paketi',uk:'Новий пакет реферальних посилань',ka:'რეფერალური ბმულების ახალი პაკეტი',uz:'Yangi referal havolalar paketi',kk:'Жаңа рефералдық сілтемелер пакеті',mn:'Урилгын холбоосны шинэ багц',ky:'Рефералдык шилтемелердин жаңы топтому'};
+function lpBanner(){
+  const title=esc(LP_BANNER[state.lang]||LP_BANNER.en);
+  if(web.lnFree){                                   // the test cabinet: the same banner as an example, nothing is sent
+    const full={allUsed:true,open:true,profile:{},ranks:['none','Star','Bronze Star','Silver Star','Gold Star','Crown Star','Shining Star','Diamond Star','Royal Star','King Star','World Star','Double World Star']};
+    return `<div class="banner lp-banner"><div><h2>🔗 ${title}</h2><p>${esc(lpt('lead'))}</p><p class="lp-banner-note">ℹ️ ${esc(lpDemoT(0))}</p></div><button class="btn" onclick="web.lpForm=!web.lpForm;render()">${esc(lpt('btn'))}</button></div>`
+      +(web.lpForm?`<section class="card lp-card">${lpFormHtml(full).replace('onsubmit="lpSend(event)"','onsubmit="event.preventDefault();toast(lpDemoT(3))"')}</section>`:'');
+  }
+  const d=web.lp; if(!d){ lpLoad(); return `<div class="banner lp-banner"><div><h2>🔗 ${title}</h2><p>${esc(lpt('lead'))}</p></div></div>`; }
+  if(d.unlimited) return '';
+  let side;
+  if(d.pending) side=`<div class="lp-banner-state">⏳ ${esc(lpt('pending',typeof certDate==='function'?certDate(d.pending.at):d.pending.at))}</div>`;
+  else { const ok=d.allUsed&&d.open; side=`<div class="lp-banner-side"><button class="btn" ${ok?'':'disabled aria-disabled="true"'} onclick="web.lpForm=!web.lpForm;render()">${esc(lpt('btn'))}</button>${ok?'':`<span class="lp-banner-why">${esc(d.open?lpt('btnLocked'):lpt('examLocked'))}</span>`}</div>`; }
+  const count=d.open?`<p class="lp-banner-note">${esc(lpt('count',d.used,d.pack))}${d.packsGranted?' · '+esc(lpt('granted',d.packsGranted)):''}</p>`:'';
+  return `<div class="banner lp-banner"><div><h2>🔗 ${title}</h2><p>${esc(lpt('lead'))}</p>${count}</div>${side}</div>`
+    +(web.lpForm&&d.allUsed&&d.open&&!d.pending?`<section class="card lp-card">${lpFormHtml(d)}</section>`:'');
 }

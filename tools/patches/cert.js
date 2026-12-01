@@ -36,7 +36,7 @@ function certDate(iso){
   const D=d.getDate(), Y=d.getFullYear(), L=CERT_MONTHS[state.lang]?state.lang:'en', M=CERT_MONTHS[L][d.getMonth()];
   return ({ru:`${D} ${M} ${Y} г.`,uk:`${D} ${M} ${Y} р.`,uz:`${D}-${M} ${Y}`,kk:`${Y} жылғы ${D} ${M}`,mn:`${Y} оны ${M}-р сарын ${D}`,ky:`${Y}-жылдын ${D}-${M}`}[L])||`${D} ${M} ${Y}`;
 }
-function certBrand(){ return lnt('academy').toLocaleUpperCase(state.lang)+'   ·   TTS INTERNATIONAL'; }
+function certBrand(){ return lnt('academy').toLocaleUpperCase(state.lang); }
 // the seal: the approved picture in Russian; for the other languages the same seal drawn with the translated name
 function certSealInner(){
   const [a,b]=certT('seal'), pts=[];
@@ -52,57 +52,84 @@ function certSealHtml(){
   return state.lang==='ru'?`<img class="ac-seal" alt="" src="${CERT_SEAL_RU}">`:`<svg class="ac-seal" viewBox="0 0 400 400" aria-hidden="true">${certSealInner()}</svg>`;
 }
 // the certificate on the page (and in the congratulations window): the template markup
+// the status text of the approved vertical certificate, in every site language
+const CERT_STATUS={
+  ru:'владелец франшизы интернет-магазина и координатор по развитию партнёрской сети компании TTS International.',
+  az:'TTS International şirkətinin onlayn mağaza françayzinqinin sahibi və partnyor şəbəkəsinin inkişafı üzrə koordinator.',
+  en:'owner of an online store franchise and coordinator of partner network development at TTS International.',
+  tr:'TTS International şirketinin online mağaza franchise sahibi ve iş ortağı ağı geliştirme koordinatörü.',
+  uk:'власник франшизи інтернет-магазину та координатор із розвитку партнерської мережі компанії TTS International.',
+  ka:'TTS International-ის ონლაინ მაღაზიის ფრანშიზის მფლობელი და პარტნიორული ქსელის განვითარების კოორდინატორი.',
+  uz:'TTS International kompaniyasining internet-doʻkon franshizasi egasi va hamkorlik tarmogʻini rivojlantirish boʻyicha koordinator.',
+  kk:'TTS International компаниясының интернет-дүкен франшизасының иесі және серіктестік желіні дамыту жөніндегі үйлестіруші.',
+  mn:'TTS International компанийн онлайн дэлгүүрийн франчайзын эзэн, түншлэлийн сүлжээг хөгжүүлэх зохицуулагч.',
+  ky:'TTS International компаниясынын интернет-дүкөн франшизасынын ээси жана өнөктөштүк тармакты өнүктүрүү боюнча координатор.'
+};
+function certStatus(){ return CERT_STATUS[state.lang]||CERT_STATUS.en; }
+function certBody(){ return certT('body1')+' '+certT('body2'); }
+// the certificate on the page (and in the congratulations window): vertical 9:16, everything scales with its width
 function lnCertView(cert){
   if(!cert) return '';
   return `<article class="ac-sheet" lang="${lnEsc(state.lang)}"><div class="ac-frame">
     <img class="ac-logo" alt="" src="${CERT_LOGO}">
-    <p class="ac-brand">${lnEsc(certBrand())}</p><header><h1>${lnEsc(lnt('cert'))}</h1><p class="ac-sub">${lnEsc(lnt('certSub'))}</p></header>
+    <p class="ac-brand">${lnEsc(certBrand())}<small>TTS INTERNATIONAL</small></p>
+    <header><h1>${lnEsc(lnt('cert'))}</h1><p class="ac-sub">${lnEsc(lnt('certSub'))}</p><div class="ac-div" aria-hidden="true"><i></i></div></header>
     <p class="ac-name">${lnEsc(certName(cert))}</p>
-    <p class="ac-body">${lnEsc(certT('body1'))} <br>${lnEsc(certT('body2'))}</p>
-    <p class="ac-status"><strong>${lnEsc(certT('statusL'))}</strong> ${lnEsc(certT('st1'))} <br>${lnEsc(certT('st2'))}</p>
+    <p class="ac-body">${lnEsc(certBody())}</p>
+    <p class="ac-status"><strong>${lnEsc(certT('statusL'))}</strong><span>${lnEsc(certStatus())}</span></p>
     <footer class="ac-foot"><div>${lnEsc(certDate(cert.issuedAt))}<small>${lnEsc(certT('issuedL'))}</small></div>${certSealHtml()}<div>${lnEsc(cert.number)}<small>${lnEsc(certT('numberL'))}</small></div></footer>
   </div></article>`;
 }
 const CERT_CSS=`.ac-sheet,.ac-sheet *{box-sizing:border-box}
-.ac-sheet{container-type:inline-size;width:min(100%,1080px);margin:0 auto;padding:clamp(18px,3.6vw,42px);background:white;color:#184f4d;font-family:Arial,sans-serif;text-align:center}
-.ac-frame{min-height:0;aspect-ratio:1.49;border:6px double #195754;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:4% 4.5%}
-.ac-frame p,.ac-frame h1{margin:0}.ac-logo{height:76px;width:auto;max-width:40%}.ac-brand{font-weight:700;font-size:14px;letter-spacing:.08em;white-space:pre-wrap}
-.ac-frame h1{font:700 clamp(28px,5.5vw,60px)/1.1 Georgia,serif;color:#184f4d}.ac-sub{font:italic 23px Georgia,serif;color:#89703e}
-.ac-name{font:700 clamp(24px,4vw,44px)/1.15 Georgia,serif;overflow-wrap:anywhere}
-.ac-body{font-size:17px;line-height:1.4;color:#384547}.ac-status{font:700 clamp(17px,2.3vw,24px)/1.3 Georgia,serif;font-size:clamp(12px,1.85cqi,24px)}.ac-status strong{color:#87682f}
-.ac-foot{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;color:#184f4d;font:16px Georgia,serif;overflow-wrap:anywhere}.ac-foot small{display:block;margin-top:5px;font:10px Arial,sans-serif;color:#68625a;letter-spacing:.07em}.ac-seal{width:65px;height:65px}
-@container (max-width:520px){.ac-status{font-size:15px}}@media(max-width:520px){.ac-frame{aspect-ratio:auto;gap:15px}.ac-sheet{padding:8px}.ac-foot{font-size:13px}.ac-logo{height:54px;width:auto}.ac-seal{width:48px;height:48px}.ac-body br,.ac-status br{display:none}}`;
-const CERT_PRINT_CSS=`@page{size:A4 landscape;margin:0}
-@media print{html,body{margin:0;padding:0}.ac-sheet{width:297mm;height:210mm;padding:7mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.ac-frame{width:100%;height:196mm;aspect-ratio:auto;break-inside:avoid;padding:8mm 12mm}.ac-name{font-size:32pt}.ac-frame h1{font-size:42pt}.ac-status{font-size:15pt}}`;
-(function(){ const st=document.createElement('style'); st.textContent=CERT_CSS+'.ln-cert{background:#fff}.ln-cert .ac-sheet{width:100%}.ln-cert svg.ac-seal,.ln-cert .ac-seal{width:65px;height:65px;display:block}@media(max-width:520px){.ln-cert svg.ac-seal,.ln-cert .ac-seal{width:48px;height:48px}}'; document.head.append(st); })();
-// the PNG download: the same layout drawn at 1600x1131 (A4 landscape)
+.ac-sheet{container-type:inline-size;width:min(100%,560px);margin:0 auto;padding:3cqi;background:#fff;color:#184f4d;font-family:Arial,sans-serif;text-align:center}
+.ac-frame{aspect-ratio:9/16;border:1.1cqi double #195754;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:6cqi 7cqi}
+.ac-frame p,.ac-frame h1{margin:0}
+.ac-logo{width:30cqi;height:auto}
+.ac-brand{font:700 5.3cqi/1.2 Arial,sans-serif;letter-spacing:.03em;color:#184f4d}.ac-brand small{display:block;font:400 3.3cqi/1.3 Arial,sans-serif;letter-spacing:.05em;margin-top:1.2cqi}
+.ac-frame h1{font:700 10.5cqi/1.05 Georgia,serif;color:#184f4d}
+.ac-sub{font:italic 5.4cqi/1.3 Georgia,serif;color:#89703e;margin-top:1cqi!important}
+.ac-div{position:relative;width:30cqi;height:1px;background:#d7c7a2;margin:3.4cqi auto 0}.ac-div i{position:absolute;left:50%;top:50%;width:1.4cqi;height:1.4cqi;border-radius:50%;background:#b39150;transform:translate(-50%,-50%)}
+.ac-name{font:700 7.6cqi/1.15 Georgia,serif;color:#184f4d;overflow-wrap:anywhere}
+.ac-body{font:4.5cqi/1.45 Arial,sans-serif;color:#384547;max-width:78cqi}
+.ac-status{font:700 4.5cqi/1.4 Georgia,serif;color:#184f4d;max-width:80cqi}.ac-status strong{display:block;color:#87682f;margin-bottom:2.6cqi}
+.ac-foot{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2cqi;color:#184f4d;font:3.9cqi/1.25 Georgia,serif;overflow-wrap:anywhere}.ac-foot small{display:block;margin-top:1.2cqi;font:2.3cqi Arial,sans-serif;color:#68625a;letter-spacing:.06em}
+.ac-seal{width:13cqi;height:13cqi;display:block}`;
+const CERT_PRINT_CSS=`@page{size:A4 portrait;margin:0}
+@media print{html,body{margin:0;padding:0}.ac-sheet{width:166mm;height:297mm;padding:4mm;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}.ac-frame{break-inside:avoid}}`;
+(function(){ const st=document.createElement('style'); st.textContent=CERT_CSS+'.ln-cert{background:#fff;max-width:600px}.ln-cert .ac-sheet{width:100%}.ln-cert svg.ac-seal,.ln-cert img.ac-seal{width:13cqi;height:13cqi;display:block}'; document.head.append(st); })();
+// the PNG download: the same vertical layout at 1080x1920 (story format)
 function lnCertSvg(cert){
-  const W=1600, fit=(t,base,k,room=1330)=>Math.max(14,Math.min(base,Math.floor(room/Math.max(1,String(t).length*k))));
-  const name=certName(cert), b1=certT('body1'), b2=certT('body2'), sl=certT('statusL'), s1=certT('st1'), s2=certT('st2');
-  const nameSize=fit(name,64,.58), bodySize=Math.min(fit(b1,25,.5),fit(b2,25,.5)), stSize=Math.min(fit(sl+' '+s1,31,.56),fit(s2,31,.56));
-  const serif="Georgia,'Times New Roman',serif", sans='Arial,Helvetica,sans-serif';
+  const W=1080, H=1920, cx=W/2, serif="Georgia,'Times New Roman',serif", sans='Arial,Helvetica,sans-serif';
+  const fit=(t,base,k,room=880)=>Math.max(18,Math.min(base,Math.floor(room/Math.max(1,String(t).length*k))));
+  const name=certName(cert), body=lnWrap(certBody(),36), status=lnWrap(certStatus(),31);
   const seal=state.lang==='ru'?`<image href="${CERT_SEAL_RU}" xlink:href="${CERT_SEAL_RU}" x="0" y="0" width="400" height="400"/>`:certSealInner();
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} 1131" width="${W}" height="1131" role="img" aria-label="${lnEsc(lnt('cert'))} — ${lnEsc(name)}">
-  <rect width="${W}" height="1131" fill="#fff"/>
-  <rect x="46" y="46" width="1508" height="1039" fill="none" stroke="#195754" stroke-width="3"/>
-  <rect x="55" y="55" width="1490" height="1021" fill="none" stroke="#195754" stroke-width="3"/>
-  <image href="${CERT_LOGO}" xlink:href="${CERT_LOGO}" x="725" y="92" width="150" height="108"/>
-  <text x="800" y="246" text-anchor="middle" font-family="${sans}" font-size="21" font-weight="700" letter-spacing="2.5" fill="#184f4d" xml:space="preserve">${lnEsc(certBrand())}</text>
-  <text x="800" y="348" text-anchor="middle" font-family="${serif}" font-size="${fit(lnt('cert'),88,.7,1200)}" font-weight="700" fill="#184f4d">${lnEsc(lnt('cert'))}</text>
-  <text x="800" y="402" text-anchor="middle" font-family="${serif}" font-size="34" font-style="italic" fill="#89703e">${lnEsc(lnt('certSub'))}</text>
-  <text x="800" y="512" text-anchor="middle" font-family="${serif}" font-size="${nameSize}" font-weight="700" fill="#184f4d">${lnEsc(name)}</text>
-  <text x="800" y="600" text-anchor="middle" font-family="${sans}" font-size="${bodySize}" fill="#384547">${lnEsc(b1)}</text>
-  <text x="800" y="${600+bodySize*1.45}" text-anchor="middle" font-family="${sans}" font-size="${bodySize}" fill="#384547">${lnEsc(b2)}</text>
-  <text x="800" y="718" text-anchor="middle" font-family="${serif}" font-size="${stSize}" font-weight="700" fill="#184f4d"><tspan fill="#87682f">${lnEsc(sl)}</tspan> ${lnEsc(s1)}</text>
-  <text x="800" y="${718+stSize*1.35}" text-anchor="middle" font-family="${serif}" font-size="${stSize}" font-weight="700" fill="#184f4d">${lnEsc(s2)}</text>
-  <text x="440" y="930" text-anchor="middle" font-family="${serif}" font-size="26" fill="#184f4d">${lnEsc(certDate(cert&&cert.issuedAt))}</text>
-  <text x="440" y="962" text-anchor="middle" font-family="${sans}" font-size="15" letter-spacing="1.5" fill="#68625a">${lnEsc(certT('issuedL'))}</text>
-  <g transform="translate(740 862) scale(.3)">${seal}</g>
-  <text x="1160" y="930" text-anchor="middle" font-family="${serif}" font-size="26" fill="#184f4d">${lnEsc(cert?cert.number:'')}</text>
-  <text x="1160" y="962" text-anchor="middle" font-family="${sans}" font-size="15" letter-spacing="1.5" fill="#68625a">${lnEsc(certT('numberL'))}</text>
+  const out=[]; let y=0;
+  const t=(txt,size,opts='')=>`<text x="${cx}" y="${y}" text-anchor="middle" font-size="${size}" ${opts}>${lnEsc(txt)}</text>`;
+  y=470; out.push(t(certBrand(),fit(certBrand(),52,.7),`font-family="${sans}" font-weight="700" letter-spacing="1.5" fill="#184f4d"`));
+  y=522; out.push(t('TTS INTERNATIONAL',32,`font-family="${sans}" letter-spacing="2" fill="#184f4d"`));
+  y=690; out.push(t(lnt('cert'),fit(lnt('cert'),100,.74,820),`font-family="${serif}" font-weight="700" fill="#184f4d"`));
+  y=762; out.push(t(lnt('certSub'),fit(lnt('certSub'),56,.5),`font-family="${serif}" font-style="italic" fill="#89703e"`));
+  out.push(`<path d="M${cx-160} 812h320" stroke="#d7c7a2" stroke-width="2"/><circle cx="${cx}" cy="812" r="7" fill="#b39150"/>`);
+  y=960; out.push(t(name,fit(name,82,.6),`font-family="${serif}" font-weight="700" fill="#184f4d"`));
+  // the text block between the name and the footer: tightened a little when a language needs more lines
+  const need=64*(body.length+status.length)+120, f=Math.min(1,610/need), LH=Math.round(64*f), fs=Math.round(44*f);
+  y=1060; for(const l of body){ out.push(t(l,fs,`font-family="${sans}" fill="#384547"`)); y+=LH; }
+  y+=Math.round(46*f); out.push(t(certT('statusL'),Math.round(46*f),`font-family="${serif}" font-weight="700" fill="#87682f"`));
+  y+=Math.round(74*f); for(const l of status){ out.push(t(l,fs,`font-family="${serif}" font-weight="700" fill="#184f4d"`)); y+=LH; }
+  const fy=1730;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${lnEsc(lnt('cert'))} — ${lnEsc(name)}">
+  <rect width="${W}" height="${H}" fill="#fff"/>
+  <rect x="34" y="34" width="${W-68}" height="${H-68}" fill="none" stroke="#195754" stroke-width="4"/>
+  <rect x="46" y="46" width="${W-92}" height="${H-92}" fill="none" stroke="#195754" stroke-width="4"/>
+  <image href="${CERT_LOGO}" xlink:href="${CERT_LOGO}" x="${cx-160}" y="170" width="320" height="230"/>
+  ${out.join('\n  ')}
+  <text x="250" y="${fy}" text-anchor="middle" font-family="${serif}" font-size="38" fill="#184f4d">${lnEsc(certDate(cert&&cert.issuedAt))}</text>
+  <text x="250" y="${fy+44}" text-anchor="middle" font-family="${sans}" font-size="22" letter-spacing="1.5" fill="#68625a">${lnEsc(certT('issuedL'))}</text>
+  <g transform="translate(${cx-75} ${fy-90}) scale(.375)">${seal}</g>
+  <text x="830" y="${fy}" text-anchor="middle" font-family="${serif}" font-size="38" fill="#184f4d">${lnEsc(cert?cert.number:'')}</text>
+  <text x="830" y="${fy+44}" text-anchor="middle" font-family="${sans}" font-size="22" letter-spacing="1.5" fill="#68625a">${lnEsc(certT('numberL'))}</text>
 </svg>`;
 }
-// printing: the template with its own @page rules, one A4 landscape page
 function lnPrint(){
   if(!web.cert) return;
   const w=window.open('','_blank'); if(!w){ lnDownload(); return; }

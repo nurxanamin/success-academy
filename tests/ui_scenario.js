@@ -327,8 +327,8 @@
       { const c = web.cert, nm = $('.ln-cert .ac-name').textContent.trim();
         check('certificate: "First Last", the status block, the date in words, the number', nm === (c.firstName + ' ' + c.lastName).trim() && /:/.test($('.ac-status strong').textContent) && !/\{\{/.test($('.ln-cert').innerHTML) && /20\d\d/.test($('.ac-foot div').textContent) && !/M\d/.test($('.ac-foot div').textContent), nm + ' | ' + $('.ac-foot').textContent);
         const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(c)); await new Promise(r => { img.onload = r; img.onerror = r; setTimeout(r, 3000); });
-        let png = ''; try { const cv = document.createElement('canvas'); cv.width = 1600; cv.height = 1131; cv.getContext('2d').drawImage(img, 0, 0); png = cv.toDataURL('image/png'); } catch (e) { png = 'error ' + e; }
-        check('certificate: the PNG download draws (logo and seal inside)', img.naturalWidth === 1600 && png.startsWith('data:image/png') && png.length > 30000, img.naturalWidth + ' ' + png.slice(0, 40));
+        let png = ''; try { const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; cv.getContext('2d').drawImage(img, 0, 0); png = cv.toDataURL('image/png'); } catch (e) { png = 'error ' + e; }
+        check('certificate: the PNG download draws (logo and seal inside, 1080x1920)', img.naturalWidth === 1080 && img.naturalHeight === 1920 && png.startsWith('data:image/png') && png.length > 30000, img.naturalWidth + ' ' + png.slice(0, 40));
         for (const lang of ['az', 'en', 'tr', 'uk', 'ka', 'uz', 'kk', 'mn', 'ky']) { setLanguage(lang); await wait(40);
           if (!$('.ln-cert .ac-status') || $('.ln-cert .ac-status').textContent === '' || /undefined/.test($('.ln-cert').textContent)) { check('certificate: translated (' + lang + ')', false, $('.ln-cert')?.textContent.slice(0, 120)); } }
         check('certificate: every language filled in', true);
@@ -341,10 +341,9 @@
       { await until(() => $$('.lp-row').length === 5);
         check('link pack: five one-time links, the first marked as copied (✕), the others not yet (✓)', $$('.lp-row').length === 5 && $$('.lp-mark')[0].textContent === '✕' && $$('.lp-mark').slice(1).every(m => m.textContent === '✓'), $$('.lp-mark').map(m => m.textContent).join(''));
         check('link pack: the panel speaks about five one-time links, not one permanent link', /Мои реферальные ссылки|Referal keçidlərim|My referral links/.test($('[data-invitation-panel] h2').textContent) && /5/.test($('[data-invitation-panel] p').textContent), $('[data-invitation-panel] h2').textContent + ' | ' + $('[data-invitation-panel] p').textContent.slice(0, 80));
-        check('link pack: a menu item of its own', $$('.navbutton').some(b => /setPage\('linkpack'\)/.test(b.getAttribute('onclick') || '')));
-        setPage('linkpack'); await wait(150);
-        const btn = $$('.lp-card button.btn').find(b => /lpForm/.test(b.getAttribute('onclick') || ''));
-        check('link pack: the request button is inactive while links are left', !!btn && btn.disabled && !!$('.lp-why'), btn ? btn.outerHTML.slice(0, 120) : 'no button');
+        check('link pack: no menu item, the request is on the Overview banner', !$$('.navbutton').some(b => /setPage\('linkpack'\)/.test(b.getAttribute('onclick') || '')) && !!$('.lp-banner h2'));
+        const btn = $('.lp-banner button.btn');
+        check('link pack: the banner request button is inactive while links are left', !!btn && btn.disabled && !!$('.lp-banner-why'), btn ? btn.outerHTML.slice(0, 120) : 'no button');
         setPage('dashboard'); await wait(60); }
       results.push({ name: 'invite-link', ok: true, detail: link || '' });
     }
@@ -482,9 +481,11 @@
       const v = $('.modal video.lesson-video');
       check('academy: uploaded video plays in the page with the cover as poster', !!v && /\/media\/[0-9a-f]{32}\.mp4$/.test(v.src) && /\/media\/[0-9a-f]{32}\.png$/.test(v.poster), v ? v.outerHTML.slice(0, 200) : 'no video');
       closeModal();
-      setPage('linkpack'); await wait(100);
-      check('test cabinet: the link-pack page shows an example (mixed marks, an active request button)', !!$('.lp-demo') && $$('.lp-row').length === 5 && $$('.lp-used').length === 2 && !!$$('.lp-card button.btn').find(b => !b.disabled));
-      setPage('academy'); await wait(60);
+      setPage('dashboard'); await wait(120);
+      check('test cabinet: the Overview banner shows the request as an example (active button)', !!$('.lp-banner') && !!$('.lp-banner button.btn') && !$('.lp-banner button.btn').disabled && !$$('.navbutton').some(b => /setPage\('linkpack'\)/.test(b.getAttribute('onclick') || '')));
+      $('.lp-banner button.btn').click(); await wait(80);
+      check('test cabinet: the example form opens under the banner', !!$('#lp-form select[name=rank]') && $$('#lp-form select[name=partners] option').length === 6);
+      web.lpForm = false; setPage('academy'); await wait(60);
       check('test cabinet: a link back to the admin panel in the menu', $('a.au-admin')?.getAttribute('href') === '/admin' && /Admin|Админ|Yönetim/.test($('a.au-admin').textContent), $('a.au-admin')?.outerHTML);
       // the organiser's own cabinet is the owner's test cabinet: marked on screen, no order, the normal player at once
       await until(() => $('#free-mark'));
@@ -493,7 +494,7 @@
       check('test cabinet: the player has the full timeline at once', !!$('.modal video.lesson-video')?.controls && !$('.modal .pl-bar'));
       closeModal();
       setLanguage('en'); await wait(80);
-      check('test cabinet: the mark follows the site language', /Test cabinet/.test($('#free-mark')?.textContent || ''), $('#free-mark')?.textContent);
+      check('test cabinet: the mark follows the site language', ($('#free-mark')?.textContent || '').includes(FREE_TX[state.lang]), state.lang + ': ' + $('#free-mark')?.textContent);
       setLanguage('ru'); await wait(50);
     }
     if (phase === 'send-test') {
@@ -602,8 +603,8 @@
         web.lp = {open: true, pack: 5, used: 2, allUsed: false, pending: null, packsGranted: 0, links: [{slot: 1, used: true, usedBy: 'Aysel Məmmədova'}, {slot: 2, used: true, usedBy: 'Rauf Həsənov'}, {slot: 3, token: 'Xk3pQ9vLmT2aR8wZ', copied: true}, {slot: 4, token: 'Hn7cB1sYdF4gJ6eU'}, {slot: 5, token: 'Pq2rV5tWzK9mN3xA'}]};
         lpLoad = async () => {}; setPage('dashboard'); await wait(400); document.getElementById('free-mark')?.remove(); window.scrollTo(0, 0); }
       if (phase === 'shot-cards') { await wait(1500); setLanguage('ru'); await wait(200); setPage('academy'); await wait(600); window.scrollTo(0, (document.querySelector('.lesson-grid')?.getBoundingClientRect().top || 0) + scrollY - 20); await wait(200); }
-      if (phase === 'shot-cert-png' || phase === 'shot-cert-print') { await wait(1500); setLanguage('ru'); await wait(300); await lnLoad(true);
-        if (phase === 'shot-cert-png') { document.body.innerHTML = '<img style="width:1600px;display:block" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(web.cert)) + '">'; }
+      if (phase.startsWith('shot-cert-png') || phase === 'shot-cert-print') { await wait(1500); setLanguage(phase.startsWith('shot-cert-png-') ? phase.slice(14) : 'ru'); await wait(300); await lnLoad(true);
+        if (phase.startsWith('shot-cert-png')) { document.body.innerHTML = '<img style="width:1080px;display:block" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(lnCertSvg(web.cert)) + '">'; }
         else { document.open(); document.write('<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}' + CERT_CSS + CERT_PRINT_CSS + '</style></head><body>' + lnCertView(web.cert) + '</body></html>'); document.close(); }
         await wait(500); }
       else if (phase.startsWith('shot-cert-')) { await wait(1500); setLanguage(phase.slice(10)); await wait(300); setPage('certificate'); await wait(600); window.scrollTo(0, document.querySelector('.ln-cert')?.offsetTop - 10 || 0); await wait(200); }
