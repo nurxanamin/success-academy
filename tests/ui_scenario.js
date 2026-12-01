@@ -293,7 +293,7 @@
       // the first viewing goes in order: a lesson further down is turned away, the page goes to the next one
       setPage('academy'); await wait(60);
       check('top bar: the invitation line next to the section name', /надёжный бизнес|etibarlı biznes|reliable business/.test($('.top-invite')?.textContent || ''), $('.top-invite')?.textContent);
-      check('academy: red warning above the modules', !!$('.course-modules .exam-warn') && getComputedStyle($('.exam-warn')).color === 'rgb(198, 40, 40)');
+      check('academy: teal warning above the modules', !!$('.course-modules .exam-warn') && getComputedStyle($('.exam-warn')).color === 'rgb(11, 107, 102)' && getComputedStyle($('.exam-warn')).backgroundColor === 'rgb(226, 245, 243)');
       check('academy: exam card right after module 27, no module number', !!$('[data-lesson="m27"] + .exam-card') && !$('.exam-card .lesson-no') && /\/img\/exam\/\w\w\.jpg$/.test($('.exam-card img')?.src || ''));
       document.querySelector('.seq-notice')?.remove();
       openLessonVideo('m5'); await until(() => $('[data-lesson="m1"].seq-flash'), 3000);
