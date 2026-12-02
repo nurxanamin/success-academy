@@ -226,11 +226,13 @@
       setPage('marketing'); await wait(20);
       check('plan: renamed to План вознаграждения', $('h1')?.textContent === 'План вознаграждения' && document.body.innerText.includes('План вознаграждения') && !/Маркетинг-план/i.test(document.body.innerText));
       const row600 = $$('.plan-discounts tbody tr[data-pv="600"] td').map(td => td.textContent.trim());
-      check('plan: 600 PV -> 35% discount, 11% binary', row600[1] === '35%' && row600[2] === '11%', JSON.stringify(row600));
+      check('plan: 600 PV -> 30% discount, 11% binary; 10 PV gives only the binary rate', row600[1] === '30%' && row600[2] === '11%' && $$('.plan-discounts tbody tr[data-pv="10"] td')[1]?.textContent.trim() === '—', JSON.stringify(row600));
+      check('plan: car bonus and apartment bonus in the career table, sets 45-60%', $$('.plan-career .plan-tag').length === 2 && /45%/.test($('.plan-sets')?.textContent || '') && /60%/.test($('.plan-sets')?.textContent || ''));
+      check('plan: 5+5 shows two fives of partners, travel bonus has the six-month table', $$('.plan-five-dots span').length === 10 && $$('.plan-six tbody tr').length === 6 && $$('.plan-allowance tbody tr').length === 5);
       const ranks = $$('.plan-career tbody tr');
       check('plan: 11 career ranks, World Star 20 000 $, Double World Star 50 000 $', ranks.length === 11 && /World Star/.test(ranks[9].textContent) && ranks[9].textContent.includes('20\u00a0000') && /Double World Star/.test(ranks[10].textContent) && ranks[10].textContent.includes('50\u00a0000'));
       check('plan: 9 matching levels, level 9 has five lines', $$('.plan-matching tbody tr').length === 9 && $$('.plan-matching tbody tr')[8].querySelectorAll('.plan-rates span').length === 5);
-      check('plan: nine bonus sections and five photos', $$('[id^="plan-b"]').length === 9 && $$('.plan-photo').length === 5);
+      check('plan: ten bonus sections, ten index buttons, six advantages, five photos', $$('[id^="plan-b"]').length === 10 && $$('.plan-index button').length === 10 && $$('.plan-photo').length === 5 && $$('.plan-section:last-of-type .plan-mini').length === 6);
 
       // Future modules
       setPage('ai'); await wait(20);
@@ -490,6 +492,8 @@
       // the organiser's own cabinet is the owner's test cabinet: marked on screen, no order, the normal player at once
       await until(() => $('#free-mark'));
       check('test cabinet: marked on screen, lessons in any order', /Тестовый кабинет|Test kabineti|Test cabinet/.test($('#free-mark')?.textContent || '') && web.lnFree === true && seqBlock('m9') === false, $('#free-mark')?.textContent);
+      // the test video is uploaded in Russian; the birthday check may switch the site to the member's country language a moment later
+      await until(() => { if (state.lang !== 'ru') setLanguage('ru'); return state.lang === 'ru' && !!state.videoLinks.m3; });
       openLessonVideo('m3'); await wait(80);
       check('test cabinet: the player has the full timeline at once', !!$('.modal video.lesson-video')?.controls && !$('.modal .pl-bar'));
       closeModal();

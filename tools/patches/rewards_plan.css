@@ -88,3 +88,15 @@
 .contacts-groups{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px;font-weight:700}
 @media(max-width:750px){.contacts-actions{width:100%;display:grid;grid-template-columns:1fr}.ev-person b{font-size:19px}}
 </style>
+/* reward plan, revision 4: sets, tags in the career table, the 5+5 groups, the six-month table */
+.plan-cards.c1{grid-template-columns:1fr}
+.plan-sets .plan-big{font-size:26px}
+.plan-tag{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.02em}
+.plan-row-keep td{color:var(--teal-ink);font-style:italic}
+.plan-five{display:grid;gap:12px;margin-top:16px}
+.plan-five-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--card,#fff);border:2px solid #2f9c96;border-radius:14px;padding:14px 18px}
+.plan-five-dots{display:flex;gap:10px;flex-wrap:wrap}
+.plan-five-dots span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#e3f4f2;color:#1d6f6a;border:2px solid #9fd6d1}
+.plan-five-dots span.last{background:#2f9c96;color:#fff;border-color:#2f9c96}
+.plan-five-row b{font-size:24px;color:var(--teal)}
+@media(max-width:520px){.plan-five-dots span{width:34px;height:34px;font-size:13px}.plan-five-dots{gap:7px}}

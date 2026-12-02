@@ -6,8 +6,8 @@ const PLAN_TX = {
   "title": "План вознаграждения",
   "sub": "Как начисляются скидки, бонусы и премии TTS International — по шагам, с примерами расчёта.",
   "kicker": "Академия успеха · Модуль 05",
-  "heroTitle": "Два показателя и девять видов вознаграждения",
-  "heroText": "Каждый бонус считается по своей базе: PV определяет скидку, ставку бинара и карьеру, CV — сумму вознаграждений. Изучайте разделы по порядку, в конце есть краткое повторение.",
+  "heroTitle": "Два показателя и десять видов вознаграждения",
+  "heroText": "Регистрация бесплатная. Каждый бонус считается по своей базе: PV определяет скидку, ставку бинара и карьеру, CV — сумму вознаграждений. Изучайте разделы по порядку, в конце — шесть преимуществ плана.",
   "facts": [
    [
     "до 40%",
@@ -18,12 +18,12 @@ const PLAN_TX = {
     "ставка бинарного бонуса"
    ],
    [
-    "11",
-    "карьерных статусов"
+    "10",
+    "видов вознаграждения"
    ],
    [
-    "9",
-    "уровней матчинга"
+    "11",
+    "карьерных статусов"
    ]
   ],
   "basicsTitle": "PV и CV: два разных показателя",
@@ -32,7 +32,7 @@ const PLAN_TX = {
   "pvText": "Личная покупка определяет скидку и ставку бинара. Командный объём определяет карьерный статус.",
   "cvTitle": "CV — комиссионный объём",
   "cvText": "База для расчёта вознаграждений за заказы и совпавшие объёмы веток.",
-  "basicsNote": "Показатели заказа проверяются в личном кабинете до оплаты.",
+  "basicsNote": "В личном кабинете — каталог, готовые наборы и персональные ссылки. Показатели заказа видны до оплаты.",
   "s1Title": "Личная покупка: скидка и ставка бинара",
   "s1Sub": "Ступени для самостоятельно собранного заказа",
   "s1Cols": [
@@ -41,7 +41,7 @@ const PLAN_TX = {
    "Ставка бинарного бонуса"
   ],
   "from": "от {n} PV",
-  "s1Note": "Применяется самая высокая достигнутая ступень; у готовых наборов свои условия. Достигнутая ставка бинара сохраняется без ежемесячного подтверждения.",
+  "s1Note": "Скидка действует с первой покупки; для каждого заказа применяется самая высокая достигнутая ступень. Ставка 13% — пакет «Professional Business» от 1 000 PV. Достигнутая ставка бинара сохраняется без ежемесячного подтверждения.",
   "s2Title": "Два баланса вознаграждений",
   "s2Sub": "Распределение начисления и месячный предел кошелька",
   "bal": [
@@ -70,7 +70,7 @@ const PLAN_TX = {
   "s2Ex2Title": "Покупка со средствами Shopping Money",
   "s2Ex2Text": "В кошельке 100 $, заказ на 130 $: 100 $ списываются из кошелька, 30 $ — дополнительная оплата. Можно оплатить всю стоимость или её часть.",
   "s2Note": "После зачисления 500 $ в кошелёк месячный предел достигнут.",
-  "indexTitle": "Девять видов вознаграждения",
+  "indexTitle": "Десять видов вознаграждения",
   "indexSub": "Нажмите на вид вознаграждения, чтобы перейти к его условиям",
   "names": [
    "Бонус маркетплейса",
@@ -81,6 +81,7 @@ const PLAN_TX = {
    "Доля мирового товарооборота",
    "Командировочный бонус",
    "Карьера и разовые премии",
+   "Бонус быстрого старта «5+5»",
    "Матчинг-бонус"
   ],
   "b1Sub": "Покупка клиента по вашей персональной ссылке",
@@ -165,17 +166,17 @@ const PLAN_TX = {
    ]
   ],
   "capTitle": "Флеш-аут: недельный предел бинара",
-  "capText": "Максимальная выплата — 20 000 $ за расчётную неделю при выполнении условий. Ограничение относится только к бинарному вознаграждению.",
+  "capText": "Максимальная выплата — 20 000 $ за неделю. Ограничение действует только для бинарного бонуса, в остальных бонусах верхний предел дохода не установлен.",
   "carryTitle": "Неиспользованный объём сохраняется",
   "carryText": "Остаток CV ждёт совпадения в двух ветках и учитывается в следующих расчётах.",
   "duplTitle": "Две ветки и дупликация",
-  "duplText": "Товарооборот формируется через работу команды: партнёры передают освоенные действия дальше.",
-  "b3Note": "Лимит выплаты не является обещанием заработка.",
+  "duplText": "Учитывается товарооборот по всей глубине структуры. Партнёры повторяют освоенные действия и передают опыт новым участникам — команда может расти в геометрической прогрессии.",
+  "b3Note": "Дубликация, которую поддерживает Академия успеха, направлена прежде всего на развитие двух веток и рост бинарного бонуса. Остальные бонусы дополняют доход.",
   "b4Sub": "Два источника начисления купонов",
   "coupons": [
    [
     "Реферальный купон",
-    "Один раз — с первой покупки лично приглашённого партнёра"
+    "Один раз — с первой покупки лично приглашённого партнёра, в дополнение к денежному бонусу 18%"
    ],
    [
     "Купон за личную покупку",
@@ -202,7 +203,7 @@ const PLAN_TX = {
     "90 $ − 20 $"
    ]
   ],
-  "orderNote": "Для одного заказа выбирают купон или Shopping Money.",
+  "orderNote": "Экономия в примере — 30 $: 10 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.",
   "b5Sub": "Условия объявляются перед каждой поездкой",
   "trip": [
    [
@@ -218,7 +219,7 @@ const PLAN_TX = {
     "Перечень покрываемых расходов уточняют в условиях поездки"
    ]
   ],
-  "b5Note": "У каждой поездки свои условия участия и оплаты расходов.",
+  "b5Note": "Обычно одна-две поездки в год. Команды уже побывали в Дубае и Шарм-эль-Шейхе, путешествовали по Турции и странам Европы, посетили греческие острова и ходили в круизы по Средиземному морю.",
   "b6Sub": "Годовой фонд и доли участников",
   "share": [
    [
@@ -248,30 +249,29 @@ const PLAN_TX = {
     ]
    ]
   ],
-  "b6Note": "Для долей учитывается годовой объём, совпавший в двух ветках.",
-  "b7Sub": "Расчёт по новому объёму меньшей ветки за текущий месяц",
-  "firstTitle": "Первая выплата: три месяца подряд от 10 000 CV в каждой ветке",
-  "month": "Месяц",
-  "weaker": "Меньшая ветка",
-  "minTitle": "Берётся минимум",
-  "minText": "10 000 CV → выплата за третий месяц",
-  "fromTitle": "С четвёртого месяца",
+  "b6Note": "Учитывается годовой объём, совпавший в двух ветках с 1 января по 31 декабря. За время работы компании партнёры получали по этому бонусу от 5 000 $ до 50 000 $.",
+  "b7Sub": "«Ежемесячная зарплата лидера» — от 100 до 500 $ в месяц на поездки и встречи с командой в регионах",
   "b7Cols": [
    "Новый объём в каждой ветке",
-   "Выплата"
+   "Выплата в месяц"
   ],
   "andMore": "и выше",
-  "pauseTitle": "Когда выплата приостанавливается",
+  "pauseTitle": "Как сохранить или восстановить бонус",
   "pauseCards": [
    [
-    "Менее 5 000 CV",
-    "Пауза выплат",
-    "Пока условия не восстановлены"
+    "от 5 000 CV",
+    "Сохранение",
+    "После первой квалификации достаточно 5 000 CV в каждой ветке — заново проходить квалификацию не нужно"
    ],
    [
-    "3 месяца",
+    "менее 5 000 CV",
+    "Пауза",
+    "Если хотя бы в одной ветке новый объём ниже 5 000 CV, начисление приостанавливается"
+   ],
+   [
+    "3",
     "Восстановление",
-    "Три месяца подряд от 10 000 CV в каждой ветке"
+    "Снова три месяца подряд от 10 000 CV в каждой ветке"
    ]
   ],
   "b7Note": "Учитывается только новый объём каждого месяца.",
@@ -282,7 +282,7 @@ const PLAN_TX = {
    "Разовая премия"
   ],
   "doubleTitle": "Double World Star",
-  "doubleSub": "Следующий статус после World Star",
+  "doubleSub": "Два лично приглашённых партнёра со статусом World Star — по одному в каждой ветке",
   "double": [
    [
     "1",
@@ -296,12 +296,12 @@ const PLAN_TX = {
    ],
    [
     "50 000 $",
-    "Карьерная премия",
-    "Выплачивается один раз"
+    "Квартирный бонус",
+    "Карьерная премия, выплачивается один раз"
    ]
   ],
-  "b8Note": "При переходе на следующий статус накопленные PV сохраняются. Карьерный статус и недельный уровень матчинга — разные понятия.",
-  "b9Sub": "Процент от бинарных вознаграждений партнёров вашей команды",
+  "b8Note": "Все накопленные PV сохраняются: после Star (1 000 PV) до Bronze Star (3 000 PV) остаётся набрать 2 000 PV. Каждая премия выплачивается один раз и дополняет другие бонусы.",
+  "b9Sub": "«Чек от чека»: процент от бинарных вознаграждений партнёров вашей команды",
   "lines": [
    [
     "Первая линия",
@@ -353,57 +353,173 @@ const PLAN_TX = {
     "5 000 + 1 000 + 500"
    ]
   ],
-  "exNote": "Расчёт при выполненных условиях уровня; пример не является прогнозом дохода. У бинара есть недельный предел 20 000 $, для матчинга такой предел в тексте плана не установлен.",
-  "sumTitle": "Коротко: условия плана",
+  "exNote": "Расчёт при выполненных условиях уровня; пример не является прогнозом дохода. По мере выполнения более высоких уровней открываются следующие линии в глубину.",
+  "sumTitle": "Шесть преимуществ нашего маркетинга",
   "sumSub": "Повторение главного",
   "sum": [
    [
-    "Ежемесячная активность",
-    "Нет обязательной ежемесячной закупки"
+    "Нет обязательной активности",
+    "Доход от команды не зависит от ежемесячной закупки"
    ],
    [
-    "Остаток объёма",
-    "Сохраняется до совпадения в двух ветках"
+    "Баллы не сгорают",
+    "Несовпавший объём ждёт схлопывания в двух ветках"
    ],
    [
     "Накопительная карьера",
-    "PV накапливаются и не обнуляются при переходе к следующему статусу"
+    "Без дедлайнов и подтверждений: статус, закрытый один раз, остаётся с вами"
    ],
    [
-    "Маркетплейс",
-    "25% CV от заказов клиентов по вашей ссылке, даже без команды"
+    "Международный маркетплейс",
+    "25% CV от заказов даже без команды, независимо от статуса и стартовой позиции"
    ],
    [
-    "Матчинг",
-    "Начальная ставка 10%, по первой линии — до 50% при выполнении условий уровня"
+    "Матчинг «чек от чека»",
+    "10% после первого схлопывания бинара, с первой линии до 50%, по пяти линиям — 105%"
+   ],
+   [
+    "Карьера по объёму двух веток",
+    "Для роста карьеры достаточно накопить объём продаж в двух ветках — растить новые карьеры не требуется"
    ]
   ],
   "disclaimer": "Описание составлено по учебному модулю. Суммы в примерах иллюстрируют расчёт и не являются обещанием дохода. Проверяйте действующие правила компании.",
-  "photo": "Иллюстрация к разделу"
+  "photo": "Иллюстрация к разделу",
+  "sets": [
+   "Готовые наборы",
+   "Фиксированный состав. Скидка зависит от набора: 45%, 50%, 55% или 60%. Состав и скидка видны в кабинете до оплаты."
+  ],
+  "rate": [
+   "Курс валюты",
+   "Бонус рассчитан в долларах. Для пересчёта берут внутренний курс компании для международной валюты вашего рынка, затем курс местной валюты. Действующий курс указан в личном кабинете."
+  ],
+  "b7Intro": [
+   [
+    "CV",
+    "Новый объём месяца",
+    "Левая и правая ветки считаются отдельно. Остатки прошлых месяцев идут в бинар, сюда их не прибавляют."
+   ],
+   [
+    "3",
+    "Первая выплата",
+    "Три месяца подряд от 10 000 CV в каждой ветке — первую выплату начисляют за третий месяц."
+   ],
+   [
+    "3",
+    "Уровень выплаты",
+    "Берут самый высокий порог, который обе ветки удерживали три месяца подряд. Каждый месяц период сдвигается вперёд."
+   ]
+  ],
+  "levelsTitle": "Уровни выплат",
+  "keepLabel": "5 000–9 999 CV в одной ветке, в другой — от 5 000 CV",
+  "sixTitle": "Пример за шесть месяцев",
+  "sixSub": "Новый объём в каждой ветке и выплата за месяц",
+  "sixCols": [
+   "Месяц",
+   "Левая ветка",
+   "Правая ветка",
+   "Выплата"
+  ],
+  "sixNote": "Месяцы 1–2 — стартовая квалификация, бонус не начисляется. Обе ветки держали по 15 000 CV со второго по четвёртый месяц, а 300 $ в примере указаны за шестой месяц: правило, по которому определяется месяц перехода на повышенную выплату, ещё уточняется.",
+  "autoB": "Авто-бонус",
+  "flatB": "Квартирный бонус",
+  "ffSub": "До 500 $ дополнительно к обычным реферальным и бинарным выплатам",
+  "ffCards": [
+   [
+    "1 000 PV",
+    "Ваш старт",
+    "Первая покупка сразу после регистрации — пакет «Professional Business» от 1 000 PV. Если начать со 100 PV и потом сделать апгрейд, этот бонус не откроется."
+   ],
+   [
+    "1 000 PV",
+    "Старт партнёров",
+    "Засчитываются лично приглашённые партнёры, которые сами начали с «Professional Business» от 1 000 PV при первой покупке."
+   ],
+   [
+    "50 $",
+    "За каждого партнёра",
+    "Премия начисляется пятёрками: по 50 $ за каждого из пяти партнёров."
+   ]
+  ],
+  "ffGroups": [
+   [
+    "250 $",
+    "Первая пятёрка",
+    "Начисляется, когда условие выполнит пятый партнёр"
+   ],
+   [
+    "250 $",
+    "Вторая пятёрка",
+    "Начисляется, когда условие выполнит десятый партнёр"
+   ],
+   [
+    "500 $",
+    "Итого",
+    "Дополнительная премия за десять партнёров"
+   ]
+  ],
+  "ffNote": "Реферальный и бинарный бонусы по покупкам этих партнёров начисляются по обычным правилам плана.",
+  "mDiffTitle": "Чем отличается этот бонус",
+  "mDiff": [
+   [
+    "99%",
+    "На рынке",
+    "У 99% компаний матчинга нет. Где он есть, максимум — 10–15%, и только на самых высоких карьерных статусах."
+   ],
+   [
+    "10–50%",
+    "У нас",
+    "Не привязан к карьерному статусу: 10% — уже при 300 CV в каждой ветке за неделю, с первой линии — до 50%."
+   ],
+   [
+    "∞",
+    "Без недельного лимита",
+    "У бинара предел 20 000 $ в неделю, у матчинг-бонуса лимита нет."
+   ]
+  ],
+  "mFirstTitle": "Расчёт с первой линии",
+  "mFirstSub": "Пример: в первой линии 20 партнёров, за неделю они заработали по бинару 20 000 $",
+  "mFirst": [
+   [
+    "20 000 $",
+    "Бинар первой линии",
+    "50 $ + 300 $ + 400 $ + 500 $ + … + 5 000 $"
+   ],
+   [
+    "2 000 $",
+    "При ставке 10%",
+    "20 000 $ × 10%"
+   ],
+   [
+    "10 000 $",
+    "При ставке 50%",
+    "20 000 $ × 50%"
+   ]
+  ],
+  "mNote": "В компании есть партнёры, которые получали только по матчинг-бонусу 20 000, 30 000, 50 000 $ и больше за неделю."
  },
  "az": {
   "nav": "Mükafatlandırma planı",
   "title": "Mükafatlandırma planı",
   "sub": "TTS International-da endirimlər, bonuslar və mükafatlar necə hesablanır — addım-addım, hesablama nümunələri ilə.",
   "kicker": "Uğur Akademiyası · Modul 05",
-  "heroTitle": "İki göstərici və doqquz mükafat növü",
-  "heroText": "Hər bonus öz bazası ilə hesablanır: PV endirimi, binar faizini və karyeranı, CV isə mükafatların məbləğini müəyyən edir. Bölmələri ardıcıl öyrənin, sonda qısa təkrar var.",
+  "heroTitle": "İki göstərici və on mükafat növü",
+  "heroText": "Qeydiyyat pulsuzdur. Hər bonus öz bazası ilə hesablanır: PV endirimi, binar dərəcəsini və karyeranı, CV isə mükafatların məbləğini müəyyən edir. Bölmələri ardıcıl öyrənin, sonda planın altı üstünlüyü var.",
   "facts": [
    [
-    "40%-dək",
-    "məhsullara endirim"
+    "40%-ə qədər",
+    "məhsula endirim"
    ],
    [
-    "13%-dək",
-    "binar bonusun faizi"
+    "13%-ə qədər",
+    "binar bonusunun dərəcəsi"
+   ],
+   [
+    "10",
+    "mükafat növü"
    ],
    [
     "11",
     "karyera statusu"
-   ],
-   [
-    "9",
-    "matçinq səviyyəsi"
    ]
   ],
   "basicsTitle": "PV və CV: iki fərqli göstərici",
@@ -412,7 +528,7 @@ const PLAN_TX = {
   "pvText": "Şəxsi alış endirimi və binar faizini müəyyən edir. Komanda həcmi karyera statusunu müəyyən edir.",
   "cvTitle": "CV — komissiya həcmi",
   "cvText": "Sifarişlərə və budaqların üst-üstə düşən həcminə görə mükafatların hesablanma bazası.",
-  "basicsNote": "Sifarişin göstəriciləri ödənişdən əvvəl şəxsi kabinetdə yoxlanılır.",
+  "basicsNote": "Şəxsi kabinetdə kataloq, hazır dəstlər və şəxsi keçidlər var. Sifarişin göstəriciləri ödənişdən əvvəl görünür.",
   "s1Title": "Şəxsi alış: endirim və binar faizi",
   "s1Sub": "Müstəqil yığılmış sifariş üçün pillələr",
   "s1Cols": [
@@ -421,7 +537,7 @@ const PLAN_TX = {
    "Binar bonusun faizi"
   ],
   "from": "{n} PV-dən",
-  "s1Note": "Çatılmış ən yüksək pillə tətbiq olunur; hazır dəstlərin öz şərtləri var. Çatılmış binar faizi aylıq təsdiq olmadan saxlanılır.",
+  "s1Note": "Endirim ilk alışdan qüvvədədir; hər sifarişə əldə edilmiş ən yüksək pillə tətbiq olunur. 13% dərəcə 1 000 PV-dən başlayan «Professional Business» paketinə uyğundur. Əldə edilmiş binar dərəcəsi aylıq təsdiq tələb etmədən qalır.",
   "s2Title": "İki mükafat balansı",
   "s2Sub": "Hesablamanın bölünməsi və pul kisəsinin aylıq həddi",
   "bal": [
@@ -450,17 +566,18 @@ const PLAN_TX = {
   "s2Ex2Title": "Shopping Money vəsaiti ilə alış",
   "s2Ex2Text": "Pul kisəsində 100 $, sifariş 130 $: 100 $ pul kisəsindən silinir, 30 $ əlavə ödənilir. Bütün məbləği və ya onun bir hissəsini ödəmək olar.",
   "s2Note": "Pul kisəsinə 500 $ köçürüldükdən sonra aylıq hədd dolur.",
-  "indexTitle": "Doqquz mükafat növü",
+  "indexTitle": "On mükafat növü",
   "indexSub": "Şərtlərinə keçmək üçün mükafat növünə klikləyin",
   "names": [
    "Marketpleys bonusu",
    "Referal bonusu",
-   "Binar bonus",
+   "Binar bonusu",
    "Kuponlar",
    "Komanda ilə səyahət",
    "Dünya dövriyyəsindən pay",
-   "Ezamiyyə bonusu",
+   "Ezamiyyət bonusu",
    "Karyera və birdəfəlik mükafatlar",
+   "Sürətli start bonusu «5+5»",
    "Matçinq bonusu"
   ],
   "b1Sub": "Müştərinin sizin şəxsi keçidinizlə etdiyi alış",
@@ -545,20 +662,20 @@ const PLAN_TX = {
    ]
   ],
   "capTitle": "Fleş-aut: binarın həftəlik həddi",
-  "capText": "Şərtlər yerinə yetirildikdə maksimum ödəniş hesablama həftəsi üçün 20 000 $-dır. Məhdudiyyət yalnız binar mükafatına aiddir.",
+  "capText": "Maksimal ödəniş həftədə 20 000 $-dır. Bu məhdudiyyət yalnız binar bonusuna aiddir, digər bonuslarda gəlirin yuxarı həddi yoxdur.",
   "carryTitle": "İstifadə olunmamış həcm saxlanılır",
   "carryText": "CV qalığı iki budaqda üst-üstə düşməni gözləyir və növbəti hesablamalarda nəzərə alınır.",
   "duplTitle": "İki budaq və duplikasiya",
-  "duplText": "Dövriyyə komandanın işi ilə formalaşır: partnyorlar öyrəndikləri hərəkətləri başqalarına ötürürlər.",
-  "b3Note": "Ödəniş limiti qazanc vədi deyil.",
+  "duplText": "Strukturun bütün dərinliyi üzrə dövriyyə nəzərə alınır. Partnyorlar öyrəndikləri addımları təkrarlayır və təcrübəni yeni iştirakçılara ötürür, komanda həndəsi silsilə ilə böyüyə bilər.",
+  "b3Note": "Uğur Akademiyasının dəstəklədiyi dublikasiya ilk növbədə iki qolun inkişafına və binar bonusunun artmasına yönəlib. Digər bonuslar gəliri tamamlayır.",
   "b4Sub": "Kupon hesablanmasının iki mənbəyi",
   "coupons": [
    [
     "Referal kuponu",
-    "Bir dəfə — şəxsən dəvət olunmuş partnyorun ilk alışından"
+    "Bir dəfə — şəxsən dəvət etdiyiniz partnyorun ilk alışından, 18% pul bonusuna əlavə olaraq"
    ],
    [
-    "Şəxsi alışa görə kupon",
+    "Şəxsi alış kuponu",
     "Hər öz sifarişinizdə"
    ]
   ],
@@ -582,7 +699,7 @@ const PLAN_TX = {
     "90 $ − 20 $"
    ]
   ],
-  "orderNote": "Bir sifariş üçün ya kupon, ya da Shopping Money seçilir.",
+  "orderNote": "Nümunədə qənaət 30 $-dır: 10 $ endirimdən, 20 $ kupondan. Bir sifariş üçün ya kupon, ya da Shopping Money seçilir.",
   "b5Sub": "Şərtlər hər səyahətdən əvvəl elan olunur",
   "trip": [
    [
@@ -598,7 +715,7 @@ const PLAN_TX = {
     "Ödənilən xərclərin siyahısı səyahətin şərtlərində dəqiqləşdirilir"
    ]
   ],
-  "b5Note": "Hər səyahətin öz iştirak və xərclərin ödənilməsi şərtləri var.",
+  "b5Note": "Adətən ildə bir-iki səfər olur. Komandalar artıq Dubayda və Şarm-əş-Şeyxdə olub, Türkiyəni və Avropa ölkələrini gəzib, Yunan adalarına baş çəkib və Aralıq dənizində kruizlərdə iştirak edib.",
   "b6Sub": "İllik fond və iştirakçıların payları",
   "share": [
    [
@@ -628,33 +745,32 @@ const PLAN_TX = {
     ]
    ]
   ],
-  "b6Note": "Paylar üçün iki budaqda üst-üstə düşən illik həcm nəzərə alınır.",
-  "b7Sub": "Cari ay üçün kiçik budağın yeni həcminə görə hesablama",
-  "firstTitle": "İlk ödəniş: ardıcıl üç ay hər budaqda 10 000 CV-dən",
-  "month": "Ay",
-  "weaker": "Kiçik budaq",
-  "minTitle": "Minimum götürülür",
-  "minText": "10 000 CV → üçüncü ay üçün ödəniş",
-  "fromTitle": "Dördüncü aydan",
+  "b6Note": "1 yanvardan 31 dekabradək iki qolda üst-üstə düşən illik həcm nəzərə alınır. Şirkətin fəaliyyəti ərzində partnyorlar bu bonusdan 5 000 $-dan 50 000 $-a qədər alıblar.",
+  "b7Sub": "«Liderin aylıq maaşı» — regionlarda komanda ilə səfərlər və görüşlər üçün ayda 100–500 $",
   "b7Cols": [
-   "Hər budaqda yeni həcm",
-   "Ödəniş"
+   "Hər qolda yeni həcm",
+   "Aylıq ödəniş"
   ],
   "andMore": "və yuxarı",
-  "pauseTitle": "Ödəniş nə vaxt dayandırılır",
+  "pauseTitle": "Bonusu necə saxlamaq və ya bərpa etmək olar",
   "pauseCards": [
    [
-    "5 000 CV-dən az",
-    "Ödənişlərdə fasilə",
-    "Şərtlər bərpa olunanadək"
+    "5 000 CV-dən",
+    "Saxlanma",
+    "İlk kvalifikasiyadan sonra hər qolda 5 000 CV kifayətdir — yenidən kvalifikasiya keçmək lazım deyil"
    ],
    [
-    "3 ay",
+    "5 000 CV-dən az",
+    "Fasilə",
+    "Ən azı bir qolda yeni həcm 5 000 CV-dən aşağı düşərsə, hesablama dayanır"
+   ],
+   [
+    "3",
     "Bərpa",
-    "Ardıcıl üç ay hər budaqda 10 000 CV-dən"
+    "Yenidən ardıcıl üç ay hər qolda ən azı 10 000 CV"
    ]
   ],
-  "b7Note": "Hər ayın yalnız yeni həcmi nəzərə alınır.",
+  "b7Note": "Yalnız hər ayın yeni həcmi nəzərə alınır.",
   "b8Sub": "Kiçik budaq üzrə toplanmış PV; müddət məhdudiyyəti yoxdur",
   "b8Cols": [
    "Karyera statusu",
@@ -662,26 +778,26 @@ const PLAN_TX = {
    "Birdəfəlik mükafat"
   ],
   "doubleTitle": "Double World Star",
-  "doubleSub": "World Star-dan sonrakı status",
+  "doubleSub": "World Star statuslu iki şəxsən dəvət olunmuş partnyor — hər qolda bir",
   "double": [
    [
     "1",
-    "Sol budaq",
+    "Sol qol",
     "Şəxsən dəvət olunmuş World Star partnyoru"
    ],
    [
     "1",
-    "Sağ budaq",
+    "Sağ qol",
     "Şəxsən dəvət olunmuş World Star partnyoru"
    ],
    [
     "50 000 $",
-    "Karyera mükafatı",
-    "Bir dəfə ödənilir"
+    "Mənzil bonusu",
+    "Karyera mükafatı, bir dəfə ödənilir"
    ]
   ],
-  "b8Note": "Növbəti statusa keçdikdə toplanmış PV saxlanılır. Karyera statusu və həftəlik matçinq səviyyəsi fərqli anlayışlardır.",
-  "b9Sub": "Komandanızdakı partnyorların binar mükafatlarından faiz",
+  "b8Note": "Bütün yığılmış PV saxlanılır: Star-dan (1 000 PV) sonra Bronze Star üçün (3 000 PV) daha 2 000 PV toplamaq qalır. Hər mükafat bir dəfə ödənilir və digər bonuslara əlavə olunur.",
+  "b9Sub": "«Çekdən çek»: komandanızdakı partnyorların binar mükafatlarından faiz",
   "lines": [
    [
     "Birinci xətt",
@@ -733,41 +849,157 @@ const PLAN_TX = {
     "5 000 + 1 000 + 500"
    ]
   ],
-  "exNote": "Hesablama səviyyənin şərtləri yerinə yetirildikdə aparılır; nümunə gəlir proqnozu deyil. Binarın həftəlik həddi 20 000 $-dır, matçinq üçün planın mətnində belə hədd müəyyən olunmayıb.",
-  "sumTitle": "Qısaca: planın şərtləri",
+  "exNote": "Səviyyənin şərtləri yerinə yetirildikdə hesablama; nümunə gəlir proqnozu deyil. Daha yüksək səviyyələr yerinə yetirildikcə dərinlikdə növbəti xətlər açılır.",
+  "sumTitle": "Marketinqimizin altı üstünlüyü",
   "sumSub": "Əsas məqamların təkrarı",
   "sum": [
    [
-    "Aylıq aktivlik",
-    "Məcburi aylıq alış yoxdur"
+    "Məcburi aktivlik yoxdur",
+    "Komandadan gəlir aylıq alışdan asılı deyil"
    ],
    [
-    "Həcm qalığı",
-    "İki budaqda üst-üstə düşənədək saxlanılır"
+    "Xallar yanmır",
+    "Üst-üstə düşməyən həcm iki qolda birləşənə qədər gözləyir"
    ],
    [
-    "Toplanan karyera",
-    "PV toplanır və növbəti statusa keçdikdə sıfırlanmır"
+    "Yığım karyerası",
+    "Son tarix və təsdiq yoxdur: bir dəfə qazanılan status sizdə qalır"
    ],
    [
-    "Marketpleys",
-    "Keçidinizlə gələn müştəri sifarişlərindən 25% CV — komanda olmadan da"
+    "Beynəlxalq marketpleys",
+    "Komanda olmadan da, status və start mövqeyindən asılı olmayaraq sifarişlərdən 25% CV"
    ],
    [
-    "Matçinq",
-    "Başlanğıc faiz 10%, səviyyənin şərtləri yerinə yetirildikdə birinci xətt üzrə 50%-dək"
+    "Matçinq «çekdən çek»",
+    "Binarın ilk birləşməsindən sonra 10%, birinci xətdən 50%-ə qədər, beş xətt üzrə cəmi 105%"
+   ],
+   [
+    "İki qolun həcmi ilə karyera",
+    "Karyera artımı üçün iki qolda satış həcmi toplamaq kifayətdir — yeni karyeralar yetişdirmək tələb olunmur"
    ]
   ],
   "disclaimer": "Təsvir tədris moduluna əsasən hazırlanıb. Nümunələrdəki məbləğlər hesablamanı izah edir və gəlir vədi deyil. Şirkətin qüvvədə olan qaydalarını yoxlayın.",
-  "photo": "Bölməyə illüstrasiya"
+  "photo": "Bölməyə illüstrasiya",
+  "sets": [
+   "Hazır dəstlər",
+   "Tərkibi sabitdir. Endirim dəstdən asılıdır: 45%, 50%, 55% və ya 60%. Tərkib və endirim ödənişdən əvvəl kabinetdə görünür."
+  ],
+  "rate": [
+   "Valyuta məzənnəsi",
+   "Bonus dollarla hesablanır. Çevirmə üçün əvvəlcə şirkətin sizin bazar üçün beynəlxalq valyutaya daxili məzənnəsi, sonra yerli valyuta məzənnəsi tətbiq olunur. Cari məzənnə şəxsi kabinetdə göstərilir."
+  ],
+  "b7Intro": [
+   [
+    "CV",
+    "Ayın yeni həcmi",
+    "Sol və sağ qol ayrıca hesablanır. Keçmiş aylardan qalan xallar binara gedir, buraya əlavə olunmur."
+   ],
+   [
+    "3",
+    "İlk ödəniş",
+    "Ardıcıl üç ay hər qolda ən azı 10 000 CV — ilk ödəniş üçüncü ay üçün hesablanır."
+   ],
+   [
+    "3",
+    "Ödəniş səviyyəsi",
+    "Hər iki qolun ardıcıl üç ay saxladığı ən yüksək hədd götürülür. Hər ay dövr bir ay irəli sürüşür."
+   ]
+  ],
+  "levelsTitle": "Ödəniş səviyyələri",
+  "keepLabel": "Bir qolda 5 000–9 999 CV, digərində ən azı 5 000 CV",
+  "sixTitle": "Altı aylıq nümunə",
+  "sixSub": "Hər qolda yeni həcm və ay üzrə ödəniş",
+  "sixCols": [
+   "Ay",
+   "Sol qol",
+   "Sağ qol",
+   "Ödəniş"
+  ],
+  "sixNote": "1–2-ci aylar start kvalifikasiyasıdır, bonus hesablanmır. Hər iki qol ikinci aydan dördüncü aya qədər 15 000 CV saxlayıb, nümunədə isə 300 $ altıncı ay üçün göstərilib: artırılmış ödənişə keçid ayını müəyyən edən qayda hələ dəqiqləşdirilir.",
+  "autoB": "Avto-bonus",
+  "flatB": "Mənzil bonusu",
+  "ffSub": "Adi referal və binar ödənişlərinə əlavə olaraq 500 $-a qədər",
+  "ffCards": [
+   [
+    "1 000 PV",
+    "Sizin startınız",
+    "Qeydiyyatdan dərhal sonra ilk alış — 1 000 PV-dən «Professional Business» paketi. 100 PV ilə başlayıb sonra apqreyd etsəniz, bu bonus açılmır."
+   ],
+   [
+    "1 000 PV",
+    "Partnyorların startı",
+    "Yalnız ilk alışda özü 1 000 PV-dən «Professional Business» ilə başlayan, şəxsən dəvət etdiyiniz partnyorlar sayılır."
+   ],
+   [
+    "50 $",
+    "Hər partnyor üçün",
+    "Mükafat beşliklərlə hesablanır: beş partnyorun hər biri üçün 50 $."
+   ]
+  ],
+  "ffGroups": [
+   [
+    "250 $",
+    "Birinci beşlik",
+    "Beşinci partnyor şərti yerinə yetirəndə hesablanır"
+   ],
+   [
+    "250 $",
+    "İkinci beşlik",
+    "Onuncu partnyor şərti yerinə yetirəndə hesablanır"
+   ],
+   [
+    "500 $",
+    "Cəmi",
+    "On partnyor üçün əlavə mükafat"
+   ]
+  ],
+  "ffNote": "Bu partnyorların alışları üzrə referal və binar bonusları planın adi qaydaları ilə hesablanır.",
+  "mDiffTitle": "Bu bonusun fərqi nədir",
+  "mDiff": [
+   [
+    "99%",
+    "Bazarda",
+    "Şirkətlərin 99%-də matçinq yoxdur. Olan yerdə maksimum 10–15%-dir və yalnız ən yüksək karyera statuslarında."
+   ],
+   [
+    "10–50%",
+    "Bizdə",
+    "Karyera statusuna bağlı deyil: həftədə hər qolda 300 CV ilə artıq 10%, birinci xətdən 50%-ə qədər."
+   ],
+   [
+    "∞",
+    "Həftəlik limit yoxdur",
+    "Binarın həftəlik həddi 20 000 $-dır, matçinq bonusunun limiti yoxdur."
+   ]
+  ],
+  "mFirstTitle": "Birinci xətdən hesablama",
+  "mFirstSub": "Nümunə: birinci xəttinizdə 20 partnyor həftədə binardan 20 000 $ qazanıb",
+  "mFirst": [
+   [
+    "20 000 $",
+    "Birinci xəttin binarı",
+    "50 $ + 300 $ + 400 $ + 500 $ + … + 5 000 $"
+   ],
+   [
+    "2 000 $",
+    "10% dərəcədə",
+    "20 000 $ × 10%"
+   ],
+   [
+    "10 000 $",
+    "50% dərəcədə",
+    "20 000 $ × 50%"
+   ]
+  ],
+  "mNote": "Şirkətdə yalnız matçinq bonusundan həftədə 20 000, 30 000, 50 000 $ və daha çox alan partnyorlar var."
  },
  "en": {
   "nav": "Compensation plan",
   "title": "Compensation plan",
   "sub": "How TTS International discounts, bonuses and awards are calculated, step by step and with worked examples.",
   "kicker": "Success Academy · Module 05",
-  "heroTitle": "Two metrics and nine types of rewards",
-  "heroText": "Each bonus has its own base: PV sets your discount, binary rate and career, while CV sets the amount of your rewards. Go through the sections in order; a short recap is at the end.",
+  "heroTitle": "Two measures and ten types of rewards",
+  "heroText": "Registration is free. Each bonus has its own base: PV sets your discount, binary rate and career, CV sets the amount of rewards. Study the sections in order; the six advantages of the plan are at the end.",
   "facts": [
    [
     "up to 40%",
@@ -778,12 +1010,12 @@ const PLAN_TX = {
     "binary bonus rate"
    ],
    [
-    "11",
-    "career ranks"
+    "10",
+    "types of rewards"
    ],
    [
-    "9",
-    "matching levels"
+    "11",
+    "career ranks"
    ]
   ],
   "basicsTitle": "PV and CV: two different metrics",
@@ -792,7 +1024,7 @@ const PLAN_TX = {
   "pvText": "Your personal purchase sets your discount and binary rate. Team volume sets your career rank.",
   "cvTitle": "CV — commissionable volume",
   "cvText": "The base for rewards on orders and on the matched volume of your branches.",
-  "basicsNote": "You can check the figures of every order in your back office before paying.",
+  "basicsNote": "Your cabinet has the catalogue, ready-made sets and personal links. Order figures are shown before payment.",
   "s1Title": "Personal purchase: discount and binary rate",
   "s1Sub": "Tiers for an order you put together yourself",
   "s1Cols": [
@@ -801,7 +1033,7 @@ const PLAN_TX = {
    "Binary bonus rate"
   ],
   "from": "from {n} PV",
-  "s1Note": "The highest tier reached applies; ready-made sets have their own terms. Once reached, your binary rate is kept without monthly confirmation.",
+  "s1Note": "The discount applies from the first purchase; each order gets the highest step reached. The 13% rate comes with the «Professional Business» pack from 1,000 PV. The binary rate you reach stays without monthly confirmation.",
   "s2Title": "Two reward balances",
   "s2Sub": "How earnings are split and the monthly wallet limit",
   "bal": [
@@ -830,17 +1062,18 @@ const PLAN_TX = {
   "s2Ex2Title": "Buying with Shopping Money",
   "s2Ex2Text": "$100 in the wallet and a $130 order: $100 is paid from the wallet and $30 is paid separately. You can pay the full price or part of it.",
   "s2Note": "Once $500 has been credited to the wallet, the monthly limit is reached.",
-  "indexTitle": "Nine types of rewards",
+  "indexTitle": "Ten types of rewards",
   "indexSub": "Click a reward type to jump to its terms",
   "names": [
    "Marketplace bonus",
    "Referral bonus",
    "Binary bonus",
    "Coupons",
-   "Team travel",
-   "Global turnover share",
-   "Travel allowance bonus",
+   "Travel with the team",
+   "Share of global turnover",
+   "Business travel bonus",
    "Career and one-time awards",
+   "Fast Start bonus «5+5»",
    "Matching bonus"
   ],
   "b1Sub": "A customer purchase made through your personal link",
@@ -925,17 +1158,17 @@ const PLAN_TX = {
    ]
   ],
   "capTitle": "Flush-out: weekly binary cap",
-  "capText": "The maximum payout is $20,000 per calculation week when the conditions are met. The cap applies only to the binary reward.",
+  "capText": "The maximum payout is $20,000 per week. The limit applies only to the binary bonus; the other bonuses have no income cap.",
   "carryTitle": "Unused volume is kept",
   "carryText": "The remaining CV waits to be matched in both branches and counts in later calculations.",
   "duplTitle": "Two branches and duplication",
-  "duplText": "Turnover grows through teamwork: partners pass on what they have learned.",
-  "b3Note": "The payout cap is not a promise of earnings.",
+  "duplText": "Turnover counts across the full depth of your structure. Partners repeat the steps they have learned and pass the experience to newcomers, so the team can grow exponentially.",
+  "b3Note": "The duplication supported by the Academy of Success is aimed first of all at building two branches and growing the binary bonus. The other bonuses add to the income.",
   "b4Sub": "Two sources of coupons",
   "coupons": [
    [
     "Referral coupon",
-    "Once, from the first purchase of a partner you personally invited"
+    "Once, from the first purchase of a partner you personally invited, in addition to the 18% cash bonus"
    ],
    [
     "Personal purchase coupon",
@@ -962,7 +1195,7 @@ const PLAN_TX = {
     "$90 − $20"
    ]
   ],
-  "orderNote": "For a single order you use either a coupon or Shopping Money.",
+  "orderNote": "Savings in the example: $30, $10 from the discount and $20 from the coupon. For one order you choose either the coupon or Shopping Money.",
   "b5Sub": "The terms are announced before each trip",
   "trip": [
    [
@@ -978,7 +1211,7 @@ const PLAN_TX = {
     "The list of covered expenses is given in the trip terms"
    ]
   ],
-  "b5Note": "Each trip has its own terms for taking part and for covering expenses.",
+  "b5Note": "Usually one or two trips a year. Teams have already been to Dubai and Sharm El Sheikh, travelled across Turkey and Europe, visited the Greek islands and cruised the Mediterranean.",
   "b6Sub": "The annual pool and the participants’ shares",
   "share": [
    [
@@ -1008,30 +1241,29 @@ const PLAN_TX = {
     ]
    ]
   ],
-  "b6Note": "Shares are based on the annual volume matched in both branches.",
-  "b7Sub": "Calculated on the new volume of the weaker branch in the current month",
-  "firstTitle": "First payout: three months in a row with at least 10,000 CV in each branch",
-  "month": "Month",
-  "weaker": "Weaker branch",
-  "minTitle": "The minimum counts",
-  "minText": "10,000 CV → payout for the third month",
-  "fromTitle": "From the fourth month",
+  "b6Note": "The annual volume matched in two branches from 1 January to 31 December counts. Since the company started, partners have received from $5,000 to $50,000 from this bonus.",
+  "b7Sub": "«The leader's monthly salary»: $100 to $500 a month for trips and team meetings in the regions",
   "b7Cols": [
    "New volume in each branch",
-   "Payout"
+   "Monthly payout"
   ],
   "andMore": "and more",
-  "pauseTitle": "When the payout is paused",
+  "pauseTitle": "How to keep or restore the bonus",
   "pauseCards": [
    [
-    "Under 5,000 CV",
-    "Payouts paused",
-    "Until the conditions are met again"
+    "from 5,000 CV",
+    "Keeping",
+    "After the first qualification 5,000 CV in each branch is enough; no need to qualify again"
    ],
    [
-    "3 months",
+    "below 5,000 CV",
+    "Pause",
+    "If the new volume of even one branch falls below 5,000 CV, the bonus stops"
+   ],
+   [
+    "3",
     "Restoring",
-    "Three months in a row with at least 10,000 CV in each branch"
+    "Again three months in a row with at least 10,000 CV in each branch"
    ]
   ],
   "b7Note": "Only the new volume of each month counts.",
@@ -1042,7 +1274,7 @@ const PLAN_TX = {
    "One-time award"
   ],
   "doubleTitle": "Double World Star",
-  "doubleSub": "The rank after World Star",
+  "doubleSub": "Two partners you personally invited with the World Star rank, one in each branch",
   "double": [
    [
     "1",
@@ -1056,12 +1288,12 @@ const PLAN_TX = {
    ],
    [
     "$50,000",
-    "Career award",
-    "Paid once"
+    "Apartment bonus",
+    "Career award, paid once"
    ]
   ],
-  "b8Note": "Accumulated PV is kept when you move to the next rank. Career rank and weekly matching level are different things.",
-  "b9Sub": "A percentage of the binary rewards of partners in your team",
+  "b8Note": "All accumulated PV are kept: after Star (1,000 PV) you need 2,000 PV more for Bronze Star (3,000 PV). Each award is paid once and adds to the other bonuses.",
+  "b9Sub": "«A check from a check»: a percentage of the binary rewards of your team's partners",
   "lines": [
    [
     "First line",
@@ -1113,41 +1345,157 @@ const PLAN_TX = {
     "5,000 + 1,000 + 500"
    ]
   ],
-  "exNote": "Calculated with the level conditions met; the example is not an income forecast. The binary bonus has a weekly cap of $20,000; the plan sets no such cap for matching.",
-  "sumTitle": "In short: the plan terms",
-  "sumSub": "A recap of the key points",
+  "exNote": "Calculated with the level conditions met; the example is not an income forecast. As you meet higher levels, deeper lines open.",
+  "sumTitle": "Six advantages of our plan",
+  "sumSub": "The key points again",
   "sum": [
    [
-    "Monthly activity",
-    "No mandatory monthly purchase"
+    "No required activity",
+    "Income from your team does not depend on a monthly purchase"
    ],
    [
-    "Volume carry-over",
-    "Kept until it is matched in both branches"
+    "Points never expire",
+    "Unmatched volume waits until it matches in two branches"
    ],
    [
     "Cumulative career",
-    "PV accumulates and is not reset when you move up a rank"
+    "No deadlines or confirmations: a rank reached once stays with you"
    ],
    [
-    "Marketplace",
-    "25% CV on customer orders through your link, even without a team"
+    "International marketplace",
+    "25% CV from orders even without a team, whatever your rank and starting position"
    ],
    [
-    "Matching",
-    "A starting rate of 10%, up to 50% on the first line when the level conditions are met"
+    "Matching «check from a check»",
+    "10% after the first binary match, up to 50% from the first line, 105% across five lines"
+   ],
+   [
+    "Career by volume in two branches",
+    "To grow your career it is enough to build sales volume in two branches; you do not need to grow new ranks"
    ]
   ],
   "disclaimer": "This description is based on the training module. The amounts in the examples illustrate the calculation and are not a promise of income. Check the company’s current rules.",
-  "photo": "Section illustration"
+  "photo": "Section illustration",
+  "sets": [
+   "Ready-made sets",
+   "Fixed contents. The discount depends on the set: 45%, 50%, 55% or 60%. The contents and the discount are shown in your cabinet before payment."
+  ],
+  "rate": [
+   "Exchange rate",
+   "Bonuses are calculated in dollars. The company's internal rate for the international currency of your market is applied first, then the local currency rate. The current rate is shown in your cabinet."
+  ],
+  "b7Intro": [
+   [
+    "CV",
+    "New volume of the month",
+    "The left and right branches are counted separately. Carry-over from past months goes to the binary bonus and is not added here."
+   ],
+   [
+    "3",
+    "First payout",
+    "Three months in a row with at least 10,000 CV in each branch; the first payout is for the third month."
+   ],
+   [
+    "3",
+    "Payout level",
+    "The highest threshold both branches held for three months in a row. The period moves forward every month."
+   ]
+  ],
+  "levelsTitle": "Payout levels",
+  "keepLabel": "5,000–9,999 CV in one branch, at least 5,000 CV in the other",
+  "sixTitle": "A six-month example",
+  "sixSub": "New volume in each branch and the payout for the month",
+  "sixCols": [
+   "Month",
+   "Left branch",
+   "Right branch",
+   "Payout"
+  ],
+  "sixNote": "Months 1–2 are the starting qualification; no bonus is paid. Both branches held 15,000 CV from the second to the fourth month, yet the example shows $300 for the sixth month: the rule that sets the month of the higher payout is still being clarified.",
+  "autoB": "Car bonus",
+  "flatB": "Apartment bonus",
+  "ffSub": "Up to $500 on top of the usual referral and binary payouts",
+  "ffCards": [
+   [
+    "1,000 PV",
+    "Your start",
+    "Your very first purchase after registration is the «Professional Business» pack from 1,000 PV. If you start with 100 PV and upgrade later, this bonus does not open."
+   ],
+   [
+    "1,000 PV",
+    "Partners' start",
+    "Partners you personally invited count if they themselves started with «Professional Business» from 1,000 PV on their first purchase."
+   ],
+   [
+    "$50",
+    "Per partner",
+    "The award is paid in fives: $50 for each of five partners."
+   ]
+  ],
+  "ffGroups": [
+   [
+    "$250",
+    "First five",
+    "Paid when the fifth partner meets the condition"
+   ],
+   [
+    "$250",
+    "Second five",
+    "Paid when the tenth partner meets the condition"
+   ],
+   [
+    "$500",
+    "Total",
+    "Extra award for ten partners"
+   ]
+  ],
+  "ffNote": "Referral and binary bonuses on these partners' purchases are paid under the usual rules of the plan.",
+  "mDiffTitle": "What makes this bonus different",
+  "mDiff": [
+   [
+    "99%",
+    "On the market",
+    "99% of companies have no matching bonus. Where it exists, the maximum is 10–15%, and only at the highest career ranks."
+   ],
+   [
+    "10–50%",
+    "With us",
+    "Not tied to career rank: 10% already with 300 CV in each branch per week, up to 50% from the first line."
+   ],
+   [
+    "∞",
+    "No weekly limit",
+    "The binary bonus is capped at $20,000 a week; the matching bonus has no limit."
+   ]
+  ],
+  "mFirstTitle": "Calculation from the first line",
+  "mFirstSub": "Example: 20 partners in your first line earned $20,000 in binary bonuses this week",
+  "mFirst": [
+   [
+    "$20,000",
+    "First-line binary",
+    "$50 + $300 + $400 + $500 + … + $5,000"
+   ],
+   [
+    "$2,000",
+    "At a 10% rate",
+    "$20,000 × 10%"
+   ],
+   [
+    "$10,000",
+    "At a 50% rate",
+    "$20,000 × 50%"
+   ]
+  ],
+  "mNote": "The company has partners who received $20,000, $30,000, $50,000 and more per week from the matching bonus alone."
  },
  "tr": {
   "nav": "Kazanç planı",
   "title": "Kazanç planı",
   "sub": "TTS International’da indirimler, bonuslar ve ödüller nasıl hesaplanır: adım adım, hesaplama örnekleriyle.",
   "kicker": "Başarı Akademisi · Modül 05",
-  "heroTitle": "İki gösterge ve dokuz kazanç türü",
-  "heroText": "Her bonus kendi tabanıyla hesaplanır: PV indirimi, ikili oranını ve kariyeri, CV ise kazançların tutarını belirler. Bölümleri sırayla inceleyin; sonda kısa bir tekrar var.",
+  "heroTitle": "İki gösterge ve on kazanç türü",
+  "heroText": "Kayıt ücretsizdir. Her prim kendi esasına göre hesaplanır: PV indirimi, ikili sistem oranını ve kariyeri, CV ise kazanç tutarını belirler. Bölümleri sırayla inceleyin; sonda planın altı avantajı yer alıyor.",
   "facts": [
    [
     "%40’a kadar",
@@ -1155,15 +1503,15 @@ const PLAN_TX = {
    ],
    [
     "%13’e kadar",
-    "ikili bonus oranı"
+    "ikili sistem prim oranı"
+   ],
+   [
+    "10",
+    "kazanç türü"
    ],
    [
     "11",
-    "kariyer statüsü"
-   ],
-   [
-    "9",
-    "eşleştirme seviyesi"
+    "kariyer unvanı"
    ]
   ],
   "basicsTitle": "PV ve CV: iki farklı gösterge",
@@ -1172,7 +1520,7 @@ const PLAN_TX = {
   "pvText": "Kişisel alım indirimi ve ikili oranını belirler. Ekip hacmi kariyer statüsünü belirler.",
   "cvTitle": "CV — komisyon hacmi",
   "cvText": "Siparişler ve kolların eşleşen hacmi için kazançların hesaplama tabanı.",
-  "basicsNote": "Siparişin göstergeleri ödemeden önce kişisel panelde kontrol edilir.",
+  "basicsNote": "Kişisel panelinizde katalog, hazır setler ve kişisel bağlantılar bulunur. Sipariş göstergeleri ödemeden önce görünür.",
   "s1Title": "Kişisel alım: indirim ve ikili oranı",
   "s1Sub": "Kendi oluşturduğunuz sipariş için basamaklar",
   "s1Cols": [
@@ -1181,7 +1529,7 @@ const PLAN_TX = {
    "İkili bonus oranı"
   ],
   "from": "{n} PV’den itibaren",
-  "s1Note": "Ulaşılan en yüksek basamak uygulanır; hazır setlerin kendi koşulları vardır. Ulaşılan ikili oranı aylık onay olmadan korunur.",
+  "s1Note": "İndirim ilk alışverişten itibaren geçerlidir; her siparişte ulaşılan en yüksek kademe uygulanır. %13 oranı, 1 000 PV’den başlayan «Professional Business» paketine karşılık gelir. Ulaşılan ikili sistem oranı aylık onay gerekmeden korunur.",
   "s2Title": "İki kazanç bakiyesi",
   "s2Sub": "Kazancın dağılımı ve cüzdanın aylık sınırı",
   "bal": [
@@ -1210,18 +1558,19 @@ const PLAN_TX = {
   "s2Ex2Title": "Shopping Money ile alışveriş",
   "s2Ex2Text": "Cüzdanda 100 $, sipariş 130 $: 100 $ cüzdandan düşülür, 30 $ ayrıca ödenir. Tutarın tamamını veya bir kısmını ödeyebilirsiniz.",
   "s2Note": "Cüzdana 500 $ yatırıldıktan sonra aylık sınıra ulaşılır.",
-  "indexTitle": "Dokuz kazanç türü",
+  "indexTitle": "On kazanç türü",
   "indexSub": "Koşullarına gitmek için bir kazanç türüne tıklayın",
   "names": [
-   "Pazaryeri bonusu",
-   "Referans bonusu",
-   "İkili bonus",
+   "Pazaryeri primi",
+   "Yönlendirme primi",
+   "İkili sistem primi",
    "Kuponlar",
    "Ekiple seyahat",
    "Dünya cirosundan pay",
-   "Seyahat harcırahı bonusu",
+   "İş seyahati primi",
    "Kariyer ve tek seferlik ödüller",
-   "Eşleştirme bonusu"
+   "Hızlı başlangıç primi «5+5»",
+   "Eşleşme primi"
   ],
   "b1Sub": "Müşterinin kişisel bağlantınız üzerinden yaptığı alışveriş",
   "b1Steps": [
@@ -1305,21 +1654,21 @@ const PLAN_TX = {
    ]
   ],
   "capTitle": "Flaş-aut: ikilinin haftalık sınırı",
-  "capText": "Koşullar sağlandığında hesaplama haftası başına en yüksek ödeme 20 000 $’dır. Sınır yalnızca ikili kazanç için geçerlidir.",
+  "capText": "En yüksek ödeme haftada 20 000 $’dır. Bu sınır yalnızca ikili sistem primi için geçerlidir; diğer primlerde kazanca üst sınır yoktur.",
   "carryTitle": "Kullanılmayan hacim korunur",
   "carryText": "Kalan CV iki kolda eşleşmeyi bekler ve sonraki hesaplamalarda dikkate alınır.",
   "duplTitle": "İki kol ve çoğaltma",
-  "duplText": "Ciro ekip çalışmasıyla oluşur: partnerler öğrendikleri adımları başkalarına aktarır.",
-  "b3Note": "Ödeme sınırı bir kazanç vaadi değildir.",
+  "duplText": "Yapınızın tüm derinliğindeki ciro hesaba katılır. Ortaklar öğrendikleri adımları tekrar eder ve deneyimlerini yeni katılanlara aktarır; ekip geometrik olarak büyüyebilir.",
+  "b3Note": "Başarı Akademisi’nin desteklediği çoğaltma öncelikle iki kolu geliştirmeye ve ikili sistem primini artırmaya yöneliktir. Diğer primler kazancı tamamlar.",
   "b4Sub": "Kuponların iki kaynağı",
   "coupons": [
    [
-    "Referans kuponu",
-    "Bir kez: kişisel olarak davet ettiğiniz partnerin ilk alışverişinden"
+    "Yönlendirme kuponu",
+    "Bir kez — şahsen davet ettiğiniz ortağın ilk alışverişinden, %18’lik nakit prime ek olarak"
    ],
    [
-    "Kişisel alım kuponu",
-    "Kendi her siparişinizde"
+    "Kişisel alışveriş kuponu",
+    "Kendi verdiğiniz her siparişte"
    ]
   ],
   "couponValid": "Kupon, etkinleştirildiği andan itibaren 30 gün geçerlidir.",
@@ -1342,7 +1691,7 @@ const PLAN_TX = {
     "90 $ − 20 $"
    ]
   ],
-  "orderNote": "Bir sipariş için ya kupon ya da Shopping Money seçilir.",
+  "orderNote": "Örnekteki tasarruf 30 $: 10 $ indirimden, 20 $ kupondan. Tek siparişte kupon ya da Shopping Money seçilir.",
   "b5Sub": "Koşullar her seyahatten önce duyurulur",
   "trip": [
    [
@@ -1358,7 +1707,7 @@ const PLAN_TX = {
     "Karşılanan masrafların listesi seyahat koşullarında belirtilir"
    ]
   ],
-  "b5Note": "Her seyahatin kendi katılım ve masraf karşılama koşulları vardır.",
+  "b5Note": "Genellikle yılda bir veya iki seyahat düzenlenir. Ekipler daha önce Dubai’ye ve Şarm eş-Şeyh’e gitti, Türkiye’yi ve Avrupa ülkelerini gezdi, Yunan adalarını ziyaret etti ve Akdeniz’de gemi turlarına katıldı.",
   "b6Sub": "Yıllık fon ve katılımcıların payları",
   "share": [
    [
@@ -1388,33 +1737,32 @@ const PLAN_TX = {
     ]
    ]
   ],
-  "b6Note": "Paylar için iki kolda eşleşen yıllık hacim dikkate alınır.",
-  "b7Sub": "Cari ayda zayıf kolun yeni hacmine göre hesaplama",
-  "firstTitle": "İlk ödeme: üst üste üç ay her kolda en az 10 000 CV",
-  "month": "Ay",
-  "weaker": "Zayıf kol",
-  "minTitle": "En düşük değer alınır",
-  "minText": "10 000 CV → üçüncü ay için ödeme",
-  "fromTitle": "Dördüncü aydan itibaren",
+  "b6Note": "1 Ocak–31 Aralık arasında iki kolda eşleşen yıllık hacim dikkate alınır. Şirket faaliyete geçtiğinden bu yana ortaklar bu primden 5 000 $ ile 50 000 $ arasında ödeme aldı.",
+  "b7Sub": "«Liderin aylık maaşı» — bölgelerdeki ekip seyahatleri ve toplantıları için ayda 100–500 $",
   "b7Cols": [
-   "Her kolda yeni hacim",
-   "Ödeme"
+   "Her koldaki yeni hacim",
+   "Aylık ödeme"
   ],
   "andMore": "ve üzeri",
-  "pauseTitle": "Ödeme ne zaman durdurulur",
+  "pauseTitle": "Primi korumak ve yeniden kazanmak",
   "pauseCards": [
    [
-    "5 000 CV’nin altında",
-    "Ödemelere ara",
-    "Koşullar yeniden sağlanana kadar"
+    "5 000 CV’den itibaren",
+    "Koruma",
+    "İlk hak kazanımdan sonra her kolda 5 000 CV yeterlidir — yeniden hak kazanmanız gerekmez"
    ],
    [
-    "3 ay",
+    "5 000 CV’nin altı",
+    "Duraklama",
+    "Kollardan birinde bile yeni hacim 5 000 CV’nin altına düşerse ödeme durur"
+   ],
+   [
+    "3",
     "Yeniden başlama",
-    "Üst üste üç ay her kolda en az 10 000 CV"
+    "Yine art arda üç ay her kolda en az 10 000 CV"
    ]
   ],
-  "b7Note": "Her ayın yalnızca yeni hacmi dikkate alınır.",
+  "b7Note": "Yalnızca her ayın yeni hacmi dikkate alınır.",
   "b8Sub": "Zayıf kolda biriken PV; süre sınırı yok",
   "b8Cols": [
    "Kariyer statüsü",
@@ -1422,26 +1770,26 @@ const PLAN_TX = {
    "Tek seferlik ödül"
   ],
   "doubleTitle": "Double World Star",
-  "doubleSub": "World Star’dan sonraki statü",
+  "doubleSub": "World Star unvanlı, şahsen davet ettiğiniz iki ortak — her kolda bir",
   "double": [
    [
     "1",
     "Sol kol",
-    "Kişisel olarak davet edilmiş World Star partner"
+    "Şahsen davet edilmiş World Star ortak"
    ],
    [
     "1",
     "Sağ kol",
-    "Kişisel olarak davet edilmiş World Star partner"
+    "Şahsen davet edilmiş World Star ortak"
    ],
    [
     "50 000 $",
-    "Kariyer ödülü",
-    "Bir kez ödenir"
+    "Ev primi",
+    "Kariyer ödülü, bir kez ödenir"
    ]
   ],
-  "b8Note": "Bir sonraki statüye geçerken biriken PV korunur. Kariyer statüsü ile haftalık eşleştirme seviyesi farklı kavramlardır.",
-  "b9Sub": "Ekibinizdeki partnerlerin ikili kazançlarından yüzde",
+  "b8Note": "Biriken bütün PV korunur: Star’dan (1 000 PV) sonra Bronze Star için (3 000 PV) 2 000 PV daha gerekir. Her ödül bir kez ödenir ve diğer primlere eklenir.",
+  "b9Sub": "«Primden prim»: ekibinizdeki ortakların ikili sistem primlerinden yüzde",
   "lines": [
    [
     "Birinci hat",
@@ -1493,33 +1841,149 @@ const PLAN_TX = {
     "5 000 + 1 000 + 500"
    ]
   ],
-  "exNote": "Hesaplama seviye koşulları sağlandığında yapılır; örnek bir gelir tahmini değildir. İkili bonusun haftalık sınırı 20 000 $’dır, plan metninde eşleştirme için böyle bir sınır yoktur.",
-  "sumTitle": "Kısaca: planın koşulları",
-  "sumSub": "Önemli noktaların tekrarı",
+  "exNote": "Seviye koşulları karşılandığında hesaplama; örnek bir kazanç tahmini değildir. Üst seviyelerin koşulları sağlandıkça daha alt nesiller açılır.",
+  "sumTitle": "Kazanç planımızın altı avantajı",
+  "sumSub": "Ana noktaların tekrarı",
   "sum": [
    [
-    "Aylık aktiflik",
-    "Zorunlu aylık alım yok"
+    "Zorunlu aktiflik yok",
+    "Ekipten gelen kazanç aylık alışverişe bağlı değildir"
    ],
    [
-    "Hacim devri",
-    "İki kolda eşleşene kadar korunur"
+    "Puanlar silinmez",
+    "Eşleşmeyen hacim iki kolda eşleşene kadar bekler"
    ],
    [
     "Birikimli kariyer",
-    "PV birikir ve bir sonraki statüye geçerken sıfırlanmaz"
+    "Son tarih ve yeniden onay yok: bir kez kazanılan unvan sizde kalır"
    ],
    [
-    "Pazaryeri",
-    "Bağlantınızla gelen müşteri siparişlerinden %25 CV, ekip olmadan da"
+    "Uluslararası pazaryeri",
+    "Ekip olmadan da, unvan ve başlangıç seviyesinden bağımsız olarak siparişlerden %25 CV"
    ],
    [
-    "Eşleştirme",
-    "Başlangıç oranı %10, seviye koşulları sağlanınca birinci hatta %50’ye kadar"
+    "Eşleşme «primden prim»",
+    "İlk eşleşmeden sonra %10, birinci nesilden %50’ye kadar, beş nesilde toplam %105"
+   ],
+   [
+    "İki kolun hacmiyle kariyer",
+    "Kariyerde yükselmek için iki kolda satış hacmi biriktirmek yeterlidir — yeni kariyerler yetiştirmek gerekmez"
    ]
   ],
   "disclaimer": "Bu açıklama eğitim modülüne göre hazırlanmıştır. Örneklerdeki tutarlar hesaplamayı gösterir, gelir vaadi değildir. Şirketin güncel kurallarını kontrol edin.",
-  "photo": "Bölüm görseli"
+  "photo": "Bölüm görseli",
+  "sets": [
+   "Hazır setler",
+   "İçerik sabittir. İndirim sete göre %45, %50, %55 veya %60’tır. İçerik ve indirim ödemeden önce panelinizde görünür."
+  ],
+  "rate": [
+   "Döviz kuru",
+   "Prim dolar üzerinden hesaplanır. Çevrimde önce şirketin pazarınız için uluslararası para birimine ait iç kuru, ardından yerel döviz kuru uygulanır. Güncel kur kişisel panelinizde görünür."
+  ],
+  "b7Intro": [
+   [
+    "CV",
+    "Ayın yeni hacmi",
+    "Sol ve sağ kol ayrı ayrı hesaplanır. Önceki aylardan devreden puanlar ikili sisteme gider, buraya eklenmez."
+   ],
+   [
+    "3",
+    "İlk ödeme",
+    "Art arda üç ay her kolda en az 10 000 CV — ilk ödeme üçüncü ay için yapılır."
+   ],
+   [
+    "3",
+    "Ödeme düzeyi",
+    "Her iki kolun art arda üç ay koruduğu en yüksek eşik esas alınır. Dönem her ay bir ay ileri kayar."
+   ]
+  ],
+  "levelsTitle": "Ödeme düzeyleri",
+  "keepLabel": "Bir kolda 5 000–9 999 CV, diğerinde en az 5 000 CV",
+  "sixTitle": "Altı aylık örnek",
+  "sixSub": "Her koldaki yeni hacim ve aylık ödeme",
+  "sixCols": [
+   "Ay",
+   "Sol kol",
+   "Sağ kol",
+   "Ödeme"
+  ],
+  "sixNote": "1–2. aylar başlangıç yeterliliğidir, prim ödenmez. Her iki kol ikinci aydan dördüncü aya kadar 15 000 CV korudu; örnekte ise 300 $ altıncı aya ait: yüksek ödemeye geçiş ayını belirleyen kural henüz netleştiriliyor.",
+  "autoB": "Araba primi",
+  "flatB": "Ev primi",
+  "ffSub": "Olağan yönlendirme ve ikili sistem ödemelerine ek olarak 500 $’a kadar",
+  "ffCards": [
+   [
+    "1 000 PV",
+    "Sizin başlangıcınız",
+    "Kayıttan hemen sonraki ilk alışveriş — 1 000 PV’den başlayan «Professional Business» paketi. 100 PV ile başlayıp sonra yükseltirseniz bu prim açılmaz."
+   ],
+   [
+    "1 000 PV",
+    "Ortakların başlangıcı",
+    "Yalnızca ilk alışverişinde kendisi 1 000 PV’den «Professional Business» ile başlayan, şahsen davet ettiğiniz ortaklar sayılır."
+   ],
+   [
+    "50 $",
+    "Her ortak için",
+    "Ödül beşer kişilik gruplarla ödenir: beş ortağın her biri için 50 $."
+   ]
+  ],
+  "ffGroups": [
+   [
+    "250 $",
+    "İlk beşli",
+    "Beşinci ortak koşulu yerine getirdiğinde ödenir"
+   ],
+   [
+    "250 $",
+    "İkinci beşli",
+    "Onuncu ortak koşulu yerine getirdiğinde ödenir"
+   ],
+   [
+    "500 $",
+    "Toplam",
+    "On ortak için ek ödül"
+   ]
+  ],
+  "ffNote": "Bu ortakların alışverişlerinden doğan yönlendirme ve ikili sistem primleri planın olağan kurallarına göre hesaplanır.",
+  "mDiffTitle": "Bu primi farklı kılan nedir",
+  "mDiff": [
+   [
+    "%99",
+    "Piyasada",
+    "Şirketlerin %99’unda eşleşme primi yoktur. Olanlarda üst sınır %10–15’tir ve yalnızca en yüksek kariyer seviyelerinde."
+   ],
+   [
+    "%10–50",
+    "Bizde",
+    "Kariyer unvanına bağlı değildir: haftada her kolda 300 CV ile %10, birinci nesilden %50’ye kadar."
+   ],
+   [
+    "∞",
+    "Haftalık sınır yok",
+    "İkili sistem priminde haftalık sınır 20 000 $’dır, eşleşme priminde sınır yoktur."
+   ]
+  ],
+  "mFirstTitle": "Birinci nesilden hesaplama",
+  "mFirstSub": "Örnek: birinci neslinizdeki 20 ortak bu hafta ikili sistemden 20 000 $ kazandı",
+  "mFirst": [
+   [
+    "20 000 $",
+    "Birinci neslin ikili primi",
+    "50 $ + 300 $ + 400 $ + 500 $ + … + 5 000 $"
+   ],
+   [
+    "2 000 $",
+    "%10 oranla",
+    "20 000 $ × %10"
+   ],
+   [
+    "10 000 $",
+    "%50 oranla",
+    "20 000 $ × %50"
+   ]
+  ],
+  "mNote": "Şirketimizde yalnızca eşleşme priminden haftada 20 000, 30 000, 50 000 $ ve daha fazlasını almış ortaklar var."
  }
 };
 ['ru','az','en','tr'].forEach(l=>{if(T[l])T[l].marketing=PLAN_TX[l].nav;});
@@ -1552,12 +2016,13 @@ function planGo(i){const el=document.getElementById('plan-b'+i);if(el)el.scrollI
 function renderMarketing(){
  const t=planTx(),kick=t.kicker,n=(i)=>String(i).padStart(2,'0')+'. '+t.names[i-1];
  const caption=String(kick).split('·')[0].trim()+' · TTS International';
- const s1=[[10,10,5],[100,20,7],[250,30,9],[600,35,11],[1000,40,13]].map(([pv,d,b])=>`<tr data-pv="${pv}"><td>${esc(t.from.replace('{n}',planNum(pv)))}</td><td class="hl">${planPct(d)}</td><td class="hl">${planPct(b)}</td></tr>`);
+ const s1=[[10,0,5],[100,10,7],[250,20,9],[600,30,11],[1000,40,13]].map(([pv,d,b])=>`<tr data-pv="${pv}"><td>${esc(t.from.replace('{n}',planNum(pv)))}</td><td class="hl">${d?planPct(d):'—'}</td><td class="hl">${planPct(b)}</td></tr>`);
  const s2=[[1000,900,100],[3000,2700,300],[5000,4500,500],[10000,9500,500]].map(r=>`<tr><td>${planMoney(r[0])}</td><td>${planMoney(r[1])}</td><td class="hl">${planMoney(r[2])}</td></tr>`);
  const career=[['Star',1000,0],['Bronze Star',3000,0],['Silver Star',6000,25],['Gold Star',15000,100],['Crown Star',35000,200],['Shining Star',75000,500],['Diamond Star',150000,1000],['Royal Star',350000,3000],['King Star',750000,10000],['World Star',1500000,20000]]
-  .map(([nm,pv,b],i)=>`<tr data-rank="${i+1}"><td><span class="plan-step">${i+1}</span>${esc(nm)}</td><td>${planNum(pv)}</td><td class="hl">${b?planMoney(b):'—'}</td></tr>`)
-  .concat([`<tr class="plan-row-top" data-rank="11"><td><span class="plan-step">11</span>Double World Star</td><td>World Star × 2</td><td class="hl">${planMoney(50000)}</td></tr>`]);
- const allowance=[[5000,100],[10000,200],[15000,300],[20000,400],[25000,500]].map(([cv,pay],i)=>`<tr><td>${planCV(cv)}${i===4?' '+esc(t.andMore):''}</td><td class="hl">${planMoney(pay)}</td></tr>`);
+  .map(([nm,pv,b],i)=>`<tr data-rank="${i+1}"><td><span class="plan-step">${i+1}</span>${esc(nm)}</td><td>${planNum(pv)}</td><td class="hl">${b?planMoney(b):'—'}${i===9?`<span class="plan-tag">${esc(t.autoB)}</span>`:''}</td></tr>`)
+  .concat([`<tr class="plan-row-top" data-rank="11"><td><span class="plan-step">11</span>Double World Star</td><td>World Star × 2</td><td class="hl">${planMoney(50000)}<span class="plan-tag">${esc(t.flatB)}</span></td></tr>`]);
+ const allowance=[[5000,100],[10000,200],[15000,300],[20000,400],[25000,500]].map(([cv,pay],i)=>`<tr${i?'':' class="plan-row-keep"'}><td>${i?planCV(cv)+(i===4?' '+esc(t.andMore):''):esc(t.keepLabel)}</td><td class="hl">${planMoney(pay)}</td></tr>`);
+ const six=[[10000,0],[15000,0],[15000,200],[15000,200],[15000,200],[15000,300]].map(([cv,pay],i)=>`<tr data-month="${i+1}"><td><span class="plan-step">${i+1}</span></td><td>${planCV(cv)}</td><td>${planCV(cv)}</td><td class="hl">${pay?planMoney(pay):'—'}</td></tr>`);
  const lv=[[300,0,0,[10]],[750,0,0,[15]],[1500,1,0,[20,5]],[3000,1,0,[40,10]],[6000,1,4,[50,10,5]],[12500,2,4,[50,15,10,5]],[25000,4,4,[50,15,10,10]],[60000,4,5,[50,20,10,10]],[125000,5,6,[50,25,15,10,5]]]
   .map(([v,k,m,r],i)=>`<tr><td><span class="plan-step">${i+1}</span></td><td>${planCV(v)}</td><td>${k?esc(t.req.replace('{k}',k))+(m?`<br><span class="muted">${esc(t.reqPlus.replace('{m}',m))}</span>`:''):`<span class="muted">${esc(t.noReq)}</span>`}</td><td><div class="plan-rates">${r.map((x,j)=>`<span>${esc(t.line)} ${j+1}: ${planPct(x)}</span>`).join('')}</div></td></tr>`);
  const [mt1,mt2]=t.b3Cards;
@@ -1570,11 +2035,12 @@ function renderMarketing(){
   <div class="plan-cards c2">${planCard('target','PV',t.pvTitle,t.pvText)}${planCard('wallet','CV',t.cvTitle,t.cvText)}</div>${planBanner(t.basicsNote)}</section>
 
  <section class="plan-section">${planHead(kick,t.s1Title,t.s1Sub)}
-  <div class="card">${planTable(t.s1Cols,s1,'plan-discounts')}<div class="note" style="margin-top:14px">${esc(t.s1Note)}</div></div></section>
+  <div class="card">${planTable(t.s1Cols,s1,'plan-discounts')}<div class="note" style="margin-top:14px">${esc(t.s1Note)}</div></div>
+  <div class="plan-cards c1 plan-sets" style="margin-top:16px">${planCard('bag',planPct(45)+' · '+planPct(50)+' · '+planPct(55)+' · '+planPct(60),t.sets[0],t.sets[1])}</div></section>
 
  <section class="plan-section">${planHead(kick,t.s2Title,t.s2Sub)}
   <div class="plan-cards c3">${planCard('wallet',planPct(90),t.bal[0][0],t.bal[0][1])}${planCard('bag',planPct(10),t.bal[1][0],t.bal[1][1])}${planCard('calendar',planMoney(500),t.bal[2][0],t.bal[2][1])}</div>
-  <div class="plan-media">${planPhoto('bags',caption)}<div class="plan-stack">${planMini('wallet',t.s2Ex1Title,'',t.s2Ex1Text)}${planMini('bag',t.s2Ex2Title,'',t.s2Ex2Text)}</div></div>
+  <div class="plan-media">${planPhoto('bags',caption)}<div class="plan-stack">${planMini('wallet',t.s2Ex1Title,'',t.s2Ex1Text)}${planMini('bag',t.s2Ex2Title,'',t.s2Ex2Text)}${planMini('globe',t.rate[0],'',t.rate[1])}</div></div>
   <div class="card" style="margin-top:16px"><h3 class="plan-sub">${esc(t.s2TableTitle)}</h3><p class="small muted" style="margin-top:0">${esc(t.s2TableSub)}</p>${planTable(t.s2Cols,s2)}</div>${planBanner(t.s2Note)}</section>
 
  <section class="plan-section">${planHead(kick,t.indexTitle,t.indexSub)}
@@ -1609,25 +2075,35 @@ function renderMarketing(){
   <div class="plan-cards c3">${t.share.map((x,i)=>planCard(['globe','team','wallet'][i],x[0],x[1],x[2])).join('')}</div>${planBanner(t.b6Note)}</section>
 
  <section class="plan-section">${planHead(kick,n(7),t.b7Sub,'plan-b7')}
-  <h3 class="plan-sub">${esc(t.firstTitle)}</h3>
-  <div class="plan-cards c4">${[10000,15000,25000].map((v,i)=>planCard('calendar',planCV(v),t.month+' '+(i+1),t.weaker)).join('')}${planCard('wallet',planMoney(200),t.minTitle,t.minText)}</div>
-  <div class="two" style="margin-top:16px"><div class="card"><h3 class="plan-sub" style="margin-top:0">${esc(t.fromTitle)}</h3>${planTable(t.b7Cols,allowance)}</div>
-  <div class="plan-stack"><h3 class="plan-sub" style="margin:0">${esc(t.pauseTitle)}</h3>${t.pauseCards.map((x,i)=>planMini(i?'calendar':'clock',x[1],x[0],x[2])).join('')}</div></div>${planBanner(t.b7Note)}</section>
+  <div class="plan-cards c3">${t.b7Intro.map((x,i)=>planCard(['team','calendar','award'][i],x[0],x[1],x[2])).join('')}</div>
+  <div class="two" style="margin-top:16px"><div class="card"><h3 class="plan-sub" style="margin-top:0">${esc(t.levelsTitle)}</h3>${planTable(t.b7Cols,allowance,'plan-allowance')}</div>
+  <div class="plan-stack"><h3 class="plan-sub" style="margin:0">${esc(t.pauseTitle)}</h3>${t.pauseCards.map((x,i)=>planMini(['check','clock','calendar'][i],x[1],x[0],x[2])).join('')}</div></div>
+  <div class="card" style="margin-top:16px"><h3 class="plan-sub" style="margin-top:0">${esc(t.sixTitle)}</h3><p class="small muted" style="margin-top:0">${esc(t.sixSub)}</p>${planTable(t.sixCols,six,'plan-six')}<div class="note" style="margin-top:14px">${esc(t.sixNote)}</div></div>${planBanner(t.b7Note)}</section>
 
  <section class="plan-section">${planHead(kick,n(8),t.b8Sub,'plan-b8')}
   <div class="card">${planTable(t.b8Cols,career,'plan-career')}</div>
   <h3 class="plan-sub">${esc(t.doubleTitle)}</h3><p class="small muted plan-subline">${esc(t.doubleSub)}</p>
   <div class="plan-cards c3">${t.double.map((x,i)=>planCard(i<2?'team':'award',x[0],x[1],x[2])).join('')}</div>${planBanner(t.b8Note)}</section>
 
- <section class="plan-section">${planHead(kick,n(9),t.b9Sub,'plan-b9')}
+ <section class="plan-section">${planHead(kick,n(9),t.ffSub,'plan-b9')}
+  <div class="plan-cards c3">${t.ffCards.map((x,i)=>planCard(['target','team','wallet'][i],x[0],x[1],x[2])).join('')}</div>
+  <div class="plan-five" role="img" aria-label="${esc(t.ffGroups.map(x=>x[1]+': '+x[0]).join(', '))}">${[0,1].map(g=>`<div class="plan-five-row"><div class="plan-five-dots">${[1,2,3,4,5].map(i=>`<span${i===5?' class="last"':''}>${g*5+i}</span>`).join('')}</div><b>${planMoney(250)}</b></div>`).join('')}</div>
+  <div class="plan-cards c3" style="margin-top:16px">${t.ffGroups.map((x,i)=>planCard(i<2?'team':'award',x[0],x[1],x[2])).join('')}</div>${planBanner(t.ffNote)}</section>
+
+ <section class="plan-section">${planHead(kick,n(10),t.b9Sub,'plan-b10')}
+  <h3 class="plan-sub" style="margin-top:0">${esc(t.mDiffTitle)}</h3>
+  <div class="plan-cards c3">${t.mDiff.map((x,i)=>planCard(['globe','award','wallet'][i],x[0],x[1],x[2])).join('')}</div>
+  <h3 class="plan-sub">${esc(t.mFirstTitle)}</h3><p class="small muted plan-subline">${esc(t.mFirstSub)}</p>
+  <div class="plan-cards c3">${t.mFirst.map((x,i)=>planCard(i?'wallet':'team',x[0],x[1],x[2])).join('')}</div>${planBanner(t.mNote)}
+  <h3 class="plan-sub">${esc(t.names[9])}</h3>
   <div class="plan-cards c3">${t.lines.map((x,i)=>planCard('team','0'+(i+1),x[0],x[1])).join('')}</div><div class="note" style="margin-top:14px">${esc(t.linesNote)}</div>
-  <div class="plan-cards c2" style="margin-top:16px">${planCard('calendar','00:00',t.weekTitle,t.weekText)}${planCard('clock','23:59',t.names[8],t.b9Sub)}</div>
+  <div class="plan-cards c2" style="margin-top:16px">${planCard('calendar','00:00',t.weekTitle,t.weekText)}${planCard('clock','23:59',t.names[9],t.b9Sub)}</div>
   <div class="card" style="margin-top:16px">${planTable(t.b9Cols,lv,'plan-matching')}</div>
   <h3 class="plan-sub">${esc(t.exTitle)}</h3><p class="small muted plan-subline">${esc(t.exSub)}</p>
   <div class="plan-cards c4">${t.ex.map((x,i)=>planCard(i<3?'team':'wallet',x[0],x[1],x[2])).join('')}</div>${planBanner(t.exNote)}</section>
 
  <section class="plan-section">${planHead(kick,t.sumTitle,t.sumSub)}
-  <div class="plan-media">${planPhoto('planning',caption)}<div class="plan-stack">${t.sum.map((x,i)=>planMini(['calendar','team','award','bag','wallet'][i],x[0],'',x[1])).join('')}</div></div>
+  <div class="plan-media">${planPhoto('planning',caption)}<div class="plan-stack">${t.sum.map((x,i)=>planMini(['calendar','team','award','bag','wallet','check'][i],x[0],'',x[1])).join('')}</div></div>
   <div class="note warning section">${esc(t.disclaimer)}</div></section>`;
 }
 
