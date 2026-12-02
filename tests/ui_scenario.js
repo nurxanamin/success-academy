@@ -232,6 +232,7 @@
       const ranks = $$('.plan-career tbody tr');
       check('plan: 11 career ranks, World Star 20 000 $, Double World Star 50 000 $', ranks.length === 11 && /World Star/.test(ranks[9].textContent) && ranks[9].textContent.includes('20\u00a0000') && /Double World Star/.test(ranks[10].textContent) && ranks[10].textContent.includes('50\u00a0000'));
       check('plan: 9 matching levels, level 9 has five lines', $$('.plan-matching tbody tr').length === 9 && $$('.plan-matching tbody tr')[8].querySelectorAll('.plan-rates span').length === 5);
+      check('page: no style code shown as text', !/grid-template-columns|\.plan-[a-z-]+\{|<\/style>/.test(document.body.innerText), (document.body.innerText.match(/.{0,60}grid-template-columns.{0,60}/) || [''])[0]);
       check('plan: ten bonus sections, ten index buttons, six advantages, five photos', $$('[id^="plan-b"]').length === 10 && $$('.plan-index button').length === 10 && $$('.plan-photo').length === 5 && $$('.plan-section:last-of-type .plan-mini').length === 6);
 
       // Future modules

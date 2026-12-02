@@ -87,7 +87,7 @@
 .ev-opt.on .ev-pts{background:var(--teal-action);border-color:var(--teal-action);color:#fff}
 .contacts-groups{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px;font-weight:700}
 @media(max-width:750px){.contacts-actions{width:100%;display:grid;grid-template-columns:1fr}.ev-person b{font-size:19px}}
-</style>
+
 /* reward plan, revision 4: sets, tags in the career table, the 5+5 groups, the six-month table */
 .plan-cards.c1{grid-template-columns:1fr}
 .plan-sets .plan-big{font-size:26px}
@@ -100,3 +100,4 @@
 .plan-five-dots span.last{background:#2f9c96;color:#fff;border-color:#2f9c96}
 .plan-five-row b{font-size:24px;color:var(--teal)}
 @media(max-width:520px){.plan-five-dots span{width:34px;height:34px;font-size:13px}.plan-five-dots{gap:7px}}
+</style>
