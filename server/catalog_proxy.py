@@ -24,6 +24,8 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
 
+LANG_LABELS = {'ka': 'GEO', 'kk': 'KZ', 'ky': 'KG'}   # language button labels; the language codes stay
+
 PAGE_RE = re.compile(r'^([a-z]{2})/([a-z]{2})$')
 ASSET_RE = re.compile(r'^(assets|media|cdn-cgi)/[A-Za-z0-9._~/-]{1,300}$')
 PAGE_TTL, ASSET_TTL = 600, 86400
@@ -315,9 +317,10 @@ class CatalogProxy:
             html = re.sub(r'(<div class="langsw">.*?</div>)', lambda m: m.group(1).replace(' class="on"', ' class=""'),
                           html, count=1, flags=re.S)
         # AZ and the built-language buttons in the language switcher (the catalogue lists only TR, EN, RU)
+        # Georgian, Kazakh and Kyrgyz buttons show GEO, KZ, KG (as everywhere on the site)
         for extra in ('az',) + BUILT_LANGS:
             if f'href="/catalog/{region}/{extra}"' not in html.split('class="langsw"', 1)[-1][:900]:
                 html = re.sub(r'(<div class="langsw">.*?)(\s*</div>)',
                               lambda m: m.group(1) + f'\n  <a href="/catalog/{region}/{extra}" class="{"on" if lang == extra else ""}">'
-                              f'{extra.upper()}</a>' + m.group(2), html, count=1, flags=re.S)
+                              f'{LANG_LABELS.get(extra, extra.upper())}</a>' + m.group(2), html, count=1, flags=re.S)
         return html

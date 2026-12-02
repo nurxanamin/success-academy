@@ -351,7 +351,7 @@ progress{width:180px;height:8px;accent-color:var(--teal)}
 <div class="shell">
   <aside>
     <div class="brand"><b>Admin paneli</b><small>Uğur Akademiyası</small></div>
-    <div class="lang-switch" role="group" aria-label="Dil"><button type="button" data-lang="ru" aria-pressed="false" data-raw>RU</button><button type="button" data-lang="az" aria-pressed="false" data-raw>AZ</button><button type="button" data-lang="en" aria-pressed="false" data-raw>EN</button><button type="button" data-lang="tr" aria-pressed="false" data-raw>TR</button><button type="button" data-lang="uk" aria-pressed="false" data-raw>UK</button><button type="button" data-lang="ka" aria-pressed="false" data-raw>KA</button><button type="button" data-lang="uz" aria-pressed="false" data-raw>UZ</button><button type="button" data-lang="kk" aria-pressed="false" data-raw>KK</button><button type="button" data-lang="mn" aria-pressed="false" data-raw>MN</button><button type="button" data-lang="ky" aria-pressed="false" data-raw>KY</button></div>
+    <div class="lang-switch" role="group" aria-label="Dil"><button type="button" data-lang="ru" aria-pressed="false" data-raw>RU</button><button type="button" data-lang="az" aria-pressed="false" data-raw>AZ</button><button type="button" data-lang="en" aria-pressed="false" data-raw>EN</button><button type="button" data-lang="tr" aria-pressed="false" data-raw>TR</button><button type="button" data-lang="uk" aria-pressed="false" data-raw>UK</button><button type="button" data-lang="ka" aria-pressed="false" data-raw>GEO</button><button type="button" data-lang="uz" aria-pressed="false" data-raw>UZ</button><button type="button" data-lang="kk" aria-pressed="false" data-raw>KZ</button><button type="button" data-lang="mn" aria-pressed="false" data-raw>MN</button><button type="button" data-lang="ky" aria-pressed="false" data-raw>KG</button></div>
     <nav class="nav" aria-label="Bölmələr">
       <button data-view="overview">▦ İcmal</button>
       <button data-view="newregs">🔔 Qeydiyyat və imtahanlar <span class="nav-badge" id="nr-badge" data-raw hidden></span></button>
@@ -1555,6 +1555,8 @@ async function renderLessons(main){
   drawLessons();
 }
 // Lesson content per site language: the chosen language decides where a video, cover or material goes.
+const LANG_LABELS = {ka: 'GEO', kk: 'KZ', ky: 'KG'};
+const langLabel = c => LANG_LABELS[c] || String(c).toUpperCase();
 const CONTENT_LANGS = [['ru','Русский'],['az','Azərbaycan'],['en','English'],['tr','Türkçe'],['uk','Українська'],['ka','ქართული'],['uz','O‘zbek'],['kk','Қазақ'],['mn','Монгол'],['ky','Кыргыз']];
 // what the site shows for a language that has no content of its own (the owner's rule)
 const CONTENT_FALLBACK = {ru:[], en:[], tr:[], az:['tr'], uk:['ru'], ka:['ru'], uz:['ru'], kk:['ru'], mn:['ru'], ky:['ru']};
@@ -1564,7 +1566,7 @@ function lessonLangBar(){
   const withVideo = c => LESSONS.filter(([k]) => app.lessons[k]?.hasVideo && app.lessons[k]?.videos?.[c]).length;
   const total = LESSONS.filter(([k]) => app.lessons[k]?.hasVideo).length;
   return `<div class="clang-bar card"><div class="clang-head"><b>Material dili</b><span class="small muted">Videonu, örtüyü və materialları hansı dil üçün yükləyirsiniz? Saytda bu dili seçən iştirakçılar onları görəcək.</span></div>
-    <div class="clang-btns" role="group" aria-label="Material dili">${CONTENT_LANGS.map(([c, n]) => `<button type="button" class="clang-btn${c === app.clang ? ' on' : ''}" data-clang="${c}" aria-pressed="${c === app.clang}" data-raw><b>${c.toUpperCase()}</b><span>${esc(n)}</span><i>▶ ${withVideo(c)}/${total}${CONTENT_FALLBACK[c].length ? ` · ↩ ${CONTENT_FALLBACK[c][0].toUpperCase()}` : ''}</i></button>`).join('')}</div></div>`;
+    <div class="clang-btns" role="group" aria-label="Material dili">${CONTENT_LANGS.map(([c, n]) => `<button type="button" class="clang-btn${c === app.clang ? ' on' : ''}" data-clang="${c}" aria-pressed="${c === app.clang}" data-raw><b>${langLabel(c)}</b><span>${esc(n)}</span><i>▶ ${withVideo(c)}/${total}${CONTENT_FALLBACK[c].length ? ` · ↩ ${CONTENT_FALLBACK[c][0].toUpperCase()}` : ''}</i></button>`).join('')}</div></div>`;
 }
 function drawLessons(){
   const body = $('#l-body'); if(!body) return;

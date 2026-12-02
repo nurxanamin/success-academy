@@ -205,7 +205,7 @@
       check('lang: 10 buttons under the logo, none in the top bar', $$('.side .side-lang button').length === 10 && !$('.topcontrols select[onchange*="setLanguage"]') && $('.side-lang button[aria-pressed="true"]')?.textContent === 'RU');
       $$('.side-lang button').find(b => b.textContent === 'AZ').click(); await wait(20);
       check('lang: sidebar button switches to AZ', state.lang === 'az' && $('.side-lang button[aria-pressed="true"]')?.textContent === 'AZ');
-      $$('.side-lang button').find(b => b.textContent === 'KA').click(); await wait(20);
+      $$('.side-lang button').find(b => b.textContent === 'GEO').click(); await wait(20);
       check('lang: sidebar button switches to Georgian', state.lang === 'ka' && /მიმოხილვა/.test($('.side').textContent) && /წარმატების აკადემია/.test(document.title), document.title);
       $$('.side-lang button').find(b => b.textContent === 'UK').click(); await wait(20);
       check('lang: the switch sets the language of the whole site', localStorage.getItem('academy-lang') === 'uk');

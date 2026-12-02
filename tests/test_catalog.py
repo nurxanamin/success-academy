@@ -170,7 +170,7 @@ class CatalogTest(unittest.TestCase):
             for w in words[:4]:
                 self.assertIn(w, html, (lang, w))
             self.assertNotIn('Трансдермальные пластыри', html)
-            self.assertIn(f'<a href="/catalog/tr/{lang}" class="on">{lang.upper()}</a>', html)
+            self.assertIn(f'<a href="/catalog/tr/{lang}" class="on">{ {"ka": "GEO", "kk": "KZ", "ky": "KG"}.get(lang, lang.upper())}</a>', html)
             self.assertNotIn('class="on">RU</a>', html)
             self.assertIn(f'src="/catalog/assets/js/app.js?{lang}"', html)
             st, _, js = self.get(f'/catalog/assets/js/app.js?{lang}')
@@ -178,7 +178,9 @@ class CatalogTest(unittest.TestCase):
                 self.assertIn(w, js, (lang, w))
         st, _, html = self.get('/catalog/tr/ru')
         self.assertIn('<a href="/catalog/tr/uk" class="">UK</a>', html)
-        self.assertIn('<a href="/catalog/tr/ka" class="">KA</a>', html)
+        self.assertIn('<a href="/catalog/tr/ka" class="">GEO</a>', html)
+        self.assertIn('<a href="/catalog/tr/kk" class="">KZ</a>', html)
+        self.assertIn('<a href="/catalog/tr/ky" class="">KG</a>', html)
 
 
 if __name__ == '__main__':

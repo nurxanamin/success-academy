@@ -764,6 +764,14 @@ function lessonMaterials(key) {""",
 
 
 
+LANG_LABEL_PATCHES = [
+    ('function setLanguage(v){state.lang=v;save();render()}',
+     "const LANG_LABELS={ka:'GEO',kk:'KZ',ky:'KG'};\nfunction langLabel(l){return LANG_LABELS[l]||String(l).toUpperCase()}\nfunction setLanguage(v){state.lang=v;save();render()}", 1),
+    ("onclick=\"setLanguage('${l}')\">${l.toUpperCase()}</button>", "onclick=\"setLanguage('${l}')\">${langLabel(l)}</button>", 2),
+    ("${state.lang===lang?'selected':''}>${lang.toUpperCase()}</option>", "${state.lang===lang?'selected':''}>${langLabel(lang)}</option>", 1),
+]
+
+
 def main() -> int:
     raw = SOURCE.read_bytes()
     if hashlib.sha256(raw).hexdigest() != EXPECTED:
@@ -776,6 +784,13 @@ def main() -> int:
         count = text.count(old)
         if count != expected:
             print(f'patch anchor found {count} times: {old[:70]!r}', file=sys.stderr)
+            return 1
+        text = text.replace(old, new)
+    # language button labels: Georgian GEO, Kazakh KZ, Kyrgyz KG (the language codes ka/kk/ky stay as they are)
+    for old, new, expected in LANG_LABEL_PATCHES:
+        count = text.count(old)
+        if count != expected:
+            print(f'language label anchor found {count} times: {old[:70]!r}', file=sys.stderr)
             return 1
         text = text.replace(old, new)
     if 'chatgpt' in text.replace('signInChatGPT', '').lower():
