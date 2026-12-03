@@ -70,7 +70,7 @@
     },
     {
      "id": "tr-exam-q03-177a2172",
-     "t": "İkinci pozisyona ve %30 indirime."
+     "t": "İkinci pozisyona ve %35 indirime."
     },
     {
      "id": "tr-exam-q03-722a231b",
@@ -78,11 +78,11 @@
     },
     {
      "id": "tr-exam-q03-e1a2fe2e",
-     "t": "Üçüncü pozisyona ve %30 indirime."
+     "t": "Üçüncü pozisyona ve %35 indirime."
     }
    ],
    "correct": "tr-exam-q03-e1a2fe2e",
-   "why": "Dört pozisyon sırasıyla 100, 250, 600 ve 1.000 PV gerektirir. İndirimler aynı sırayla %10, %20, %30 ve %40’tır."
+   "why": "Dört pozisyon sırasıyla 100, 250, 600 ve 1.000 PV gerektirir. İndirimler aynı sırayla %10, %20, %35 ve %40’tır."
   },
   {
    "id": "tr-exam-q04",

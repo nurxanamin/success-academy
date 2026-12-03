@@ -226,7 +226,7 @@
       setPage('marketing'); await wait(20);
       check('plan: renamed to План вознаграждения', $('h1')?.textContent === 'План вознаграждения' && document.body.innerText.includes('План вознаграждения') && !/Маркетинг-план/i.test(document.body.innerText));
       const row600 = $$('.plan-discounts tbody tr[data-pv="600"] td').map(td => td.textContent.trim());
-      check('plan: 600 PV -> 30% discount, 11% binary; 10 PV gives only the binary rate', row600[1] === '30%' && row600[2] === '11%' && $$('.plan-discounts tbody tr[data-pv="10"] td')[1]?.textContent.trim() === '—', JSON.stringify(row600));
+      check('plan: 600 PV -> 35% discount, 11% binary; 10 PV gives only the binary rate', row600[1] === '35%' && row600[2] === '11%' && $$('.plan-discounts tbody tr[data-pv="10"] td')[1]?.textContent.trim() === '—', JSON.stringify(row600));
       check('plan: car bonus and apartment bonus in the career table, sets 45-60%', $$('.plan-career .plan-tag').length === 2 && /45%/.test($('.plan-sets')?.textContent || '') && /60%/.test($('.plan-sets')?.textContent || ''));
       check('plan: 5+5 shows two fives of partners, travel bonus has the six-month table', $$('.plan-five-dots span').length === 10 && $$('.plan-six tbody tr').length === 6 && $$('.plan-allowance tbody tr').length === 5);
       const ranks = $$('.plan-career tbody tr');
@@ -296,7 +296,8 @@
       check('profile: password change form with the current password', !!$('#au-pass [name=current]') && !!$('#au-pass [name=password2]'));
       // the first viewing goes in order: a lesson further down is turned away, the page goes to the next one
       setPage('academy'); await wait(60);
-      check('top bar: a second invitation line under the first', document.querySelectorAll('.top-invites .top-invite').length === 2 && /бизнес с простой в применении|easy-to-follow|asan tətbiq/i.test($('.top-invite2')?.textContent || ''), $('.top-invite2')?.textContent);
+      check('top bar: the instruction stands above the three invitations', document.querySelector('.top-invites')?.firstElementChild?.classList.contains('top-invite-hint') && /три мысли|three ideas|üç fikri|üç düşünce/.test($('.top-invite-hint')?.textContent || ''), $('.top-invite-hint')?.textContent);
+      check('top bar: a second invitation line under the first', document.querySelectorAll('.top-invites > .top-invite').length === 3 && /^\(.+\) /.test($('.top-invite3')?.textContent || '') && /Academy|Академия|Akademiyas/.test($('.top-invite3')?.textContent || '') && /бизнес с простой в применении|easy-to-follow|asan tətbiq/i.test($('.top-invite2')?.textContent || ''), $('.top-invite2')?.textContent);
       check('top bar: the invitation line next to the section name', /надёжный бизнес|etibarlı biznes|reliable business/.test($('.top-invite')?.textContent || ''), $('.top-invite')?.textContent);
       check('academy: teal warning above the modules', !!$('.course-modules .exam-warn') && getComputedStyle($('.exam-warn')).color === 'rgb(11, 107, 102)' && getComputedStyle($('.exam-warn')).backgroundColor === 'rgb(226, 245, 243)');
       check('academy: exam card right after module 27, no module number', !!$('[data-lesson="m27"] + .exam-card') && !$('.exam-card .lesson-no') && /\/img\/exam\/\w\w\.jpg$/.test($('.exam-card img')?.src || ''));
