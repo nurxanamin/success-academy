@@ -1,11 +1,17 @@
-.clg-btns{display:flex;flex-wrap:wrap;gap:6px}
-.btn.clg-open,.btn.clg-tel{min-height:44px;font-size:14px;line-height:1.15;padding:7px 12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+/* contact row: name, then one row of equal small buttons (rate, note, call, delete), then the last note */
+.priority-leading{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important}
+.priority-leading .priority-name{flex:0 0 100%;order:0}
+.clg-btns{display:contents}
+.priority-leading .btn.priority-rate{order:1}.priority-leading .btn.clg-open{order:2}.priority-leading .btn.clg-tel{order:3}
+.priority-leading .remove-contact{order:4}
+.clg-last{flex:0 0 100%;order:5}
+.btn.clg-open,.btn.clg-tel{min-height:0!important;height:24px;padding:0 10px!important;font-size:11.5px!important;line-height:1.15;border-radius:7px;gap:4px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;width:auto!important;margin:0}
 .btn.clg-open{color:#6a4a00;background:#fff6dc;border:1px solid #e0b64a}
 .btn.clg-open:hover,.btn.clg-open:focus-visible{background:#ffedb8}
 .btn.clg-tel{color:#0d5f3f;background:#e3f7ec;border:1px solid #7cc9a2}
 .btn.clg-tel:hover,.btn.clg-tel:focus-visible{background:#cdf0dc}
-.clg-count{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:#e0b64a;color:#fff;font-size:12px;font-weight:800;text-align:center}
-.clg-last{font-size:12.5px;color:var(--muted);line-height:1.4;max-width:420px;overflow-wrap:anywhere}
+.clg-count{display:inline-block;min-width:16px;padding:0 5px;border-radius:999px;background:#e0b64a;color:#fff;font-size:10.5px;font-weight:800;line-height:15px;text-align:center}
+.clg-last{margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.4;max-width:420px;overflow-wrap:anywhere}
 .chip.clg-chip{font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle}
 .clg-come{background:#e3f7ec;color:#0d5f3f;border-color:#7cc9a2}
 .clg-call{background:#e5f1ff;color:#16457a;border-color:#8cb5e6}
@@ -37,3 +43,24 @@
 .clg-at{font-weight:700;color:#16457a}
 .clg-del{margin-left:auto;border:none;background:none;font-size:20px;line-height:1;color:#981733;cursor:pointer;padding:2px 6px;min-width:32px;min-height:32px}
 .clg-text{margin-top:5px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* softer look: lighter weight, pale borders, rounded pills, no heavy outlines */
+.priority-leading .btn.priority-rate,.priority-leading .remove-contact,.priority-leading .btn.clg-open,.priority-leading .btn.clg-tel{height:26px;padding:0 11px!important;border-radius:999px!important;font-weight:600!important;font-size:12px!important;box-shadow:none!important;letter-spacing:0}
+.priority-leading .btn.priority-rate{background:#eef8f7;border-color:#cfe7e4;color:#1f6f6a}
+.priority-leading .remove-contact{background:#fff7f8;border-color:#f0d3d8;color:#b0485c}
+.priority-leading .btn.clg-open{background:#fffaf0;border-color:#f1dfb4;color:#86672a}
+.priority-leading .btn.clg-tel{background:#f1faf5;border-color:#cfe9da;color:#2f7a55}
+.priority-leading .btn:hover{filter:brightness(.98);background-image:linear-gradient(rgba(0,0,0,.02),rgba(0,0,0,.02))}
+.clg-count{background:#ecd9a8;color:#6a5320;font-weight:700}
+.chip.clg-chip{font-weight:600;border-width:1px}
+.clg-progress{font-size:13.5px}.clg-progress b{font-weight:600}
+.clg-progress progress{-webkit-appearance:none;appearance:none;height:6px;border:none;border-radius:999px;background:#e7efee;overflow:hidden}
+.clg-progress progress::-webkit-progress-bar{background:#e7efee;border-radius:999px}
+.clg-progress progress::-webkit-progress-value{background:#5fc2b6;border-radius:999px}
+.clg-progress progress::-moz-progress-bar{background:#5fc2b6;border-radius:999px}
+.clg-f{min-height:32px;padding:4px 12px;font-size:12.5px;font-weight:500;border-color:#e2ebea;background:#fff;color:#3d4a4b;transition:background .15s,border-color .15s}
+.clg-f:hover{background:#f6fbfa}
+.clg-f span{font-weight:600;opacity:.5}
+.clg-f.on{outline:none;font-weight:600;background:#e8f6f4!important;border-color:#a9dcd5!important;color:#1f6f6a!important}
+.clg-r{min-height:38px;border-radius:999px;font-weight:500;transition:box-shadow .15s}
+.clg-r.on{outline:none;font-weight:650;box-shadow:0 0 0 2px #a9dcd5}
+@media(min-width:901px){.priority-table .priority-person{width:50%;min-width:420px}}
