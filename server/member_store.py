@@ -11,7 +11,7 @@ from pathlib import Path
 from store import ApiError, connect, now_iso, transaction
 
 NAMES = ('contacts', 'events')
-MAX_ITEMS, MAX_BYTES = 2000, 1_000_000
+MAX_ITEMS, MAX_BYTES = 2000, 3_000_000   # contacts carry their call notes (up to 30 x 500 chars each)
 
 
 class MemberStore:

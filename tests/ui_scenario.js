@@ -160,6 +160,39 @@
       $('#confirm-remove').click(); await wait(20);
       check('contacts: deleted after confirm', !state.contacts.some(c => c.id === 'z') && !$('tr[data-contact-id="z"]'));
 
+      // Contacts: call notes (result, date -> calendar, last note in the row, filter, call button)
+      state.contacts.find(c => c.id === 'x').phone = '+994 50 123 45 67'; save(); render(); await wait(20);
+      check('call notes: note and call buttons in the row', $('tr[data-contact-id="x"] .clg-open') && $('tr[data-contact-id="x"] a.clg-tel')?.getAttribute('href') === 'tel:+994501234567');
+      check('call notes: "called 0 of N" before any call', /Обзвонено: 0 из \d+/.test($('.clg-progress')?.textContent || ''), $('.clg-progress')?.textContent);
+      clgOpen('x'); await wait(20);
+      $('#clgForm').requestSubmit(); await wait(20);
+      check('call notes: empty save asks for a result or a note', !$('#clgErr').hidden && !(state.contacts.find(c => c.id === 'x').log || []).length);
+      clgChoose('come'); await wait(10);
+      check('call notes: "will come" shows the date field', !$('#clgWhen').hidden);
+      fill($('#clgForm'), { at: '2030-05-02T19:00', note: 'Придёт с женой' });
+      const evBefore = state.events.length;
+      $('#clgForm').requestSubmit(); await wait(30);
+      const xc = state.contacts.find(c => c.id === 'x');
+      check('call notes: entry saved on the contact', xc.log?.length === 1 && xc.log[0].r === 'come' && xc.log[0].at === '2030-05-02T19:00' && xc.log[0].n === 'Придёт с женой', JSON.stringify(xc.log));
+      check('call notes: meeting added to the calendar', state.events.length === evBefore + 1 && state.events.some(e => e.contactId === 'x' && e.date === '2030-05-02T19:00' && /Bəşir/.test(e.title)));
+      check('call notes: result chip and last note in the row', $('tr[data-contact-id="x"] .clg-chip.clg-come') && /Придёт с женой/.test($('tr[data-contact-id="x"] .clg-last')?.textContent || ''));
+      clgOpen('x'); await wait(20); clgChoose('call'); fill($('#clgForm'), { at: '2030-05-03T10:00', note: '' }); $('#clgForm').requestSubmit(); await wait(30);
+      check('call notes: history kept, one calendar entry per contact', xc.log.length === 2 && state.events.filter(e => e.contactId === 'x').length === 1 && state.events.find(e => e.contactId === 'x').date === '2030-05-03T10:00');
+      clgSetFilter('call'); await wait(20);
+      check('call notes: filter "call back" shows only that contact', $$('.priority-table tbody tr[data-contact-id]').map(tr => tr.dataset.contactId).join() === 'x');
+      clgSetFilter('none'); await wait(20);
+      check('call notes: filter "not called yet" hides it', !$('tr[data-contact-id="x"]') && $$('.priority-table tbody tr[data-contact-id]').length > 0);
+      clgSetFilter('all'); await wait(20);
+      check('call notes: "called 1 of N"', /Обзвонено: 1 из \d+/.test($('.clg-progress')?.textContent || ''));
+      clgOpen('x'); await wait(20);
+      check('call notes: history newest first', $$('.clg-item').length === 2 && /Перезвонить/.test($$('.clg-item')[0].textContent));
+      closeModal();
+      state.contacts.push({ id: 'tmp', owner: owner(), name: 'Müvəqqəti', phone: '', status: 'Новый', note: '', stars: [2, 2, 2, 2], log: [] });
+      state.events.push({ id: 'evtmp', owner: owner(), title: 'tmp', date: '2030-06-01T10:00', note: '', contactId: 'tmp' }); save(); render(); await wait(20);
+      requestContactRemoval('tmp'); await wait(20); $('#confirm-remove').click(); await wait(30);
+      check('call notes: deleting the contact removes its calendar entry', !state.contacts.some(c => c.id === 'tmp') && !state.events.some(e => e.contactId === 'tmp'));
+      state.events = state.events.filter(e => !e.contactId); save(); render();
+
       // Contacts: rate the whole list one contact at a time, then four equal groups
       const keptContacts = state.contacts.slice();
       state.contacts = Array.from({ length: 8 }, (_, i) => ({ id: 'L' + i, owner: owner(), name: 'Siyahı ' + (i + 1), phone: '', status: 'Новый', note: '', stars: [0, 0, 0, 0] }));
