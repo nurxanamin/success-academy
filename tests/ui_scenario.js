@@ -216,6 +216,10 @@
       check('old test wording upgraded on load', /чёткие/.test(ruFixQuestions([{ text: 'x', opts: [oldOpt] }])[0].opts[0]));
       { const keepLang = state.lang; state.lang = 'tr'; const t = translatedText(oldOpt); state.lang = keepLang;
         check('old test wording still translated (TR)', !/[А-Яа-яЁё]/.test(t), t); }
+      { const keepLang = state.lang; state.lang = 'tr';
+        const left = ['В кабинет', 'Новый', 'Приглашён', 'На встрече', 'В обучении', 'Без заметки', 'Оценка не выбрана', 'Сохранено'].filter(x => /[А-Яа-яЁё]/.test(translatedText(x)));
+        state.lang = keepLang;
+        check('leftover Russian labels translated (TR)', !left.length, left.join(', ')); }
 
       // Calendar
       setPage('calendar'); await wait(20);

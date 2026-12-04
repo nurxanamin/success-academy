@@ -31,6 +31,8 @@ def extra_langs_js() -> str:
     return js.replace("installLanguage('uk', __UK_JSON__);\ninstallLanguage('ka', __KA_JSON__);", '\n'.join(calls))
 
 
+LEFTOVER_TX = {"В кабинет": {"az": "Kabinetə keç", "en": "Go to the cabinet", "tr": "Kabinete git", "uk": "До кабінету", "ka": "კაბინეტში გადასვლა", "uz": "Kabinetga oʻtish", "kk": "Кабинетке өту", "mn": "Кабинет руу орох", "ky": "Кабинетке өтүү"}, "Новый": {"az": "Yeni", "en": "New", "tr": "Yeni", "uk": "Новий", "ka": "ახალი", "uz": "Yangi", "kk": "Жаңа", "mn": "Шинэ", "ky": "Жаңы"}, "Приглашён": {"az": "Dəvət olunub", "en": "Invited", "tr": "Davet edildi", "uk": "Запрошений", "ka": "მოწვეულია", "uz": "Taklif qilingan", "kk": "Шақырылды", "mn": "Урьсан", "ky": "Чакырылды"}, "На встрече": {"az": "Görüşdə", "en": "At a meeting", "tr": "Görüşmede", "uk": "На зустрічі", "ka": "შეხვედრაზე", "uz": "Uchrashuvda", "kk": "Кездесуде", "mn": "Уулзалтад", "ky": "Жолугушууда"}, "В обучении": {"az": "Təlimdə", "en": "In training", "tr": "Eğitimde", "uk": "Навчається", "ka": "სწავლობს", "uz": "Oʻqishda", "kk": "Оқуда", "mn": "Сургалтад", "ky": "Окууда"}, "Без заметки": {"az": "Qeyd yoxdur", "en": "No note", "tr": "Not yok", "uk": "Без нотатки", "ka": "შენიშვნის გარეშე", "uz": "Eslatmasiz", "kk": "Жазбасыз", "mn": "Тэмдэглэлгүй", "ky": "Эскертмесиз"}, "Оценка не выбрана": {"az": "Qiymət seçilməyib", "en": "No rating selected", "tr": "Puan seçilmedi", "uk": "Оцінку не обрано", "ka": "შეფასება არ არის არჩეული", "uz": "Baho tanlanmagan", "kk": "Баға таңдалмады", "mn": "Үнэлгээ сонгоогүй", "ky": "Баа тандалган жок"}, "Сохранено": {"az": "Yadda saxlanıldı", "en": "Saved", "tr": "Kaydedildi", "uk": "Збережено", "ka": "შენახულია", "uz": "Saqlandi", "kk": "Сақталды", "mn": "Хадгалсан", "ky": "Сакталды"}}
+
 PATCHES = [
     # 1. Public origin and sign-in routes come from window.ACADEMY_CONFIG (injected by the
     #    server); a file:// copy falls back to the local server address.
@@ -770,6 +772,14 @@ function lessonMaterials(key) {""",
     ("<h2>Контакты по приоритетности</h2><span class=\"chip\"><span data-preserve>${rated.length}</span> оценены</span></div>",
      "<h2>Контакты по приоритетности</h2><span class=\"chip\"><span data-preserve>${rated.length}</span> оценены</span></div>${clgBar(items)}", 1),
     ('</style>', (ROOT / 'tools' / 'patches' / 'contact_log.css').read_text(encoding='utf-8') + '</style>', 1),
+    # 52. (patch 52) Leftover Russian on other languages: the "В кабинет" button after a candidate test, the contact
+    #     statuses (values stay Russian, only the text is translated), "Без заметки" in the calendar, the rating chip.
+    ("onclick=\"location.hash='';render()\">В кабинет</button>", "onclick=\"location.hash='';render()\">${esc(translatedText('В кабинет'))}</button>", 1),
+    ('<select name="status"><option>Новый</option><option>Приглашён</option><option>На встрече</option><option>В обучении</option><option>Пользователь</option></select>',
+     '<select name="status"><option value="Новый">Новый</option><option value="Приглашён">Приглашён</option><option value="На встрече">На встрече</option><option value="В обучении">В обучении</option><option value="Пользователь">Пользователь</option></select>', 1),
+    ("esc(e.note||'Без заметки')", "esc(e.note||translatedText('Без заметки'))", 1),
+    ("${selected?`Сохранено: ${selected} ★`:'Оценка не выбрана'}", "${selected?`${translatedText('Сохранено')}: ${selected} ★`:translatedText('Оценка не выбрана')}", 1),
+    ('Object.assign(FULL_I18N, I18N_ADDITIONS);', 'Object.assign(FULL_I18N, I18N_ADDITIONS);\nfor (const [ru, langs] of Object.entries(' + json.dumps(LEFTOVER_TX, ensure_ascii=False) + ')) FULL_I18N[ru] = Object.assign({}, FULL_I18N[ru] || {}, langs);', 1),
 ]
 
 
