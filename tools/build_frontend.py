@@ -837,6 +837,27 @@ def main() -> int:
             print(f'Russian text fix not found: {old[:70]!r}', file=sys.stderr)
             return 1
         text = text.replace(old, new)
+    # Browsers that opened the site before the proofreading keep test 1 in localStorage with the old Russian
+    # wording, which the translation maps no longer know (Russian lines showed up in the Turkish test).
+    # Old texts are upgraded on load, and the translator also accepts the old wording. Added after the fixes
+    # above, so the old phrases in this block are not rewritten.
+    pairs = json.dumps([[o, n] for o, n in RU_TEXT_FIXES], ensure_ascii=False).replace('<', '\\u003c')
+    stale = [
+        ('function renderPage(){',
+         'function ruFixPairs(){return ' + pairs + ';}\n'
+         "function ruFixText(s){if(typeof s!=='string'||!s)return s;for(const [o,n] of ruFixPairs())if(s.includes(o))s=s.split(o).join(n);return s;}\n"
+         "function ruFixQuestions(qs){return (qs||[]).map(q=>({...q,text:ruFixText(q.text),short:ruFixText(q.short),"
+         "opts:Array.isArray(q.opts)?q.opts.map(ruFixText):q.opts}));}\n"
+         'function renderPage(){'),
+        ('questions:complete?prior.questions:template.questions', 'questions:complete?ruFixQuestions(prior.questions):template.questions'),
+        ('let direct=FULL_I18N[inner]?.[l]||FULL_I18N[inner]?.en;',
+         "let direct=FULL_I18N[inner]?.[l]||FULL_I18N[inner]?.en;if(!direct){const fx=ruFixText(inner);if(fx!==inner)direct=FULL_I18N[fx]?.[l]||FULL_I18N[fx]?.en;}"),
+    ]
+    for old, new in stale:
+        if text.count(old) != 1:
+            print(f'stale-text patch anchor found {text.count(old)} times: {old[:70]!r}', file=sys.stderr)
+            return 1
+        text = text.replace(old, new)
     # language button labels: Georgian GEO, Kazakh KZ, Kyrgyz KG (the language codes ka/kk/ky stay as they are)
     for old, new, expected in LANG_LABEL_PATCHES:
         count = text.count(old)

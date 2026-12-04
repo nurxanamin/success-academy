@@ -177,6 +177,19 @@ class ApiTest(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertIn('window.ACADEMY_CONFIG', text)
             self.assertIn('const academyConfig', text)
+        # the browser keeps the 2 MB cabinet page: a repeat visit gets "not modified" without the body
+        with urllib.request.urlopen(self.base + '/academy', timeout=10) as res:
+            etag = res.headers['ETag']; res.read()
+        self.assertTrue(etag and etag.startswith('"'))
+        for sent in (etag, 'W/' + etag, etag[:-1] + '-gzip"'):
+            req = urllib.request.Request(self.base + '/academy', headers={'If-None-Match': sent})
+            with self.assertRaises(urllib.error.HTTPError) as cm:
+                urllib.request.urlopen(req, timeout=10)
+            self.assertEqual(cm.exception.code, 304, sent)
+            self.assertEqual(cm.exception.read(), b'')
+        req = urllib.request.Request(self.base + '/academy', headers={'If-None-Match': '"old"'})
+        with urllib.request.urlopen(req, timeout=10) as res:
+            self.assertEqual(res.status, 200); res.read()
 
     def test_02_guest_and_ordinary_account_cannot_read_registry(self):
         guest = Client(self.base)

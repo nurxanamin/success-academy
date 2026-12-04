@@ -345,6 +345,7 @@ progress{width:180px;height:8px;accent-color:var(--teal)}
 .exam-head h2{margin:26px 0 4px}.exam-block{border:1.5px solid var(--teal,#18a39a);border-radius:12px;padding:16px;margin-bottom:10px}.exam-nums{margin:8px 0 0;line-height:1.6}.exam-qs{margin:10px 0 0;padding-left:22px;display:grid;gap:10px;max-height:520px;overflow:auto}.exam-q{font-weight:700;margin-bottom:4px}.exam-qs ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}.exam-qs ul li{font-size:13px;padding:2px 6px;border-radius:6px}.exam-qs ul li.ok{background:rgba(24,163,154,.14);font-weight:700;color:var(--teal,#0b5f63)}
 .nr-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.nr-tab{border:1.5px solid var(--line);background:var(--card,#fff);color:inherit;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;gap:6px;align-items:center}.nr-tab.on{border-color:var(--teal,#18a39a);background:rgba(24,163,154,.12)}.ex-filter{display:inline-flex;gap:8px;align-items:center;margin-bottom:12px;font-weight:600}.chip.ex-ok{background:rgba(29,107,51,.14);color:#1d6b33;font-weight:800}.chip.ex-bad{background:rgba(198,40,40,.12);color:#c62828;font-weight:800}.ex-score{font-size:17px}.ex-who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ex-sponsor{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}.ex-qa{margin:10px 0 0;padding-left:22px;display:grid;gap:8px;max-height:560px;overflow:auto}.ex-qa li.ok .ex-q{color:#1d6b33}.ex-qa li.bad .ex-q{color:#c62828}.ex-qa .ex-q{font-weight:700}
 .lp-form-view{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0}.lp-form-view dt{color:var(--muted)}.lp-form-view dd{margin:0;font-weight:600}.lp-pack{margin-top:8px}
+a.going{cursor:progress;opacity:.75}a.going::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.45em;vertical-align:-.1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:goSpin .7s linear infinite}html.going-academy,html.going-academy *{cursor:progress!important}@keyframes goSpin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -1886,6 +1887,15 @@ trNode(document.head.querySelector('title')); trNode(document.body);
 window.addEventListener('resize', () => { if(app.view==='tree') applyView(); });
 pollPending(); setInterval(pollPending, 20000);
 go(['overview','users','tree','invites','tests','lessons','sponsor'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview');
+// «Сайт Академии»: shows at once that the cabinet is loading; more clicks don't restart the load
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="/academy"]');
+  if(!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+  if(a.classList.contains('going')){ e.preventDefault(); return; }
+  document.querySelectorAll('a[href="/academy"]:not([target])').forEach(x => x.classList.add('going'));
+  document.documentElement.classList.add('going-academy');
+});
+addEventListener('pageshow', () => { document.querySelectorAll('a.going').forEach(x => x.classList.remove('going')); document.documentElement.classList.remove('going-academy'); });
 </script>
 </body>
 </html>

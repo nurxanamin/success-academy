@@ -5,6 +5,7 @@ run.sh loads them from config.env. See config.example.env for every option.
 """
 from __future__ import annotations
 
+import hashlib
 import hmac
 import html
 import json
@@ -87,6 +88,21 @@ class Config:
         self.products_url = products if products.startswith('https://') else 'https://catalog.tts.international/tr/ru'
 
 
+def etag_matches(header: str | None, etag: str) -> bool:
+    """If-None-Match check that tolerates W/ and the -gzip/-zstd suffix a compressing proxy adds."""
+    if not header:
+        return False
+    want = etag.strip('"')
+    for tag in header.split(','):
+        tag = tag.strip()
+        if tag == '*':
+            return True
+        tag = tag.removeprefix('W/').strip('"')
+        if tag == want or tag.split('-')[0] == want:
+            return True
+    return False
+
+
 def page_with_config(cfg: Config) -> bytes:
     text = APP_FILE.read_text(encoding='utf-8')
     conf = json.dumps({'origin': cfg.public_url, 'signin': '/signin', 'signout': '/signout',
@@ -161,8 +177,14 @@ class Handler(BaseHTTPRequestHandler):
         csp = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
                f"img-src 'self' data: https:; connect-src 'self'; frame-src 'self' {frame.scheme}://{frame.netloc}; "
                "frame-ancestors 'self'; form-action 'self'; base-uri 'none'")
-        self._headers(status, 'text/html; charset=utf-8', len(body),
-                      [('Cache-Control', 'no-cache'), ('Content-Security-Policy', csp)] + (extra or []))
+        # The cabinet page is ~2 MB: with an ETag the browser keeps its copy and only asks "changed?" (304),
+        # so going from the admin panel to the cabinet opens at once instead of downloading it every time.
+        etag = '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+        heads = [('Cache-Control', 'no-cache'), ('ETag', etag), ('Content-Security-Policy', csp)] + (extra or [])
+        if status == 200 and etag_matches(self.headers.get('If-None-Match'), etag):
+            self._headers(HTTPStatus.NOT_MODIFIED, 'text/html; charset=utf-8', 0, heads)
+            return
+        self._headers(status, 'text/html; charset=utf-8', len(body), heads)
         if self.command != 'HEAD':
             self.wfile.write(body)
 

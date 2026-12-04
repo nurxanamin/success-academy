@@ -211,6 +211,12 @@
       check('list rating: scores 60,40,24,12 (1-3-6-10-15 points)', rankedContacts().map(contactPriority).join() === '60,60,40,40,24,24,12,12');
       state.contacts = keptContacts; save(); render();
 
+      // Test 1 saved in the browser before the proofreading: old wording is upgraded and still translated
+      const oldOpt = 'Я принимаю быстрые, ' + 'четкие и взвешенные решения; я отвечаю за результат.';
+      check('old test wording upgraded on load', /чёткие/.test(ruFixQuestions([{ text: 'x', opts: [oldOpt] }])[0].opts[0]));
+      { const keepLang = state.lang; state.lang = 'tr'; const t = translatedText(oldOpt); state.lang = keepLang;
+        check('old test wording still translated (TR)', !/[А-Яа-яЁё]/.test(t), t); }
+
       // Calendar
       setPage('calendar'); await wait(20);
       addEvent(); let f = $('.modal form');
