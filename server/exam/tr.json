@@ -8,50 +8,50 @@
    "n": 1,
    "lesson": "Giriş dersi 1",
    "lessonTitle": "Finansal okuryazarlık",
-   "q": "Bir usta kendi atölyesini açtı. Hangi durumda kendi hesabına çalışmaktan işletme sahibi gelir modeline geçmiş olur?",
+   "q": "Bir usta atölye açtı. Atölye ne zaman onun kişisel katılımı olmadan işleyen bir işletmeye dönüştü?",
    "options": [
     {
      "id": "tr-exam-q01-20a3ab5e",
-     "t": "Bir aylık ücreti peşin alıp işleri kendisi yaptığında."
+     "t": "Ön ödeme alıyor ve siparişleri kendisi yapıyor."
     },
     {
      "id": "tr-exam-q01-a9a1d344",
-     "t": "Siparişleri kendisi tamamlayıp ücretini artırarak daha çok kazandığında."
+     "t": "Siparişleri kendisi yapıyor ve fiyatları yükseltiyor."
     },
     {
      "id": "tr-exam-q01-93af96d0",
-     "t": "Büyük müşterilere yıllık sözleşmelerle bizzat hizmet verdiğinde."
+     "t": "Büyük müşterilere yıllık sözleşmeyle kendisi hizmet veriyor."
     },
     {
      "id": "tr-exam-q01-c14559f9",
-     "t": "Kendisi yokken de siparişleri tamamlayan bir ekip kurduğunda."
+     "t": "Usta yokken de ekibi siparişleri yerine getiriyor."
     }
    ],
    "correct": "tr-exam-q01-c14559f9",
-   "why": "Ölçüt, gelirin ustanın kendi çalışma saatlerine bağlı olup olmadığıdır. Yüksek ücret veya peşin ödeme tek başına bu bağı değiştirmez."
+   "why": "Derste iş, gelirin sahibin kişisel çalışma saatlerine bağlı olmamasıyla bir meslekten ayrılır. Ön ödeme, yüksek fiyatlar ve büyük müşteriler bu bağımlılığı değiştirmez."
   },
   {
    "id": "tr-exam-q02",
    "n": 2,
    "lesson": "Giriş dersi 2",
    "lessonTitle": "TTS International tanıtımı",
-   "q": "Bir iş ortağı sipariş vermek, hesabına geçen primi kontrol etmek ve görüşme düzenlemeyi öğrenmek istiyor. Sırasıyla nereyi kullanmalı?",
+   "q": "Bir ortak ürün sipariş etmek, hesabına geçen primleri kontrol etmek ve görüşme yapmayı öğrenmek istiyor. Sırasıyla hangi kaynakları kullanacak?",
    "options": [
     {
      "id": "tr-exam-q02-41f9f20a",
-     "t": "Çevrim içi mağaza, kişisel hesap, Başarı Akademisi."
+     "t": "Çevrim içi mağaza → kişisel hesap → Başarı Akademisi."
     },
     {
      "id": "tr-exam-q02-db0b267f",
-     "t": "Başarı Akademisi, kişisel hesap, çevrim içi mağaza."
+     "t": "Başarı Akademisi → kişisel hesap → çevrim içi mağaza."
     },
     {
      "id": "tr-exam-q02-f9772705",
-     "t": "Çevrim içi mağaza, Başarı Akademisi, kişisel hesap."
+     "t": "Çevrim içi mağaza → Başarı Akademisi → kişisel hesap."
     },
     {
      "id": "tr-exam-q02-d1b616a4",
-     "t": "Kişisel hesap, çevrim içi mağaza, Başarı Akademisi."
+     "t": "Kişisel hesap → çevrim içi mağaza → Başarı Akademisi."
     }
    ],
    "correct": "tr-exam-q02-41f9f20a",
@@ -62,23 +62,23 @@
    "n": 3,
    "lesson": "Giriş dersi 3",
    "lessonTitle": "İşe başlama koşulları",
-   "q": "Adayın sepetindeki ürünlerin toplamı 600 PV. Bu sipariş hangi başlangıç pozisyonuna ve indirime karşılık gelir?",
+   "q": "Sepette 600 PV tutarında ürün var. Bu hangi başlangıç pozisyonudur ve ona hangi indirim karşılık gelir?",
    "options": [
     {
      "id": "tr-exam-q03-3fb58cc6",
-     "t": "Beşinci pozisyona ve %40 indirime."
+     "t": "Beşinci pozisyon, %40 indirim."
     },
     {
      "id": "tr-exam-q03-177a2172",
-     "t": "İkinci pozisyona ve %35 indirime."
+     "t": "İkinci pozisyon, %20 indirim."
     },
     {
      "id": "tr-exam-q03-722a231b",
-     "t": "Üçüncü pozisyona ve %20 indirime."
+     "t": "Üçüncü pozisyon, %30 indirim."
     },
     {
      "id": "tr-exam-q03-e1a2fe2e",
-     "t": "Dördüncü pozisyona ve %35 indirime."
+     "t": "Dördüncü pozisyon, %35 indirim."
     }
    ],
    "correct": "tr-exam-q03-e1a2fe2e",
@@ -89,23 +89,23 @@
    "n": 4,
    "lesson": "Giriş dersi 4",
    "lessonTitle": "Son görüşme",
-   "q": "Alex işe başlamaya karar verdi. Son görüşmede kendisine hangi ilk adımlar gösterildi?",
+   "q": "Alex işe başlamaya karar verdi. Hangi sırayla hareket etmeli?",
    "options": [
     {
      "id": "tr-exam-q04-dd2b1f68",
-     "t": "Eğitimi tamamlamak, ilk görüşmeleri yapmak, pozisyonu seçmek, listeyi hazırlayıp değerlendirmek."
+     "t": "Eğitimi tamamlamak, görüşmeler yapmak, pozisyon seçmek, liste hazırlamak."
     },
     {
      "id": "tr-exam-q04-c17d862c",
-     "t": "Pozisyonu ve ürünleri seçmek, eğitimi tamamlamak, kişi listesini hazırlayıp değerlendirmek, davetlere başlamak."
+     "t": "Pozisyon ve ürünleri seçmek, eğitimi tamamlamak, listeyi hazırlayıp değerlendirmek, davet etmeye başlamak."
     },
     {
      "id": "tr-exam-q04-dea40716",
-     "t": "Listeyi hazırlayıp değerlendirmek, iki kişiyi davet etmek, pozisyonu seçmek, eğitimi tamamlamak."
+     "t": "Liste hazırlamak, iki kişiyi davet etmek, pozisyon seçmek, eğitimi tamamlamak."
     },
     {
      "id": "tr-exam-q04-cf421a08",
-     "t": "Pozisyonu ve ürünleri seçmek, listeyi hazırlayıp değerlendirmek, görüşmeleri yapmak, eğitimi tamamlamak."
+     "t": "Pozisyon ve ürünleri seçmek, liste hazırlamak, görüşmeler yapmak, eğitimi tamamlamak."
     }
    ],
    "correct": "tr-exam-q04-c17d862c",
@@ -116,23 +116,23 @@
    "n": 5,
    "lesson": "Modül 1",
    "lessonTitle": "Giriş",
-   "q": "Yeni bir ortak ilk modülleri izledi ve bugün bir tanıdığını davet etmek istiyor. Rehberi uygulamaya geçişi nasıl düzenlemeli?",
+   "q": "Yeni bir ortak ilk yedi modülü izledi ve bir tanıdığını davet etmek istiyor. Ona ne tavsiye edilmeli?",
    "options": [
     {
      "id": "tr-exam-q05-4531e0be",
-     "t": "Bir davet metni vermeli, yakın çevreyle başlayıp kalan modülleri aramalarla birlikte sürdürmeli."
+     "t": "Hazır metinle davet etmesi, modülleri ise paralel izlemesi."
     },
     {
      "id": "tr-exam-q05-88ebf4a5",
-     "t": "Önce rehberle birlikte bir görüşme yapmasını sağlamalı, sonra modüllere dönmeli."
+     "t": "Rehberiyle bir görüşme yapıp derslere dönmesi."
     },
     {
      "id": "tr-exam-q05-c51e7e71",
-     "t": "Soruları ele alıp kalan modülleri planlanan sürede bitirmeli, ardından gerçek davetlere geçmeli."
+     "t": "Sorularını rehberine sorması, tüm modülleri bitirmesi ve davet etmeye başlaması."
     },
     {
      "id": "tr-exam-q05-39da858c",
-     "t": "Aramayı prova edip tanıdığı hemen davet etmeli, kalan modülleri görüşmeye göre çalışmalı."
+     "t": "Aramayı prova edip tanıdığını davet etmesi, dersleri sonra bitirmesi."
     }
    ],
    "correct": "tr-exam-q05-c51e7e71",
@@ -143,23 +143,23 @@
    "n": 6,
    "lesson": "Modül 2",
    "lessonTitle": "Ağ pazarlamasının gücü",
-   "q": "Ağ pazarlamasında iş ortağı, sıfırdan işletme kurmadan işini nasıl geliştirebilir?",
+   "q": "Bir ortağın zaten çevrim içi mağazası var. Yeni ortaklara kendi ekiplerinde satışı bağımsız olarak geliştirmeyi nasıl öğretebilir?",
    "options": [
     {
      "id": "tr-exam-q06-203f9a28",
-     "t": "Şirket tedarik ve kayıt işlerini yürütür; büyüme esas olarak tek satıcının daha uzun çalışmasına bağlıdır."
+     "t": "Yeni ortaklardan kişileri ona iletmelerini istemek; böylece müşterileriyle kendisi ilgilenir."
     },
     {
      "id": "tr-exam-q06-34ecc821",
-     "t": "Şirket tedarik ve kayıt işlerini yürütür; alımlar ve eğitimli ortakların çalışması ağda birleşir."
+     "t": "Ürünün nasıl önerileceğini ve sipariş bağlantısının nasıl gönderileceğini göstermek. Yeni ortaklara bu adımları kendi ortaklarına anlatmayı öğretmek."
     },
     {
      "id": "tr-exam-q06-fe48ec2b",
-     "t": "Ortaklar zaman ve emeklerini birleştirir; her biri önce kendi sipariş ve prim sistemini kurar."
+     "t": "Yeni ortaklardan müşterileri onun görüşmelerine getirmelerini ve tüm siparişleri onun bağlantısıyla vermelerini istemek."
     },
     {
      "id": "tr-exam-q06-6d08fafa",
-     "t": "Ortaklar siparişleri birleştirir; her kolun lideri üretim ve teslimatı kendisi kurar."
+     "t": "Yeni ortaklara kayıt bağlantıları göndermeyi ve kayıt olanların sayısını saymayı öğretmek."
     }
    ],
    "correct": "tr-exam-q06-34ecc821",
@@ -170,23 +170,23 @@
    "n": 7,
    "lesson": "Modül 3",
    "lessonTitle": "Başarı Akademisinin çalışma sistemi",
-   "q": "İki sponsor aynı koşulları adaylara farklı anlatıyor. Akademi sistemini kullanarak bilgiyi nasıl doğru aktarabilirler?",
+   "q": "Bir ortak bir adaya ilk kez sunum yapıyor. Akademi onun hazırlığını nasıl kolaylaştırır?",
    "options": [
     {
      "id": "tr-exam-q07-355b56a7",
-     "t": "Ortak materyalleri kullanıp zorunlu aşamaların sırasını her sponsora bırakarak."
-    },
-    {
-     "id": "tr-exam-q07-a2158d55",
-     "t": "Ortak materyalleri belirlenen sırada sunup her adayın sorularını ayrıca ele alarak."
+     "t": "Ortak sunum metnini önceden ezberler."
     },
     {
      "id": "tr-exam-q07-502487c1",
-     "t": "Tek bir konuşma metni belirleyip materyalleri izlemeyi adayın tercihine bırakarak."
+     "t": "Ortak slaytları Akademinin planına göre kendisi hazırlar."
+    },
+    {
+     "id": "tr-exam-q07-a2158d55",
+     "t": "Ortak hazır video sunumu gösterir ve adayla birlikte üzerinde konuşur."
     },
     {
      "id": "tr-exam-q07-9700ce18",
-     "t": "Konuları birlikte seçip açıklamaları sponsorların kendi anlatımlarıyla değiştirerek."
+     "t": "Ortak her aday için kendi video sunumunu kaydeder."
     }
    ],
    "correct": "tr-exam-q07-a2158d55",
@@ -197,23 +197,23 @@
    "n": 8,
    "lesson": "Modül 4",
    "lessonTitle": "TTS International ürünleri",
-   "q": "Bir müşteri üç bandı karşılaştırıyor. Eğitimde ürünlerin adları ve başlıca kullanım alanları nasıl eşleştirilmiştir?",
+   "q": "Akademinin ürün tanıtımında SMART PATCH, POWER PATCH ve PINEAL PATCH yer alıyor. Bu sırayla hangi konular onlara karşılık gelir?",
    "options": [
     {
      "id": "tr-exam-q08-28e0719e",
-     "t": "Smart Patch — eklemler; Power Patch — uyku; Pineal Patch — zindelik."
+     "t": "Eklemler, uyku, zindelik."
     },
     {
      "id": "tr-exam-q08-19ac4c65",
-     "t": "Smart Patch — uyku; Power Patch — zindelik; Pineal Patch — eklemler."
+     "t": "Uyku, zindelik, eklemler."
     },
     {
      "id": "tr-exam-q08-636e5a96",
-     "t": "Smart Patch — zindelik; Power Patch — eklemler; Pineal Patch — uyku."
+     "t": "Zindelik, eklemler, uyku."
     },
     {
      "id": "tr-exam-q08-0fbf72e0",
-     "t": "Smart Patch — eklemler; Power Patch — zindelik; Pineal Patch — uyku."
+     "t": "Eklemler, zindelik, uyku."
     }
    ],
    "correct": "tr-exam-q08-0fbf72e0",
@@ -224,7 +224,7 @@
    "n": 9,
    "lesson": "Modül 5",
    "lessonTitle": "TTS International kazanç planı",
-   "q": "Sol ve sağ kolun tüm derinliğindeki ciro dikkate alınarak iki kolda eşleşen satış hacmi üzerinden hangi prim hesaplanır?",
+   "q": "Sol ve sağ kollarda tüm derinlik boyunca eşleşen satış hacmi için hangi prim ödenir?",
    "options": [
     {
      "id": "tr-exam-q09-10a57b5a",
@@ -251,23 +251,23 @@
    "n": 10,
    "lesson": "Modül 6",
    "lessonTitle": "Kişi listesi",
-   "q": "Yakın bir arkadaş başladığı işi nadiren bitiriyor; daha az yakın bir tanıdık ise hedeflerine düzenli ulaşıyor. Görüşme önceliği nasıl belirlenmeli?",
+   "q": "Yakın bir arkadaş başladığı işi sık sık yarıda bırakıyor, daha az yakın bir tanıdık ise işlerini sonuna kadar götürüyor. Önce kimi arayacağınıza nasıl karar verirsiniz?",
    "options": [
     {
      "id": "tr-exam-q10-7325ab59",
-     "t": "Her kişi için güveni ve potansiyeli değerlendirip sistemin önerdiği önceliği kullanarak."
+     "t": "Kişi listesinde her birinin güven derecesini ve potansiyelini değerlendirmek. Sistemin önerdiği sırayı dikkate almak."
     },
     {
      "id": "tr-exam-q10-4fbb6fbb",
-     "t": "İşi tamamlama becerisine göre sıralayıp yakınlığı yalnızca potansiyel eşitse dikkate alarak."
+     "t": "Önce potansiyeli karşılaştırmak. Yakınlığı yalnızca potansiyel eşitse dikkate almak."
     },
     {
      "id": "tr-exam-q10-1696cbc4",
-     "t": "Yakınlığa göre sıralayıp potansiyeli yalnızca yakınlık eşitse dikkate alarak."
+     "t": "Önce yakınlığı karşılaştırmak. Potansiyeli yalnızca yakınlık eşitse dikkate almak."
     },
     {
      "id": "tr-exam-q10-accbcd53",
-     "t": "İkisine de uygunluk testi verip yüksek puan alanı önce davet ederek."
+     "t": "İkisine de uygunluk testi verip puanları karşılaştırmak."
     }
    ],
    "correct": "tr-exam-q10-7325ab59",
@@ -278,23 +278,23 @@
    "n": 11,
    "lesson": "Modül 7",
    "lessonTitle": "Davet",
-   "q": "Bir tanıdık ilk aramada teklife ilgi gösterdi. Davetin amacına hangi sonuç uygundur?",
+   "q": "Bir tanıdığınız teklifinizle ilgileniyor. İlk aramayı nasıl bitirmelisiniz?",
    "options": [
     {
      "id": "tr-exam-q11-5041ae6f",
-     "t": "Teklifi kısaca açıklamak, görüşme ayarlamak ve uygunluk testini sunumdan sonraya bırakmak."
+     "t": "Görüşme ayarlamak, testi ise sonraya bırakmak."
     },
     {
      "id": "tr-exam-q11-c4c17855",
-     "t": "Teklifi kısaca açıklamak, uygunluk testini anlatmak ve geçerse görüşme ayarlamak."
+     "t": "Uygunluk testinin nasıl yapılacağını anlatmak. Geçer puan alırsa görüşme için anlaşmak."
     },
     {
      "id": "tr-exam-q11-c03b8c28",
-     "t": "Kazanç planını açıklamak, katılım kararını almak ve tanışma görüşmesi ayarlamak."
+     "t": "Primleri anlatıp işe katılıp katılmayacağına karar vermesini istemek."
     },
     {
      "id": "tr-exam-q11-85779be6",
-     "t": "Başlangıç pozisyonlarını görüşmek, ilk siparişi kararlaştırmak ve sonra testi göndermek."
+     "t": "İlk siparişi kararlaştırmak, ardından testi göndermek."
     }
    ],
    "correct": "tr-exam-q11-c4c17855",
@@ -305,23 +305,23 @@
    "n": 12,
    "lesson": "Modül 8",
    "lessonTitle": "Testler",
-   "q": "Aday uygunluk testinden 9, sunum sonrası son testten 18 puan aldı. Hangi aşamalara geçebilir?",
+   "q": "Aday uygunluk testinden 9, son testten 18 puan aldı. Bu hangi aşamalar için yeterlidir?",
    "options": [
     {
      "id": "tr-exam-q12-a47f8b8a",
-     "t": "İlk test tekrarlanmalıdır; ikinci puan başlangıç koşullarına geçmeye yeter."
+     "t": "Başlangıç koşulları için yeterli, iş görüşmesi için az."
     },
     {
      "id": "tr-exam-q12-6be5f8d2",
-     "t": "İlk puan iş görüşmesine, ikinci puan başlangıç koşullarına geçmeye yeter."
+     "t": "Hem iş görüşmesi hem de başlangıç koşulları için yeterli."
     },
     {
      "id": "tr-exam-q12-00d7eaf6",
-     "t": "İlk test tekrarlanmalıdır; ikinci puanla son görüşme ayarlanır."
+     "t": "İlk test tekrarlanmalı; ikinciden sonra son görüşmeye geçilebilir."
     },
     {
      "id": "tr-exam-q12-8f968700",
-     "t": "İlk puan iş görüşmesine yeter; ikinci puan başlangıç koşullarına geçmeye yetmez."
+     "t": "Dokuz puan iş görüşmesi için yeterli, on sekiz puan ise başlangıç koşullarına geçmek için yeterli değil."
     }
    ],
    "correct": "tr-exam-q12-8f968700",
@@ -332,23 +332,23 @@
    "n": 13,
    "lesson": "Modül 9",
    "lessonTitle": "İş görüşmesi",
-   "q": "Aday iş görüşmesine kabul edildi. Son testi geçerse ilk gün hangi sırayla ilerler?",
+   "q": "Aday son testi geçerse iş görüşmesinin ilk günü hangi sırayla ilerler?",
    "options": [
     {
      "id": "tr-exam-q13-b326915b",
-     "t": "Finansal okuryazarlık, sunum, son test, başlangıç koşulları."
+     "t": "Finansal okuryazarlık → sunum → son test → başlangıç koşulları."
     },
     {
      "id": "tr-exam-q13-1b7e9b45",
-     "t": "Sunum, finansal okuryazarlık, son test, başlangıç koşulları."
+     "t": "Sunum → finansal okuryazarlık → son test → başlangıç koşulları."
     },
     {
      "id": "tr-exam-q13-4c82044f",
-     "t": "Finansal okuryazarlık, sunum, başlangıç koşulları, son test."
+     "t": "Finansal okuryazarlık → sunum → başlangıç koşulları → son test."
     },
     {
      "id": "tr-exam-q13-862ea66b",
-     "t": "Finansal okuryazarlık, son test, sunum, başlangıç koşulları."
+     "t": "Finansal okuryazarlık → son test → sunum → başlangıç koşulları."
     }
    ],
    "correct": "tr-exam-q13-b326915b",
@@ -359,23 +359,23 @@
    "n": 14,
    "lesson": "Modül 10",
    "lessonTitle": "Son görüşme ve karar",
-   "q": "Son videodan sonra aday işi ilginç bulduğunu, ancak ilk alımın kendisine uygunluğundan emin olmadığını söylüyor. Nasıl ilerlenmeli?",
+   "q": "Son videodan sonra aday ilk alışverişin kendisine uygun olup olmadığından emin değil. Ne yapılmalı?",
    "options": [
     {
      "id": "tr-exam-q14-af4d2f22",
-     "t": "Son testi tekrarlayıp puana göre uygun başlangıç pozisyonunu seçmek."
+     "t": "Pozisyon seçmek için bir test daha önermek."
     },
     {
      "id": "tr-exam-q14-8aaf2a38",
-     "t": "En küçük siparişi önerip kayda başlamak ve son seçimi ödeme anına bırakmak."
+     "t": "Asgari siparişi oluşturmaya başlamak."
     },
     {
      "id": "tr-exam-q14-5057efe7",
-     "t": "Alımla ilgili sorularını ele almak, bilginin yeterli olup olmadığını sorup kararını dinlemek."
+     "t": "Tereddüdün nedenini netleştirmek, sorularını yanıtlamak ve adayın kararını dinlemek."
     },
     {
      "id": "tr-exam-q14-fa4e862a",
-     "t": "Üç günlük eğitimi planlayıp satın alma kararını eğitim sonrasına bırakmak."
+     "t": "Eğitim planlamak, alışveriş seçimini ise eğitim bitene kadar ertelemek."
     }
    ],
    "correct": "tr-exam-q14-5057efe7",
@@ -386,23 +386,23 @@
    "n": 15,
    "lesson": "Modül 11",
    "lessonTitle": "İlk alım ve ortağın işe başlaması",
-   "q": "Yeni ortak ürünlerini seçti. Rehber hangi adımlarla ilk alımı işe başlangıca dönüştürür?",
+   "q": "Yeni ortak ürünlerini seçti. Rehber alışverişte ve işe başlamada ona nasıl yardım etmeli?",
    "options": [
     {
      "id": "tr-exam-q15-1bf72998",
-     "t": "Sepeti kontrol eder, ödemeyi ortak adına yapar ve onu hemen eğitime çağırır."
+     "t": "Sepeti kontrol etmek, siparişi yeni ortak adına ödemek ve eğitim planlamak."
     },
     {
      "id": "tr-exam-q15-d98f0dce",
-     "t": "Siparişi ve ödemeyi kontrol eder, davetlere başlar, eğitimi ilk görüşmeden sonraya koyar."
+     "t": "Siparişi kontrol etmek, davetlere başlamak ve eğitimi ilk görüşmeden sonraya koymak."
     },
     {
      "id": "tr-exam-q15-0789e149",
-     "t": "Sipariş toplamını kontrol eder, ödemeyi ortağın yapmasını sağlar ve uygulamalı eğitimi planlar."
+     "t": "Siparişi kontrol etmek, ödemeyi yeni ortağın kendisinin yapmasını sağlamak ve Başarı Akademisindeki eğitime ne zaman başlayacağını kararlaştırmak."
     },
     {
      "id": "tr-exam-q15-7e69e010",
-     "t": "Ödemeyi ortağa bırakır, tüm videoları gönderir ve izlenmesini işe başlangıç için yeterli sayar."
+     "t": "Siparişi yeni ortağa ödetmek ve başlangıcı videoları izleyerek tamamlamak."
     }
    ],
    "correct": "tr-exam-q15-0789e149",
@@ -413,23 +413,23 @@
    "n": 16,
    "lesson": "Modül 12",
    "lessonTitle": "Ekibin bağımsızlaşması ve çıkış",
-   "q": "Lider günlük ekip desteğini hangi durumda kademeli olarak devredebilir?",
+   "q": "Lider yeni ortaklarla günlük çalışmayı ekibe ne zaman devredebilir?",
    "options": [
     {
      "id": "tr-exam-q16-5eb5b25a",
-     "t": "Bir kolda iki bağımsız lider varken diğer kolun işlerini üst lider yürüttüğünde."
+     "t": "Bir kolda zaten iki bağımsız lider olduğunda."
     },
     {
      "id": "tr-exam-q16-75ae1b11",
-     "t": "Her kolda kayıtlı bir ortak olup görüşmeleri hâlâ liderle birlikte yaptığında."
+     "t": "Her kolda yeni bir ortak görüşmeleri liderle birlikte yürüttüğünde."
     },
     {
      "id": "tr-exam-q16-fb6188a7",
-     "t": "İki kolda da ciro artarken tüm yeni ortakların eğitimini üst lider verdiğinde."
+     "t": "İki kolda da satışlar artarken yeni ortakları hâlâ lider eğittiğinde."
     },
     {
      "id": "tr-exam-q16-af6e253a",
-     "t": "Her kolda görüşmeleri kendi yapan ve yeni ortakları yetiştiren bir lider olduğunda."
+     "t": "Her kolda görüşmeleri bağımsız yürüten ve yeni ortakları eğiten bir lider olduğunda."
     }
    ],
    "correct": "tr-exam-q16-af6e253a",
@@ -440,23 +440,23 @@
    "n": 17,
    "lesson": "Modül 13",
    "lessonTitle": "Adayla yeniden iletişim",
-   "q": "Max bir ay önce kararını erteledi ve yeniden konuşmayı kabul etti. Görüşme nasıl yapılmalı?",
+   "q": "Max konuşmaya bir ay sonra dönmenizi istemişti. Bir ay geçti. Ne söylemelisiniz?",
    "options": [
     {
      "id": "tr-exam-q17-cf8096bc",
-     "t": "Olası bir sonucu elde edilmiş gibi anlatıp katılmaya hazır olup olmadığını sormak."
+     "t": "Beklenen sonucu zaten elde edilmiş gibi anlatmak."
     },
     {
      "id": "tr-exam-q17-c10a59e3",
-     "t": "İlk ilgisini hatırlatıp konuşma sırasında bir başlangıç pozisyonu seçmesini istemek."
+     "t": "Konuşmayı hatırlatıp hemen bir başlangıç pozisyonu seçmesini istemek."
     },
     {
      "id": "tr-exam-q17-2e20e4b5",
-     "t": "O ay atılan gerçek bir adımı anlatıp Max’in neyi merak ettiğini öğrenmek ve devamını kararlaştırmak."
+     "t": "Bu bir aydaki kendi sonuçlarınızı anlatmak ve Max'in bundan sonra neyi konuşmak istediğini sormak."
     },
     {
      "id": "tr-exam-q17-c4ab117c",
-     "t": "Önceki sunumu baştan sona tekrarlayıp karar yine ertelenirse yeni görüşme belirlemek."
+     "t": "Tüm sunumu tekrarlamak ve bir görüşme daha ayarlamak."
     }
    ],
    "correct": "tr-exam-q17-2e20e4b5",
@@ -467,23 +467,23 @@
    "n": 18,
    "lesson": "Modül 14",
    "lessonTitle": "Koordinasyon",
-   "q": "Aday görüşme sırasında zorunlu formu açamadı. Koordinatör süreci koruyarak nasıl yardım eder?",
+   "q": "Aday zorunlu formu açamıyor. Nasıl yardım edilmeli?",
    "options": [
     {
      "id": "tr-exam-q18-a0c14c8b",
-     "t": "Sonraki konuya geçer, formu tüm görüşmeler bitince yollar."
+     "t": "Devam etmek ve formu tüm görüşmelerden sonra göndermek."
     },
     {
      "id": "tr-exam-q18-e5e8b9aa",
-     "t": "Soruları sözlü olarak ele alır, aday için yanıtları seçer ve sonra forma girer."
+     "t": "Cevapları aday yerine seçip forma daha sonra girmek."
     },
     {
      "id": "tr-exam-q18-e5a658e0",
-     "t": "Nedeni bulup formu açmasına yardım eder ve aşamayı kendi başına tamamlamasını sağlar."
+     "t": "Adayın formu kendisinin doldurabilmesi için açmasına yardım etmek."
     },
     {
      "id": "tr-exam-q18-91cdf1ff",
-     "t": "Form yerine sohbet eder ve genel izlenime göre devam izni verir."
+     "t": "Formun yerine sohbet etmek ve izlenime göre karar vermek."
     }
    ],
    "correct": "tr-exam-q18-e5a658e0",
@@ -494,23 +494,23 @@
    "n": 19,
    "lesson": "Modül 15",
    "lessonTitle": "Değerler",
-   "q": "Aday, “Eğitime zaman ayırırsam sen bana ne söz verebilirsin?” diye soruyor. Değerler modülüne hangi yanıt uygundur?",
+   "q": "Aday soruyor: \"Eğitime zaman ayırırsam bana nasıl yardım edeceksin?\" Ne cevap verilmeli?",
    "options": [
     {
      "id": "tr-exam-q19-f5e99c65",
-     "t": "“Eğitimi tamamlamana ve ilk adımlarına hazırlanmana yardım ederim. Zamanı belirleyelim mi?”"
+     "t": "\"Eğitimi tamamlamana ve ilk adımlarına hazırlanmana yardım edeceğim. Ne zaman başlamak sana uygun?\""
     },
     {
      "id": "tr-exam-q19-78bb5868",
-     "t": "“İlk derslerden sonra sana liderlik konumu sunarım. Önce bu statüyü kaydedelim.”"
+     "t": "\"İlk derslerden sonra liderlik pozisyonu alacaksın.\""
     },
     {
      "id": "tr-exam-q19-9007d423",
-     "t": "“İlk davetlerini ben yaparım. Eğitimi senin ortakların olunca başlatırız.”"
+     "t": "\"İlk kişileri senin yerine ben davet ederim, eğitimi erteleriz.\""
     },
     {
      "id": "tr-exam-q19-a9980f9a",
-     "t": "“Eğitim bitene kadar hedeflediğin gelire ulaşmana yardım ederim. Tutarı belirleyelim.”"
+     "t": "\"Eğitimin sonunda seçtiğin gelire ulaşacaksın.\""
     }
    ],
    "correct": "tr-exam-q19-f5e99c65",
@@ -521,23 +521,23 @@
    "n": 20,
    "lesson": "Modül 16",
    "lessonTitle": "İlhamla çalışmak",
-   "q": "Ortak davet metnini biliyor ancak ilgisiz bir sesle konuşuyor. İçten bir ilgiyle konuşmasına ne yardımcı olur?",
+   "q": "Bir ortak davet metnini biliyor ama isteksiz konuşuyor. İçtenlikle konuşmasına ne yardımcı olur?",
    "options": [
     {
      "id": "tr-exam-q20-bb0a6d95",
-     "t": "En başarılı rehberin hedefini benimseyip konuşmayı onun motivasyonu üzerine kurmak."
+     "t": "Rehberinin kişisel hedefini esas almak."
     },
     {
      "id": "tr-exam-q20-a69ed423",
-     "t": "Metni koruyup duygusal vurguları bir liderin konuşmasını taklit ederek çalışmak."
+     "t": "Sponsorunun ses tonunu taklit etmek."
     },
     {
      "id": "tr-exam-q20-6ce5efe8",
-     "t": "Ekibin elde ettiği en çarpıcı sonucu konuşmanın ana konusu yapmak."
+     "t": "Ekipteki en yüksek kazanca odaklanmak."
     },
     {
      "id": "tr-exam-q20-91b86c78",
-     "t": "İş ile kendi hedefi arasındaki bağı ve sunduğu teklife neden değer verdiğini anlamak."
+     "t": "Bu işte neye değer verdiğini ve bu çalışmanın kendi hedefine ulaşmasına nasıl yardım edeceğini anlamak."
     }
    ],
    "correct": "tr-exam-q20-91b86c78",
@@ -548,23 +548,23 @@
    "n": 21,
    "lesson": "Modül 17",
    "lessonTitle": "Yüzde yüz bağlılık",
-   "q": "Alex ilk aramadan önce görüşmenin amacını biliyor ama plandaki her rakamı hatırlamıyor. Tam bağlılığını nasıl gösterir?",
+   "q": "Alex ilk aramasına hazır ama tüm prim oranlarını hatırlamıyor. Ne yapmalı?",
    "options": [
     {
      "id": "tr-exam-q21-229fb9d6",
-     "t": "Tüm rakamları yardımsız söyleyebilene kadar davetleri erteler."
+     "t": "Tüm oranları öğrenene kadar aramayı ertelemek."
     },
     {
      "id": "tr-exam-q21-3541512c",
-     "t": "İzleyerek güven kazanana kadar bütün aramaları rehberine bırakır."
+     "t": "Kendine güveni gelene kadar aramaları rehberine bırakmak."
     },
     {
      "id": "tr-exam-q21-fc63cab1",
-     "t": "Daveti prova edip aramayı yapar, gerektiğinde planın ayrıntılarını doğrular."
+     "t": "Davet metnini prova etmek, aramak ve gerekirse oranları sonradan netleştirmek."
     },
     {
      "id": "tr-exam-q21-83291777",
-     "t": "Kendinden emin görünmek için davetlere başlar ve oranları hafızasından söyler."
+     "t": "Aramak ve emin olmasa bile oranları ezberden söylemek."
     }
    ],
    "correct": "tr-exam-q21-fc63cab1",
@@ -575,23 +575,23 @@
    "n": 22,
    "lesson": "Modül 18",
    "lessonTitle": "Görselleştirme",
-   "q": "Bir ortak ailesiyle kendi evine taşındığını hayal ediyor. Bu görüntüyü nasıl kullanmalı?",
+   "q": "Bir ortak çocuklarıyla denize gitmeyi hayal ediyor. Hangi örnek onun görselleştirme kullandığını gösterir?",
    "options": [
     {
      "id": "tr-exam-q22-43d05209",
-     "t": "Her gün hayal kurmayı ilerlemenin temel ölçüsü sayıp sonucu buna göre değerlendirerek."
-    },
-    {
-     "id": "tr-exam-q22-5bc5c29b",
-     "t": "Bugün için bir eylem seçip onu bu evin ailesi için taşıdığı anlamla ilişkilendirerek."
-    },
-    {
-     "id": "tr-exam-q22-9b3c149a",
-     "t": "Görüntünün yeterince canlanacağı zamanı belirleyip ilk adımı o güne bırakarak."
+     "t": "Bilet fiyatlarını karşılaştırıyor."
     },
     {
      "id": "tr-exam-q22-89b0edfd",
-     "t": "Ekip liderinin hedefine uygun bir görüntü seçip kişisel önceliklerini onunla karşılaştırarak."
+     "t": "Yolculuk için para biriktiriyor."
+    },
+    {
+     "id": "tr-exam-q22-9b3c149a",
+     "t": "Tatil tarihlerini takvime yazıyor."
+    },
+    {
+     "id": "tr-exam-q22-5bc5c29b",
+     "t": "Çocuklarıyla birlikte deniz kıyısına çıktığını hayal ediyor."
     }
    ],
    "correct": "tr-exam-q22-5bc5c29b",
@@ -602,23 +602,23 @@
    "n": 23,
    "lesson": "Modül 19",
    "lessonTitle": "Duplikasyon",
-   "q": "Bir gruptaki tüm yeni ortaklar aynı videoları izledi. Duplikasyonun gerçekleştiğini ne gösterir?",
+   "q": "Tüm yeni ortaklar aynı dersleri izledi. Ekipte çoğaltmanın işlediğini ne gösterir?",
    "options": [
     {
      "id": "tr-exam-q23-1767ca7c",
-     "t": "Ortakların videoları anlatabilmesi, sonraki kişilerin görüşmelerini ise rehberin yürütmesi."
+     "t": "Yeni ortaklar dersleri anlatıyor, tüm görüşmeleri ise rehber yürütüyor."
     },
     {
      "id": "tr-exam-q23-9b299090",
-     "t": "Ortakların yeni kişiler davet etmesi, her düzeydeki eğitimin tek lidere bağlı kalması."
+     "t": "Yeni ortaklar kişileri davet ediyor, herkesi ise tek bir lider eğitiyor."
     },
     {
      "id": "tr-exam-q23-c8768948",
-     "t": "Ortakların aynı bağlantıları yollaması, görüşme sırasını her yeni kişinin kendisinin belirlemesi."
+     "t": "Yeni ortaklar aynı bağlantıları gönderiyor ama görüşmelerin sırasını değiştiriyor."
     },
     {
      "id": "tr-exam-q23-da6bbc18",
-     "t": "Ortakların yeni kişiye aşamalarda rehberlik edip aynı süreci bir sonraki kişiye öğretmesini sağlaması."
+     "t": "Yeni ortaklar bir ortağı aşamalardan kendileri geçiriyor ve ona bu adımları başkalarıyla tekrarlamayı öğretiyor."
     }
    ],
    "correct": "tr-exam-q23-da6bbc18",
@@ -629,23 +629,23 @@
    "n": 24,
    "lesson": "Modül 20",
    "lessonTitle": "Tanıtım",
-   "q": "David sponsorunun adını söyledi, deneyimini anlattı ve sorulara sabırla cevap verdiğini belirtti. Tanıtımın hangi öğesi eksik?",
+   "q": "David sponsorunun adını söyledi, deneyiminden ve sabrından bahsetti. Onu adaya tanıtırken başka ne eklemeli?",
    "options": [
     {
      "id": "tr-exam-q24-1633d61c",
-     "t": "Ele alacağı konuları sıralamak."
+     "t": "Hangi konuları ele alacağını."
     },
     {
      "id": "tr-exam-q24-485a833f",
-     "t": "Konuşmasının ne kadar süreceğini belirtmek."
+     "t": "Konuşmasının ne kadar süreceğini."
     },
     {
      "id": "tr-exam-q24-e8d3add2",
-     "t": "Onun yardımına kendisinin neden değer verdiğini anlatmak."
+     "t": "Onun yardımına kişisel olarak neden değer verdiğini."
     },
     {
      "id": "tr-exam-q24-3c4c6ebf",
-     "t": "Uzmanlığına bir örnek daha vermek."
+     "t": "Başka hangi yeterlilikleri edindiğini."
     }
    ],
    "correct": "tr-exam-q24-e8d3add2",
@@ -656,23 +656,23 @@
    "n": 25,
    "lesson": "Modül 21",
    "lessonTitle": "Soru sorma becerisi",
-   "q": "Aday, “Hâlâ tereddüt ediyorum” diyor. Hangi soru bir neden telkin etmeden tereddüdün kaynağını ortaya çıkarır?",
+   "q": "Aday \"Henüz emin değilim\" diyor. Cevabı yönlendirmeden nedeni nasıl öğrenebilirsiniz?",
    "options": [
     {
      "id": "tr-exam-q25-046040d1",
-     "t": "“İlk müşterilerinizi bulabileceğinizden mi şüphe ediyorsunuz?”"
+     "t": "\"Müşteri bulamamaktan mı korkuyorsunuz?\""
     },
     {
      "id": "tr-exam-q25-f9864726",
-     "t": "“Teklifle ilgili tam olarak ne sizi düşündürüyor?”"
+     "t": "\"Sizi tam olarak ne tereddüde düşürüyor?\""
     },
     {
      "id": "tr-exam-q25-940e8a6c",
-     "t": "“Sizi daha çok ilk alımın maliyeti mi düşündürüyor?”"
+     "t": "\"İlk alışverişin fiyatı mı sizi rahatsız ediyor?\""
     },
     {
      "id": "tr-exam-q25-3ae273d8",
-     "t": "“Şu an yeterince zamanınız olmadığını mı anlamalıyım?”"
+     "t": "\"Şu anda zamanınız mı yetmiyor?\""
     }
    ],
    "correct": "tr-exam-q25-f9864726",
@@ -683,23 +683,23 @@
    "n": 26,
    "lesson": "Modül 22",
    "lessonTitle": "Hikâye anlatımı",
-   "q": "Bir ortak deneyimi hakkında kısa bir hikâye hazırlıyor. Hangi sıra sonucu ve onun kişisel anlamını gösterir?",
+   "q": "Dinleyicinin neyin değiştiğini ve bunun neden önemli olduğunu anlaması için kendi deneyiminizden kısa bir hikâyede nelerden söz etmelisiniz?",
    "options": [
     {
      "id": "tr-exam-q26-c41ce6f6",
-     "t": "Başlangıç durumunu, yaptığı işi, neyin değiştiğini ve bunun kendisi için anlamını anlatmak."
+     "t": "Ne vardı, ben ne yaptım, ne değişti ve bunun benim için anlamı ne."
     },
     {
      "id": "tr-exam-q26-8f45566d",
-     "t": "Başlangıç durumunu anlatmak, hedefi söylemek, planı açıklamak ve sonucu tahmin etmek."
+     "t": "Nereden başladım, hangi hedefi seçtim ve ne bekliyorum."
     },
     {
      "id": "tr-exam-q26-834596e4",
-     "t": "Sonucu söylemek, ortalamayla karşılaştırmak, koşulları sıralamak ve tekrarlanmasını önermek."
+     "t": "Sonuç ne, diğerlerine göre nasıl görünüyor ve nasıl tekrarlanır."
     },
     {
      "id": "tr-exam-q26-4f194bfa",
-     "t": "Hedefini söylemek, rehberi tanıtmak, niteliklerini anlatmak ve görüşme önermek."
+     "t": "Hedefim ne, rehberim kim ve onunla ne zaman görüşülebilir."
     }
    ],
    "correct": "tr-exam-q26-c41ce6f6",
@@ -710,23 +710,23 @@
    "n": 27,
    "lesson": "Modül 23",
    "lessonTitle": "Ne zaman susacağını bilmek",
-   "q": "Görüşmeyi sponsor yürütürken David’in aklına iyi bir örnek geliyor. Aday dinliyor; David’e henüz söz verilmedi. Ne yapmalı?",
+   "q": "Görüşmeyi sponsor yönetiyor. David iyi bir örnek hatırladı. Bunu ne zaman paylaşmalı?",
    "options": [
     {
      "id": "tr-exam-q27-d855e4fc",
-     "t": "Fikrini not edip sponsor ekleme yapmak isteyenlere söz verince paylaşmalı."
+     "t": "Düşüncesini not alıp sponsorun söz vermesini beklemek."
     },
     {
      "id": "tr-exam-q27-8ade0fa9",
-     "t": "Aday konu hâlâ gündemdeyken duysun diye ilk kısa duraklamada anlatmalı."
+     "t": "İlk duraklamada anlatmaya başlamak."
     },
     {
      "id": "tr-exam-q27-b4e4bf1d",
-     "t": "Örnek hakkında adaya soru sorup kısa bir tartışmadan sonra sözü sponsora bırakmalı."
+     "t": "Açıklamayı kendi örneğiyle ilgili bir soruyla kesmek."
     },
     {
      "id": "tr-exam-q27-b7cb5670",
-     "t": "Sponsor konuşmaya devam ederken örneği adaya özel mesajla göndermeli."
+     "t": "Örneği açıklama sırasında adaya sohbetten göndermek."
     }
    ],
    "correct": "tr-exam-q27-d855e4fc",
@@ -737,23 +737,23 @@
    "n": 28,
    "lesson": "Modül 24",
    "lessonTitle": "İtirazları ele almak",
-   "q": "Aday primlere ödenen paranın nereden geldiğini merak ediyor. Nasıl yanıt verilmeli?",
+   "q": "Aday primlerin parasının nereden geldiğini soruyor. Nasıl yanıt verilmeli?",
    "options": [
     {
      "id": "tr-exam-q28-058f6e7b",
-     "t": "Bir ortağın aldığı ödemeyi gösterip tutarın şirkete bakışını değiştirip değiştirmediğini sormak."
+     "t": "Tanıdık bir ortağın ne kadar kazandığını göstermek."
     },
     {
      "id": "tr-exam-q28-a26d1d9e",
-     "t": "Primleri ve oranları sıralayıp hangi örneği daha anlaşılır bulduğunu sormak."
+     "t": "Prim türlerini ve oranlarını sıralamak."
     },
     {
      "id": "tr-exam-q28-a816ba15",
-     "t": "Kaygısını netleştirmek, ödemelerin kaynağını materyallerle açıklamak ve neyin belirsiz kaldığını sormak."
+     "t": "Soruyu netleştirmek, ödemelerin satışlarla bağlantısını materyallerle açıklamak ve her şeyin anlaşılıp anlaşılmadığını sormak."
     },
     {
      "id": "tr-exam-q28-50201bd4",
-     "t": "Mağazanın ürünlerini gösterip aday bunların varlığını doğrularsa kayda geçmek."
+     "t": "Ürün kataloğunu gösterip sipariş vermeyi önermek."
     }
    ],
    "correct": "tr-exam-q28-a816ba15",
@@ -764,23 +764,23 @@
    "n": 29,
    "lesson": "Modül 25",
    "lessonTitle": "Planlama",
-   "q": "Bir ortak yıllık bir hedef belirledi. Bunu değişen koşullara göre güncelleyebileceği bir plana nasıl dönüştürür?",
+   "q": "Bir ortak ekibini büyütmek istiyor. Yarın için hangi görevi kendi başına yerine getirebilir?",
    "options": [
     {
-     "id": "tr-exam-q29-5f4ee29f",
-     "t": "Yıl sonu ekip büyüklüğünü yazar ve ancak boş zaman buldukça görüşme ayarlar."
+     "id": "tr-exam-q29-c25d1d24",
+     "t": "Listeden üç tanıdığını aramak ve görüşmek için ne zaman uygun olduklarını sormak."
     },
     {
-     "id": "tr-exam-q29-c25d1d24",
-     "t": "Hedefi eylemlere bölüp takvime yerleştirir ve hesapları kendi sonuçlarına göre günceller."
+     "id": "tr-exam-q29-5f4ee29f",
+     "t": "Görüşme için üç onay almak."
     },
     {
      "id": "tr-exam-q29-26387d09",
-     "t": "Eğitim örneğindeki görüşme sayısını alıp sonuçlardan bağımsız olarak yıl boyu korur."
+     "t": "Yeni müşterilerden iki sipariş almak."
     },
     {
      "id": "tr-exam-q29-ce5abaa0",
-     "t": "Gelir hedefini on ikiye bölüp yalnızca aylık ödemeleri izler."
+     "t": "Bir ortağın kayıt olmasını sağlamak."
     }
    ],
    "correct": "tr-exam-q29-c25d1d24",
@@ -791,27 +791,27 @@
    "n": 30,
    "lesson": "Modül 26",
    "lessonTitle": "İstatistik ve gelişim hızı",
-   "q": "İlk hafta 10 konuşmadan 2, ikinci hafta 20 konuşmadan 4 görüşme çıktı. Konuşmadan görüşmeye geçiş nasıl değişti?",
+   "q": "Sunuma gelmeyi 12 kişi kabul etti. Üç kişi geldi ve üçü de ortak oldu. Liderle ilk olarak hangi aşama incelenmeli?",
    "options": [
     {
-     "id": "tr-exam-q30-dae156bd",
-     "t": "Tempo arttı, görüşmeye dönüşme oranı %20 kaldı. Görüşme sonrası aşama ayrıca incelenmeli."
+     "id": "tr-exam-q30-ed41b4c2",
+     "t": "Adayla ilk tanışma."
     },
     {
-     "id": "tr-exam-q30-ed41b4c2",
-     "t": "Oran iki hafta da aynı olduğu için tempo değişmedi. Konuşma sayısı artırılmalı."
+     "id": "tr-exam-q30-dae156bd",
+     "t": "Görüşmeyi kabul etmekten sunuma katılmaya geçiş."
     },
     {
      "id": "tr-exam-q30-70c8915c",
-     "t": "Tempo arttı ama görüşmesiz konuşma sayısı yükseldiği için oran düştü. Davet değiştirilmeli."
+     "t": "Sunumun kendisinin yapılması."
     },
     {
      "id": "tr-exam-q30-6fa7a794",
-     "t": "Tempo arttı, dönüşüm %40’a çıktı. Yeni davet yöntemi sürdürülmeli."
+     "t": "Sunumdan sonra ortakların kaydı."
     }
    ],
    "correct": "tr-exam-q30-dae156bd",
-   "why": "Haftalık konuşma ve görüşme sayıları ikiye katlandı. Her iki hafta da oran %20 idi; sayı ve oran sürecin farklı yönlerini gösterir."
+   "why": "Kabul eden 12 kişiden yalnızca üçü geldi ve gelenlerin hepsi ortak oldu. Demek ki kişiler görüşmeyi kabul etmekle sunuma gelmek arasında kaybediliyor — incelenmesi gereken aşama budur."
   }
  ]
 }

@@ -887,7 +887,6 @@
 "В личном кабинете — каталог, готовые наборы и персональные ссылки. Показатели заказа видны до оплаты.": "Shaxsiy kabinetda katalog, tayyor toʻplamlar va shaxsiy havolalar bor. Buyurtma koʻrsatkichlari toʻlovdan oldin koʻrinadi.",
 "Скидка действует с первой покупки; для каждого заказа применяется самая высокая достигнутая ступень. Ставка 13% — пакет «Professional Business» от 1 000 PV. Достигнутая ставка бинара сохраняется без ежемесячного подтверждения.": "Chegirma birinchi xariddan amal qiladi; har bir buyurtmaga erishilgan eng yuqori pogʻona qoʻllanadi. 13% stavka — 1 000 PV dan boshlanadigan «Professional Business» paketi. Erishilgan binar stavkasi har oylik tasdiqsiz saqlanadi.",
 "Готовые наборы": "Tayyor toʻplamlar",
-"Фиксированный состав. Скидка зависит от набора: 45%, 50%, 55% или 60%. Состав и скидка видны в кабинете до оплаты.": "Tarkibi qatʼiy. Chegirma toʻplamga bogʻliq: 45%, 50%, 55% yoki 60%. Tarkib va chegirma toʻlovdan oldin kabinetda koʻrinadi.",
 "Курс валюты": "Valyuta kursi",
 "Бонус рассчитан в долларах. Для пересчёта берут внутренний курс компании для международной валюты вашего рынка, затем курс местной валюты. Действующий курс указан в личном кабинете.": "Bonus dollarda hisoblanadi. Qayta hisoblash uchun avval kompaniyaning bozoringizdagi xalqaro valyuta uchun ichki kursi, soʻng mahalliy valyuta kursi qoʻllanadi. Amaldagi kurs shaxsiy kabinetda koʻrsatilgan.",
 "Десять видов вознаграждения": "Oʻn turdagi mukofot",
@@ -1008,5 +1007,7 @@
 "До 30% от 80 $": "80 $ ning 30% gacha",
 "60 $": "60 $",
 "80 $ − 20 $": "80 $ − 20 $",
-"Экономия в примере — 40 $: 20 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.": "Misoldagi tejash — 40 $: 20 $ chegirmadan, 20 $ kupondan. Bitta buyurtma uchun kupon yoki Shopping Money tanlanadi."
+"Экономия в примере — 40 $: 20 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.": "Misoldagi tejash — 40 $: 20 $ chegirmadan, 20 $ kupondan. Bitta buyurtma uchun kupon yoki Shopping Money tanlanadi.",
+"Фиксированный состав. Скидка зависит от набора — до 60%. Состав и скидка видны в кабинете до оплаты.": "Tarkibi qatʼiy. Chegirma toʻplamga bogʻliq — 60% gacha. Tarkib va chegirma toʻlovdan oldin kabinetda koʻrinadi.",
+"до 60%": "60% gacha"
 }

@@ -8,50 +8,50 @@
    "n": 1,
    "lesson": "Giriş mühazirəsi 1",
    "lessonTitle": "Maliyyə savadlılığı",
-   "q": "Usta öz emalatxanasını açıb. Hansı halda o, fərdi işləməkdən biznes sahibinin gəlir modelinə keçib?",
+   "q": "Usta emalatxana açdı. O, nə vaxt ustanın şəxsi iştirakı olmadan işləyən biznesə çevrildi?",
    "options": [
     {
      "id": "az-exam-q01-20a3ab5e",
-     "t": "Bir aylıq ödənişi əvvəlcədən alır və sifarişləri şəxsən yerinə yetirir."
+     "t": "O, ön ödəniş alır və sifarişləri özü yerinə yetirir."
     },
     {
      "id": "az-exam-q01-a9a1d344",
-     "t": "Sifarişləri özü yerinə yetirir və qiyməti qaldıraraq gəlirini artırır."
+     "t": "O, sifarişləri özü yerinə yetirir və qiymətləri qaldırır."
     },
     {
      "id": "az-exam-q01-93af96d0",
-     "t": "İri müştərilərə şəxsən xidmət göstərir və illik müqavilə ilə ödəniş alır."
+     "t": "O, iri müştərilərə illik müqavilə ilə özü xidmət göstərir."
     },
     {
      "id": "az-exam-q01-c14559f9",
-     "t": "Özü olmayanda da sifarişləri yerinə yetirən komanda qurub."
+     "t": "Usta olmayanda da onun komandası sifarişləri yerinə yetirir."
     }
    ],
    "correct": "az-exam-q01-c14559f9",
-   "why": "Fərq gəlirin ustanın şəxsi iş saatlarından asılı olub-olmamasındadır. Yüksək qiymət və ya qabaqcadan ödəniş bu asılılığı dəyişmir."
+   "why": "Mühazirədə biznes işdən onunla fərqlənir ki, gəlir sahibin şəxsi iş saatlarından asılı olmur. Ön ödəniş, yüksək qiymətlər və iri müştərilər bu asılılığı dəyişmir."
   },
   {
    "id": "az-exam-q02",
    "n": 2,
    "lesson": "Giriş mühazirəsi 2",
    "lessonTitle": "TTS International şirkətinin təqdimatı",
-   "q": "Tərəfdaş sifariş vermək, hesablanmış mükafatı yoxlamaq və görüşlərin keçirilməsini öyrənmək istəyir. Hansı ardıcıllıq düzgündür?",
+   "q": "Tərəfdaş məhsul sifariş etmək, hesablanmış bonusları yoxlamaq və görüş keçirməyi öyrənmək istəyir. O, hansı resurslardan ardıcıl istifadə edəcək?",
    "options": [
     {
      "id": "az-exam-q02-41f9f20a",
-     "t": "İnternet mağazası, şəxsi kabinet, Uğur Akademiyası."
+     "t": "İnternet mağazası → şəxsi kabinet → Uğur Akademiyası."
     },
     {
      "id": "az-exam-q02-db0b267f",
-     "t": "Uğur Akademiyası, şəxsi kabinet, internet mağazası."
+     "t": "Uğur Akademiyası → şəxsi kabinet → internet mağazası."
     },
     {
      "id": "az-exam-q02-f9772705",
-     "t": "İnternet mağazası, Uğur Akademiyası, şəxsi kabinet."
+     "t": "İnternet mağazası → Uğur Akademiyası → şəxsi kabinet."
     },
     {
      "id": "az-exam-q02-d1b616a4",
-     "t": "Şəxsi kabinet, internet mağazası, Uğur Akademiyası."
+     "t": "Şəxsi kabinet → internet mağazası → Uğur Akademiyası."
     }
    ],
    "correct": "az-exam-q02-41f9f20a",
@@ -62,23 +62,23 @@
    "n": 3,
    "lesson": "Giriş mühazirəsi 3",
    "lessonTitle": "Biznesə başlama şərtləri",
-   "q": "Namizədin səbətində ümumi həcmi 600 PV olan məhsullar var. Bu sifariş hansı başlanğıc mövqeyinə və endirimə uyğundur?",
+   "q": "Səbətdə 600 PV dəyərində məhsul var. Bu hansı başlanğıc mövqedir və ona hansı endirim uyğundur?",
    "options": [
     {
      "id": "az-exam-q03-3fb58cc6",
-     "t": "Beşinci mövqeyə və 40% endirimə."
+     "t": "Beşinci mövqe, 40% endirim."
     },
     {
      "id": "az-exam-q03-177a2172",
-     "t": "İkinci mövqeyə və 35% endirimə."
+     "t": "İkinci mövqe, 20% endirim."
     },
     {
      "id": "az-exam-q03-722a231b",
-     "t": "Üçüncü mövqeyə və 20% endirimə."
+     "t": "Üçüncü mövqe, 30% endirim."
     },
     {
      "id": "az-exam-q03-e1a2fe2e",
-     "t": "Dördüncü mövqeyə və 35% endirimə."
+     "t": "Dördüncü mövqe, 35% endirim."
     }
    ],
    "correct": "az-exam-q03-e1a2fe2e",
@@ -89,23 +89,23 @@
    "n": 4,
    "lesson": "Giriş mühazirəsi 4",
    "lessonTitle": "Yekun görüş",
-   "q": "Aleks işə başlamaq qərarına gəlib. Yekun görüşdə ona ilk addımlar hansı ardıcıllıqla göstərilib?",
+   "q": "Aleks biznesə başlamağa qərar verib. O, hansı ardıcıllıqla hərəkət etməlidir?",
    "options": [
     {
      "id": "az-exam-q04-dd2b1f68",
-     "t": "Təlimi bitirmək, ilk görüşləri keçirmək, mövqe seçmək, siyahını tərtib edib qiymətləndirmək."
+     "t": "Təlim keçmək, görüşlər keçirmək, mövqe seçmək, siyahı tərtib etmək."
     },
     {
      "id": "az-exam-q04-c17d862c",
-     "t": "Mövqeyi və məhsulları seçmək, təlimi bitirmək, siyahını tərtib edib qiymətləndirmək, dəvətlərə başlamaq."
+     "t": "Mövqe və məhsulları seçmək, təlim keçmək, siyahı tərtib edib qiymətləndirmək, dəvət etməyə başlamaq."
     },
     {
      "id": "az-exam-q04-dea40716",
-     "t": "Siyahını tərtib edib qiymətləndirmək, iki nəfəri dəvət etmək, mövqe seçmək, təlimi bitirmək."
+     "t": "Siyahı tərtib etmək, iki nəfəri dəvət etmək, mövqe seçmək, təlim keçmək."
     },
     {
      "id": "az-exam-q04-cf421a08",
-     "t": "Mövqeyi və məhsulları seçmək, siyahını tərtib edib qiymətləndirmək, görüşlər keçirmək, təlimi bitirmək."
+     "t": "Mövqe və məhsulları seçmək, siyahı tərtib etmək, görüşlər keçirmək, təlim keçmək."
     }
    ],
    "correct": "az-exam-q04-c17d862c",
@@ -116,23 +116,23 @@
    "n": 5,
    "lesson": "Modul 1",
    "lessonTitle": "Giriş",
-   "q": "Yeni tərəfdaş ilk modullara baxıb və bu gün bir tanışını dəvət etmək istəyir. Mentor praktikaya keçidi necə təşkil etməlidir?",
+   "q": "Yeni tərəfdaş ilk yeddi modula baxıb və tanışını dəvət etmək istəyir. Ona nə məsləhət görmək lazımdır?",
    "options": [
     {
      "id": "az-exam-q05-4531e0be",
-     "t": "Hazır dəvət mətni vermək, yaxınlardan başlamaq və qalan modullara paralel baxmaq."
+     "t": "Hazır mətnlə dəvət etmək, modullara isə paralel baxmaq."
     },
     {
      "id": "az-exam-q05-88ebf4a5",
-     "t": "Əvvəlcə mentorla birgə bir görüş keçirmək, sonra modullara qayıtmaq."
+     "t": "Mentorla görüş keçirmək və dərslərə qayıtmaq."
     },
     {
      "id": "az-exam-q05-c51e7e71",
-     "t": "Sualları müzakirə edib qalan modulları qrafik üzrə bitirmək, sonra real dəvətlərə keçmək."
+     "t": "Mentora suallarını vermək, bütün modulları bitirmək və dəvət etməyə başlamaq."
     },
     {
      "id": "az-exam-q05-39da858c",
-     "t": "Zəngi məşq edib tanışı dərhal dəvət etmək, qalan modulları söhbətin nəticəsinə görə öyrənmək."
+     "t": "Zəngi məşq etmək, tanışı dəvət etmək və dərslərə sonra baxmaq."
     }
    ],
    "correct": "az-exam-q05-c51e7e71",
@@ -143,23 +143,23 @@
    "n": 6,
    "lesson": "Modul 2",
    "lessonTitle": "Şəbəkə marketinqinin gücü",
-   "q": "Tərəfdaş sıfırdan müəssisə qurmadan şəbəkə biznesini necə inkişaf etdirə bilir?",
+   "q": "Tərəfdaşın artıq internet mağazası var. Yeni tərəfdaşlara öz komandalarında satışı müstəqil inkişaf etdirməyi necə öyrətmək olar?",
    "options": [
     {
      "id": "az-exam-q06-203f9a28",
-     "t": "Şirkət təchizatı və uçotu təşkil edir, artım əsasən bir satıcının daha çox saat işləməsindən yaranır."
+     "t": "Yeni tərəfdaşlardan kontaktları ona ötürmələrini xahiş etmək ki, onların alıcıları ilə özü ünsiyyət qursun."
     },
     {
      "id": "az-exam-q06-34ecc821",
-     "t": "Şirkət təchizatı və uçotu təşkil edir, alışlar və təlimli tərəfdaşların əməyi şəbəkədə birləşir."
+     "t": "Məhsulu necə tövsiyə etməyi və sifariş linkini necə göndərməyi göstərmək. Yeni tərəfdaşlara bu addımları öz tərəfdaşlarına izah etməyi öyrətmək."
     },
     {
      "id": "az-exam-q06-fe48ec2b",
-     "t": "Tərəfdaşlar vaxtı və əməyi birləşdirir, amma hər biri öz sifariş və mükafat sistemini qurur."
+     "t": "Yeni tərəfdaşlardan alıcıları onun görüşlərinə gətirmələrini, bütün sifarişləri isə onun linki ilə rəsmiləşdirmələrini xahiş etmək."
     },
     {
      "id": "az-exam-q06-6d08fafa",
-     "t": "Tərəfdaşlar sifarişləri birləşdirir, hər qolun rəhbəri isə istehsalı və çatdırılmanı özü qurur."
+     "t": "Yeni tərəfdaşlara qeydiyyat linkləri göndərməyi və qeydiyyatdan keçənlərin sayını hesablamağı öyrətmək."
     }
    ],
    "correct": "az-exam-q06-34ecc821",
@@ -170,23 +170,23 @@
    "n": 7,
    "lesson": "Modul 3",
    "lessonTitle": "Uğur Akademiyası rahat iş sistemi kimi",
-   "q": "İki sponsor eyni şərtləri namizədlərə fərqli izah edir. Həm dəqiqliyi qorumaq, həm də hər namizədə kömək etmək üçün nə etməlidirlər?",
+   "q": "Tərəfdaş namizəd üçün ilk dəfə təqdimat keçirir. Akademiya onun hazırlığını necə asanlaşdırır?",
    "options": [
     {
      "id": "az-exam-q07-355b56a7",
-     "t": "Ümumi materialları saxlayıb məcburi mərhələlərin ardıcıllığını hər sponsorun seçiminə buraxmalıdırlar."
-    },
-    {
-     "id": "az-exam-q07-a2158d55",
-     "t": "Ümumi materialları müəyyən edilmiş ardıcıllıqla təqdim edib sualları hər namizədlə ayrıca müzakirə etməlidirlər."
+     "t": "Tərəfdaş təqdimat mətnini əvvəlcədən əzbərləyir."
     },
     {
      "id": "az-exam-q07-502487c1",
-     "t": "Vahid söhbət ssenarisi seçib materiallara baxmağı namizədin ixtiyarına verməlidirlər."
+     "t": "Tərəfdaş Akademiyanın planı üzrə slaydları özü hazırlayır."
+    },
+    {
+     "id": "az-exam-q07-a2158d55",
+     "t": "Tərəfdaş hazır videotəqdimatı göstərir və onu namizədlə müzakirə edir."
     },
     {
      "id": "az-exam-q07-9700ce18",
-     "t": "Mövzuları razılaşdırıb izahları sponsorların şəxsi nəqli ilə əvəz etməlidirlər."
+     "t": "Tərəfdaş hər namizəd üçün öz videotəqdimatını yazır."
     }
    ],
    "correct": "az-exam-q07-a2158d55",
@@ -197,23 +197,23 @@
    "n": 8,
    "lesson": "Modul 4",
    "lessonTitle": "TTS International məhsulları",
-   "q": "Alıcı üç plastırı müqayisə edir. Məhsul icmalına əsasən adlar və əsas istiqamətlər necə uyğunlaşdırılır?",
+   "q": "Akademiyanın məhsul icmalında SMART PATCH, POWER PATCH və PINEAL PATCH təqdim olunur. Göstərilən ardıcıllıqla onlara hansı mövzular uyğundur?",
    "options": [
     {
      "id": "az-exam-q08-28e0719e",
-     "t": "Smart Patch — oynaqlar, Power Patch — yuxu, Pineal Patch — gümrahlıq."
+     "t": "Oynaqlar, yuxu, gümrahlıq."
     },
     {
      "id": "az-exam-q08-19ac4c65",
-     "t": "Smart Patch — yuxu, Power Patch — gümrahlıq, Pineal Patch — oynaqlar."
+     "t": "Yuxu, gümrahlıq, oynaqlar."
     },
     {
      "id": "az-exam-q08-636e5a96",
-     "t": "Smart Patch — gümrahlıq, Power Patch — oynaqlar, Pineal Patch — yuxu."
+     "t": "Gümrahlıq, oynaqlar, yuxu."
     },
     {
      "id": "az-exam-q08-0fbf72e0",
-     "t": "Smart Patch — oynaqlar, Power Patch — gümrahlıq, Pineal Patch — yuxu."
+     "t": "Oynaqlar, gümrahlıq, yuxu."
     }
    ],
    "correct": "az-exam-q08-0fbf72e0",
@@ -224,7 +224,7 @@
    "n": 9,
    "lesson": "Modul 5",
    "lessonTitle": "TTS International mükafatlandırma planı",
-   "q": "Sol və sağ qolun bütün dərinliyindəki dövriyyə nəzərə alınaraq hər iki qolda uyğun gələn satış həcmi üzrə hansı bonus hesablanır?",
+   "q": "Sol və sağ qollarda bütün dərinlik üzrə üst-üstə düşən satış həcminə görə hansı bonus hesablanır?",
    "options": [
     {
      "id": "az-exam-q09-10a57b5a",
@@ -251,23 +251,23 @@
    "n": 10,
    "lesson": "Modul 6",
    "lessonTitle": "Əlaqə siyahısı",
-   "q": "Yaxın dost başladığı işi nadir hallarda bitirir, o qədər də yaxın olmayan tanış isə məqsədlərinə ardıcıl çatır. Əlaqə növbəsi necə müəyyən edilir?",
+   "q": "Yaxın dost başladığı işi tez-tez yarımçıq qoyur, o qədər də yaxın olmayan tanış isə işləri sona çatdırır. İlk növbədə kimə zəng etməyi necə qərarlaşdırmaq olar?",
    "options": [
     {
      "id": "az-exam-q10-7325ab59",
-     "t": "Hər biri üçün etibarı və potensialı qiymətləndirib sistemin təklif etdiyi üstünlük sırasını nəzərə almaqla."
+     "t": "Əlaqə siyahısında hər birinin etibar dərəcəsini və potensialını qiymətləndirmək. Sistemin təklif etdiyi sıranı nəzərə almaq."
     },
     {
      "id": "az-exam-q10-4fbb6fbb",
-     "t": "İşi bitirmək bacarığına görə sıralayıb yaxınlığı yalnız potensial bərabər olduqda nəzərə almaqla."
+     "t": "Əvvəlcə potensialı müqayisə etmək. Yaxınlığı yalnız potensial bərabər olduqda nəzərə almaq."
     },
     {
      "id": "az-exam-q10-1696cbc4",
-     "t": "Yaxınlığa görə sıralayıb potensialı yalnız yaxınlıq səviyyəsi eyni olduqda nəzərə almaqla."
+     "t": "Əvvəlcə yaxınlığı müqayisə etmək. Potensialı yalnız yaxınlıq bərabər olduqda nəzərə almaq."
     },
     {
      "id": "az-exam-q10-accbcd53",
-     "t": "Hər ikisinə uyğunluq testi verib daha yüksək bal toplayanı əvvəl dəvət etməklə."
+     "t": "Hər ikisinə uyğunluq testi verib balları müqayisə etmək."
     }
    ],
    "correct": "az-exam-q10-7325ab59",
@@ -278,23 +278,23 @@
    "n": 11,
    "lesson": "Modul 7",
    "lessonTitle": "Dəvət",
-   "q": "Bir tanış ilk zəngdə təklifə maraq göstərib. Hansı nəticə dəvətin məqsədinə uyğundur?",
+   "q": "Tanışınız təklifinizlə maraqlanır. İlk zəngi necə tamamlamaq lazımdır?",
    "options": [
     {
      "id": "az-exam-q11-5041ae6f",
-     "t": "Təklifi qısa təqdim etmək, görüş təyin etmək və uyğunluq testini təqdimatdan sonraya saxlamaq."
+     "t": "Görüş təyin etmək, testi isə sonraya saxlamaq."
     },
     {
      "id": "az-exam-q11-c4c17855",
-     "t": "Təklifi qısa təqdim etmək, uyğunluq testini izah etmək və keçid balı topladıqda görüş təyin etmək."
+     "t": "Uyğunluq testindən necə keçməyi izah etmək. Keçid balı toplanarsa, görüş barədə razılaşmaq."
     },
     {
      "id": "az-exam-q11-c03b8c28",
-     "t": "Mükafat planını izah etmək, iştirak qərarını almaq və tanışlıq görüşü təyin etmək."
+     "t": "Bonusları izah edib biznesə qoşulub-qoşulmayacağına qərar verməsini xahiş etmək."
     },
     {
      "id": "az-exam-q11-85779be6",
-     "t": "Başlanğıc mövqelərini müzakirə etmək, ilk sifarişi razılaşdırmaq və sonra testi göndərmək."
+     "t": "İlk sifarişi razılaşdırmaq, sonra testi göndərmək."
     }
    ],
    "correct": "az-exam-q11-c4c17855",
@@ -305,23 +305,23 @@
    "n": 12,
    "lesson": "Modul 8",
    "lessonTitle": "Testlər",
-   "q": "Namizəd uyğunluq testində 9, təqdimatdan sonrakı yekun testdə 18 bal toplayıb. Hansı keçidlərə icazə verilir?",
+   "q": "Namizəd uyğunluq testində 9, yekun testdə 18 bal toplayıb. Bu, hansı mərhələlər üçün kifayətdir?",
    "options": [
     {
      "id": "az-exam-q12-a47f8b8a",
-     "t": "İlk test təkrarlanmalıdır, ikinci nəticə başlanğıc şərtlərinə keçməyə kifayətdir."
+     "t": "Başlanğıc şərtləri üçün kifayətdir, müsahibə üçün azdır."
     },
     {
      "id": "az-exam-q12-6be5f8d2",
-     "t": "İlk nəticə müsahibəyə, ikinci nəticə başlanğıc şərtlərinə keçməyə kifayətdir."
+     "t": "Həm müsahibə, həm də başlanğıc şərtləri üçün kifayətdir."
     },
     {
      "id": "az-exam-q12-00d7eaf6",
-     "t": "İlk test təkrarlanmalıdır, ikinci nəticəyə görə yekun görüş təyin edilir."
+     "t": "Birinci test təkrar verilməlidir, ikincidən sonra isə yekun görüşə getmək olar."
     },
     {
      "id": "az-exam-q12-8f968700",
-     "t": "İlk nəticə müsahibəyə kifayətdir, ikinci isə başlanğıc şərtlərinə keçməyə kifayət etmir."
+     "t": "Doqquz bal müsahibə üçün kifayətdir, on səkkiz bal isə başlanğıc şərtlərinə keçmək üçün kifayət deyil."
     }
    ],
    "correct": "az-exam-q12-8f968700",
@@ -332,23 +332,23 @@
    "n": 13,
    "lesson": "Modul 9",
    "lessonTitle": "Biznes müsahibəsi",
-   "q": "Namizəd biznes müsahibəsinə buraxılıb. Yekun testi uğurla keçərsə, ilk gün hansı ardıcıllıqla keçir?",
+   "q": "Namizəd yekun testdən keçirsə, müsahibənin ilk günü hansı ardıcıllıqla keçir?",
    "options": [
     {
      "id": "az-exam-q13-b326915b",
-     "t": "Maliyyə savadlılığı, təqdimat, yekun test, başlanğıc şərtləri."
+     "t": "Maliyyə savadlılığı → təqdimat → yekun test → başlanğıc şərtləri."
     },
     {
      "id": "az-exam-q13-1b7e9b45",
-     "t": "Təqdimat, maliyyə savadlılığı, yekun test, başlanğıc şərtləri."
+     "t": "Təqdimat → maliyyə savadlılığı → yekun test → başlanğıc şərtləri."
     },
     {
      "id": "az-exam-q13-4c82044f",
-     "t": "Maliyyə savadlılığı, təqdimat, başlanğıc şərtləri, yekun test."
+     "t": "Maliyyə savadlılığı → təqdimat → başlanğıc şərtləri → yekun test."
     },
     {
      "id": "az-exam-q13-862ea66b",
-     "t": "Maliyyə savadlılığı, yekun test, təqdimat, başlanğıc şərtləri."
+     "t": "Maliyyə savadlılığı → yekun test → təqdimat → başlanğıc şərtləri."
     }
    ],
    "correct": "az-exam-q13-b326915b",
@@ -359,23 +359,23 @@
    "n": 14,
    "lesson": "Modul 10",
    "lessonTitle": "Yekun görüş və qərar",
-   "q": "Yekun videodan sonra namizəd işə maraq göstərir, lakin ilk alışın ona uyğun olub-olmadığına əmin deyil. Görüş necə davam etməlidir?",
+   "q": "Yekun videodan sonra namizəd ilk alışın ona uyğun olub-olmadığına şübhə edir. Nə etmək lazımdır?",
    "options": [
     {
      "id": "az-exam-q14-af4d2f22",
-     "t": "Yekun testi təkrarlayıb bal əsasında uyğun başlanğıc mövqeyini seçmək."
+     "t": "Mövqe seçmək üçün daha bir test təklif etmək."
     },
     {
      "id": "az-exam-q14-8aaf2a38",
-     "t": "Ən kiçik sifarişi təklif edib rəsmiləşdirməyə başlamaq, son seçimi ödəniş anına saxlamaq."
+     "t": "Minimal sifarişi rəsmiləşdirməyə başlamaq."
     },
     {
      "id": "az-exam-q14-5057efe7",
-     "t": "Alışla bağlı sualları müzakirə etmək, məlumatın kifayət edib-etmədiyini soruşmaq və qərarını dinləmək."
+     "t": "Şübhəyə nəyin səbəb olduğunu dəqiqləşdirmək, suallara cavab vermək və namizədin qərarını dinləmək."
     },
     {
      "id": "az-exam-q14-fa4e862a",
-     "t": "Üçgünlük təlimi planlaşdırıb alış qərarını dərslərdən sonraya saxlamaq."
+     "t": "Təlim təyin etmək, alış seçimini isə təlim bitənədək təxirə salmaq."
     }
    ],
    "correct": "az-exam-q14-5057efe7",
@@ -386,23 +386,23 @@
    "n": 15,
    "lesson": "Modul 11",
    "lessonTitle": "Alış və tərəfdaşın işə başlaması",
-   "q": "Yeni tərəfdaş məhsulları seçib. Mentor ilk alışı işə başlanğıcla necə əlaqələndirməlidir?",
+   "q": "Yeni tərəfdaş məhsulları seçib. Mentor alışda və işə başlamaqda ona necə kömək etməlidir?",
    "options": [
     {
      "id": "az-exam-q15-1bf72998",
-     "t": "Səbəti yoxlamaq, tərəfdaşın əvəzinə ödəniş etmək və onu dərhal təlimə çağırmaq."
+     "t": "Səbəti yoxlamaq, sifarişi yeni tərəfdaşın əvəzinə ödəmək və təlim təyin etmək."
     },
     {
      "id": "az-exam-q15-d98f0dce",
-     "t": "Sifarişi və ödənişi yoxlamaq, dəvətlərə başlamaq və təlimi ilk görüşdən sonraya təyin etmək."
+     "t": "Sifarişi yoxlamaq, dəvətlərə başlamaq və təlimi ilk görüşdən sonraya təyin etmək."
     },
     {
      "id": "az-exam-q15-0789e149",
-     "t": "Sifarişin yekun məbləğini yoxlamaq, ödənişi tərəfdaşın özünə həvalə etmək və praktik təlimi planlaşdırmaq."
+     "t": "Sifarişi yoxlamaq, ödənişi yeni tərəfdaşın özünə həvalə etmək və Uğur Akademiyasında təlimə nə vaxt başlayacağını razılaşdırmaq."
     },
     {
      "id": "az-exam-q15-7e69e010",
-     "t": "Ödənişi tərəfdaşa həvalə etmək, bütün videoları göndərmək və baxışı işə başlanğıc üçün yetərli saymaq."
+     "t": "Sifarişi yeni tərəfdaşa ödətmək və işə başlanğıcı videolara baxışla tamamlamaq."
     }
    ],
    "correct": "az-exam-q15-0789e149",
@@ -413,23 +413,23 @@
    "n": 16,
    "lesson": "Modul 12",
    "lessonTitle": "Ekzit və müstəqil komanda",
-   "q": "Rəhbər gündəlik komanda dəstəyini nə zaman tədricən başqalarına həvalə edə bilər?",
+   "q": "Rəhbər yeni tərəfdaşlarla gündəlik işi nə vaxt komandaya həvalə edə bilər?",
    "options": [
     {
      "id": "az-exam-q16-5eb5b25a",
-     "t": "Bir qolda iki müstəqil lider olduğu halda digər qolu rəhbər özü idarə etdikdə."
+     "t": "Bir qolda artıq iki müstəqil lider olduqda."
     },
     {
      "id": "az-exam-q16-75ae1b11",
-     "t": "Hər qolda qeydiyyatdan keçmiş tərəfdaş görüşləri hələ də rəhbərlə birgə keçirdikdə."
+     "t": "Hər qolda yeni tərəfdaş görüşləri rəhbərlə birgə keçirdikdə."
     },
     {
      "id": "az-exam-q16-fb6188a7",
-     "t": "Hər iki qolda dövriyyə artdığı halda bütün yeni tərəfdaşlara rəhbər özü təlim keçdikdə."
+     "t": "Hər iki qolda satış artdıqda, yeni tərəfdaşlara isə hələ rəhbər təlim keçdikdə."
     },
     {
      "id": "az-exam-q16-af6e253a",
-     "t": "Hər qolda görüşləri özü keçirən və yeni tərəfdaşları yetişdirən lider olduqda."
+     "t": "Hər qolda görüşləri müstəqil keçirən və yeni tərəfdaşları öyrədən lider olduqda."
     }
    ],
    "correct": "az-exam-q16-af6e253a",
@@ -440,23 +440,23 @@
    "n": 17,
    "lesson": "Modul 13",
    "lessonTitle": "Namizədlə təkrar əlaqə",
-   "q": "Maks bir ay əvvəl qərarı təxirə salıb və yenidən danışmağa razılaşıb. Təkrar söhbət necə aparılmalıdır?",
+   "q": "Maks bir aydan sonra söhbətə qayıtmağı xahiş etmişdi. Bir ay keçib. Nə demək lazımdır?",
    "options": [
     {
      "id": "az-exam-q17-cf8096bc",
-     "t": "Mümkün nəticəni artıq əldə edilmiş kimi çatdırmaq və qoşulmağa hazır olub-olmadığını soruşmaq."
+     "t": "Gözlənilən nəticəni artıq əldə olunmuş kimi danışmaq."
     },
     {
      "id": "az-exam-q17-c10a59e3",
-     "t": "İlkin marağını xatırlatmaq və elə söhbət zamanı başlanğıc mövqeyi seçməsini istəmək."
+     "t": "Söhbəti xatırladıb dərhal başlanğıc mövqeyi seçməsini xahiş etmək."
     },
     {
      "id": "az-exam-q17-2e20e4b5",
-     "t": "Bu ay atılan real addımı bölüşmək, Maksı nəyin maraqlandırdığını öyrənmək və davamını razılaşdırmaq."
+     "t": "Bir ay ərzindəki öz nəticələrinizdən danışmaq və Maksın daha nəyi müzakirə etmək istədiyini soruşmaq."
     },
     {
      "id": "az-exam-q17-c4ab117c",
-     "t": "Əvvəlki təqdimatı tam təkrarlamaq, qərar yenə təxirə düşsə, yeni görüş təyin etmək."
+     "t": "Bütün təqdimatı təkrarlamaq və daha bir görüş təyin etmək."
     }
    ],
    "correct": "az-exam-q17-2e20e4b5",
@@ -467,23 +467,23 @@
    "n": 18,
    "lesson": "Modul 14",
    "lessonTitle": "Koordinasiya",
-   "q": "Görüşdə namizəd məcburi formanı aça bilmir. Koordinator mərhələlərin sırasını qoruyaraq necə kömək etməlidir?",
+   "q": "Namizəd məcburi formanı aça bilmir. Necə kömək etmək olar?",
    "options": [
     {
      "id": "az-exam-q18-a0c14c8b",
-     "t": "Növbəti materiala keçmək və formanı bütün görüşlər bitəndən sonra göndərmək."
+     "t": "Növbəti mərhələyə keçmək və formanı bütün görüşlərdən sonra göndərmək."
     },
     {
      "id": "az-exam-q18-e5e8b9aa",
-     "t": "Sualları şifahi müzakirə etmək, cavabları namizəd üçün seçmək və sonra formaya köçürmək."
+     "t": "Namizədin əvəzinə cavabları seçmək və onları sonra formaya daxil etmək."
     },
     {
      "id": "az-exam-q18-e5a658e0",
-     "t": "Səbəbi öyrənmək, formanı açmağa kömək etmək və mərhələni namizədin müstəqil tamamlamasına imkan vermək."
+     "t": "Formanı açmağa kömək etmək ki, namizəd onu özü doldursun."
     },
     {
      "id": "az-exam-q18-91cdf1ff",
-     "t": "Formanı söhbətlə əvəz etmək və ümumi təəssürata görə keçid barədə qərar vermək."
+     "t": "Formanı söhbətlə əvəz etmək və təəssürata görə qərar vermək."
     }
    ],
    "correct": "az-exam-q18-e5a658e0",
@@ -494,23 +494,23 @@
    "n": 19,
    "lesson": "Modul 15",
    "lessonTitle": "Dəyərlər",
-   "q": "Namizəd soruşur: «Təlimə vaxt ayırsam, sən mənə nə vəd edə bilərsən?» Hansı cavab dəyərlər moduluna uyğundur?",
+   "q": "Namizəd soruşur: «Əgər təlimə vaxt ayırsam, mənə necə kömək edəcəksən?» Nə cavab vermək lazımdır?",
    "options": [
     {
      "id": "az-exam-q19-f5e99c65",
-     "t": "«Təlimi keçməyinə və ilk addımlara hazırlaşmağına kömək edərəm. Dərs vaxtını razılaşdıraq?»"
+     "t": "«Təlimi keçməyə və ilk addımlara hazırlaşmağa kömək edəcəyəm. Nə vaxt başlamaq sənə rahatdır?»"
     },
     {
      "id": "az-exam-q19-78bb5868",
-     "t": "«İlk dərslərdən sonra sənə lider mövqeyi təklif edərəm. Əvvəlcə statusu rəsmiləşdirək»."
+     "t": "«İlk məşğələlərdən sonra lider yerini alacaqsan»."
     },
     {
      "id": "az-exam-q19-9007d423",
-     "t": "«İlk dəvətlərini mən edərəm. Təlimi öz tərəfdaşların yaranandan sonra başlayarıq»."
+     "t": "«İlk insanları sənin əvəzinə özüm dəvət edərəm, təlimi isə təxirə salarıq»."
     },
     {
      "id": "az-exam-q19-a9980f9a",
-     "t": "«Təlim bitənə qədər istədiyin gəlirə çatmağına kömək edərəm. Məbləği müəyyənləşdirək»."
+     "t": "«Təlimin sonunda özün seçdiyin gəlirə çatacaqsan»."
     }
    ],
    "correct": "az-exam-q19-f5e99c65",
@@ -521,23 +521,23 @@
    "n": 20,
    "lesson": "Modul 16",
    "lessonTitle": "İlhamla işləmək",
-   "q": "Tərəfdaş dəvət mətnini bilir, amma maraqsız səslə danışır. Ona səmimi həvəslə danışmağa nə kömək edər?",
+   "q": "Tərəfdaş dəvət mətnini bilir, amma marağsız danışır. Səmimi danışmağa ona nə kömək edər?",
    "options": [
     {
      "id": "az-exam-q20-bb0a6d95",
-     "t": "Ən uğurlu mentorun məqsədini seçib söhbəti onun motivasiyası üzərində qurmaq."
+     "t": "Mentorun şəxsi məqsədini əsas götürmək."
     },
     {
      "id": "az-exam-q20-a69ed423",
-     "t": "Mətni saxlayıb emosional vurğuları liderin çıxışına uyğun məşq etmək."
+     "t": "Sponsorun intonasiyasını təkrarlamaq."
     },
     {
      "id": "az-exam-q20-6ce5efe8",
-     "t": "Komandanın əldə etdiyi ən təsirli nəticəni söhbətin əsas mövzusu etmək."
+     "t": "Komandadakı ən böyük qazanca diqqət yetirmək."
     },
     {
      "id": "az-exam-q20-91b86c78",
-     "t": "İşin şəxsi məqsədi ilə əlaqəsini və təklifinə özü niyə dəyər verdiyini anlamaq."
+     "t": "Bu biznesdə nəyi dəyərli saydığını və bu işin öz məqsədinə çatmağa necə kömək edəcəyini anlamaq."
     }
    ],
    "correct": "az-exam-q20-91b86c78",
@@ -548,23 +548,23 @@
    "n": 21,
    "lesson": "Modul 17",
    "lessonTitle": "Yüz faiz hazır olmaq",
-   "q": "İlk zəngdən əvvəl Aleks görüşün məqsədini anlayır, amma planın bütün rəqəmlərini xatırlamır. Tam hazırlığını necə göstərər?",
+   "q": "Aleks ilk zəngə hazırdır, lakin bütün bonus dərəcələrini xatırlamır. Necə hərəkət etməlidir?",
    "options": [
     {
      "id": "az-exam-q21-229fb9d6",
-     "t": "Bütün rəqəmləri köməksiz söyləyənə qədər dəvətləri təxirə salmaqla."
+     "t": "Bütün dərəcələri öyrənənədək zəngi təxirə salmaq."
     },
     {
      "id": "az-exam-q21-3541512c",
-     "t": "Müşahidə nəticəsində özünə inam qazanana qədər bütün zəngləri mentora həvalə etməklə."
+     "t": "Özünə inam yaranana qədər zəngləri mentora həvalə etmək."
     },
     {
      "id": "az-exam-q21-fc63cab1",
-     "t": "Dəvəti məşq edib zəng vurmaqla, lazım gəldikdə planın təfərrüatlarını dəqiqləşdirməklə."
+     "t": "Dəvət mətnini məşq etmək, zəng etmək və lazım gələrsə dərəcələri dəqiqləşdirmək."
     },
     {
      "id": "az-exam-q21-83291777",
-     "t": "İnamlı səslənmək üçün dəvətlərə başlayıb faizləri yaddaşdan söyləməklə."
+     "t": "Zəng etmək və şübhə olsa belə dərəcələri yaddaşdan söyləmək."
     }
    ],
    "correct": "az-exam-q21-fc63cab1",
@@ -575,23 +575,23 @@
    "n": 22,
    "lesson": "Modul 18",
    "lessonTitle": "Vizuallaşdırma",
-   "q": "Tərəfdaş ailəsi ilə öz mənzilinə köçdüyünü təsəvvür edir. Bu obrazdan necə istifadə etməlidir?",
+   "q": "Tərəfdaş uşaqları ilə dənizə getməyi arzulayır. Hansı nümunə onun vizuallaşdırmadan istifadə etdiyini göstərir?",
    "options": [
     {
      "id": "az-exam-q22-43d05209",
-     "t": "Hər gün vizuallaşdırmağı irəliləyişin əsas göstəricisi sayıb nəticəni onunla ölçməlidir."
-    },
-    {
-     "id": "az-exam-q22-5bc5c29b",
-     "t": "Bu gün üçün konkret iş seçib onu mənzilin ailəsinə verəcəyi imkanla əlaqələndirməlidir."
-    },
-    {
-     "id": "az-exam-q22-9b3c149a",
-     "t": "Obrazın kifayət qədər aydınlaşacağı vaxtı müəyyən edib yalnız sonra hərəkətə keçməlidir."
+     "t": "O, bilet qiymətlərini müqayisə edir."
     },
     {
      "id": "az-exam-q22-89b0edfd",
-     "t": "Komanda liderinin məqsədinə uyğun obraz seçib şəxsi istəklərini onunla müqayisə etməlidir."
+     "t": "O, səfər üçün pul yığır."
+    },
+    {
+     "id": "az-exam-q22-9b3c149a",
+     "t": "O, məzuniyyət tarixlərini təqvimə yazır."
+    },
+    {
+     "id": "az-exam-q22-5bc5c29b",
+     "t": "O, uşaqları ilə birlikdə dəniz sahilinə çıxdığını təsəvvür edir."
     }
    ],
    "correct": "az-exam-q22-5bc5c29b",
@@ -602,23 +602,23 @@
    "n": 23,
    "lesson": "Modul 19",
    "lessonTitle": "Duplikasiya",
-   "q": "Qrupdakı bütün yeni tərəfdaşlar eyni videolara baxıb. Duplikasiyanın həqiqətən işlədiyini nə göstərir?",
+   "q": "Bütün yeni tərəfdaşlar eyni dərslərə baxıb. Komandada dublikasiyanın işlədiyini nə göstərir?",
    "options": [
     {
      "id": "az-exam-q23-1767ca7c",
-     "t": "Tərəfdaşlar videoların məzmununu danışır, növbəti iştirakçılarla görüşü isə mentor keçirir."
+     "t": "Yeni tərəfdaşlar dərsləri danışır, bütün görüşləri isə mentor keçirir."
     },
     {
      "id": "az-exam-q23-9b299090",
-     "t": "Tərəfdaşlar yeni insanlar dəvət edir, bütün səviyyələrdə təlimi isə bir rəhbər aparır."
+     "t": "Yeni tərəfdaşlar insanları dəvət edir, hamını isə bir rəhbər öyrədir."
     },
     {
      "id": "az-exam-q23-c8768948",
-     "t": "Tərəfdaşlar eyni keçidləri göndərir, görüş sırasını hər yeni şəxs özü seçir."
+     "t": "Yeni tərəfdaşlar eyni linkləri göndərir, amma görüşlərin sırasını dəyişir."
     },
     {
      "id": "az-exam-q23-da6bbc18",
-     "t": "Tərəfdaşlar yeni şəxsi mərhələlərdən keçirir və ona bunu növbəti iştirakçıya öyrətməyi bacarırlar."
+     "t": "Yeni tərəfdaşlar tərəfdaşı mərhələlərdən özləri keçirir və ona bu addımları başqaları ilə təkrarlamağı öyrədirlər."
     }
    ],
    "correct": "az-exam-q23-da6bbc18",
@@ -629,23 +629,23 @@
    "n": 24,
    "lesson": "Modul 20",
    "lessonTitle": "Təqdimetmə",
-   "q": "Deyvid sponsorunun adını çəkib, peşə təcrübəsindən və sualları səbirlə cavablandırmasından danışıb. Təqdimatda hansı hissə qalıb?",
+   "q": "Deyvid sponsorunun adını çəkdi, onun təcrübəsindən və səbrindən danışdı. Onu namizədə təqdim edərkən daha nə əlavə etmək lazımdır?",
    "options": [
     {
      "id": "az-exam-q24-1633d61c",
-     "t": "Müzakirə olunacaq mövzuları sadalamaq."
+     "t": "Hansı mövzuları izah edəcəyini."
     },
     {
      "id": "az-exam-q24-485a833f",
-     "t": "Çıxışın nə qədər çəkəcəyini dəqiqləşdirmək."
+     "t": "Çıxışının nə qədər çəkəcəyini."
     },
     {
      "id": "az-exam-q24-e8d3add2",
-     "t": "Onun köməyinə özünün niyə dəyər verdiyini söyləmək."
+     "t": "Onun köməyini şəxsən nəyə görə dəyərli saydığını."
     },
     {
      "id": "az-exam-q24-3c4c6ebf",
-     "t": "İxtisasına dair daha bir nümunə çəkmək."
+     "t": "Daha hansı ixtisas aldığını."
     }
    ],
    "correct": "az-exam-q24-e8d3add2",
@@ -656,23 +656,23 @@
    "n": 25,
    "lesson": "Modul 21",
    "lessonTitle": "Sual vermək bacarığı",
-   "q": "Namizəd «Hələ tərəddüd edirəm» deyir. Hansı sual öz ehtimalınızı təlqin etmədən səbəbi öyrənməyə kömək edər?",
+   "q": "Namizəd deyir: «Hələ ki, tərəddüd edirəm». Cavabı diktə etmədən səbəbi necə öyrənmək olar?",
    "options": [
     {
      "id": "az-exam-q25-046040d1",
-     "t": "«İlk alıcılarınızı tapa biləcəyinizə şübhə edirsiniz?»"
+     "t": "«Alıcı tapa bilməyəcəyinizdən qorxursunuz?»"
     },
     {
      "id": "az-exam-q25-f9864726",
-     "t": "«Təklifin konkret hansı tərəfi sizdə tərəddüd yaradır?»"
+     "t": "«Sizi məhz nə tərəddüdə salır?»"
     },
     {
      "id": "az-exam-q25-940e8a6c",
-     "t": "«Sizi daha çox ilk alışın qiyməti narahat edir?»"
+     "t": "«İlk alışın qiyməti sizi narahat edir?»"
     },
     {
      "id": "az-exam-q25-3ae273d8",
-     "t": "«Düz başa düşdüm ki, hələ kifayət qədər vaxtınız yoxdur?»"
+     "t": "«Hazırda vaxtınız çatmır?»"
     }
    ],
    "correct": "az-exam-q25-f9864726",
@@ -683,23 +683,23 @@
    "n": 26,
    "lesson": "Modul 22",
    "lessonTitle": "Hekayə danışmaq",
-   "q": "Tərəfdaş öz təcrübəsi haqqında qısa hekayə hazırlayır. Hansı ardıcıllıq nəticəni və onun şəxsi əhəmiyyətini göstərir?",
+   "q": "Dinləyici nəyin dəyişdiyini və bunun niyə vacib olduğunu anlasın deyə, öz təcrübənizdən qısa hekayədə nədən danışmaq lazımdır?",
    "options": [
     {
      "id": "az-exam-q26-c41ce6f6",
-     "t": "İlkin vəziyyəti, öz hərəkətini, baş verən dəyişikliyi və ona münasibətini danışmaq."
+     "t": "Nə idi, mən nə etdim, nə dəyişdi və bu mənim üçün nə deməkdir."
     },
     {
      "id": "az-exam-q26-8f45566d",
-     "t": "İlkin vəziyyəti təsvir etmək, məqsədi söyləmək, planı açıqlamaq və nəticəni proqnozlaşdırmaq."
+     "t": "Nədən başladım, hansı məqsədi seçdim və nə gözləyirəm."
     },
     {
      "id": "az-exam-q26-834596e4",
-     "t": "Nəticəni demək, orta göstərici ilə müqayisə etmək, şərtləri sadalamaq və təkrarlamağı təklif etmək."
+     "t": "Nəticə nədir, digərləri ilə müqayisədə necə görünür və onu necə təkrarlamaq olar."
     },
     {
      "id": "az-exam-q26-4f194bfa",
-     "t": "Məqsədini söyləmək, mentoru tanıtmaq, ixtisasını təsvir etmək və görüş təklif etmək."
+     "t": "Məqsədim nədir, mentorum kimdir və onunla nə vaxt görüşmək olar."
     }
    ],
    "correct": "az-exam-q26-c41ce6f6",
@@ -710,23 +710,23 @@
    "n": 27,
    "lesson": "Modul 23",
    "lessonTitle": "Nə vaxt susmağı bilmək",
-   "q": "Sponsor görüşü apararkən Deyvidin yadına yaxşı nümunə düşür. Namizəd diqqətlə dinləyir, Deyvidə isə söz verilməyib. O necə davranmalıdır?",
+   "q": "Görüşü sponsor aparır. Deyvid yaxşı bir nümunə xatırladı. Onu nə vaxt bölüşmək lazımdır?",
    "options": [
     {
      "id": "az-exam-q27-d855e4fc",
-     "t": "Fikrini qeyd edib sponsor əlavələr üçün söz verəndə bölüşməlidir."
+     "t": "Fikri qeyd etmək və sponsor söz verənədək gözləmək."
     },
     {
      "id": "az-exam-q27-8ade0fa9",
-     "t": "Namizəd mövzunu eşitmişkən ilk qısa fasilədə nümunəni danışmalıdır."
+     "t": "İlk fasilədə danışmağa başlamaq."
     },
     {
      "id": "az-exam-q27-b4e4bf1d",
-     "t": "Nümunə barədə namizədə sual verməli və qısa müzakirədən sonra sözü sponsora qaytarmalıdır."
+     "t": "İzahı öz nümunəsi barədə sualla kəsmək."
     },
     {
      "id": "az-exam-q27-b7cb5670",
-     "t": "Sponsor izahını davam etdirərkən nümunəni namizədə şəxsi mesajla göndərməlidir."
+     "t": "Nümunəni izah zamanı namizədə çatda göndərmək."
     }
    ],
    "correct": "az-exam-q27-d855e4fc",
@@ -737,23 +737,23 @@
    "n": 28,
    "lesson": "Modul 24",
    "lessonTitle": "Etirazlarla iş",
-   "q": "Namizəd mükafatların hansı puldan ödənildiyini soruşur. Bu etiraz necə müzakirə edilməlidir?",
+   "q": "Namizəd bonuslar üçün pulun haradan gəldiyini soruşur. Necə cavab vermək lazımdır?",
    "options": [
     {
      "id": "az-exam-q28-058f6e7b",
-     "t": "Tanış tərəfdaşın aldığı məbləği göstərib bu rəqəmin şirkətə münasibətini dəyişib-dəyişmədiyini soruşmaq."
+     "t": "Tanış tərəfdaşın nə qədər aldığını göstərmək."
     },
     {
      "id": "az-exam-q28-a26d1d9e",
-     "t": "Bonusları və faizlərini sadalayıb hansı nümunənin ona daha aydın gəldiyini soruşmaq."
+     "t": "Bonus növlərini və onların dərəcələrini sadalamaq."
     },
     {
      "id": "az-exam-q28-a816ba15",
-     "t": "Narahatlığı dəqiqləşdirmək, ödəniş mənbəyini materialla izah etmək və nəyin aydın qalmadığını soruşmaq."
+     "t": "Sualı dəqiqləşdirmək, ödənişlərin satışla əlaqəsini materiallar əsasında izah etmək və hər şeyin aydın olub-olmadığını soruşmaq."
     },
     {
      "id": "az-exam-q28-50201bd4",
-     "t": "Mağazanın çeşidini göstərib namizəd məhsulların mövcudluğunu təsdiqlədikdə qeydiyyata keçmək."
+     "t": "Məhsul kataloqunu göstərmək və sifariş verməyi təklif etmək."
     }
    ],
    "correct": "az-exam-q28-a816ba15",
@@ -764,23 +764,23 @@
    "n": 29,
    "lesson": "Modul 25",
    "lessonTitle": "Planlaşdırma",
-   "q": "Tərəfdaş illik məqsəd qoyub. Onu gedişatda yenilənə bilən iş planına necə çevirə bilər?",
+   "q": "Tərəfdaş komandanı genişləndirmək istəyir. Sabah üçün hansı tapşırığı özü yerinə yetirə bilər?",
    "options": [
     {
-     "id": "az-exam-q29-5f4ee29f",
-     "t": "İlin sonu üçün komanda sayını yazıb görüşləri yalnız boş vaxt olduqda təyin etməklə."
+     "id": "az-exam-q29-c25d1d24",
+     "t": "Siyahıdan üç tanışa zəng etmək və görüşmək üçün onlara nə vaxt rahat olduğunu soruşmaq."
     },
     {
-     "id": "az-exam-q29-c25d1d24",
-     "t": "Məqsədi addımlara bölüb təqvimdə vaxt ayırmaqla və hesablamaları öz nəticələrinə görə yeniləməklə."
+     "id": "az-exam-q29-5f4ee29f",
+     "t": "Görüş üçün üç razılıq almaq."
     },
     {
      "id": "az-exam-q29-26387d09",
-     "t": "Təlim nümunəsindəki görüş sayını götürüb şəxsi nəticələrdən asılı olmayaraq il boyu saxlamaqla."
+     "t": "Yeni müştərilərdən iki sifariş almaq."
     },
     {
      "id": "az-exam-q29-ce5abaa0",
-     "t": "Arzu olunan gəliri on ikiyə bölüb yalnız aylıq ödəniş məbləğini izləməklə."
+     "t": "Bir tərəfdaşın qeydiyyatına nail olmaq."
     }
    ],
    "correct": "az-exam-q29-c25d1d24",
@@ -791,27 +791,27 @@
    "n": 30,
    "lesson": "Modul 26",
    "lessonTitle": "Statistika və inkişaf tempi",
-   "q": "İlk həftə 10 söhbətdən 2, ikinci həftə 20 söhbətdən 4 görüş baş tutub. Söhbətdən görüşə keçiddə nə dəyişib?",
+   "q": "Təqdimata gəlməyə 12 nəfər razılaşdı. Üç nəfər gəldi və üçü də tərəfdaş oldu. Rəhbərlə ilk növbədə hansı mərhələni araşdırmaq lazımdır?",
    "options": [
     {
-     "id": "az-exam-q30-dae156bd",
-     "t": "Temp artıb, görüşə çevrilmə payı 20% qalıb. Görüşdən sonrakı mərhələni ayrıca araşdırmaq lazımdır."
+     "id": "az-exam-q30-ed41b4c2",
+     "t": "Namizədlə ilk tanışlığı."
     },
     {
-     "id": "az-exam-q30-ed41b4c2",
-     "t": "Pay hər iki həftə eyni olduğuna görə temp dəyişməyib. Söhbət sayı artırılmalıdır."
+     "id": "az-exam-q30-dae156bd",
+     "t": "Görüşə razılıqdan təqdimatda iştiraka keçidi."
     },
     {
      "id": "az-exam-q30-70c8915c",
-     "t": "Temp artıb, amma görüşsüz söhbətlər çoxaldığı üçün pay azalıb. Dəvət dəyişdirilməlidir."
+     "t": "Təqdimatın özünün keçirilməsini."
     },
     {
      "id": "az-exam-q30-6fa7a794",
-     "t": "Temp artıb, görüşə çevrilmə payı 40%-ə çatıb. Yeni dəvət üsulu möhkəmləndirilməlidir."
+     "t": "Təqdimatdan sonra tərəfdaşların qeydiyyatını."
     }
    ],
    "correct": "az-exam-q30-dae156bd",
-   "why": "Həftəlik söhbət və görüş sayı ikiqat artıb. Hər iki həftə pay 20% olub; say və nisbət işin fərqli tərəflərini göstərir."
+   "why": "Razılaşan 12 nəfərdən yalnız üçü gəlib, gələnlərin hamısı isə tərəfdaş olub. Deməli, insanlar görüşə razılıqla təqdimata gəliş arasında itir — məhz bu mərhələni araşdırmaq lazımdır."
   }
  ]
 }

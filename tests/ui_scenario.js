@@ -270,7 +270,7 @@
       check('plan: renamed to План вознаграждения', $('h1')?.textContent === 'План вознаграждения' && document.body.innerText.includes('План вознаграждения') && !/Маркетинг-план/i.test(document.body.innerText));
       const row600 = $$('.plan-discounts tbody tr[data-pv="600"] td').map(td => td.textContent.trim());
       check('plan: discounts 10 PV 10%, 100 PV 20%, 250 PV 30%, 600 PV 35% (11% binary), 1000 PV 40%', row600[1] === '35%' && row600[2] === '11%' && ['10','100','250','1000'].map(pv => $$('.plan-discounts tbody tr[data-pv="' + pv + '"] td')[1]?.textContent.trim()).join() === '10%,20%,30%,40%', JSON.stringify(row600));
-      check('plan: car bonus and apartment bonus in the career table, sets 45-60%', $$('.plan-career .plan-tag').length === 2 && /45%/.test($('.plan-sets')?.textContent || '') && /60%/.test($('.plan-sets')?.textContent || ''));
+      check('plan: car bonus and apartment bonus in the career table, sets up to 60%', $$('.plan-career .plan-tag').length === 2 && /до 60%/.test($('.plan-sets')?.textContent || '') && !/45%/.test($('.plan-sets')?.textContent || ''));
       check('plan: 5+5 shows two fives of partners, travel bonus has the six-month table', $$('.plan-five-dots span').length === 10 && $$('.plan-six tbody tr').length === 6 && $$('.plan-allowance tbody tr').length === 5);
       const ranks = $$('.plan-career tbody tr');
       check('plan: 11 career ranks, World Star 20 000 $, Double World Star 50 000 $', ranks.length === 11 && /World Star/.test(ranks[9].textContent) && ranks[9].textContent.includes('20\u00a0000') && /Double World Star/.test(ranks[10].textContent) && ranks[10].textContent.includes('50\u00a0000'));

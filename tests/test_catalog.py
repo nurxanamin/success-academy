@@ -2,6 +2,7 @@
 
 Uses a fake upstream (no internet needed), shaped like the real catalogue pages.
 """
+import re
 import shutil
 import sys
 import threading
@@ -64,6 +65,7 @@ class CatalogTest(unittest.TestCase):
         cls.fake = Fake()
         cls.server.RequestHandlerClass.catalog = CatalogProxy(cfg.products_url, TMP / 'cache', fetch=cls.fake)
         cls.base = f'http://127.0.0.1:{cls.server.server_address[1]}'
+        cfg.public_url = cls.base
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
 
     @classmethod
@@ -97,6 +99,10 @@ class CatalogTest(unittest.TestCase):
         csp = headers['Content-Security-Policy']
         self.assertIn('sandbox allow-scripts', csp)                  # isolated origin for catalogue scripts
         self.assertNotIn('allow-same-origin', csp)
+        # Safari resolves 'self' to the sandbox's opaque origin: the site origin must be listed explicitly
+        origin = re.match(r'https?://[^/]+', self.base).group(0)
+        for d in ('style-src', 'script-src', 'img-src', 'font-src'):
+            self.assertRegex(csp, d + r" 'self' " + re.escape(origin) + ' ')
 
     def test_02_other_languages_get_az_button_but_keep_text(self):
         st, _, html = self.get('/catalog/tr/ru')

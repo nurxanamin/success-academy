@@ -235,6 +235,11 @@ class Handler(BaseHTTPRequestHandler):
         value = self.headers.get('Authorization', '')
         return value[7:].strip() if value.startswith('Bearer ') else None
 
+    def site_origin(self):
+        """The Academy's own origin (scheme://host[:port]) as the browser sees it, for CSP source lists."""
+        u = urlsplit(self.cfg.public_url)
+        return f'{u.scheme}://{u.netloc}'
+
     def same_origin(self):
         origin = self.headers.get('Origin')
         if origin is None:
@@ -717,9 +722,12 @@ class Handler(BaseHTTPRequestHandler):
         extra = [('Cache-Control', 'public, max-age=300')]
         if ctype.startswith('text/html'):
             # Catalogue scripts run in an isolated (opaque) origin: no access to Academy storage or cookies.
+            # Safari (iPad) matches 'self' against that opaque origin and then blocks the catalogue's own CSS and JS,
+            # so the site's origin is also named explicitly.
+            me = "'self' " + self.site_origin()
             extra = [('Cache-Control', 'no-cache'), ('Content-Security-Policy',
-                      "default-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
-                      "img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; "
+                      f"default-src {me} data:; script-src {me} 'unsafe-inline'; style-src {me} 'unsafe-inline'; "
+                      f"img-src {me} data: https:; font-src {me} data:; connect-src {me}; frame-ancestors 'self'; "
                       "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms")]
         try:
             self._headers(status, ctype, len(body), extra)

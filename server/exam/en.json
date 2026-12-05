@@ -8,50 +8,50 @@
    "n": 1,
    "lesson": "Introductory lecture 1",
    "lessonTitle": "Financial literacy",
-   "q": "A craftsperson opens a workshop. When does their income follow the business-owner model rather than the self-employed model?",
+   "q": "A craftsman opened a workshop. When did it become a business that runs without his personal involvement?",
    "options": [
     {
      "id": "en-exam-q01-20a3ab5e",
-     "t": "They take a month’s payment in advance and personally complete the work."
+     "t": "He takes prepayment and fulfils the orders himself."
     },
     {
      "id": "en-exam-q01-a9a1d344",
-     "t": "They fill orders themselves and raise their rates to earn more."
+     "t": "He fulfils the orders himself and raises his prices."
     },
     {
      "id": "en-exam-q01-93af96d0",
-     "t": "They personally serve major clients on annual contracts."
+     "t": "He personally serves large clients under an annual contract."
     },
     {
      "id": "en-exam-q01-c14559f9",
-     "t": "They build a team that fills orders even when they are away."
+     "t": "His team fulfils the orders even when he is away."
     }
    ],
    "correct": "en-exam-q01-c14559f9",
-   "why": "The distinction is whether income depends on the owner’s working hours. Higher rates or advance payments alone do not change that."
+   "why": "In the lecture, a business differs from a job because income does not depend on the owner's personal working hours. Prepayment, higher prices and large clients do not change that dependence."
   },
   {
    "id": "en-exam-q02",
    "n": 2,
    "lesson": "Introductory lecture 2",
    "lessonTitle": "TTS International presentation",
-   "q": "A partner needs to place an order, check a commission payment and learn how to run meetings. Which services should they use, in that order?",
+   "q": "A partner wants to order products, check the bonuses credited to them and learn how to run meetings. Which resources will they use, in that order?",
    "options": [
     {
      "id": "en-exam-q02-41f9f20a",
-     "t": "Online store, personal account, Success Academy."
+     "t": "Online store → personal account → Success Academy."
     },
     {
      "id": "en-exam-q02-db0b267f",
-     "t": "Success Academy, personal account, online store."
+     "t": "Success Academy → personal account → online store."
     },
     {
      "id": "en-exam-q02-f9772705",
-     "t": "Online store, Success Academy, personal account."
+     "t": "Online store → Success Academy → personal account."
     },
     {
      "id": "en-exam-q02-d1b616a4",
-     "t": "Personal account, online store, Success Academy."
+     "t": "Personal account → online store → Success Academy."
     }
    ],
    "correct": "en-exam-q02-41f9f20a",
@@ -62,23 +62,23 @@
    "n": 3,
    "lesson": "Introductory lecture 3",
    "lessonTitle": "Conditions for starting the business",
-   "q": "A candidate’s basket totals 600 PV. Which starting position and discount does that order qualify for?",
+   "q": "The basket contains products worth 600 PV. Which starting position is this, and which discount goes with it?",
    "options": [
     {
      "id": "en-exam-q03-3fb58cc6",
-     "t": "Fifth position and a 40% discount."
+     "t": "Fifth position, 40% discount."
     },
     {
      "id": "en-exam-q03-177a2172",
-     "t": "Second position and a 35% discount."
+     "t": "Second position, 20% discount."
     },
     {
      "id": "en-exam-q03-722a231b",
-     "t": "Third position and a 20% discount."
+     "t": "Third position, 30% discount."
     },
     {
      "id": "en-exam-q03-e1a2fe2e",
-     "t": "Fourth position and a 35% discount."
+     "t": "Fourth position, 35% discount."
     }
    ],
    "correct": "en-exam-q03-e1a2fe2e",
@@ -89,23 +89,23 @@
    "n": 4,
    "lesson": "Introductory lecture 4",
    "lessonTitle": "Final meeting",
-   "q": "Alex has decided to start. What sequence of first steps was he shown at the final meeting?",
+   "q": "Alex has decided to start the business. In what order should he act?",
    "options": [
     {
      "id": "en-exam-q04-dd2b1f68",
-     "t": "Complete training, hold the first meetings, choose a position, then build and assess a list."
+     "t": "Complete the training, hold meetings, choose a position, make a list."
     },
     {
      "id": "en-exam-q04-c17d862c",
-     "t": "Choose a position and products, complete training, build and assess a contact list, then start inviting people."
+     "t": "Choose a position and products, complete the training, make and rate a list, start inviting."
     },
     {
      "id": "en-exam-q04-dea40716",
-     "t": "Build and assess a list, invite two people, choose a position, then complete training."
+     "t": "Make a list, invite two people, choose a position, complete the training."
     },
     {
      "id": "en-exam-q04-cf421a08",
-     "t": "Choose a position and products, build and assess a list, hold meetings, then complete training."
+     "t": "Choose a position and products, make a list, hold meetings, complete the training."
     }
    ],
    "correct": "en-exam-q04-c17d862c",
@@ -116,23 +116,23 @@
    "n": 5,
    "lesson": "Module 1",
    "lessonTitle": "Introduction",
-   "q": "A new partner has watched the first modules and wants to invite a friend today. How should the mentor guide the transition to practice?",
+   "q": "A newcomer has watched the first seven modules and wants to invite a friend. What should you advise?",
    "options": [
     {
      "id": "en-exam-q05-4531e0be",
-     "t": "Provide an invitation script, start with close friends and watch the remaining modules alongside the calls."
+     "t": "Invite using a ready-made script and watch the modules alongside."
     },
     {
      "id": "en-exam-q05-88ebf4a5",
-     "t": "Have the partner hold a meeting with the mentor first, then return to the modules."
+     "t": "Hold a meeting with the mentor and then return to the lessons."
     },
     {
      "id": "en-exam-q05-c51e7e71",
-     "t": "Discuss questions and finish the modules on schedule, then begin actual invitations."
+     "t": "Ask the mentor questions, finish all the modules and then start inviting."
     },
     {
      "id": "en-exam-q05-39da858c",
-     "t": "Rehearse the call, invite the friend now, then study the remaining modules in light of the call."
+     "t": "Rehearse the call, invite the friend and finish the lessons later."
     }
    ],
    "correct": "en-exam-q05-c51e7e71",
@@ -143,23 +143,23 @@
    "n": 6,
    "lesson": "Module 2",
    "lessonTitle": "The power of network marketing",
-   "q": "What lets a partner develop a network marketing business without building an enterprise from scratch?",
+   "q": "A partner already has an online store. How can they teach newcomers to grow sales in their own teams independently?",
    "options": [
     {
      "id": "en-exam-q06-203f9a28",
-     "t": "The company handles supply and records, while growth comes mainly from one seller working longer hours."
+     "t": "Ask newcomers to pass on their contacts so that the partner talks to their customers personally."
     },
     {
      "id": "en-exam-q06-34ecc821",
-     "t": "The company handles supply and record-keeping, while purchases and trained partners’ work come together across the network."
+     "t": "Show how to recommend a product and send an order link. Teach newcomers to explain these steps to their own partners."
     },
     {
      "id": "en-exam-q06-fe48ec2b",
-     "t": "Partners pool time and effort, but each must first build an ordering and commission system."
+     "t": "Ask newcomers to bring customers to the partner's meetings and place all orders through the partner's link."
     },
     {
      "id": "en-exam-q06-6d08fafa",
-     "t": "Partners pool their orders, but each branch leader sets up production and delivery."
+     "t": "Teach newcomers to send out registration links and count the number of sign-ups."
     }
    ],
    "correct": "en-exam-q06-34ecc821",
@@ -170,23 +170,23 @@
    "n": 7,
    "lesson": "Module 3",
    "lessonTitle": "Success Academy as a working system",
-   "q": "Two sponsors describe the same terms differently. How can they keep the information accurate while helping each candidate?",
+   "q": "A partner is giving a presentation to a candidate for the first time. How does the Academy make the preparation easier?",
    "options": [
     {
      "id": "en-exam-q07-355b56a7",
-     "t": "Use the same materials but let each sponsor choose the order of the required stages."
-    },
-    {
-     "id": "en-exam-q07-a2158d55",
-     "t": "Use the same materials in the prescribed order and discuss each candidate’s questions individually."
+     "t": "The partner learns the presentation text by heart in advance."
     },
     {
      "id": "en-exam-q07-502487c1",
-     "t": "Agree on a meeting script and leave it to the candidate whether to view the materials."
+     "t": "The partner builds the slides themselves following the Academy's plan."
+    },
+    {
+     "id": "en-exam-q07-a2158d55",
+     "t": "The partner shows the ready-made video presentation and discusses it with the candidate."
     },
     {
      "id": "en-exam-q07-9700ce18",
-     "t": "Agree on the topics but have each sponsor explain them from memory."
+     "t": "The partner records their own video presentation for each candidate."
     }
    ],
    "correct": "en-exam-q07-a2158d55",
@@ -197,23 +197,23 @@
    "n": 8,
    "lesson": "Module 4",
    "lessonTitle": "TTS International products",
-   "q": "A customer compares three patches. Which set matches the main focus of each product in the course?",
+   "q": "The Academy's product overview presents SMART PATCH, POWER PATCH and PINEAL PATCH. Which topics match them, in that order?",
    "options": [
     {
      "id": "en-exam-q08-28e0719e",
-     "t": "Smart Patch — joints; Power Patch — sleep; Pineal Patch — energy."
+     "t": "Joints, sleep, energy."
     },
     {
      "id": "en-exam-q08-19ac4c65",
-     "t": "Smart Patch — sleep; Power Patch — energy; Pineal Patch — joints."
+     "t": "Sleep, energy, joints."
     },
     {
      "id": "en-exam-q08-636e5a96",
-     "t": "Smart Patch — energy; Power Patch — joints; Pineal Patch — sleep."
+     "t": "Energy, joints, sleep."
     },
     {
      "id": "en-exam-q08-0fbf72e0",
-     "t": "Smart Patch — joints; Power Patch — energy; Pineal Patch — sleep."
+     "t": "Joints, energy, sleep."
     }
    ],
    "correct": "en-exam-q08-0fbf72e0",
@@ -224,7 +224,7 @@
    "n": 9,
    "lesson": "Module 5",
    "lessonTitle": "TTS International compensation plan",
-   "q": "Which bonus is based on matched sales volume in the left and right legs, counting turnover throughout their depth?",
+   "q": "Which bonus is paid on the matched sales volume of the left and right legs across their full depth?",
    "options": [
     {
      "id": "en-exam-q09-10a57b5a",
@@ -251,23 +251,23 @@
    "n": 10,
    "lesson": "Module 6",
    "lessonTitle": "Contact list",
-   "q": "A close friend rarely follows through, while a more distant acquaintance consistently meets her goals. How should the partner prioritise these contacts?",
+   "q": "A close friend often gives up on things, while a less close acquaintance always sees things through. How do you decide whom to call first?",
    "options": [
     {
      "id": "en-exam-q10-7325ab59",
-     "t": "Assess trust and potential for each person, then use the priority suggested by the system."
+     "t": "Rate each person's trust and potential in the contact list. Take into account the order the system suggests."
     },
     {
      "id": "en-exam-q10-4fbb6fbb",
-     "t": "Rank by follow-through and consider closeness only when potential is equal."
+     "t": "Compare potential first. Consider closeness only if potential is equal."
     },
     {
      "id": "en-exam-q10-1696cbc4",
-     "t": "Rank by closeness and use potential only to break a tie."
+     "t": "Compare closeness first. Consider potential only if closeness is equal."
     },
     {
      "id": "en-exam-q10-accbcd53",
-     "t": "Give both people the suitability test and invite the higher scorer first."
+     "t": "Give both the suitability test and compare the scores."
     }
    ],
    "correct": "en-exam-q10-7325ab59",
@@ -278,23 +278,23 @@
    "n": 11,
    "lesson": "Module 7",
    "lessonTitle": "Invitations",
-   "q": "An acquaintance is interested during the first call. What outcome fits the purpose of an invitation?",
+   "q": "An acquaintance is interested in your offer. How should you end the first call?",
    "options": [
     {
      "id": "en-exam-q11-5041ae6f",
-     "t": "Outline the offer, book a meeting and leave the suitability test until after the presentation."
+     "t": "Book a meeting and leave the test for later."
     },
     {
      "id": "en-exam-q11-c4c17855",
-     "t": "Outline the offer, explain the suitability test and arrange a meeting if the person passes."
+     "t": "Explain how to take the suitability test. If the result is a pass, arrange a meeting."
     },
     {
      "id": "en-exam-q11-c03b8c28",
-     "t": "Explain the compensation plan, obtain a decision to join and arrange an introductory meeting."
+     "t": "Go through the bonuses and ask them to decide whether they are joining the business."
     },
     {
      "id": "en-exam-q11-85779be6",
-     "t": "Discuss starting positions, agree on a first order and then send the suitability test."
+     "t": "Agree on a first order and then send the test."
     }
    ],
    "correct": "en-exam-q11-c4c17855",
@@ -305,23 +305,23 @@
    "n": 12,
    "lesson": "Module 8",
    "lessonTitle": "Testing",
-   "q": "A candidate scores 9 on the suitability test and 18 on the final test after the presentation. Which stages may they enter?",
+   "q": "A candidate scored 9 on the suitability test and 18 on the final test. Which stages is that enough for?",
    "options": [
     {
      "id": "en-exam-q12-a47f8b8a",
-     "t": "The first requires a retest; the second admits them to the starting conditions."
+     "t": "Enough for the starting conditions, too little for the interview."
     },
     {
      "id": "en-exam-q12-6be5f8d2",
-     "t": "The first admits them to the interview; the second admits them to the starting conditions."
+     "t": "Enough for both the interview and the starting conditions."
     },
     {
      "id": "en-exam-q12-00d7eaf6",
-     "t": "The first requires a retest; the second qualifies them for the final meeting."
+     "t": "The first test must be retaken; after the second they can go to the final meeting."
     },
     {
      "id": "en-exam-q12-8f968700",
-     "t": "The first score admits them to the interview; the second is too low for the starting conditions."
+     "t": "Nine points are enough for the interview, but eighteen are not enough to move on to the starting conditions."
     }
    ],
    "correct": "en-exam-q12-8f968700",
@@ -332,23 +332,23 @@
    "n": 13,
    "lesson": "Module 9",
    "lessonTitle": "Business interview",
-   "q": "A candidate has qualified for the business interview. If they pass the final test, what is the order on day one?",
+   "q": "In what order does the first day of the interview go if the candidate passes the final test?",
    "options": [
     {
      "id": "en-exam-q13-b326915b",
-     "t": "Financial literacy, presentation, final test, starting conditions."
+     "t": "Financial literacy → presentation → final test → starting conditions."
     },
     {
      "id": "en-exam-q13-1b7e9b45",
-     "t": "Presentation, financial literacy, final test, starting conditions."
+     "t": "Presentation → financial literacy → final test → starting conditions."
     },
     {
      "id": "en-exam-q13-4c82044f",
-     "t": "Financial literacy, presentation, starting conditions, final test."
+     "t": "Financial literacy → presentation → starting conditions → final test."
     },
     {
      "id": "en-exam-q13-862ea66b",
-     "t": "Financial literacy, final test, presentation, starting conditions."
+     "t": "Financial literacy → final test → presentation → starting conditions."
     }
    ],
    "correct": "en-exam-q13-b326915b",
@@ -359,23 +359,23 @@
    "n": 14,
    "lesson": "Module 10",
    "lessonTitle": "Final meeting and decision",
-   "q": "After the final video, a candidate likes the work but is unsure the starting purchase suits them. How should the meeting continue?",
+   "q": "After the final video, the candidate is unsure whether the first purchase suits them. What should you do?",
    "options": [
     {
      "id": "en-exam-q14-af4d2f22",
-     "t": "Repeat the final test and use the score to select their starting position."
+     "t": "Offer one more test to choose a position."
     },
     {
      "id": "en-exam-q14-8aaf2a38",
-     "t": "Suggest the smallest order and begin registration, leaving the final choice until payment."
+     "t": "Start placing the minimum order."
     },
     {
      "id": "en-exam-q14-5057efe7",
-     "t": "Discuss their questions about the purchase, check whether they have enough information and hear their decision."
+     "t": "Find out what is causing the doubt, answer the questions and listen to the candidate's decision."
     },
     {
      "id": "en-exam-q14-fa4e862a",
-     "t": "Schedule three days of training so they can decide about the purchase afterwards."
+     "t": "Schedule the training and postpone choosing the purchase until it is over."
     }
    ],
    "correct": "en-exam-q14-5057efe7",
@@ -386,23 +386,23 @@
    "n": 15,
    "lesson": "Module 11",
    "lessonTitle": "First purchase and partner onboarding",
-   "q": "A new partner has chosen products. How should the mentor connect the first order to a proper start?",
+   "q": "A newcomer has chosen products. How can the mentor help with the purchase and getting started?",
    "options": [
     {
      "id": "en-exam-q15-1bf72998",
-     "t": "Review the basket, pay for the partner and invite them straight to training."
+     "t": "Check the basket, pay for the order on the newcomer's behalf and schedule the training."
     },
     {
      "id": "en-exam-q15-d98f0dce",
-     "t": "Check the order and payment, start invitations and schedule training after the first meeting."
+     "t": "Check the order, start the invitations and schedule the training after the first meeting."
     },
     {
      "id": "en-exam-q15-0789e149",
-     "t": "Review the order total, let the partner pay and schedule training with practice."
+     "t": "Check the order, let the newcomer pay for it themselves and agree when they will start the training at Success Academy."
     },
     {
      "id": "en-exam-q15-7e69e010",
-     "t": "Let the partner pay, send all the videos and count viewing them as the completed launch."
+     "t": "Let the newcomer pay for the order and complete the launch by watching the videos."
     }
    ],
    "correct": "en-exam-q15-0789e149",
@@ -413,23 +413,23 @@
    "n": 16,
    "lesson": "Module 12",
    "lessonTitle": "Exit and an independent team",
-   "q": "When can a leader gradually hand over everyday team support?",
+   "q": "When can a leader hand over everyday work with newcomers to the team?",
    "options": [
     {
      "id": "en-exam-q16-5eb5b25a",
-     "t": "One leg has two independent leaders and the senior leader does their work in the other leg."
+     "t": "When one leg already has two independent leaders."
     },
     {
      "id": "en-exam-q16-75ae1b11",
-     "t": "Each leg has a registered partner who still runs meetings with the leader."
+     "t": "When in each leg a newcomer runs meetings together with the leader."
     },
     {
      "id": "en-exam-q16-fb6188a7",
-     "t": "Turnover is increasing in both legs, while the senior leader still trains all newcomers."
+     "t": "When sales are growing in both legs but the leader still trains the newcomers."
     },
     {
      "id": "en-exam-q16-af6e253a",
-     "t": "Each leg has a leader who can run meetings and train new partners independently."
+     "t": "When each leg has a leader who runs meetings and trains newcomers independently."
     }
    ],
    "correct": "en-exam-q16-af6e253a",
@@ -440,23 +440,23 @@
    "n": 17,
    "lesson": "Module 13",
    "lessonTitle": "Following up with a candidate",
-   "q": "A month ago Max deferred his decision and agreed to talk again. How should the partner follow up?",
+   "q": "Max asked you to come back to the conversation in a month. The month has passed. What should you say?",
    "options": [
     {
      "id": "en-exam-q17-cf8096bc",
-     "t": "Describe a possible outcome as already achieved and ask whether he is ready to join."
+     "t": "Describe the expected result as if it had already been achieved."
     },
     {
      "id": "en-exam-q17-c10a59e3",
-     "t": "Mention his initial interest and ask him to choose a starting position during the call."
+     "t": "Remind him of the conversation and immediately ask him to choose a starting position."
     },
     {
      "id": "en-exam-q17-2e20e4b5",
-     "t": "Share a real step taken that month, ask what interests Max and agree on how to proceed."
+     "t": "Talk about your own results over the month and ask what Max would like to discuss next."
     },
     {
      "id": "en-exam-q17-c4ab117c",
-     "t": "Repeat the entire presentation and set another meeting if Max postpones again."
+     "t": "Repeat the whole presentation and book another meeting."
     }
    ],
    "correct": "en-exam-q17-2e20e4b5",
@@ -467,23 +467,23 @@
    "n": 18,
    "lesson": "Module 14",
    "lessonTitle": "Coordination",
-   "q": "A candidate cannot open a required form during a meeting. How should the coordinator help while keeping the process intact?",
+   "q": "A candidate cannot open a required form. How should you help?",
    "options": [
     {
      "id": "en-exam-q18-a0c14c8b",
-     "t": "Move to the next topic and send the form after the whole series of meetings."
+     "t": "Move on and send the form after all the meetings."
     },
     {
      "id": "en-exam-q18-e5e8b9aa",
-     "t": "Go through the questions orally, choose answers for the candidate and enter them later."
+     "t": "Choose the answers for the candidate and enter them in the form later."
     },
     {
      "id": "en-exam-q18-e5a658e0",
-     "t": "Find the cause, help open the form and let the candidate complete the stage independently."
+     "t": "Help open the form so that the candidate fills it in themselves."
     },
     {
      "id": "en-exam-q18-91cdf1ff",
-     "t": "Replace the form with a conversation and decide admission on the overall impression."
+     "t": "Replace the form with a conversation and decide based on your impression."
     }
    ],
    "correct": "en-exam-q18-e5a658e0",
@@ -494,23 +494,23 @@
    "n": 19,
    "lesson": "Module 15",
    "lessonTitle": "Values",
-   "q": "A candidate asks, “If I make time for training, what can you promise me?” Which reply reflects the module on values?",
+   "q": "A candidate asks: \"If I set aside time for training, how will you help me?\" What should you answer?",
    "options": [
     {
      "id": "en-exam-q19-f5e99c65",
-     "t": "“I can help you work through the training and prepare for your first steps. Shall we agree on a time?”"
+     "t": "\"I'll help you through the training and get ready for your first steps. When would you like to start?\""
     },
     {
      "id": "en-exam-q19-78bb5868",
-     "t": "“I can offer you a leadership role after your first sessions. Let’s register that status now.”"
+     "t": "\"After the first sessions you'll get a leader's position.\""
     },
     {
      "id": "en-exam-q19-9007d423",
-     "t": "“I’ll take care of your first invitations. Let’s wait until you have partners before starting training.”"
+     "t": "\"I'll invite the first people for you myself, and we'll put the training off.\""
     },
     {
      "id": "en-exam-q19-a9980f9a",
-     "t": "“I can help you reach your target income by the end of training. Let’s decide on the amount.”"
+     "t": "\"By the end of the training you'll reach whatever income you choose.\""
     }
    ],
    "correct": "en-exam-q19-f5e99c65",
@@ -521,23 +521,23 @@
    "n": 20,
    "lesson": "Module 16",
    "lessonTitle": "Being inspired",
-   "q": "A partner knows the invitation script but sounds uninterested. What would help them speak with genuine conviction?",
+   "q": "A partner knows the invitation script but speaks without interest. What will help them speak sincerely?",
    "options": [
     {
      "id": "en-exam-q20-bb0a6d95",
-     "t": "Adopt the most successful mentor’s goal and base the conversation on that mentor’s motivation."
+     "t": "Base it on the mentor's personal goal."
     },
     {
      "id": "en-exam-q20-a69ed423",
-     "t": "Keep the script and rehearse the emotional emphasis used in a leader’s speech."
+     "t": "Copy the sponsor's intonation."
     },
     {
      "id": "en-exam-q20-6ce5efe8",
-     "t": "Make the team’s most impressive result the main subject of the conversation."
+     "t": "Focus on the biggest earnings in the team."
     },
     {
      "id": "en-exam-q20-91b86c78",
-     "t": "Connect the work to their own goal and understand why they value what they offer."
+     "t": "Understand what they value in this business and how this work will help them reach their own goal."
     }
    ],
    "correct": "en-exam-q20-91b86c78",
@@ -548,23 +548,23 @@
    "n": 21,
    "lesson": "Module 17",
    "lessonTitle": "Giving it your all",
-   "q": "Before his first call, Alex understands the purpose of the meeting but cannot recall every figure in the plan. How can he show full commitment?",
+   "q": "Alex is ready for his first call but does not remember all the bonus rates. What should he do?",
    "options": [
     {
      "id": "en-exam-q21-229fb9d6",
-     "t": "Postpone invitations until he can recite every figure without help."
+     "t": "Postpone the call until he has learned all the rates."
     },
     {
      "id": "en-exam-q21-3541512c",
-     "t": "Let the mentor make all calls until watching them makes him feel confident."
+     "t": "Hand the calls over to the mentor until he feels confident."
     },
     {
      "id": "en-exam-q21-fc63cab1",
-     "t": "Rehearse the invitation, make the call and check details of the plan when needed."
+     "t": "Rehearse the invitation script, make the call and check the rates if needed."
     },
     {
      "id": "en-exam-q21-83291777",
-     "t": "Start inviting and quote rates from memory to keep a confident tone."
+     "t": "Make the call and quote the rates from memory even if he is unsure."
     }
    ],
    "correct": "en-exam-q21-fc63cab1",
@@ -575,23 +575,23 @@
    "n": 22,
    "lesson": "Module 18",
    "lessonTitle": "Visualisation",
-   "q": "A partner imagines moving into a home with their family. How can they use this image in visualisation?",
+   "q": "A partner dreams of taking his children to the seaside. Which example shows that he uses visualisation?",
    "options": [
     {
      "id": "en-exam-q22-43d05209",
-     "t": "Use daily visualisation as the main indicator of progress and judge results by it."
-    },
-    {
-     "id": "en-exam-q22-5bc5c29b",
-     "t": "Choose one action for today and link it to what the home would mean for the family."
-    },
-    {
-     "id": "en-exam-q22-9b3c149a",
-     "t": "Decide how vivid the image must become and wait until then to take the first steps."
+     "t": "He compares ticket prices."
     },
     {
      "id": "en-exam-q22-89b0edfd",
-     "t": "Choose an image that matches the team leader’s goal and use it to judge personal priorities."
+     "t": "He saves money for the trip."
+    },
+    {
+     "id": "en-exam-q22-9b3c149a",
+     "t": "He writes his holiday dates in the calendar."
+    },
+    {
+     "id": "en-exam-q22-5bc5c29b",
+     "t": "He pictures himself walking onto the beach with his children."
     }
    ],
    "correct": "en-exam-q22-5bc5c29b",
@@ -602,23 +602,23 @@
    "n": 23,
    "lesson": "Module 19",
    "lessonTitle": "Duplication",
-   "q": "All the new partners in a group watched the same videos. What shows that duplication is actually working?",
+   "q": "All the newcomers have watched the same lessons. What shows that duplication is working in the team?",
    "options": [
     {
      "id": "en-exam-q23-1767ca7c",
-     "t": "They can retell the videos, while the mentor runs meetings for the next participants."
+     "t": "The newcomers retell the lessons, while the mentor runs all the meetings."
     },
     {
      "id": "en-exam-q23-9b299090",
-     "t": "They recruit new participants, while one leader remains responsible for training at every level."
+     "t": "The newcomers invite people, while one leader trains everyone."
     },
     {
      "id": "en-exam-q23-c8768948",
-     "t": "They send the same links, while each newcomer chooses the order of meetings."
+     "t": "The newcomers send the same links but change the order of the meetings."
     },
     {
      "id": "en-exam-q23-da6bbc18",
-     "t": "They guide newcomers through the stages and teach them to do the same with the next person."
+     "t": "The newcomers take a partner through the stages themselves and teach them to repeat these steps with others."
     }
    ],
    "correct": "en-exam-q23-da6bbc18",
@@ -629,23 +629,23 @@
    "n": 24,
    "lesson": "Module 20",
    "lessonTitle": "Promotion",
-   "q": "David introduced his sponsor by name, described her professional experience and noted how patiently she answers questions. Which element is missing?",
+   "q": "David named his sponsor and talked about her experience and patience. What should he add when introducing her to the candidate?",
    "options": [
     {
      "id": "en-exam-q24-1633d61c",
-     "t": "List the topics she is going to cover."
+     "t": "Which topics she will cover."
     },
     {
      "id": "en-exam-q24-485a833f",
-     "t": "Specify how long her presentation will last."
+     "t": "How long her talk will last."
     },
     {
      "id": "en-exam-q24-e8d3add2",
-     "t": "Explain why he personally values her help."
+     "t": "Why he personally values her help."
     },
     {
      "id": "en-exam-q24-3c4c6ebf",
-     "t": "Give another example of her qualifications."
+     "t": "What other qualifications she has earned."
     }
    ],
    "correct": "en-exam-q24-e8d3add2",
@@ -656,23 +656,23 @@
    "n": 25,
    "lesson": "Module 21",
    "lessonTitle": "Asking questions",
-   "q": "A candidate says, “I still have doubts.” Which question uncovers the reason without suggesting an answer?",
+   "q": "A candidate says: \"I'm still not sure.\" How can you find out why without suggesting an answer?",
    "options": [
     {
      "id": "en-exam-q25-046040d1",
-     "t": "“Do you doubt you can find your first customers?”"
+     "t": "\"Are you afraid you won't find customers?\""
     },
     {
      "id": "en-exam-q25-f9864726",
-     "t": "“What about the offer makes you unsure?”"
+     "t": "\"What exactly makes you unsure?\""
     },
     {
      "id": "en-exam-q25-940e8a6c",
-     "t": "“Is the price of the starting purchase what worries you most?”"
+     "t": "\"Is the price of the first purchase bothering you?\""
     },
     {
      "id": "en-exam-q25-3ae273d8",
-     "t": "“Am I right that you don’t have enough time yet?”"
+     "t": "\"Are you short of time right now?\""
     }
    ],
    "correct": "en-exam-q25-f9864726",
@@ -683,23 +683,23 @@
    "n": 26,
    "lesson": "Module 22",
    "lessonTitle": "Storytelling",
-   "q": "A partner is preparing a short story. Which sequence helps listeners understand the outcome and its personal significance?",
+   "q": "What should a short story from your own experience cover so that the listener understands what changed and why it matters?",
    "options": [
     {
      "id": "en-exam-q26-c41ce6f6",
-     "t": "Describe the starting situation, the action, what changed and how they felt about it."
+     "t": "What it was like, what I did, what changed and what it means to me."
     },
     {
      "id": "en-exam-q26-8f45566d",
-     "t": "Describe the starting situation, state the goal, outline a plan and predict the outcome."
+     "t": "Where I started, which goal I chose and what I expect."
     },
     {
      "id": "en-exam-q26-834596e4",
-     "t": "Give the result, compare it with an average, list the conditions and suggest repeating them."
+     "t": "What the result is, how it compares with others and how to repeat it."
     },
     {
      "id": "en-exam-q26-4f194bfa",
-     "t": "State a goal, introduce a mentor, describe the mentor’s qualifications and propose a meeting."
+     "t": "What my goal is, who my mentor is and when you can meet them."
     }
    ],
    "correct": "en-exam-q26-c41ce6f6",
@@ -710,23 +710,23 @@
    "n": 27,
    "lesson": "Module 23",
    "lessonTitle": "Knowing when to stay silent",
-   "q": "A sponsor is leading a meeting. David thinks of a useful example, but the candidate is listening closely and David has not been invited to speak. What should he do?",
+   "q": "The sponsor is running a meeting. David has remembered a good example. When should he share it?",
    "options": [
     {
      "id": "en-exam-q27-d855e4fc",
-     "t": "Note the idea and share it when the sponsor invites additional comments."
+     "t": "Note the thought down and wait until the sponsor gives him the floor."
     },
     {
      "id": "en-exam-q27-8ade0fa9",
-     "t": "Give the example at the first short pause so the candidate hears it while still on topic."
+     "t": "Start telling it at the first pause."
     },
     {
      "id": "en-exam-q27-b4e4bf1d",
-     "t": "Ask the candidate about the example and hand back to the sponsor after a brief discussion."
+     "t": "Interrupt the explanation with a question about his example."
     },
     {
      "id": "en-exam-q27-b7cb5670",
-     "t": "Send the example to the candidate privately while the sponsor continues speaking."
+     "t": "Send the example to the candidate in the chat right during the explanation."
     }
    ],
    "correct": "en-exam-q27-d855e4fc",
@@ -737,23 +737,23 @@
    "n": 28,
    "lesson": "Module 24",
    "lessonTitle": "Handling objections",
-   "q": "A candidate asks where the money for commissions comes from. What is the best response?",
+   "q": "A candidate asks where the money for bonuses comes from. How should you answer?",
    "options": [
     {
      "id": "en-exam-q28-058f6e7b",
-     "t": "Show a partner’s payout and ask whether the amount changes their view of the company."
+     "t": "Show how much a partner you know has received."
     },
     {
      "id": "en-exam-q28-a26d1d9e",
-     "t": "List the bonuses and their rates, then ask which example seems clearest."
+     "t": "List the types of bonuses and their rates."
     },
     {
      "id": "en-exam-q28-a816ba15",
-     "t": "Clarify the concern, use the materials to explain the source of payments and check what remains unclear."
+     "t": "Clarify the question, use the materials to explain how payouts are linked to sales and ask whether everything is clear."
     },
     {
      "id": "en-exam-q28-50201bd4",
-     "t": "Show the store’s range and begin registration once the candidate confirms the products exist."
+     "t": "Show the product catalogue and suggest placing an order."
     }
    ],
    "correct": "en-exam-q28-a816ba15",
@@ -764,23 +764,23 @@
    "n": 29,
    "lesson": "Module 25",
    "lessonTitle": "Planning",
-   "q": "A partner has a goal for the year. How can they turn it into a plan they can adjust?",
+   "q": "A partner wants to grow the team. Which task for tomorrow can they complete on their own?",
    "options": [
     {
-     "id": "en-exam-q29-5f4ee29f",
-     "t": "Write down the year-end team size and arrange meetings whenever time becomes available."
+     "id": "en-exam-q29-c25d1d24",
+     "t": "Call three acquaintances from the list and ask when it would suit them to meet."
     },
     {
-     "id": "en-exam-q29-c25d1d24",
-     "t": "Break the goal into actions, schedule them and revise estimates using their own results."
+     "id": "en-exam-q29-5f4ee29f",
+     "t": "Get three people to agree to a meeting."
     },
     {
      "id": "en-exam-q29-26387d09",
-     "t": "Use the training example’s meeting target and keep it all year regardless of results."
+     "t": "Get two orders from new customers."
     },
     {
      "id": "en-exam-q29-ce5abaa0",
-     "t": "Divide the income goal by twelve and track only the monthly payout."
+     "t": "Get one partner to register."
     }
    ],
    "correct": "en-exam-q29-c25d1d24",
@@ -791,27 +791,27 @@
    "n": 30,
    "lesson": "Module 26",
    "lessonTitle": "Statistics and pace of development",
-   "q": "In week one, 10 conversations led to 2 meetings. In week two, 20 led to 4. What changed in the conversation-to-meeting step?",
+   "q": "Twelve people agreed to come to the presentation. Three came, and all three became partners. Which stage should be reviewed with the leader first?",
    "options": [
     {
-     "id": "en-exam-q30-dae156bd",
-     "t": "The pace increased and the meeting rate stayed at 20%. Examine the next stage separately."
+     "id": "en-exam-q30-ed41b4c2",
+     "t": "The first contact with the candidate."
     },
     {
-     "id": "en-exam-q30-ed41b4c2",
-     "t": "The pace was unchanged because the meeting rate was the same. Increase conversations."
+     "id": "en-exam-q30-dae156bd",
+     "t": "The step from agreeing to a meeting to attending the presentation."
     },
     {
      "id": "en-exam-q30-70c8915c",
-     "t": "The pace increased but the meeting rate fell because more conversations led nowhere. Change the invitation."
+     "t": "Running the presentation itself."
     },
     {
      "id": "en-exam-q30-6fa7a794",
-     "t": "The pace increased and the meeting rate reached 40%. Keep the new invitation method."
+     "t": "Registering partners after the presentation."
     }
    ],
    "correct": "en-exam-q30-dae156bd",
-   "why": "Conversations and meetings both doubled per week. In both weeks 20% of conversations led to meetings; counts and rates measure different things."
+   "why": "Of the 12 people who agreed, only three came, and everyone who came became a partner. So people are lost between agreeing to a meeting and attending the presentation — that is the stage to review."
   }
  ]
 }

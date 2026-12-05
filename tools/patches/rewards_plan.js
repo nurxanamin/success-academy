@@ -386,7 +386,8 @@ const PLAN_TX = {
   "photo": "Иллюстрация к разделу",
   "sets": [
    "Готовые наборы",
-   "Фиксированный состав. Скидка зависит от набора: 45%, 50%, 55% или 60%. Состав и скидка видны в кабинете до оплаты."
+   "Фиксированный состав. Скидка зависит от набора — до 60%. Состав и скидка видны в кабинете до оплаты.",
+   "до 60%"
   ],
   "rate": [
    "Курс валюты",
@@ -882,7 +883,8 @@ const PLAN_TX = {
   "photo": "Bölməyə illüstrasiya",
   "sets": [
    "Hazır dəstlər",
-   "Tərkibi sabitdir. Endirim dəstdən asılıdır: 45%, 50%, 55% və ya 60%. Tərkib və endirim ödənişdən əvvəl kabinetdə görünür."
+   "Tərkibi sabitdir. Endirim dəstdən asılıdır — 60%-ə qədər. Tərkib və endirim ödənişdən əvvəl kabinetdə görünür.",
+   "60%-ə qədər"
   ],
   "rate": [
    "Valyuta məzənnəsi",
@@ -1378,7 +1380,8 @@ const PLAN_TX = {
   "photo": "Section illustration",
   "sets": [
    "Ready-made sets",
-   "Fixed contents. The discount depends on the set: 45%, 50%, 55% or 60%. The contents and the discount are shown in your cabinet before payment."
+   "Fixed contents. The discount depends on the set, up to 60%. The contents and the discount are shown in your cabinet before payment.",
+   "up to 60%"
   ],
   "rate": [
    "Exchange rate",
@@ -1874,7 +1877,8 @@ const PLAN_TX = {
   "photo": "Bölüm görseli",
   "sets": [
    "Hazır setler",
-   "İçerik sabittir. İndirim sete göre %45, %50, %55 veya %60’tır. İçerik ve indirim ödemeden önce panelinizde görünür."
+   "İçerik sabittir. İndirim sete göre değişir, %60’a kadar. İçerik ve indirim ödemeden önce panelinizde görünür.",
+   "%60’a kadar"
   ],
   "rate": [
    "Döviz kuru",
@@ -2036,7 +2040,7 @@ function renderMarketing(){
 
  <section class="plan-section">${planHead(kick,t.s1Title,t.s1Sub)}
   <div class="card">${planTable(t.s1Cols,s1,'plan-discounts')}<div class="note" style="margin-top:14px">${esc(t.s1Note)}</div></div>
-  <div class="plan-cards c1 plan-sets" style="margin-top:16px">${planCard('bag',planPct(45)+' · '+planPct(50)+' · '+planPct(55)+' · '+planPct(60),t.sets[0],t.sets[1])}</div></section>
+  <div class="plan-cards c1 plan-sets" style="margin-top:16px">${planCard('bag',t.sets[2],t.sets[0],t.sets[1])}</div></section>
 
  <section class="plan-section">${planHead(kick,t.s2Title,t.s2Sub)}
   <div class="plan-cards c3">${planCard('wallet',planPct(90),t.bal[0][0],t.bal[0][1])}${planCard('bag',planPct(10),t.bal[1][0],t.bal[1][1])}${planCard('calendar',planMoney(500),t.bal[2][0],t.bal[2][1])}</div>
