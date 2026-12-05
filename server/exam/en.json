@@ -82,7 +82,7 @@
     }
    ],
    "correct": "en-exam-q03-e1a2fe2e",
-   "why": "The four positions require 100, 250, 600 and 1,000 PV. Their discounts are 10%, 20%, 35% and 40%, respectively."
+   "why": "The four positions require 100, 250, 600 and 1,000 PV. Their discounts are 20%, 30%, 35% and 40%, respectively."
   },
   {
    "id": "en-exam-q04",

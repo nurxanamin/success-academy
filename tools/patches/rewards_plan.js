@@ -188,22 +188,22 @@ const PLAN_TX = {
   "orderSub": "Пример покупки товара стоимостью 100 $",
   "order": [
    [
-    "90 $",
+    "80 $",
     "Партнёрская скидка",
-    "100 $ − 10%"
+    "100 $ − 20%"
    ],
    [
-    "до 27 $",
+    "до 24 $",
     "Лимит оплаты купоном",
-    "До 30% от 90 $"
+    "До 30% от 80 $"
    ],
    [
-    "70 $",
+    "60 $",
     "К оплате с купоном 20 $",
-    "90 $ − 20 $"
+    "80 $ − 20 $"
    ]
   ],
-  "orderNote": "Экономия в примере — 30 $: 10 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.",
+  "orderNote": "Экономия в примере — 40 $: 20 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.",
   "b5Sub": "Условия объявляются перед каждой поездкой",
   "trip": [
    [
@@ -684,22 +684,22 @@ const PLAN_TX = {
   "orderSub": "Dəyəri 100 $ olan məhsulun alışı nümunəsi",
   "order": [
    [
-    "90 $",
+    "80 $",
     "Partnyor endirimi",
-    "100 $ − 10%"
+    "100 $ − 20%"
    ],
    [
-    "27 $-dək",
+    "24 $-dək",
     "Kuponla ödəniş limiti",
-    "90 $-ın 30%-nədək"
+    "80 $-in 30%-nədək"
    ],
    [
-    "70 $",
+    "60 $",
     "20 $-lıq kuponla ödəniləcək",
-    "90 $ − 20 $"
+    "80 $ − 20 $"
    ]
   ],
-  "orderNote": "Nümunədə qənaət 30 $-dır: 10 $ endirimdən, 20 $ kupondan. Bir sifariş üçün ya kupon, ya da Shopping Money seçilir.",
+  "orderNote": "Nümunədə qənaət 40 $-dır: 20 $ endirimdən, 20 $ kupondan. Bir sifariş üçün ya kupon, ya da Shopping Money seçilir.",
   "b5Sub": "Şərtlər hər səyahətdən əvvəl elan olunur",
   "trip": [
    [
@@ -1180,22 +1180,22 @@ const PLAN_TX = {
   "orderSub": "Example: buying a product that costs $100",
   "order": [
    [
-    "$90",
+    "$80",
     "Partner discount",
-    "$100 − 10%"
+    "$100 − 20%"
    ],
    [
-    "up to $27",
+    "up to $24",
     "Coupon payment limit",
-    "Up to 30% of $90"
+    "Up to 30% of $80"
    ],
    [
-    "$70",
+    "$60",
     "To pay with a $20 coupon",
-    "$90 − $20"
+    "$80 − $20"
    ]
   ],
-  "orderNote": "Savings in the example: $30, $10 from the discount and $20 from the coupon. For one order you choose either the coupon or Shopping Money.",
+  "orderNote": "Savings in the example: $40, $20 from the discount and $20 from the coupon. For one order you choose either the coupon or Shopping Money.",
   "b5Sub": "The terms are announced before each trip",
   "trip": [
    [
@@ -1676,22 +1676,22 @@ const PLAN_TX = {
   "orderSub": "100 $ değerinde bir ürün alımı örneği",
   "order": [
    [
-    "90 $",
+    "80 $",
     "Partner indirimi",
-    "100 $ − %10"
+    "100 $ − %20"
    ],
    [
-    "27 $’a kadar",
+    "24 $’e kadar",
     "Kuponla ödeme sınırı",
-    "90 $’ın %30’una kadar"
+    "80 $’in %30’una kadar"
    ],
    [
-    "70 $",
+    "60 $",
     "20 $’lık kuponla ödenecek",
-    "90 $ − 20 $"
+    "80 $ − 20 $"
    ]
   ],
-  "orderNote": "Örnekteki tasarruf 30 $: 10 $ indirimden, 20 $ kupondan. Tek siparişte kupon ya da Shopping Money seçilir.",
+  "orderNote": "Örnekteki tasarruf 40 $: 20 $ indirimden, 20 $ kupondan. Tek siparişte kupon ya da Shopping Money seçilir.",
   "b5Sub": "Koşullar her seyahatten önce duyurulur",
   "trip": [
    [
@@ -2016,7 +2016,7 @@ function planGo(i){const el=document.getElementById('plan-b'+i);if(el)el.scrollI
 function renderMarketing(){
  const t=planTx(),kick=t.kicker,n=(i)=>String(i).padStart(2,'0')+'. '+t.names[i-1];
  const caption=String(kick).split('·')[0].trim()+' · TTS International';
- const s1=[[10,0,5],[100,10,7],[250,20,9],[600,35,11],[1000,40,13]].map(([pv,d,b])=>`<tr data-pv="${pv}"><td>${esc(t.from.replace('{n}',planNum(pv)))}</td><td class="hl">${d?planPct(d):'—'}</td><td class="hl">${planPct(b)}</td></tr>`);
+ const s1=[[10,0,5],[100,20,7],[250,30,9],[600,35,11],[1000,40,13]].map(([pv,d,b])=>`<tr data-pv="${pv}"><td>${esc(t.from.replace('{n}',planNum(pv)))}</td><td class="hl">${d?planPct(d):'—'}</td><td class="hl">${planPct(b)}</td></tr>`);
  const s2=[[1000,900,100],[3000,2700,300],[5000,4500,500],[10000,9500,500]].map(r=>`<tr><td>${planMoney(r[0])}</td><td>${planMoney(r[1])}</td><td class="hl">${planMoney(r[2])}</td></tr>`);
  const career=[['Star',1000,0],['Bronze Star',3000,0],['Silver Star',6000,25],['Gold Star',15000,100],['Crown Star',35000,200],['Shining Star',75000,500],['Diamond Star',150000,1000],['Royal Star',350000,3000],['King Star',750000,10000],['World Star',1500000,20000]]
   .map(([nm,pv,b],i)=>`<tr data-rank="${i+1}"><td><span class="plan-step">${i+1}</span>${esc(nm)}</td><td>${planNum(pv)}</td><td class="hl">${b?planMoney(b):'—'}${i===9?`<span class="plan-tag">${esc(t.autoB)}</span>`:''}</td></tr>`)
