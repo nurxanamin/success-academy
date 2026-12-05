@@ -5785,7 +5785,8 @@ function mtNotice(text){
   const d=document.createElement('div'); d.className='mt-toast'; d.setAttribute('role','status'); d.textContent=text;
   document.body.append(d); setTimeout(()=>d.remove(),3000);
 }
-function mtLink(code){return location.origin+'/academy#meet='+encodeURIComponent(code);}
+// the link carries the sender's cabinet language: a candidate without a cabinet sees the meeting in it
+function mtLink(code){return location.origin+'/academy#meet='+encodeURIComponent(code)+'&lang='+encodeURIComponent(state.lang||'ru');}
 function mtCodeFrom(v){
   v=String(v||'').trim(); const m=v.match(/meet=([A-Za-z0-9_\-]{8,24})/); if(m) return m[1];
   return /^[A-Za-z0-9_\-]{8,24}$/.test(v)?v:'';
@@ -6175,9 +6176,12 @@ function meetHash(){
   setTimeout(()=>mtOpen(code),0);
 }
 // a candidate without a cabinet: no login screen, only the meeting (render() calls this before the sign-in gate)
+let mtLangSet=false;
 function meetGuest(){
   if(!online||!web.ready||!mtIsGuest()) return false;
   if(!new URLSearchParams(location.hash.slice(1)).has('meet')&&!(mt&&mt.guest)) return false;
+  const lang=new URLSearchParams(location.hash.slice(1)).get('lang');
+  if(lang&&MEET_TX[lang]&&state.lang!==lang&&!mtLangSet){ mtLangSet=true; state.lang=lang; save(); }
   document.getElementById('overlay').innerHTML='';
   registerShell(`<h1>🎥 ${esc(mtt('title'))}</h1><p class="muted">${esc(mtt('guestLead'))}</p>`);
   meetHash();
