@@ -1,0 +1,324 @@
+"""«Онлайн-встречи»: small video meetings (up to MAX_PEERS people) right inside the cabinet.
+
+The video and sound go directly between the participants' browsers (WebRTC, every participant connected
+to every other one). The server only does three things:
+  * keeps the meeting rooms (who created which room, the room's link code);
+  * lets people into a room, at most MAX_PEERS at a time. Rooms are created only by signed-in members (and the
+    admin); anyone who has the room's link may join as a guest with just a name (a candidate has no cabinet).
+    A guest proves it is the same guest on every later request with a secret key it got when joining;
+  * passes the short connection messages (offer / answer / network candidates) between the browsers.
+Those messages go through the database, so a meeting works the same whether a participant is served by
+the live copy or the preview copy of the site (both use the same database).
+
+Optional relay for strict networks (TURN, e.g. coturn with "use-auth-secret"): set ACADEMY_MEET_TURN_URLS
+("turn:host:3478?transport=udp,turns:host:5349") and ACADEMY_MEET_TURN_SECRET. Browsers then get short-lived
+credentials made from that secret; the secret itself never leaves the server.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import json
+import re
+import secrets
+import time
+from pathlib import Path
+
+from store import ApiError, connect, now_iso, transaction
+
+MAX_PEERS = 4                 # mesh video: every browser sends its video to every other one
+PEER_TIMEOUT = 15.0           # seconds without a poll: the participant has left (closed the tab, lost network)
+SIGNAL_TTL = 120.0            # undelivered connection messages are dropped after this
+MAX_SIGNAL = 16 * 1024        # one offer / answer / candidate
+MAX_BATCH = 40
+ROOM_LIMIT = 30               # rooms one person keeps (the oldest ended ones are removed first)
+TITLE_LIMIT = 80
+NAME_LIMIT = 60
+KINDS = ('offer', 'answer', 'ice', 'state')
+CODE_RE = re.compile(r'^[A-Za-z0-9_\-]{8,24}$')
+PEER_RE = re.compile(r'^[A-Za-z0-9_\-]{8,32}$')
+STUN = 'stun:stun.l.google.com:19302'
+SHOW_SRC_RE = re.compile(r'^/media/[0-9a-f]{32}\.[a-z0-9]{2,5}$')   # only the Academy's own lesson videos
+
+
+class Meet:
+    def __init__(self, db: Path, env: dict | None = None):
+        self.db = db
+        env = env or {}
+        self.turn_urls = [u.strip() for u in env.get('ACADEMY_MEET_TURN_URLS', '').split(',') if u.strip()]
+        self.turn_secret = env.get('ACADEMY_MEET_TURN_SECRET', '').strip()
+        with transaction(db) as conn:
+            conn.execute('''CREATE TABLE IF NOT EXISTS meet_rooms (
+                code       TEXT PRIMARY KEY,
+                owner      TEXT NOT NULL,
+                owner_name TEXT NOT NULL DEFAULT '',
+                title      TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL,
+                ended_at   TEXT)''')
+            conn.execute('CREATE INDEX IF NOT EXISTS meet_rooms_owner ON meet_rooms(owner, created_at)')
+            if 'showing' not in {r[1] for r in conn.execute('PRAGMA table_info(meet_rooms)')}:
+                # «Показать материал»: the lesson video everyone in the room watches together, JSON or NULL
+                conn.execute('ALTER TABLE meet_rooms ADD COLUMN showing TEXT')
+            conn.execute('''CREATE TABLE IF NOT EXISTS meet_peers (
+                room      TEXT NOT NULL REFERENCES meet_rooms(code) ON DELETE CASCADE,
+                peer      TEXT NOT NULL,
+                who       TEXT NOT NULL,
+                name      TEXT NOT NULL DEFAULT '',
+                joined_at REAL NOT NULL,
+                seen_at   REAL NOT NULL,
+                PRIMARY KEY (room, peer))''')
+            conn.execute('''CREATE TABLE IF NOT EXISTS meet_signals (
+                id        INTEGER PRIMARY KEY AUTOINCREMENT,
+                room      TEXT NOT NULL,
+                to_peer   TEXT NOT NULL,
+                from_peer TEXT NOT NULL,
+                kind      TEXT NOT NULL,
+                data      TEXT NOT NULL,
+                at        REAL NOT NULL)''')
+            conn.execute('CREATE INDEX IF NOT EXISTS meet_signals_to ON meet_signals(room, to_peer, id)')
+
+    # ------------------------------------------------------------ helpers
+    @staticmethod
+    def _who(member, issuer) -> str:
+        if not member and not issuer:
+            raise ApiError(401, 'restricted')
+        return f"member:{member['id']}" if member else issuer
+
+    @staticmethod
+    def _guest_who(body) -> str:
+        key = body.get('guestKey')
+        if not isinstance(key, str) or not 16 <= len(key) <= 64:
+            raise ApiError(401, 'restricted')
+        return 'guest:' + hashlib.sha256(key.encode()).hexdigest()[:32]
+
+    def _caller(self, member, issuer, body) -> str:
+        return self._who(member, issuer) if (member or issuer) else self._guest_who(body)
+
+    @staticmethod
+    def _display_name(member) -> str:
+        if not member:
+            return 'Admin'
+        keys = member.keys()
+        parts = [member[k] for k in ('first_name', 'last_name') if k in keys and member[k]]
+        return ' '.join(parts)[:NAME_LIMIT] or (member['code'] if 'code' in keys else '') or 'Partner'
+
+    def ice_servers(self, who: str) -> list:
+        servers = [{'urls': [STUN]}]
+        if self.turn_urls and self.turn_secret:
+            user = f'{int(time.time()) + 12 * 3600}:{hashlib.sha256(who.encode()).hexdigest()[:12]}'
+            cred = base64.b64encode(hmac.new(self.turn_secret.encode(), user.encode(), hashlib.sha1).digest()).decode()
+            servers.append({'urls': self.turn_urls, 'username': user, 'credential': cred})
+        return servers
+
+    @staticmethod
+    def _room(conn, code):
+        if not isinstance(code, str) or not CODE_RE.match(code):
+            raise ApiError(404, 'notFound')
+        row = conn.execute('SELECT * FROM meet_rooms WHERE code = ?', (code,)).fetchone()
+        if not row:
+            raise ApiError(404, 'notFound')
+        return row
+
+    @staticmethod
+    def _sweep(conn, room=None):
+        now = time.time()
+        if room:
+            gone = [r['peer'] for r in conn.execute('SELECT peer FROM meet_peers WHERE room = ? AND seen_at < ?',
+                                                   (room, now - PEER_TIMEOUT))]
+            for p in gone:
+                conn.execute('DELETE FROM meet_peers WHERE room = ? AND peer = ?', (room, p))
+                conn.execute('DELETE FROM meet_signals WHERE room = ? AND (to_peer = ? OR from_peer = ?)', (room, p, p))
+        conn.execute('DELETE FROM meet_signals WHERE at < ?', (now - SIGNAL_TTL,))
+
+    @staticmethod
+    def _peers(conn, room):
+        return [{'peer': r['peer'], 'name': r['name'], 'mine': False}
+                for r in conn.execute('SELECT peer, name FROM meet_peers WHERE room = ? ORDER BY joined_at', (room,))]
+
+    @staticmethod
+    def _public_room(row, live=0, me=None) -> dict:
+        return {'code': row['code'], 'title': row['title'], 'ownerName': row['owner_name'], 'createdAt': row['created_at'],
+                'ended': bool(row['ended_at']), 'live': live, 'mine': me is not None and row['owner'] == me}
+
+    @staticmethod
+    def _peer_id(body) -> str:
+        peer = body.get('peer')
+        if not isinstance(peer, str) or not PEER_RE.match(peer):
+            raise ApiError(400, 'badForm')
+        return peer
+
+    # ------------------------------------------------------------ rooms
+    def create(self, member, issuer, body: dict) -> dict:
+        who = self._who(member, issuer)
+        title = str(body.get('title') or '').strip()[:TITLE_LIMIT]
+        with transaction(self.db) as conn:
+            code = secrets.token_urlsafe(9)
+            conn.execute('INSERT INTO meet_rooms (code, owner, owner_name, title, created_at) VALUES (?,?,?,?,?)',
+                         (code, who, self._display_name(member), title, now_iso()))
+            old = [r['code'] for r in conn.execute('SELECT code FROM meet_rooms WHERE owner = ? '
+                                                   'ORDER BY (ended_at IS NULL), created_at DESC LIMIT -1 OFFSET ?',
+                                                   (who, ROOM_LIMIT))]
+            for c in old:
+                conn.execute('DELETE FROM meet_signals WHERE room = ?', (c,))
+                conn.execute('DELETE FROM meet_rooms WHERE code = ?', (c,))
+            row = conn.execute('SELECT * FROM meet_rooms WHERE code = ?', (code,)).fetchone()
+            return {'room': self._public_room(row, 0, who)}
+
+    def mine(self, member, issuer) -> dict:
+        who = self._who(member, issuer)
+        conn = connect(self.db)
+        try:
+            cutoff = time.time() - PEER_TIMEOUT
+            rows = conn.execute('''SELECT r.*, (SELECT COUNT(*) FROM meet_peers p WHERE p.room = r.code AND p.seen_at >= ?) AS live
+                                   FROM meet_rooms r WHERE r.owner = ? ORDER BY r.created_at DESC''', (cutoff, who)).fetchall()
+        finally:
+            conn.close()
+        return {'items': [self._public_room(r, r['live'], who) for r in rows], 'max': MAX_PEERS}
+
+    def info(self, member, issuer, code) -> dict:
+        who = self._who(member, issuer) if (member or issuer) else None
+        conn = connect(self.db)
+        try:
+            row = self._room(conn, code)
+            live = conn.execute('SELECT COUNT(*) FROM meet_peers WHERE room = ? AND seen_at >= ?',
+                                (row['code'], time.time() - PEER_TIMEOUT)).fetchone()[0]
+        finally:
+            conn.close()
+        return {'room': self._public_room(row, live, who), 'max': MAX_PEERS, 'guest': who is None}
+
+    def end(self, member, issuer, body: dict) -> dict:
+        who = self._who(member, issuer)
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            if row['owner'] != who:
+                raise ApiError(403, 'restricted')
+            conn.execute('UPDATE meet_rooms SET ended_at = ?, showing = NULL WHERE code = ?', (now_iso(), row['code']))
+            conn.execute('DELETE FROM meet_peers WHERE room = ?', (row['code'],))
+            conn.execute('DELETE FROM meet_signals WHERE room = ?', (row['code'],))
+        return self.mine(member, issuer)
+
+    def remove(self, member, issuer, body: dict) -> dict:
+        who = self._who(member, issuer)
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            if row['owner'] != who:
+                raise ApiError(403, 'restricted')
+            conn.execute('DELETE FROM meet_signals WHERE room = ?', (row['code'],))
+            conn.execute('DELETE FROM meet_rooms WHERE code = ?', (row['code'],))
+        return self.mine(member, issuer)
+
+    def reopen(self, member, issuer, body: dict) -> dict:
+        who = self._who(member, issuer)
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            if row['owner'] != who:
+                raise ApiError(403, 'restricted')
+            conn.execute('UPDATE meet_rooms SET ended_at = NULL WHERE code = ?', (row['code'],))
+        return self.mine(member, issuer)
+
+    # ------------------------------------------------------------ being in a room
+    def join(self, member, issuer, body: dict) -> dict:
+        guest_key = None
+        if member or issuer:
+            who, name = self._who(member, issuer), self._display_name(member)
+        else:
+            name = ' '.join(str(body.get('name') or '').split())[:NAME_LIMIT]
+            if not name:
+                raise ApiError(400, 'badForm')
+            guest_key = secrets.token_urlsafe(24)
+            who = self._guest_who({'guestKey': guest_key})
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            if row['ended_at']:
+                raise ApiError(410, 'meetEnded')
+            self._sweep(conn, row['code'])
+            peers = self._peers(conn, row['code'])
+            if len(peers) >= MAX_PEERS:
+                raise ApiError(409, 'meetFull')
+            peer, now = secrets.token_urlsafe(12), time.time()
+            conn.execute('INSERT INTO meet_peers (room, peer, who, name, joined_at, seen_at) VALUES (?,?,?,?,?,?)',
+                         (row['code'], peer, who, name, now, now))
+        return {'peer': peer, 'peers': peers, 'room': self._public_room(row, len(peers) + 1, who),
+                'iceServers': self.ice_servers(who), 'max': MAX_PEERS, 'guestKey': guest_key}
+
+    def poll(self, member, issuer, body: dict) -> dict:
+        """Send this browser's connection messages and collect the ones waiting for it, in one request."""
+        who = self._caller(member, issuer, body)
+        peer = self._peer_id(body)
+        out = body.get('signals') or []
+        if not isinstance(out, list) or len(out) > MAX_BATCH:
+            raise ApiError(400, 'badForm')
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            me = conn.execute('SELECT * FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], peer)).fetchone()
+            if row['ended_at']:
+                raise ApiError(410, 'meetEnded')
+            if not me or me['who'] != who:
+                raise ApiError(410, 'meetGone')          # timed out or never joined: the browser joins again
+            now = time.time()
+            conn.execute('UPDATE meet_peers SET seen_at = ? WHERE room = ? AND peer = ?', (now, row['code'], peer))
+            self._sweep(conn, row['code'])
+            present = {r['peer'] for r in conn.execute('SELECT peer FROM meet_peers WHERE room = ?', (row['code'],))}
+            for s in out:
+                if not isinstance(s, dict) or s.get('kind') not in KINDS or s.get('to') not in present or s.get('to') == peer:
+                    continue
+                data = json.dumps(s.get('data'), ensure_ascii=False, separators=(',', ':'))
+                if len(data) > MAX_SIGNAL:
+                    raise ApiError(413, 'badForm')
+                conn.execute('INSERT INTO meet_signals (room, to_peer, from_peer, kind, data, at) VALUES (?,?,?,?,?,?)',
+                             (row['code'], s['to'], peer, s['kind'], data, now))
+            got = conn.execute('SELECT * FROM meet_signals WHERE room = ? AND to_peer = ? ORDER BY id',
+                               (row['code'], peer)).fetchall()
+            if got:
+                conn.execute('DELETE FROM meet_signals WHERE room = ? AND to_peer = ? AND id <= ?',
+                             (row['code'], peer, got[-1]['id']))
+            peers = [p for p in self._peers(conn, row['code']) if p['peer'] != peer]
+            show = self._show_public(row['showing'], who)
+        return {'now': time.time(), 'show': show, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
+
+    # ------------------------------------------------------------ «Показать материал»
+    @staticmethod
+    def _show_public(raw, who):
+        if not raw:
+            return None
+        d = json.loads(raw)
+        by = d.pop('by', '')
+        d['mine'] = by == who
+        return d
+
+    def show(self, member, issuer, body: dict) -> dict:
+        """A signed-in participant starts, controls (play / pause / position) or closes the shared lesson video."""
+        who = self._who(member, issuer)                   # guests watch, they do not choose what is shown
+        peer = self._peer_id(body)
+        new = body.get('show')
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            me = conn.execute('SELECT who FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], peer)).fetchone()
+            if row['ended_at'] or not me or me['who'] != who:
+                raise ApiError(410, 'meetGone')
+            if new is None:
+                value = None
+            else:
+                if not isinstance(new, dict) or not isinstance(new.get('src'), str) or not SHOW_SRC_RE.match(new['src']):
+                    raise ApiError(400, 'badForm')
+                try:
+                    t = max(0.0, float(new.get('t') or 0))
+                except (TypeError, ValueError):
+                    raise ApiError(400, 'badForm')
+                old = json.loads(row['showing']) if row['showing'] else {}
+                value = json.dumps({'src': new['src'], 'title': str(new.get('title') or '')[:120], 't': round(t, 2),
+                                    'playing': bool(new.get('playing')), 'at': time.time(), 'by': who,
+                                    'v': int(old.get('v') or 0) + 1}, ensure_ascii=False)
+            conn.execute('UPDATE meet_rooms SET showing = ? WHERE code = ?', (value, row['code']))
+        return {'now': time.time(), 'show': self._show_public(value, who)}
+
+    def leave(self, member, issuer, body: dict) -> dict:
+        who = self._caller(member, issuer, body)
+        peer = self._peer_id(body)
+        with transaction(self.db) as conn:
+            code = body.get('code')
+            if isinstance(code, str) and CODE_RE.match(code):
+                conn.execute('DELETE FROM meet_peers WHERE room = ? AND peer = ? AND who = ?', (code, peer, who))
+                conn.execute('DELETE FROM meet_signals WHERE room = ? AND (to_peer = ? OR from_peer = ?)', (code, peer, peer))
+        return {'ok': True}

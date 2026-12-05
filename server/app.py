@@ -30,6 +30,7 @@ from birthday import Birthday  # noqa: E402
 from billing import Billing  # noqa: E402
 from member_profile import Profile  # noqa: E402
 from invites import Invites  # noqa: E402
+from meet import Meet  # noqa: E402
 from learning import Learning  # noqa: E402
 from member_auth import MemberAuth  # noqa: E402
 from member_store import MemberStore  # noqa: E402
@@ -59,6 +60,7 @@ class Config:
         self.admin_account = env.get('ACADEMY_ADMIN_LOGIN', 'owner')
         self.admin_password = env.get('ACADEMY_ADMIN_PASSWORD', '')
         self.billing_env = {k: v for k, v in env.items() if k.startswith('ACADEMY_BILLING_')}
+        self.meet_env = {k: v for k, v in env.items() if k.startswith('ACADEMY_MEET_')}
         self.generated_password = False
         if not self.admin_password:
             self.admin_password = secrets.token_urlsafe(12)
@@ -477,6 +479,20 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(200, self.invites.note(member, data))
                 if method == 'POST' and name in ('invites/hide', 'invites/show'):
                     return self.send_json(200, self.invites.hide(member, data, name == 'invites/hide'))
+            if name.startswith('meet/'):
+                act = name[5:]
+                try:
+                    member, issuer = self.quiz._sender_conn(sess, self.bearer())
+                except ApiError as err:            # a candidate without a cabinet joins a room by its link as a guest
+                    if err.code != 'restricted' or act not in ('info', 'join', 'poll', 'leave'):
+                        raise
+                    member, issuer = None, None
+                if method == 'GET' and act == 'mine':
+                    return self.send_json(200, self.meet.mine(member, issuer))
+                if method == 'GET' and act == 'info':
+                    return self.send_json(200, self.meet.info(member, issuer, data.get('code')))
+                if method == 'POST' and act in ('create', 'join', 'poll', 'leave', 'end', 'remove', 'reopen', 'show'):
+                    return self.send_json(200, getattr(self.meet, act)(member, issuer, data))
             if method == 'GET' and name == 'billing':
                 member, _ = self.quiz._sender_conn(sess, self.bearer())
                 return self.send_json(200, self.billing.status(member))
@@ -827,11 +843,12 @@ def make_handler(cfg: Config):
     optimizer.start()
     invites = Invites(cfg.db, learning)
     auth = MemberAuth(cfg.db)
+    meet = Meet(cfg.db, cfg.meet_env)
     handler = type('BoundHandler', (Handler,), {'cfg': cfg, 'store': store, 'admin': admin, 'quiz': quiz,
                                                 'catalog': catalog, 'sponsor': sponsor, 'notices': notices,
                                                 'birthday': birthday, 'billing': billing, 'profile': profile,
                                                 'invites': invites, 'learning': learning, 'auth': auth, 'mstore': mstore,
-                                                'optimizer': optimizer, 'exam': exam, 'linkpacks': linkpacks})
+                                                'optimizer': optimizer, 'exam': exam, 'linkpacks': linkpacks, 'meet': meet})
     return handler
 
 

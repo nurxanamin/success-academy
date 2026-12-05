@@ -779,7 +779,13 @@ function lessonMaterials(key) {""",
      '<select name="status"><option value="Новый">Новый</option><option value="Приглашён">Приглашён</option><option value="На встрече">На встрече</option><option value="В обучении">В обучении</option><option value="Пользователь">Пользователь</option></select>', 1),
     ("esc(e.note||'Без заметки')", "esc(e.note||translatedText('Без заметки'))", 1),
     ("${selected?`Сохранено: ${selected} ★`:'Оценка не выбрана'}", "${selected?`${translatedText('Сохранено')}: ${selected} ★`:translatedText('Оценка не выбрана')}", 1),
-    ('Object.assign(FULL_I18N, I18N_ADDITIONS);', 'Object.assign(FULL_I18N, I18N_ADDITIONS);\nfor (const [ru, langs] of Object.entries(' + json.dumps(LEFTOVER_TX, ensure_ascii=False) + ')) FULL_I18N[ru] = Object.assign({}, FULL_I18N[ru] || {}, langs);', 1),
+    ('Object.assign(FULL_I18N, I18N_ADDITIONS);', 'Object.assign(FULL_I18N, I18N_ADDITIONS);\nfor (const [ru, langs] of Object.entries(' + json.dumps(LEFTOVER_TX, ensure_ascii=False) + ')) FULL_I18N[ru] = Object.assign({}, FULL_I18N[ru] || {}, langs);', 1),    # 53. (patch 53) «Онлайн-встречи»: video meetings for up to 4 people inside the cabinet (WebRTC, browser to browser;
+    #     the server only passes the connection messages). Code and styles: tools/patches/meet.{js,css}; server/meet.py.
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'meet.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    ("${invNav()}", "${invNav()}${navItem('meet','🎥')}", 1),
+    ("case'invites':return renderInvites();", "case'invites':return renderInvites();case'meet':return renderMeet();", 1),
+    ("if(typeof authGate==='function'&&authGate())return;", "if(typeof meetGuest==='function'&&meetGuest())return;if(typeof authGate==='function'&&authGate())return;if(typeof meetHash==='function')meetHash();", 1),
+    ('</style>', (ROOT / 'tools' / 'patches' / 'meet.css').read_text(encoding='utf-8') + '</style>', 1),
 ]
 
 

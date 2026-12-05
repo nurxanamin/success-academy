@@ -1,0 +1,456 @@
+// ---- «Онлайн-встречи»: video meetings for up to 4 people inside the cabinet (WebRTC, browser to browser) ----
+const MEET_TX={
+  ru:{title:'Онлайн-встречи',lead:'Видеовстреча прямо в кабинете — без Zoom и других программ. Создайте комнату, отправьте ссылку партнёрам и общайтесь до {n} человек одновременно.',ph:'Название встречи (необязательно)',create:'Создать встречу',mine:'Мои комнаты',empty:'У вас пока нет комнат. Создайте первую встречу.',enter:'Войти',copy:'Скопировать ссылку',copied:'Ссылка скопирована',end:'Завершить',reopen:'Открыть снова',del:'Удалить',delAsk:'Удалить эту комнату? Ссылка на неё перестанет работать.',endAsk:'Завершить встречу? Все участники выйдут, а ссылка перестанет работать, пока вы не откроете комнату снова.',live:'Сейчас в комнате: {n}',ended:'Завершена',untitled:'Встреча',byLink:'Есть ссылка на встречу? Вставьте её сюда',linkPh:'Ссылка или код встречи',how:'Как это работает',how1:'Создайте комнату и отправьте ссылку участникам — в WhatsApp, Telegram или как удобно.',how2:'Участники открывают ссылку. Кандидату регистрироваться не нужно — достаточно ввести имя. Одновременно в комнате — до {n} человек.',how3:'Работает в браузере на компьютере и телефоне. Браузер попросит доступ к камере и микрофону — нажмите «Разрешить».',host:'Организатор',joinBtn:'Присоединиться',joinLead:'Перед входом проверьте, что камера и микрофон подключены.',cancel:'Отмена',you:'Вы',mic:'Микрофон',cam:'Камера',screen:'Экран',stopScreen:'Остановить показ',leave:'Выйти',link:'Ссылка',waiting:'Пока в комнате только вы. Отправьте ссылку участникам.',connecting:'Подключение…',reconnecting:'Связь прервалась, подключаемся снова…',noMedia:'Нет доступа к камере и микрофону. Разрешите доступ в настройках браузера — пока вы во встрече без видео и звука.',noCam:'Камера недоступна — вы во встрече только со звуком.',notFound:'Встреча не найдена. Проверьте ссылку.',meetEnded:'Эта встреча завершена.',meetFull:'В комнате уже {n} человека — это максимум.',restricted:'Войдите в свой кабинет, чтобы присоединиться к встрече.',error:'Не удалось подключиться. Попробуйте ещё раз.',noRtc:'Этот браузер не поддерживает видеовстречи. Откройте ссылку в Chrome, Safari, Edge или Firefox.',guestName:'Ваше имя',guestLead:'Вас пригласили на онлайн-встречу Академии успеха. Введите имя и нажмите «Присоединиться».',screenTip:'Чтобы показать видео со звуком, выберите вкладку браузера и включите «Поделиться звуком вкладки».',material:'Материал',pickLead:'Выберите видео — оно откроется у всех участников, а вы управляете показом.',noVideos:'Пока нет загруженных видео уроков.',closeShow:'Закрыть материал',soundOn:'Включить звук',showingBy:'Показывает: {n}',endedYou:'Организатор завершил встречу.'},
+  az:{title:'Onlayn görüşlər',lead:'Video görüş birbaşa kabinetdə — Zoom və başqa proqramlar olmadan. Otaq yaradın, linki tərəfdaşlara göndərin və eyni anda {n} nəfərə qədər danışın.',ph:'Görüşün adı (məcburi deyil)',create:'Görüş yarat',mine:'Otaqlarım',empty:'Hələ otağınız yoxdur. İlk görüşü yaradın.',enter:'Daxil ol',copy:'Linki kopyala',copied:'Link kopyalandı',end:'Bitir',reopen:'Yenidən aç',del:'Sil',delAsk:'Bu otaq silinsin? Onun linki işləməyəcək.',endAsk:'Görüş bitirilsin? Bütün iştirakçılar çıxacaq, otağı yenidən açana qədər link işləməyəcək.',live:'Hazırda otaqda: {n}',ended:'Bitib',untitled:'Görüş',byLink:'Görüş linkiniz var? Onu bura yapışdırın',linkPh:'Görüşün linki və ya kodu',how:'Necə işləyir',how1:'Otaq yaradın və linki iştirakçılara göndərin — WhatsApp, Telegram və ya rahat olan yolla.',how2:'İştirakçılar linki açırlar. Namizədin qeydiyyatdan keçməsinə ehtiyac yoxdur — adını yazmaq kifayətdir. Otaqda eyni anda {n} nəfərə qədər.',how3:'Kompüterdə və telefonda brauzerdə işləyir. Brauzer kamera və mikrofona icazə istəyəcək — «İcazə ver» düyməsini basın.',host:'Təşkilatçı',joinBtn:'Qoşul',joinLead:'Daxil olmazdan əvvəl kamera və mikrofonun qoşulu olduğunu yoxlayın.',cancel:'Ləğv et',you:'Siz',mic:'Mikrofon',cam:'Kamera',screen:'Ekran',stopScreen:'Göstərməni dayandır',leave:'Çıx',link:'Link',waiting:'Hələlik otaqda yalnız sizsiniz. Linki iştirakçılara göndərin.',connecting:'Qoşulur…',reconnecting:'Əlaqə kəsildi, yenidən qoşuluruq…',noMedia:'Kamera və mikrofona giriş yoxdur. Brauzer ayarlarında icazə verin — hələlik görüşdə video və səs olmadan iştirak edirsiniz.',noCam:'Kamera əlçatan deyil — görüşdə yalnız səslə iştirak edirsiniz.',notFound:'Görüş tapılmadı. Linki yoxlayın.',meetEnded:'Bu görüş bitib.',meetFull:'Otaqda artıq {n} nəfər var — bu maksimumdur.',restricted:'Görüşə qoşulmaq üçün kabinetinizə daxil olun.',error:'Qoşulmaq alınmadı. Yenidən cəhd edin.',noRtc:'Bu brauzer video görüşləri dəstəkləmir. Linki Chrome, Safari, Edge və ya Firefox-da açın.',guestName:'Adınız',guestLead:'Sizi Uğur Akademiyasının onlayn görüşünə dəvət ediblər. Adınızı yazın və «Qoşul» düyməsini basın.',screenTip:'Videonu səslə göstərmək üçün brauzer vərəqini seçin və «Vərəqin səsini paylaş» seçimini aktiv edin.',material:'Material',pickLead:'Video seçin — o, bütün iştirakçılarda açılacaq, göstərməni isə siz idarə edirsiniz.',noVideos:'Hələ yüklənmiş video dərs yoxdur.',closeShow:'Materialı bağla',soundOn:'Səsi aç',showingBy:'Göstərir: {n}',endedYou:'Təşkilatçı görüşü bitirdi.'},
+  en:{title:'Online meetings',lead:'A video meeting right inside the cabinet — no Zoom or other apps. Create a room, send the link to your partners and talk with up to {n} people at once.',ph:'Meeting name (optional)',create:'Create a meeting',mine:'My rooms',empty:'You have no rooms yet. Create your first meeting.',enter:'Join',copy:'Copy link',copied:'Link copied',end:'End',reopen:'Open again',del:'Delete',delAsk:'Delete this room? Its link will stop working.',endAsk:'End the meeting? Everyone will leave, and the link will not work until you open the room again.',live:'In the room now: {n}',ended:'Ended',untitled:'Meeting',byLink:'Have a meeting link? Paste it here',linkPh:'Meeting link or code',how:'How it works',how1:'Create a room and send the link to the participants — by WhatsApp, Telegram or any way you like.',how2:'Participants open the link. A candidate does not need to register — just enter a name. Up to {n} people can be in a room at once.',how3:'Works in the browser on a computer and a phone. The browser will ask for camera and microphone access — tap “Allow”.',host:'Host',joinBtn:'Join now',joinLead:'Before joining, check that your camera and microphone are connected.',cancel:'Cancel',you:'You',mic:'Microphone',cam:'Camera',screen:'Screen',stopScreen:'Stop sharing',leave:'Leave',link:'Link',waiting:'Only you are in the room so far. Send the link to the participants.',connecting:'Connecting…',reconnecting:'Connection lost, reconnecting…',noMedia:'No access to the camera and microphone. Allow access in the browser settings — for now you are in the meeting without video and sound.',noCam:'The camera is not available — you are in the meeting with sound only.',notFound:'Meeting not found. Check the link.',meetEnded:'This meeting has ended.',meetFull:'There are already {n} people in the room — that is the maximum.',restricted:'Sign in to your cabinet to join the meeting.',error:'Could not connect. Please try again.',noRtc:'This browser does not support video meetings. Open the link in Chrome, Safari, Edge or Firefox.',guestName:'Your name',guestLead:'You are invited to a Success Academy online meeting. Enter your name and press “Join now”.',screenTip:'To show a video with sound, choose a browser tab and turn on “Share tab audio”.',material:'Material',pickLead:'Choose a video — it opens for every participant, and you control the playback.',noVideos:'No lesson videos have been uploaded yet.',closeShow:'Close material',soundOn:'Turn on sound',showingBy:'Showing: {n}',endedYou:'The host has ended the meeting.'},
+  tr:{title:'Çevrimiçi görüşmeler',lead:'Görüntülü görüşme doğrudan kabinette — Zoom veya başka uygulamalar olmadan. Bir oda oluşturun, bağlantıyı ortaklarınıza gönderin ve aynı anda {n} kişiye kadar konuşun.',ph:'Görüşmenin adı (isteğe bağlı)',create:'Görüşme oluştur',mine:'Odalarım',empty:'Henüz odanız yok. İlk görüşmenizi oluşturun.',enter:'Katıl',copy:'Bağlantıyı kopyala',copied:'Bağlantı kopyalandı',end:'Bitir',reopen:'Yeniden aç',del:'Sil',delAsk:'Bu oda silinsin mi? Bağlantısı artık çalışmayacak.',endAsk:'Görüşme bitirilsin mi? Tüm katılımcılar çıkacak ve odayı yeniden açana kadar bağlantı çalışmayacak.',live:'Şu an odada: {n}',ended:'Bitti',untitled:'Görüşme',byLink:'Görüşme bağlantınız mı var? Buraya yapıştırın',linkPh:'Görüşme bağlantısı veya kodu',how:'Nasıl çalışır',how1:'Bir oda oluşturun ve bağlantıyı katılımcılara gönderin — WhatsApp, Telegram veya size uygun bir yolla.',how2:'Katılımcılar bağlantıyı açar. Adayın kayıt olmasına gerek yok — adını yazması yeterli. Odada aynı anda {n} kişiye kadar.',how3:'Bilgisayarda ve telefonda tarayıcıda çalışır. Tarayıcı kamera ve mikrofon izni isteyecek — «İzin ver»e dokunun.',host:'Düzenleyen',joinBtn:'Katıl',joinLead:'Katılmadan önce kameranın ve mikrofonun bağlı olduğunu kontrol edin.',cancel:'İptal',you:'Siz',mic:'Mikrofon',cam:'Kamera',screen:'Ekran',stopScreen:'Paylaşımı durdur',leave:'Ayrıl',link:'Bağlantı',waiting:'Şimdilik odada yalnızca siz varsınız. Bağlantıyı katılımcılara gönderin.',connecting:'Bağlanıyor…',reconnecting:'Bağlantı koptu, yeniden bağlanılıyor…',noMedia:'Kamera ve mikrofona erişim yok. Tarayıcı ayarlarından izin verin — şimdilik görüşmede görüntü ve ses olmadan bulunuyorsunuz.',noCam:'Kamera kullanılamıyor — görüşmede yalnızca sesle bulunuyorsunuz.',notFound:'Görüşme bulunamadı. Bağlantıyı kontrol edin.',meetEnded:'Bu görüşme sona erdi.',meetFull:'Odada zaten {n} kişi var — bu en fazla sayıdır.',restricted:'Görüşmeye katılmak için kabinetinize giriş yapın.',error:'Bağlanılamadı. Lütfen tekrar deneyin.',noRtc:'Bu tarayıcı görüntülü görüşmeleri desteklemiyor. Bağlantıyı Chrome, Safari, Edge veya Firefox’ta açın.',guestName:'Adınız',guestLead:'Başarı Akademisi’nin çevrimiçi görüşmesine davet edildiniz. Adınızı yazın ve «Katıl»a basın.',screenTip:'Videoyu sesli göstermek için bir tarayıcı sekmesi seçin ve «Sekme sesini paylaş»ı açın.',material:'Materyal',pickLead:'Bir video seçin — tüm katılımcılarda açılır, gösterimi siz yönetirsiniz.',noVideos:'Henüz yüklenmiş ders videosu yok.',closeShow:'Materyali kapat',soundOn:'Sesi aç',showingBy:'Gösteriyor: {n}',endedYou:'Düzenleyen görüşmeyi bitirdi.'},
+  uk:{title:'Онлайн-зустрічі',lead:'Відеозустріч просто в кабінеті — без Zoom та інших програм. Створіть кімнату, надішліть посилання партнерам і спілкуйтеся до {n} людей одночасно.',ph:'Назва зустрічі (необов’язково)',create:'Створити зустріч',mine:'Мої кімнати',empty:'У вас поки немає кімнат. Створіть першу зустріч.',enter:'Увійти',copy:'Скопіювати посилання',copied:'Посилання скопійовано',end:'Завершити',reopen:'Відкрити знову',del:'Видалити',delAsk:'Видалити цю кімнату? Посилання на неї перестане працювати.',endAsk:'Завершити зустріч? Усі учасники вийдуть, а посилання не працюватиме, доки ви не відкриєте кімнату знову.',live:'Зараз у кімнаті: {n}',ended:'Завершена',untitled:'Зустріч',byLink:'Маєте посилання на зустріч? Вставте його сюди',linkPh:'Посилання або код зустрічі',how:'Як це працює',how1:'Створіть кімнату й надішліть посилання учасникам — у WhatsApp, Telegram або як зручно.',how2:'Учасники відкривають посилання. Кандидату реєструватися не потрібно — достатньо ввести ім’я. Одночасно в кімнаті — до {n} людей.',how3:'Працює в браузері на комп’ютері й телефоні. Браузер попросить доступ до камери й мікрофона — натисніть «Дозволити».',host:'Організатор',joinBtn:'Приєднатися',joinLead:'Перед входом перевірте, що камера й мікрофон підключені.',cancel:'Скасувати',you:'Ви',mic:'Мікрофон',cam:'Камера',screen:'Екран',stopScreen:'Зупинити показ',leave:'Вийти',link:'Посилання',waiting:'Поки в кімнаті тільки ви. Надішліть посилання учасникам.',connecting:'Підключення…',reconnecting:'Зв’язок перервався, підключаємося знову…',noMedia:'Немає доступу до камери й мікрофона. Дозвольте доступ у налаштуваннях браузера — поки ви на зустрічі без відео та звуку.',noCam:'Камера недоступна — ви на зустрічі лише зі звуком.',notFound:'Зустріч не знайдено. Перевірте посилання.',meetEnded:'Ця зустріч завершена.',meetFull:'У кімнаті вже {n} людини — це максимум.',restricted:'Увійдіть у свій кабінет, щоб приєднатися до зустрічі.',error:'Не вдалося підключитися. Спробуйте ще раз.',noRtc:'Цей браузер не підтримує відеозустрічі. Відкрийте посилання в Chrome, Safari, Edge або Firefox.',guestName:'Ваше ім’я',guestLead:'Вас запросили на онлайн-зустріч Академії успіху. Введіть ім’я та натисніть «Приєднатися».',screenTip:'Щоб показати відео зі звуком, виберіть вкладку браузера й увімкніть «Поділитися звуком вкладки».',material:'Матеріал',pickLead:'Виберіть відео — воно відкриється в усіх учасників, а ви керуєте показом.',noVideos:'Поки немає завантажених відеоуроків.',closeShow:'Закрити матеріал',soundOn:'Увімкнути звук',showingBy:'Показує: {n}',endedYou:'Організатор завершив зустріч.'},
+  ka:{title:'ონლაინ შეხვედრები',lead:'ვიდეოშეხვედრა პირდაპირ კაბინეტში — Zoom-ისა და სხვა პროგრამების გარეშე. შექმენით ოთახი, გაუგზავნეთ ბმული პარტნიორებს და ისაუბრეთ ერთდროულად {n} ადამიანამდე.',ph:'შეხვედრის სახელი (არასავალდებულო)',create:'შეხვედრის შექმნა',mine:'ჩემი ოთახები',empty:'ჯერ ოთახი არ გაქვთ. შექმენით პირველი შეხვედრა.',enter:'შესვლა',copy:'ბმულის კოპირება',copied:'ბმული დაკოპირდა',end:'დასრულება',reopen:'ხელახლა გახსნა',del:'წაშლა',delAsk:'წაიშალოს ეს ოთახი? მისი ბმული აღარ იმუშავებს.',endAsk:'დასრულდეს შეხვედრა? ყველა მონაწილე გავა, ბმული კი არ იმუშავებს, სანამ ოთახს ხელახლა არ გახსნით.',live:'ახლა ოთახშია: {n}',ended:'დასრულებულია',untitled:'შეხვედრა',byLink:'გაქვთ შეხვედრის ბმული? ჩასვით აქ',linkPh:'შეხვედრის ბმული ან კოდი',how:'როგორ მუშაობს',how1:'შექმენით ოთახი და გაუგზავნეთ ბმული მონაწილეებს — WhatsApp-ით, Telegram-ით ან როგორც გირჩევნიათ.',how2:'მონაწილეები ხსნიან ბმულს. კანდიდატს რეგისტრაცია არ სჭირდება — საკმარისია სახელის შეყვანა. ოთახში ერთდროულად — {n} ადამიანამდე.',how3:'მუშაობს ბრაუზერში კომპიუტერზე და ტელეფონზე. ბრაუზერი მოითხოვს კამერასა და მიკროფონზე წვდომას — დააჭირეთ «ნების დართვას».',host:'ორგანიზატორი',joinBtn:'შეერთება',joinLead:'შესვლამდე შეამოწმეთ, რომ კამერა და მიკროფონი ჩართულია.',cancel:'გაუქმება',you:'თქვენ',mic:'მიკროფონი',cam:'კამერა',screen:'ეკრანი',stopScreen:'ჩვენების შეწყვეტა',leave:'გასვლა',link:'ბმული',waiting:'ჯერჯერობით ოთახში მხოლოდ თქვენ ხართ. გაუგზავნეთ ბმული მონაწილეებს.',connecting:'დაკავშირება…',reconnecting:'კავშირი გაწყდა, ხელახლა ვუკავშირდებით…',noMedia:'კამერასა და მიკროფონზე წვდომა არ არის. დაუშვით წვდომა ბრაუზერის პარამეტრებში — ჯერჯერობით შეხვედრაში ხართ ვიდეოსა და ხმის გარეშე.',noCam:'კამერა მიუწვდომელია — შეხვედრაში მხოლოდ ხმით ხართ.',notFound:'შეხვედრა ვერ მოიძებნა. შეამოწმეთ ბმული.',meetEnded:'ეს შეხვედრა დასრულებულია.',meetFull:'ოთახში უკვე {n} ადამიანია — ეს მაქსიმუმია.',restricted:'შეხვედრაში შესასვლელად შედით თქვენს კაბინეტში.',error:'დაკავშირება ვერ მოხერხდა. სცადეთ ხელახლა.',noRtc:'ეს ბრაუზერი ვიდეოშეხვედრებს არ უჭერს მხარს. გახსენით ბმული Chrome-ში, Safari-ში, Edge-ში ან Firefox-ში.',guestName:'თქვენი სახელი',guestLead:'თქვენ მოგიწვიეს წარმატების აკადემიის ონლაინ შეხვედრაზე. შეიყვანეთ სახელი და დააჭირეთ «შეერთებას».',screenTip:'ვიდეოს ხმით საჩვენებლად აირჩიეთ ბრაუზერის ჩანართი და ჩართეთ «ჩანართის ხმის გაზიარება».',material:'მასალა',pickLead:'აირჩიეთ ვიდეო — ის ყველა მონაწილესთან გაიხსნება, ჩვენებას კი თქვენ მართავთ.',noVideos:'ჯერ ატვირთული ვიდეოგაკვეთილები არ არის.',closeShow:'მასალის დახურვა',soundOn:'ხმის ჩართვა',showingBy:'აჩვენებს: {n}',endedYou:'ორგანიზატორმა შეხვედრა დაასრულა.'},
+  uz:{title:'Onlayn uchrashuvlar',lead:'Video uchrashuv toʻgʻridan-toʻgʻri kabinetda — Zoom va boshqa dasturlarsiz. Xona yarating, havolani hamkorlarga yuboring va bir vaqtda {n} kishigacha suhbatlashing.',ph:'Uchrashuv nomi (ixtiyoriy)',create:'Uchrashuv yaratish',mine:'Mening xonalarim',empty:'Hozircha xonangiz yoʻq. Birinchi uchrashuvni yarating.',enter:'Kirish',copy:'Havolani nusxalash',copied:'Havola nusxalandi',end:'Yakunlash',reopen:'Qayta ochish',del:'Oʻchirish',delAsk:'Bu xona oʻchirilsinmi? Uning havolasi ishlamay qoladi.',endAsk:'Uchrashuv yakunlansinmi? Barcha ishtirokchilar chiqadi, xonani qayta ochmaguningizcha havola ishlamaydi.',live:'Hozir xonada: {n}',ended:'Yakunlangan',untitled:'Uchrashuv',byLink:'Uchrashuv havolasi bormi? Uni shu yerga qoʻying',linkPh:'Uchrashuv havolasi yoki kodi',how:'Qanday ishlaydi',how1:'Xona yarating va havolani ishtirokchilarga yuboring — WhatsApp, Telegram yoki qulay usulda.',how2:'Ishtirokchilar havolani ochadi. Nomzodga roʻyxatdan oʻtish shart emas — ism kiritish kifoya. Xonada bir vaqtda {n} kishigacha.',how3:'Kompyuter va telefonda brauzerda ishlaydi. Brauzer kamera va mikrofonga ruxsat soʻraydi — «Ruxsat berish»ni bosing.',host:'Tashkilotchi',joinBtn:'Qoʻshilish',joinLead:'Kirishdan oldin kamera va mikrofon ulanganini tekshiring.',cancel:'Bekor qilish',you:'Siz',mic:'Mikrofon',cam:'Kamera',screen:'Ekran',stopScreen:'Koʻrsatishni toʻxtatish',leave:'Chiqish',link:'Havola',waiting:'Hozircha xonada faqat sizsiz. Havolani ishtirokchilarga yuboring.',connecting:'Ulanmoqda…',reconnecting:'Aloqa uzildi, qayta ulanmoqdamiz…',noMedia:'Kamera va mikrofonga ruxsat yoʻq. Brauzer sozlamalarida ruxsat bering — hozircha uchrashuvda video va ovozsiz qatnashyapsiz.',noCam:'Kamera mavjud emas — uchrashuvda faqat ovoz bilan qatnashyapsiz.',notFound:'Uchrashuv topilmadi. Havolani tekshiring.',meetEnded:'Bu uchrashuv yakunlangan.',meetFull:'Xonada allaqachon {n} kishi bor — bu maksimum.',restricted:'Uchrashuvga qoʻshilish uchun kabinetingizga kiring.',error:'Ulanib boʻlmadi. Qaytadan urinib koʻring.',noRtc:'Bu brauzer video uchrashuvlarni qoʻllab-quvvatlamaydi. Havolani Chrome, Safari, Edge yoki Firefox’da oching.',guestName:'Ismingiz',guestLead:'Sizni Muvaffaqiyat akademiyasining onlayn uchrashuviga taklif qilishdi. Ismingizni kiriting va «Qoʻshilish»ni bosing.',screenTip:'Videoni ovozi bilan koʻrsatish uchun brauzer varagʻini tanlang va «Varaq ovozini ulashish»ni yoqing.',material:'Material',pickLead:'Video tanlang — u barcha ishtirokchilarda ochiladi, koʻrsatishni esa siz boshqarasiz.',noVideos:'Hozircha yuklangan video darslar yoʻq.',closeShow:'Materialni yopish',soundOn:'Ovozni yoqish',showingBy:'Koʻrsatmoqda: {n}',endedYou:'Tashkilotchi uchrashuvni yakunladi.'},
+  kk:{title:'Онлайн кездесулер',lead:'Бейнекездесу тікелей кабинетте — Zoom мен басқа бағдарламаларсыз. Бөлме жасаңыз, сілтемені серіктестерге жіберіңіз және бір мезгілде {n} адамға дейін сөйлесіңіз.',ph:'Кездесу атауы (міндетті емес)',create:'Кездесу жасау',mine:'Менің бөлмелерім',empty:'Әзірге бөлмеңіз жоқ. Алғашқы кездесуді жасаңыз.',enter:'Кіру',copy:'Сілтемені көшіру',copied:'Сілтеме көшірілді',end:'Аяқтау',reopen:'Қайта ашу',del:'Жою',delAsk:'Бұл бөлме жойылсын ба? Оның сілтемесі жұмыс істемей қалады.',endAsk:'Кездесу аяқталсын ба? Барлық қатысушылар шығады, бөлмені қайта ашқанша сілтеме жұмыс істемейді.',live:'Қазір бөлмеде: {n}',ended:'Аяқталды',untitled:'Кездесу',byLink:'Кездесу сілтемесі бар ма? Оны осында қойыңыз',linkPh:'Кездесу сілтемесі немесе коды',how:'Қалай жұмыс істейді',how1:'Бөлме жасап, сілтемені қатысушыларға жіберіңіз — WhatsApp, Telegram немесе ыңғайлы жолмен.',how2:'Қатысушылар сілтемені ашады. Үміткерге тіркелу қажет емес — атын енгізу жеткілікті. Бөлмеде бір мезгілде — {n} адамға дейін.',how3:'Компьютер мен телефонда браузерде жұмыс істейді. Браузер камера мен микрофонға рұқсат сұрайды — «Рұқсат ету» түймесін басыңыз.',host:'Ұйымдастырушы',joinBtn:'Қосылу',joinLead:'Кірер алдында камера мен микрофонның қосулы екенін тексеріңіз.',cancel:'Болдырмау',you:'Сіз',mic:'Микрофон',cam:'Камера',screen:'Экран',stopScreen:'Көрсетуді тоқтату',leave:'Шығу',link:'Сілтеме',waiting:'Әзірге бөлмеде тек сіз барсыз. Сілтемені қатысушыларға жіберіңіз.',connecting:'Қосылуда…',reconnecting:'Байланыс үзілді, қайта қосылудамыз…',noMedia:'Камера мен микрофонға рұқсат жоқ. Браузер баптауларында рұқсат беріңіз — әзірге кездесуде бейне мен дыбыссыз отырсыз.',noCam:'Камера қолжетімсіз — кездесуде тек дыбыспен отырсыз.',notFound:'Кездесу табылмады. Сілтемені тексеріңіз.',meetEnded:'Бұл кездесу аяқталды.',meetFull:'Бөлмеде қазірдің өзінде {n} адам бар — бұл ең көп саны.',restricted:'Кездесуге қосылу үшін кабинетіңізге кіріңіз.',error:'Қосылу мүмкін болмады. Қайталап көріңіз.',noRtc:'Бұл браузер бейнекездесулерді қолдамайды. Сілтемені Chrome, Safari, Edge немесе Firefox-та ашыңыз.',guestName:'Атыңыз',guestLead:'Сізді Табыс академиясының онлайн кездесуіне шақырды. Атыңызды енгізіп, «Қосылу» түймесін басыңыз.',screenTip:'Бейнені дыбысымен көрсету үшін браузер қойындысын таңдап, «Қойынды дыбысын бөлісу» опциясын қосыңыз.',material:'Материал',pickLead:'Бейнені таңдаңыз — ол барлық қатысушыда ашылады, ал көрсетуді сіз басқарасыз.',noVideos:'Әзірге жүктелген бейнесабақтар жоқ.',closeShow:'Материалды жабу',soundOn:'Дыбысты қосу',showingBy:'Көрсетуде: {n}',endedYou:'Ұйымдастырушы кездесуді аяқтады.'},
+  mn:{title:'Онлайн уулзалт',lead:'Видео уулзалт шууд кабинет дотор — Zoom болон бусад программгүйгээр. Өрөө үүсгээд холбоосыг түншүүддээ илгээж, нэг дор {n} хүртэлх хүнтэй ярилцаарай.',ph:'Уулзалтын нэр (заавал биш)',create:'Уулзалт үүсгэх',mine:'Миний өрөөнүүд',empty:'Танд одоогоор өрөө алга. Эхний уулзалтаа үүсгээрэй.',enter:'Нэвтрэх',copy:'Холбоос хуулах',copied:'Холбоос хуулагдлаа',end:'Дуусгах',reopen:'Дахин нээх',del:'Устгах',delAsk:'Энэ өрөөг устгах уу? Түүний холбоос ажиллахаа болино.',endAsk:'Уулзалтыг дуусгах уу? Бүх оролцогч гарах бөгөөд өрөөг дахин нээх хүртэл холбоос ажиллахгүй.',live:'Одоо өрөөнд: {n}',ended:'Дууссан',untitled:'Уулзалт',byLink:'Уулзалтын холбоос байна уу? Энд буулгана уу',linkPh:'Уулзалтын холбоос эсвэл код',how:'Хэрхэн ажилладаг вэ',how1:'Өрөө үүсгээд холбоосыг оролцогчдод илгээнэ — WhatsApp, Telegram эсвэл тохиромжтой аргаар.',how2:'Оролцогчид холбоосыг нээнэ. Нэр дэвшигч бүртгүүлэх шаардлагагүй — нэрээ оруулахад хангалттай. Өрөөнд нэг дор {n} хүртэлх хүн.',how3:'Компьютер болон утасны хөтөч дээр ажиллана. Хөтөч камер, микрофоны зөвшөөрөл асууна — «Зөвшөөрөх»-ийг дарна уу.',host:'Зохион байгуулагч',joinBtn:'Нэгдэх',joinLead:'Нэвтрэхээсээ өмнө камер, микрофон холбогдсон эсэхийг шалгана уу.',cancel:'Болих',you:'Та',mic:'Микрофон',cam:'Камер',screen:'Дэлгэц',stopScreen:'Хуваалцахыг зогсоох',leave:'Гарах',link:'Холбоос',waiting:'Одоогоор өрөөнд зөвхөн та байна. Холбоосыг оролцогчдод илгээнэ үү.',connecting:'Холбогдож байна…',reconnecting:'Холболт тасарлаа, дахин холбогдож байна…',noMedia:'Камер, микрофонд хандах эрх алга. Хөтчийн тохиргоонд зөвшөөрнө үү — одоогоор та уулзалтад дүрс, дуугүй оролцож байна.',noCam:'Камер ашиглах боломжгүй — та уулзалтад зөвхөн дуугаар оролцож байна.',notFound:'Уулзалт олдсонгүй. Холбоосоо шалгана уу.',meetEnded:'Энэ уулзалт дууссан.',meetFull:'Өрөөнд аль хэдийн {n} хүн байна — энэ дээд хязгаар.',restricted:'Уулзалтад нэгдэхийн тулд кабинетдаа нэвтэрнэ үү.',error:'Холбогдож чадсангүй. Дахин оролдоно уу.',noRtc:'Энэ хөтөч видео уулзалтыг дэмждэггүй. Холбоосыг Chrome, Safari, Edge эсвэл Firefox-оор нээнэ үү.',guestName:'Таны нэр',guestLead:'Таныг Амжилтын академийн онлайн уулзалтад урьжээ. Нэрээ оруулаад «Нэгдэх»-ийг дарна уу.',screenTip:'Видеог дуутай нь үзүүлэхийн тулд хөтчийн табыг сонгоод «Табын дууг хуваалцах»-ыг асаана уу.',material:'Материал',pickLead:'Видео сонгоно уу — бүх оролцогчид нээгдэх бөгөөд үзүүлэхийг та удирдана.',noVideos:'Одоогоор байршуулсан видео хичээл алга.',closeShow:'Материалыг хаах',soundOn:'Дууг асаах',showingBy:'Үзүүлж байна: {n}',endedYou:'Зохион байгуулагч уулзалтыг дуусгалаа.'},
+  ky:{title:'Онлайн жолугушуулар',lead:'Видеожолугушуу түз эле кабинетте — Zoom жана башка программаларсыз. Бөлмө түзүп, шилтемени өнөктөштөргө жөнөтүңүз жана бир убакта {n} кишиге чейин сүйлөшүңүз.',ph:'Жолугушуунун аталышы (милдеттүү эмес)',create:'Жолугушуу түзүү',mine:'Менин бөлмөлөрүм',empty:'Азырынча бөлмөңүз жок. Биринчи жолугушууну түзүңүз.',enter:'Кирүү',copy:'Шилтемени көчүрүү',copied:'Шилтеме көчүрүлдү',end:'Аяктоо',reopen:'Кайра ачуу',del:'Өчүрүү',delAsk:'Бул бөлмө өчүрүлсүнбү? Анын шилтемеси иштебей калат.',endAsk:'Жолугушуу аяктасынбы? Бардык катышуучулар чыгат, бөлмөнү кайра ачмайынча шилтеме иштебейт.',live:'Азыр бөлмөдө: {n}',ended:'Аяктады',untitled:'Жолугушуу',byLink:'Жолугушуунун шилтемеси барбы? Аны бул жерге коюңуз',linkPh:'Жолугушуунун шилтемеси же коду',how:'Кантип иштейт',how1:'Бөлмө түзүп, шилтемени катышуучуларга жөнөтүңүз — WhatsApp, Telegram же ыңгайлуу жол менен.',how2:'Катышуучулар шилтемени ачышат. Талапкерге катталуунун кереги жок — атын жазуу жетиштүү. Бөлмөдө бир убакта — {n} кишиге чейин.',how3:'Компьютерде жана телефондо браузерде иштейт. Браузер камера менен микрофонго уруксат сурайт — «Уруксат берүү» баскычын басыңыз.',host:'Уюштуруучу',joinBtn:'Кошулуу',joinLead:'Кирээрден мурун камера менен микрофон туташканын текшериңиз.',cancel:'Жокко чыгаруу',you:'Сиз',mic:'Микрофон',cam:'Камера',screen:'Экран',stopScreen:'Көрсөтүүнү токтотуу',leave:'Чыгуу',link:'Шилтеме',waiting:'Азырынча бөлмөдө сиз гана барсыз. Шилтемени катышуучуларга жөнөтүңүз.',connecting:'Туташууда…',reconnecting:'Байланыш үзүлдү, кайра туташып жатабыз…',noMedia:'Камера менен микрофонго уруксат жок. Браузердин жөндөөлөрүнөн уруксат бериңиз — азырынча жолугушууда видео жана үнсүз катышып жатасыз.',noCam:'Камера жеткиликсиз — жолугушууда үн менен гана катышып жатасыз.',notFound:'Жолугушуу табылган жок. Шилтемени текшериңиз.',meetEnded:'Бул жолугушуу аяктады.',meetFull:'Бөлмөдө буга чейин {n} киши бар — бул эң көп саны.',restricted:'Жолугушууга кошулуу үчүн кабинетиңизге кириңиз.',error:'Туташуу мүмкүн болгон жок. Кайра аракет кылыңыз.',noRtc:'Бул браузер видеожолугушууларды колдобойт. Шилтемени Chrome, Safari, Edge же Firefox’то ачыңыз.',guestName:'Атыңыз',guestLead:'Сизди Ийгилик академиясынын онлайн жолугушуусуна чакырышты. Атыңызды жазып, «Кошулуу» баскычын басыңыз.',screenTip:'Видеону үнү менен көрсөтүү үчүн браузердин өтмөгүн тандап, «Өтмөктүн үнүн бөлүшүү» дегенди күйгүзүңүз.',material:'Материал',pickLead:'Видео тандаңыз — ал бардык катышуучуларда ачылат, ал эми көрсөтүүнү сиз башкарасыз.',noVideos:'Азырынча жүктөлгөн видеосабактар жок.',closeShow:'Материалды жабуу',soundOn:'Үндү күйгүзүү',showingBy:'Көрсөтүүдө: {n}',endedYou:'Уюштуруучу жолугушууну аяктады.'},
+};
+const mtt=(k,n)=>String((MEET_TX[state.lang]||MEET_TX.en)[k]??MEET_TX.en[k]).replace('{n}',n??mtData?.max??4);
+let mtData=null, mtBusy=false, mtErr='';
+let mt=null;              // the meeting this tab is in (or is about to join)
+function mtIsGuest(){return !(web.admin||(typeof authHasCabinet==='function'&&authHasCabinet()));}
+function mtGuestName(v){try{if(v!==undefined)localStorage.setItem('academy:meet-name',v);return localStorage.getItem('academy:meet-name')||'';}catch{return v||'';}}
+const MT_HAS_RTC=typeof RTCPeerConnection==='function'&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+
+function mtLink(code){return location.origin+'/academy#meet='+encodeURIComponent(code);}
+function mtCodeFrom(v){
+  v=String(v||'').trim(); const m=v.match(/meet=([A-Za-z0-9_\-]{8,24})/); if(m) return m[1];
+  return /^[A-Za-z0-9_\-]{8,24}$/.test(v)?v:'';
+}
+function mtErrText(e){const c=e&&e.message; return ['notFound','meetEnded','meetFull','restricted','noRtc'].includes(c)?mtt(c):mtt('error');}
+async function mtLoad(){
+  if(!online||mtBusy) return;
+  mtBusy=true;
+  try{mtData=await apiRaw('meet/mine'); mtErr='';}catch(e){mtErr=mtErrText(e);}finally{mtBusy=false;}
+  if(state.active==='meet'&&!document.getElementById('overlay').innerHTML) render();
+}
+function mtRoomCard(r){
+  const name=r.title||mtt('untitled'), when=r.createdAt?blDate(r.createdAt):'';
+  return `<article class="card mt-room${r.ended?' mt-ended':''}">
+    <div class="mt-room-head"><span class="mt-room-ic">🎥</span><div class="mt-room-who"><h3>${esc(name)}</h3><p class="small muted">${esc(when)}</p></div>
+      ${r.ended?`<span class="chip">${esc(mtt('ended'))}</span>`:r.live?`<span class="chip green">● ${esc(mtt('live',r.live))}</span>`:''}</div>
+    <div class="mt-link"><code>${esc(mtLink(r.code))}</code></div>
+    <div class="mt-actions">
+      ${r.ended?`<button class="btn sm" type="button" data-mt-reopen="${esc(r.code)}">${esc(mtt('reopen'))}</button>`
+        :`<button class="btn sm" type="button" data-mt-open="${esc(r.code)}">▶ ${esc(mtt('enter'))}</button><button class="btn ghost sm" type="button" data-mt-copy="${esc(r.code)}">🔗 ${esc(mtt('copy'))}</button><button class="btn ghost sm" type="button" data-mt-end="${esc(r.code)}">${esc(mtt('end'))}</button>`}
+      <span class="spacer"></span><button class="btn ghost sm mt-del" type="button" data-mt-del="${esc(r.code)}">${esc(mtt('del'))}</button></div>
+  </article>`;
+}
+function renderMeet(){
+  const head=`<h1>${esc(mtt('title'))}</h1><p class="lead">${esc(mtt('lead'))}</p>`;
+  if(!online) return head+`<div class="empty">${esc(ui('restricted'))}</div>`;
+  if(!MT_HAS_RTC) return head+`<div class="empty">${esc(mtt('noRtc'))}</div>`;
+  if(!mtData&&!mtErr){mtLoad(); return head+`<div class="empty">…</div>`;}
+  if(mtErr&&!mtData) return head+`<div class="empty">${esc(mtErr)}</div>`;
+  const items=mtData.items||[];
+  return head+`<div class="mt-top">
+    <form class="card mt-new" id="mt-new"><input name="title" maxlength="80" placeholder="${esc(mtt('ph'))}" aria-label="${esc(mtt('ph'))}">
+      <button class="btn" type="submit">＋ ${esc(mtt('create'))}</button></form>
+    <form class="card mt-new" id="mt-bylink"><input name="link" placeholder="${esc(mtt('linkPh'))}" aria-label="${esc(mtt('byLink'))}">
+      <button class="btn ghost" type="submit">${esc(mtt('enter'))}</button><span class="small muted mt-hint">${esc(mtt('byLink'))}</span></form></div>
+    <h2 class="mt-h2">${esc(mtt('mine'))}</h2>
+    ${items.length?`<div class="mt-list">${items.map(mtRoomCard).join('')}</div>`:`<div class="empty">${esc(mtt('empty'))}</div>`}
+    <div class="card mt-how"><h3>${esc(mtt('how'))}</h3><ol><li>${esc(mtt('how1'))}</li><li>${esc(mtt('how2'))}</li><li>${esc(mtt('how3'))}</li></ol></div>`;
+}
+
+// ------------------------------------------------------------ the meeting screen (outside #app, survives render())
+function mtStage(){
+  let s=document.getElementById('mt-stage');
+  if(!s){s=document.createElement('div'); s.id='mt-stage'; s.setAttribute('role','dialog'); s.setAttribute('aria-modal','true'); document.body.append(s);}
+  return s;
+}
+function mtOpen(code){
+  if(!MT_HAS_RTC){siteDialog({text:mtt('noRtc')}); return;}
+  if(mt&&mt.code===code) {mtStage().hidden=false; return;}
+  if(mt) mtLeave(true);
+  mt={code,phase:'pre',peer:null,pcs:{},names:{},states:{},out:[],local:null,camTrack:null,micTrack:null,screenTrack:null,
+      mic:true,cam:true,ice:[],busy:false,lastSig:0,timer:0,fails:0,note:''};
+  document.body.classList.add('mt-on');
+  mtPre();
+}
+async function mtPre(){
+  const s=mtStage(); s.hidden=false;
+  s.innerHTML=`<div class="mt-pre card"><span class="mt-room-ic big">🎥</span><h2>…</h2></div>`;
+  let info;
+  try{info=await apiRaw('meet/info?code='+encodeURIComponent(mt.code));}
+  catch(e){return mtFatal(mtErrText(e));}
+  if(!mt) return;
+  if(info.room.ended) return mtFatal(mtt('meetEnded'));
+  const r=info.room;
+  s.innerHTML=`<div class="mt-pre card"><span class="mt-room-ic big">🎥</span>
+    <h2>${esc(r.title||mtt('untitled'))}</h2>
+    <p class="muted">${esc(mtt('host'))}: <b>${esc(r.ownerName||'—')}</b>${r.live?` · ${esc(mtt('live',r.live))}`:''}</p>
+    ${info.guest?`<p>${esc(mtt('guestLead'))}</p><label class="field"><span>${esc(mtt('guestName'))} *</span><input id="mt-name" maxlength="60" autocomplete="name" value="${esc(mtGuestName())}"></label>`:''}
+    <p class="small muted">${esc(mtt('joinLead'))}</p>
+    <div class="mt-pre-btns"><button class="btn" type="button" data-mt-join>▶ ${esc(mtt('joinBtn'))}</button>
+    <button class="btn ghost" type="button" data-mt-cancel>${esc(mtt('cancel'))}</button></div></div>`;
+  (s.querySelector('#mt-name:placeholder-shown')||s.querySelector('#mt-name')||s.querySelector('[data-mt-join]')).focus();
+  mt.guest=!!info.guest;
+}
+function mtFatal(text){
+  const s=mtStage(); s.hidden=false;
+  mtStop();
+  s.innerHTML=`<div class="mt-pre card"><span class="mt-room-ic big">🎥</span><p>${esc(text)}</p>
+    <div class="mt-pre-btns"><button class="btn" type="button" data-mt-close>OK</button></div></div>`;
+}
+async function mtGetMedia(){
+  const v={width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30},facingMode:'user'};
+  const a={echoCancellation:true,noiseSuppression:true,autoGainControl:true};
+  try{return await navigator.mediaDevices.getUserMedia({audio:a,video:v});}catch{}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:a}); mt.note=mtt('noCam'); return st;}catch{}
+  mt.note=mtt('noMedia'); return new MediaStream();
+}
+async function mtJoin(){
+  const s=mtStage(); const b=s.querySelector('[data-mt-join]');
+  if(mt.guest){ const f=s.querySelector('#mt-name'); const n=(f&&f.value||'').trim(); if(!n){f&&f.focus(); return;} mt.name=n; mtGuestName(n); }
+  if(b) b.disabled=true;
+  const st=await mtGetMedia(); if(!mt){st.getTracks().forEach(t=>t.stop()); return;}
+  mt.local=st; mt.micTrack=st.getAudioTracks()[0]||null; mt.camTrack=st.getVideoTracks()[0]||null;
+  mt.mic=!!mt.micTrack; mt.cam=!!mt.camTrack;
+  try{await mtEnter();}catch(e){return mtFatal(mtErrText(e));}
+}
+async function mtEnter(){
+  const d=await apiRaw('meet/join',{code:mt.code,name:mt.name||''});
+  if(!mt) {apiRaw('meet/leave',{code:d.room.code,peer:d.peer}).catch(()=>{}); return;}
+  Object.assign(mt,{peer:d.peer,ice:d.iceServers||[],room:d.room,phase:'in',fails:0,guestKey:d.guestKey||null});
+  mtDraw();
+  for(const p of d.peers){mt.names[p.peer]=p.name; await mtCall(p.peer);}
+  mtPoll();
+}
+// ---- connections: the newcomer offers to everyone already in the room; every pair has one connection
+function mtPc(id){
+  if(mt.pcs[id]) return mt.pcs[id];
+  const pc=new RTCPeerConnection({iceServers:mt.ice});
+  const c={pc,id,stream:new MediaStream(),pending:[],offerer:false};
+  mt.pcs[id]=c;
+  pc.onicecandidate=e=>{ if(e.candidate) mtSend(id,'ice',e.candidate.toJSON()); };
+  pc.ontrack=e=>{ if(!c.stream.getTracks().includes(e.track)) c.stream.addTrack(e.track); e.track.onunmute=()=>mtTile(id); mtTile(id); };
+  pc.onconnectionstatechange=()=>{
+    const st=pc.connectionState; mtTile(id);
+    if(st==='failed'&&c.offerer) mtRestart(c);
+    if(st==='disconnected'&&c.offerer){clearTimeout(c.rt); c.rt=setTimeout(()=>{ if(pc.connectionState==='disconnected') mtRestart(c); },4000);}
+    if(st==='connected') mtSend(id,'state',mtMyState());
+  };
+  return c;
+}
+function mtAttach(c){
+  // two two-way slots (sound, picture) on every connection; switching camera / screen just swaps the track
+  const ts=c.pc.getTransceivers();
+  const want={audio:(mt.mix&&mt.mix.track)||mt.micTrack,video:mt.screenTrack||mt.camTrack};
+  for(const kind of ['audio','video']){
+    let t=ts.find(x=>(x.receiver.track&&x.receiver.track.kind)===kind);
+    if(!t) t=c.pc.addTransceiver(kind,{direction:'sendrecv'});
+    t.direction='sendrecv';
+    t.sender.replaceTrack(want[kind]||null).catch(()=>{});
+    if(want[kind]) try{t.sender.setStreams&&t.sender.setStreams(mt.local);}catch{}
+  }
+}
+async function mtCall(id){
+  const c=mtPc(id); c.offerer=true; mtAttach(c);
+  await c.pc.setLocalDescription(await c.pc.createOffer());
+  mtSend(id,'offer',{type:c.pc.localDescription.type,sdp:c.pc.localDescription.sdp});
+}
+async function mtRestart(c){
+  try{ await c.pc.setLocalDescription(await c.pc.createOffer({iceRestart:true}));
+       mtSend(c.id,'offer',{type:c.pc.localDescription.type,sdp:c.pc.localDescription.sdp}); }catch{}
+}
+async function mtSignal(s){
+  const id=s.from;
+  if(s.kind==='state'){mt.states[id]=s.data||{}; mtTile(id); return;}
+  if(s.kind==='offer'){
+    const c=mtPc(id);
+    await c.pc.setRemoteDescription(s.data);
+    mtAttach(c);
+    await c.pc.setLocalDescription(await c.pc.createAnswer());
+    mtSend(id,'answer',{type:c.pc.localDescription.type,sdp:c.pc.localDescription.sdp});
+    for(const x of c.pending.splice(0)) await c.pc.addIceCandidate(x).catch(()=>{});
+    mtTile(id); return;
+  }
+  const c=mt.pcs[id]; if(!c) return;
+  if(s.kind==='answer'){ if(c.pc.signalingState==='have-local-offer'){ await c.pc.setRemoteDescription(s.data); for(const x of c.pending.splice(0)) await c.pc.addIceCandidate(x).catch(()=>{}); } return; }
+  if(s.kind==='ice'){ if(c.pc.remoteDescription) await c.pc.addIceCandidate(s.data).catch(()=>{}); else c.pending.push(s.data); }
+}
+function mtSend(to,kind,data){ if(!mt) return; mt.out.push({to,kind,data}); mt.lastSig=Date.now(); if(kind!=='ice') mtKick(); }
+function mtKick(){ if(mt&&mt.phase==='in'&&!mt.busy){clearTimeout(mt.timer); mt.timer=setTimeout(mtPoll,40);} }
+function mtClosePc(id){
+  const c=mt.pcs[id]; if(!c) return;
+  try{c.pc.close();}catch{} delete mt.pcs[id]; delete mt.states[id]; delete mt.names[id];
+  document.querySelector(`[data-mt-tile="${CSS.escape(id)}"]`)?.remove(); mtLayout();
+}
+async function mtPoll(){
+  if(!mt||mt.phase!=='in'||mt.busy) return;
+  clearTimeout(mt.timer); mt.busy=true;
+  const out=mt.out.splice(0, 40);
+  let d=null;
+  try{ d=await apiRaw('meet/poll',{code:mt.code,peer:mt.peer,signals:out,guestKey:mt.guestKey||undefined}); mt.fails=0; mtBanner(''); }
+  catch(e){
+    if(!mt) return;
+    mt.busy=false;
+    if(e.message==='meetEnded') return mtFatal(mtt('endedYou'));
+    if(e.message==='meetGone'){ for(const id of Object.keys(mt.pcs)) mtClosePc(id); mt.out=[]; try{await mtEnter();}catch(x){mtFatal(mtErrText(x));} return; }
+    if(e.message==='notFound'||e.message==='restricted') return mtFatal(mtErrText(e));
+    mt.out.unshift(...out); mt.fails++; if(mt.fails>1) mtBanner(mtt('reconnecting'));
+    mt.timer=setTimeout(mtPoll,Math.min(8000,1000*mt.fails)); return;
+  }
+  if(!mt) return;
+  const here=new Set(d.peers.map(p=>p.peer));
+  for(const p of d.peers) if(mt.names[p.peer]!==p.name){mt.names[p.peer]=p.name; mtTile(p.peer);}
+  for(const id of Object.keys(mt.pcs)) if(!here.has(id)) mtClosePc(id);
+  for(const s of d.signals){ if(here.has(s.from)) mt.lastSig=Date.now(); try{await mtSignal(s);}catch{} }
+  if(!mt) return;
+  mt.busy=false;
+  mtWaitNote(d.peers.length===0);
+  mtShowApply(d.show, d.now);
+  const settling=Date.now()-mt.lastSig<6000||Object.values(mt.pcs).some(c=>c.pc.connectionState!=='connected');
+  mt.timer=setTimeout(mtPoll, mt.out.length?40:settling?600:mt.show?1000:2000);
+}
+function mtMyState(){return {mic:!!(mt.micTrack&&mt.micTrack.enabled),cam:!!(mt.screenTrack||(mt.camTrack&&mt.camTrack.enabled)),screen:!!mt.screenTrack};}
+function mtBroadcast(){ for(const id of Object.keys(mt.pcs)) mtSend(id,'state',mtMyState()); }
+
+// ---- drawing
+function mtInitials(n){return String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';}
+function mtDraw(){
+  const s=mtStage(); s.hidden=false;
+  const shareOk=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  s.innerHTML=`<div class="mt-bar-top"><b>🎥 ${esc(mt.room.title||mtt('untitled'))}</b><span class="mt-status" id="mt-status" role="status"></span>
+      <button class="mt-ghost" type="button" data-mt-copy="${esc(mt.code)}">🔗 ${esc(mtt('link'))}</button></div>
+    <div class="mt-grid" id="mt-grid"></div>
+    <div class="mt-note" id="mt-note"${mt.note?'':' hidden'}>${esc(mt.note)}</div>
+    <div class="mt-wait" id="mt-wait" hidden>${esc(mtt('waiting'))} <button class="mt-ghost" type="button" data-mt-copy="${esc(mt.code)}">🔗 ${esc(mtt('copy'))}</button></div>
+    <div class="mt-bar">
+      <button type="button" class="mt-ctl" data-mt-mic aria-pressed="false"></button>
+      <button type="button" class="mt-ctl" data-mt-cam aria-pressed="false"></button>
+      ${shareOk?`<button type="button" class="mt-ctl" data-mt-screen></button>`:''}
+      ${mt.guest?'':`<button type="button" class="mt-ctl" data-mt-material>📺 <span>${esc(mtt('material'))}</span></button>`}
+      <button type="button" class="mt-ctl mt-leave" data-mt-leave>✕ <span>${esc(mtt('leave'))}</span></button></div>`;
+  mtTile('me'); mtCtl();
+}
+function mtCtl(){
+  const s=mtStage(), set=(sel,on,ic,offIc,label,dis)=>{const b=s.querySelector(sel); if(!b) return; b.innerHTML=`${on?ic:offIc} <span>${esc(label)}</span>`; b.classList.toggle('off',!on); b.disabled=!!dis; b.setAttribute('aria-pressed',String(!on));};
+  set('[data-mt-mic]',mt.micTrack&&mt.micTrack.enabled,'🎙','🔇',mtt('mic'),!mt.micTrack);
+  set('[data-mt-cam]',mt.camTrack&&mt.camTrack.enabled,'📷','🚫',mtt('cam'),!mt.camTrack);
+  const sc=s.querySelector('[data-mt-screen]'); if(sc){sc.innerHTML=`🖥 <span>${esc(mtt(mt.screenTrack?'stopScreen':'screen'))}</span>`; sc.classList.toggle('on',!!mt.screenTrack);}
+}
+function mtTile(id){
+  if(!mt||mt.phase!=='in') return;
+  const grid=document.getElementById('mt-grid'); if(!grid) return;
+  let el=grid.querySelector(`[data-mt-tile="${CSS.escape(id)}"]`);
+  const me=id==='me', c=mt.pcs[id];
+  if(!me&&!c) return;
+  if(!el){
+    el=document.createElement('div'); el.className='mt-tile'+(me?' mt-me':''); el.dataset.mtTile=id;
+    el.innerHTML=`<video autoplay playsinline${me?' muted':''}></video><div class="mt-ava"><span></span></div><div class="mt-name"><span class="mt-mic"></span><b></b></div><div class="mt-conn"></div>`;
+    if(me) grid.prepend(el); else grid.append(el);
+    mtLayout();
+  }
+  const v=el.querySelector('video');
+  const stream=me?(mt.screenTrack?new MediaStream([mt.screenTrack]):mt.local):c.stream;
+  if(me){ if(v._src!==(mt.screenTrack||mt.camTrack)){v.srcObject=stream; v._src=mt.screenTrack||mt.camTrack;} }
+  else if(v.srcObject!==stream) v.srcObject=stream;
+  v.play&&v.play().catch(()=>{});
+  const st=me?mtMyState():(mt.states[id]||{});
+  const hasVideo=me?(!!mt.screenTrack||!!(mt.camTrack&&mt.camTrack.enabled)):(st.cam!==false&&c.stream.getVideoTracks().some(t=>!t.muted&&t.readyState==='live'));
+  el.classList.toggle('mt-novideo',!hasVideo);
+  el.classList.toggle('mt-screen',!!st.screen);
+  grid.classList.toggle('mt-has-screen',!!grid.querySelector('.mt-screen'));
+  el.classList.toggle('mt-mirror',me&&!mt.screenTrack);
+  const name=me?mtt('you'):(mt.names[id]||'…');
+  el.querySelector('.mt-ava span').textContent=mtInitials(me?(mt.room&&'')||mtt('you'):name);
+  el.querySelector('.mt-name b').textContent=name;
+  el.querySelector('.mt-mic').textContent=st.mic===false?'🔇':'';
+  const conn=me?'':c.pc.connectionState;
+  el.querySelector('.mt-conn').textContent=['new','connecting','disconnected'].includes(conn)?mtt('connecting'):'';
+}
+function mtLayout(){
+  const grid=document.getElementById('mt-grid'); if(!grid) return;
+  grid.dataset.n=String(grid.children.length);
+}
+function mtBanner(t){const el=document.getElementById('mt-status'); if(el) el.textContent=t;}
+function mtWaitNote(alone){const el=document.getElementById('mt-wait'); if(el) el.hidden=!alone;}
+
+// ---- «Показать материал»: a lesson video opens on every participant's own device, the presenter controls it
+function mtVideos(){
+  const p=typeof currentProgress==='function'?currentProgress():{}, next=typeof seqNext==='function'?seqNext():null;
+  const locked=k=>typeof seqRuleOn==='function'&&seqRuleOn()&&typeof SEQ_ORDER!=='undefined'&&SEQ_ORDER.includes(k)&&!p[k]&&k!==next;
+  return [...preparatory,...modules].map(item=>{
+    const url=state.videoLinks[item.key]||''; let src='';
+    try{const u=new URL(url,location.href); if(u.origin===location.origin&&/^\/media\/[0-9a-f]{32}\.[a-z0-9]{2,5}$/.test(u.pathname)) src=u.pathname;}catch{}
+    return src&&!locked(item.key)?{key:item.key,src,title:lessonName(item),cover:coverOf((web.lessons||{})[item.key]||{})}:null;
+  }).filter(Boolean);
+}
+function mtPick(){
+  document.getElementById('mt-pick')?.remove();
+  const list=mtVideos();
+  const el=document.createElement('div'); el.id='mt-pick'; el.className='mt-pick';
+  el.innerHTML=`<div class="mt-pick-box card"><div class="mt-pick-head"><b>📺 ${esc(mtt('material'))}</b><button class="btn ghost sm" type="button" data-mt-pick-close>✕</button></div>
+    <p class="small muted">${esc(mtt('pickLead'))}</p>
+    ${list.length?`<div class="mt-pick-list">${list.map(v=>`<button type="button" class="mt-pick-item" data-mt-pick-src="${esc(v.src)}" data-mt-pick-title="${esc(v.title)}">
+      ${v.cover?`<img src="${esc(v.cover)}" alt="" loading="lazy">`:'<span class="mt-pick-ph">▶</span>'}<span>${esc(v.title)}</span></button>`).join('')}</div>`
+      :`<p>${esc(mtt('noVideos'))}</p>`}</div>`;
+  mtStage().append(el);
+}
+function mtShowStart(src,title){ document.getElementById('mt-pick')?.remove(); mtShowSend({src,title,t:0,playing:true}); }
+async function mtShowSend(show){
+  if(!mt||!mt.peer) return;
+  try{ const d=await apiRaw('meet/show',{code:mt.code,peer:mt.peer,show}); mtShowApply(d.show,d.now); }catch(e){ if(e.message!=='meetGone') toast(mtt('error')); }
+}
+function mtShowState(v){ return {src:mt.show.src,title:mt.show.title,t:v.currentTime||0,playing:!v.paused&&!v.ended}; }
+function mtShowApply(show,now){
+  if(!mt||mt.phase!=='in') return;
+  const grid=document.getElementById('mt-grid'); if(!grid) return;
+  let panel=document.getElementById('mt-show');
+  if(!show){ if(panel){panel.remove(); mtLayout(); grid.classList.toggle('mt-has-screen',!!grid.querySelector('.mt-screen'));} mt.show=null; return; }
+  const skew=(now||Date.now()/1000)-Date.now()/1000;           // server clock minus this device's clock
+  const fresh=!mt.show||mt.show.src!==show.src||!panel;
+  if(!fresh&&mt.show.v===show.v&&show.mine) return;             // the presenter's own video is the source of truth
+  mt.show=show;
+  if(fresh){
+    panel?.remove();
+    panel=document.createElement('div'); panel.id='mt-show'; panel.className='mt-showpanel mt-screen';
+    panel.innerHTML=`<div class="mt-show-head"><b>📺 ${esc(show.title)}</b>${show.mine?`<button class="mt-ghost" type="button" data-mt-show-close>✕ ${esc(mtt('closeShow'))}</button>`:''}</div>
+      <video playsinline preload="auto" controlsList="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"${show.mine?' controls':''} src="${esc(show.src)}"></video>`;
+    grid.prepend(panel); mtLayout(); grid.classList.add('mt-has-screen');
+    const v=panel.querySelector('video');
+    if(show.mine){
+      let tm=0; const push=()=>{clearTimeout(tm); tm=setTimeout(()=>{ if(mt&&mt.show) mtShowSend(mtShowState(v)); },150);};
+      ['play','pause','seeked','ended'].forEach(ev=>v.addEventListener(ev,push));
+    }
+  }
+  const v=panel.querySelector('video');
+  if(show.mine&&!fresh) return;
+  const want=show.t+(show.playing?Math.max(0,Date.now()/1000+skew-show.at):0);
+  const go=()=>{
+    if(Math.abs((v.currentTime||0)-want)>1.5) try{v.currentTime=want;}catch{}
+    if(show.playing&&v.paused) v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{});
+      if(!panel.querySelector('[data-mt-sound]')) panel.insertAdjacentHTML('beforeend',`<button class="mt-ghost mt-sound" type="button" data-mt-sound>🔊 ${esc(mtt('soundOn'))}</button>`); });
+    if(!show.playing&&!v.paused) v.pause();
+  };
+  if(v.readyState>=1) go(); else v.addEventListener('loadedmetadata',go,{once:true});
+}
+
+// ---- controls
+function mtToggle(kind){
+  const t=kind==='mic'?mt.micTrack:mt.camTrack; if(!t) return;
+  t.enabled=!t.enabled; mtCtl(); mtTile('me'); mtBroadcast();
+}
+async function mtScreen(){
+  if(mt.screenTrack){ mt.screenTrack.onended=null; mt.screenTrack.stop(); mt.screenTrack=null; }
+  else{
+    toast(mtt('screenTip'));
+    let st; try{st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15}},audio:true});}catch{return;}
+    if(!mt) {st.getTracks().forEach(t=>t.stop()); return;}
+    mt.screenTrack=st.getVideoTracks()[0]; mt.screenAudio=st.getAudioTracks()[0]||null;
+    try{mt.screenTrack.contentHint='detail';}catch{}
+    mt.screenTrack.onended=()=>{ if(mt&&mt.screenTrack){mt.screenTrack=null; mtSwapVideo();} };
+  }
+  mtSwapVideo();
+}
+function mtMixAudio(){
+  // while a tab is shown with its sound, the others hear the microphone and the tab together in one track
+  if(mt.mix){ try{mt.mix.ctx.close();}catch{} mt.mix=null; }
+  if(!mt.screenTrack&&mt.screenAudio){ mt.screenAudio.stop(); mt.screenAudio=null; }
+  if(!mt.screenAudio) return mt.micTrack;
+  const ctx=new (window.AudioContext||window.webkitAudioContext)(), dest=ctx.createMediaStreamDestination();
+  ctx.createMediaStreamSource(new MediaStream([mt.screenAudio])).connect(dest);
+  if(mt.micTrack) ctx.createMediaStreamSource(new MediaStream([mt.micTrack])).connect(dest);
+  mt.mix={ctx,track:dest.stream.getAudioTracks()[0]};
+  return mt.mix.track;
+}
+function mtSwapVideo(){
+  const track=mt.screenTrack||mt.camTrack||null, audio=mtMixAudio();
+  for(const c of Object.values(mt.pcs)){
+    for(const t of c.pc.getTransceivers()){
+      const k=t.receiver.track&&t.receiver.track.kind;
+      if(k==='video') t.sender.replaceTrack(track).catch(()=>{});
+      if(k==='audio') t.sender.replaceTrack(audio||null).catch(()=>{});
+    }
+  }
+  mtCtl(); mtTile('me'); mtBroadcast();
+}
+function mtStop(){
+  if(!mt) return;
+  clearTimeout(mt.timer);
+  for(const c of Object.values(mt.pcs)) try{c.pc.close();}catch{}
+  mt.pcs={};
+  if(mt.local) mt.local.getTracks().forEach(t=>t.stop());
+  if(mt.screenTrack) mt.screenTrack.stop();
+  if(mt.screenAudio) mt.screenAudio.stop();
+  if(mt.mix) try{mt.mix.ctx.close();}catch{}
+  mt.show=null;
+  if(mt.peer) mtLeaveCall(mt.code,mt.peer,mt.guestKey);
+  mt.peer=null; mt.phase='done';
+}
+function mtLeaveCall(code,peer,guestKey){
+  const h={Accept:'application/json','Content-Type':'application/json'}; const key=deviceKey(activeMember()); if(key) h.Authorization='Bearer '+key;
+  try{fetch('/api/academy/meet/leave',{method:'POST',credentials:'same-origin',keepalive:true,headers:h,body:JSON.stringify({code,peer,guestKey:guestKey||undefined})}).catch(()=>{});}catch{}
+}
+function mtLeave(silent){
+  mtStop(); mt=null;
+  const s=document.getElementById('mt-stage'); if(s){s.hidden=true; s.innerHTML='';}
+  document.body.classList.remove('mt-on');
+  if(new URLSearchParams(location.hash.slice(1)).has('meet')) history.replaceState(null,'',location.pathname+location.search);
+  if(!silent){ mtData=null; if(state.active==='meet'&&!mtIsGuest()) render(); }
+}
+// a #meet=CODE link opens the meeting once the cabinet is open (signed in)
+let mtHashSeen='';
+function meetHash(){
+  if(!online||!web.ready) return;
+  const code=mtCodeFrom(new URLSearchParams(location.hash.slice(1)).get('meet')||'');
+  if(!code||code===mtHashSeen) return;
+  mtHashSeen=code;
+  if(!mtIsGuest()&&state.active!=='meet'){state.active='meet'; save();}
+  setTimeout(()=>mtOpen(code),0);
+}
+// a candidate without a cabinet: no login screen, only the meeting (render() calls this before the sign-in gate)
+function meetGuest(){
+  if(!online||!web.ready||!mtIsGuest()) return false;
+  if(!new URLSearchParams(location.hash.slice(1)).has('meet')&&!(mt&&mt.guest)) return false;
+  document.getElementById('overlay').innerHTML='';
+  registerShell(`<h1>🎥 ${esc(mtt('title'))}</h1><p class="muted">${esc(mtt('guestLead'))}</p>`);
+  meetHash();
+  return true;
+}
+window.addEventListener('pagehide',()=>{ if(mt&&mt.peer) mtLeaveCall(mt.code,mt.peer,mt.guestKey); });
+document.addEventListener('submit',async e=>{
+  const f=e.target;
+  if(f.id==='mt-new'){
+    e.preventDefault(); const b=f.querySelector('[type=submit]'); b.disabled=true;
+    try{const d=await apiRaw('meet/create',{title:f.title.value}); mtData=null; await mtLoad(); mtOpen(d.room.code);}
+    catch(x){b.disabled=false; siteDialog({text:mtErrText(x)});}
+  }
+  if(f.id==='mt-bylink'){
+    e.preventDefault(); const code=mtCodeFrom(f.link.value);
+    if(!code) return siteDialog({text:mtt('notFound')});
+    mtOpen(code);
+  }
+});
+document.addEventListener('click',async e=>{
+  const t=e.target.closest&&e.target.closest('[data-mt-material],[data-mt-pick-src],[data-mt-pick-close],[data-mt-show-close],[data-mt-sound],[data-mt-open],[data-mt-copy],[data-mt-end],[data-mt-del],[data-mt-reopen],[data-mt-join],[data-mt-cancel],[data-mt-close],[data-mt-mic],[data-mt-cam],[data-mt-screen],[data-mt-leave]');
+  if(!t) return;
+  const d=t.dataset;
+  if(d.mtOpen) return mtOpen(d.mtOpen);
+  if(d.mtCopy){ const url=mtLink(d.mtCopy); try{await navigator.clipboard.writeText(url); toast(mtt('copied'));}catch{window.prompt(mtt('copy'),url);} return; }
+  if(d.mtEnd){ if(!await siteDialog({text:mtt('endAsk'),ok:mtt('end'),cancel:mtt('cancel'),danger:true})) return;
+    try{mtData=await apiRaw('meet/end',{code:d.mtEnd}); if(mt&&mt.code===d.mtEnd) mtLeave(true); render();}catch(x){siteDialog({text:mtErrText(x)});} return; }
+  if(d.mtDel){ if(!await siteDialog({text:mtt('delAsk'),ok:mtt('del'),cancel:mtt('cancel'),danger:true})) return;
+    try{mtData=await apiRaw('meet/remove',{code:d.mtDel}); if(mt&&mt.code===d.mtDel) mtLeave(true); render();}catch(x){siteDialog({text:mtErrText(x)});} return; }
+  if(d.mtReopen!==undefined&&d.mtReopen){ try{mtData=await apiRaw('meet/reopen',{code:d.mtReopen}); render();}catch(x){siteDialog({text:mtErrText(x)});} return; }
+  if(!mt) return;
+  if(t.hasAttribute('data-mt-join')) return mtJoin();
+  if(t.hasAttribute('data-mt-cancel')||t.hasAttribute('data-mt-close')||t.hasAttribute('data-mt-leave')) return mtLeave();
+  if(t.hasAttribute('data-mt-mic')) return mtToggle('mic');
+  if(t.hasAttribute('data-mt-cam')) return mtToggle('cam');
+  if(t.hasAttribute('data-mt-screen')) return mtScreen();
+  if(t.hasAttribute('data-mt-material')) return mtPick();
+  if(d.mtPickSrc) return mtShowStart(d.mtPickSrc, d.mtPickTitle||'');
+  if(t.hasAttribute('data-mt-pick-close')) return document.getElementById('mt-pick')?.remove();
+  if(t.hasAttribute('data-mt-show-close')) return mtShowSend(null);
+  if(t.hasAttribute('data-mt-sound')){ const v=document.querySelector('#mt-show video'); if(v){v.muted=false; v.play().catch(()=>{});} t.remove(); return; }
+});
+Object.assign(T.ru,{meet:'Онлайн-встречи'});Object.assign(T.az,{meet:'Onlayn görüşlər'});Object.assign(T.en,{meet:'Online meetings'});Object.assign(T.tr,{meet:'Çevrimiçi görüşmeler'});
