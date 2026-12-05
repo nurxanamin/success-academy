@@ -18,6 +18,12 @@ function mtIsGuest(){return !(web.admin||(typeof authHasCabinet==='function'&&au
 function mtGuestName(v){try{if(v!==undefined)localStorage.setItem('academy:meet-name',v);return localStorage.getItem('academy:meet-name')||'';}catch{return v||'';}}
 const MT_HAS_RTC=typeof RTCPeerConnection==='function'&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
 
+// the site hides its general toasts, so meetings show their own short notice (above the meeting screen too)
+function mtNotice(text){
+  document.querySelector('.mt-toast')?.remove();
+  const d=document.createElement('div'); d.className='mt-toast'; d.setAttribute('role','status'); d.textContent=text;
+  document.body.append(d); setTimeout(()=>d.remove(),3000);
+}
 function mtLink(code){return location.origin+'/academy#meet='+encodeURIComponent(code);}
 function mtCodeFrom(v){
   v=String(v||'').trim(); const m=v.match(/meet=([A-Za-z0-9_\-]{8,24})/); if(m) return m[1];
@@ -298,7 +304,7 @@ function mtPick(){
 function mtShowStart(src,title){ document.getElementById('mt-pick')?.remove(); mtShowSend({src,title,t:0,playing:true}); }
 async function mtShowSend(show){
   if(!mt||!mt.peer) return;
-  try{ const d=await apiRaw('meet/show',{code:mt.code,peer:mt.peer,show}); mtShowApply(d.show,d.now); }catch(e){ if(e.message!=='meetGone') toast(mtt('error')); }
+  try{ const d=await apiRaw('meet/show',{code:mt.code,peer:mt.peer,show}); mtShowApply(d.show,d.now); }catch(e){ if(e.message!=='meetGone') mtNotice(mtt('error')); }
 }
 function mtShowState(v){ return {src:mt.show.src,title:mt.show.title,t:v.currentTime||0,playing:!v.paused&&!v.ended}; }
 function mtShowApply(show,now){
@@ -342,7 +348,7 @@ function mtToggle(kind){
 async function mtScreen(){
   if(mt.screenTrack){ mt.screenTrack.onended=null; mt.screenTrack.stop(); mt.screenTrack=null; }
   else{
-    toast(mtt('screenTip'));
+    mtNotice(mtt('screenTip'));
     let st; try{st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15}},audio:true});}catch{return;}
     if(!mt) {st.getTracks().forEach(t=>t.stop()); return;}
     mt.screenTrack=st.getVideoTracks()[0]; mt.screenAudio=st.getAudioTracks()[0]||null;
@@ -435,7 +441,12 @@ document.addEventListener('click',async e=>{
   if(!t) return;
   const d=t.dataset;
   if(d.mtOpen) return mtOpen(d.mtOpen);
-  if(d.mtCopy){ const url=mtLink(d.mtCopy); try{await navigator.clipboard.writeText(url); toast(mtt('copied'));}catch{window.prompt(mtt('copy'),url);} return; }
+  if(d.mtCopy){ const url=mtLink(d.mtCopy);
+    try{await navigator.clipboard.writeText(url);}catch{ window.prompt(mtt('copy'),url); return; }
+    mtNotice('✓ '+mtt('copied'));
+    if(!t.dataset.mtWas){ t.dataset.mtWas=t.innerHTML; t.innerHTML='✓ '+esc(mtt('copied')); t.classList.add('mt-done');
+      setTimeout(()=>{ t.innerHTML=t.dataset.mtWas; delete t.dataset.mtWas; t.classList.remove('mt-done'); },2500); }
+    return; }
   if(d.mtEnd){ if(!await siteDialog({text:mtt('endAsk'),ok:mtt('end'),cancel:mtt('cancel'),danger:true})) return;
     try{mtData=await apiRaw('meet/end',{code:d.mtEnd}); if(mt&&mt.code===d.mtEnd) mtLeave(true); render();}catch(x){siteDialog({text:mtErrText(x)});} return; }
   if(d.mtDel){ if(!await siteDialog({text:mtt('delAsk'),ok:mtt('del'),cancel:mtt('cancel'),danger:true})) return;
