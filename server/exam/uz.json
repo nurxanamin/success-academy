@@ -768,7 +768,7 @@
    "options": [
     {
      "id": "uz-exam-q29-c25d1d24",
-     "t": "Ro‘yxatdagi uchta tanishiga qo‘ng‘iroq qilib, ularga qachon uchrashish qulay ekanini so‘rash."
+     "t": "Ro‘yxatdagi uchta tanishiga qo‘ng‘iroq qilib, taklif savolini berish va uchrashuv uchun qachon bir soat bo‘sh vaqti bo‘lishini so‘rash."
     },
     {
      "id": "uz-exam-q29-5f4ee29f",
@@ -791,7 +791,7 @@
    "n": 30,
    "lesson": "Modul 26",
    "lessonTitle": "Statistika va rivojlanish sur’ati",
-   "q": "Taqdimotga kelishga 12 kishi rozi bo‘ldi. Uch kishi keldi va uchalasi ham hamkor bo‘ldi. Rahbar bilan birinchi navbatda qaysi bosqichni tahlil qilish kerak?",
+   "q": "Suhbatga kelishga 12 kishi rozi bo‘ldi. Uch kishi keldi va uchalasi ham hamkor bo‘ldi. Rahbar bilan birinchi navbatda qaysi bosqichni tahlil qilish kerak?",
    "options": [
     {
      "id": "uz-exam-q30-ed41b4c2",
@@ -799,19 +799,19 @@
     },
     {
      "id": "uz-exam-q30-dae156bd",
-     "t": "Uchrashuvga rozilikdan taqdimotda ishtirok etishga o‘tish."
+     "t": "Uchrashuvga rozilikdan suhbatda ishtirok etishga o‘tish."
     },
     {
      "id": "uz-exam-q30-70c8915c",
-     "t": "Taqdimotning o‘zini o‘tkazish."
+     "t": "Suhbatning o‘zini o‘tkazish."
     },
     {
      "id": "uz-exam-q30-6fa7a794",
-     "t": "Taqdimotdan keyin hamkorlarni ro‘yxatdan o‘tkazish."
+     "t": "Suhbatdan keyin hamkorlarni ro‘yxatdan o‘tkazish."
     }
    ],
    "correct": "uz-exam-q30-dae156bd",
-   "why": "Rozi bo‘lgan 12 kishidan faqat uchtasi keldi, kelganlarning hammasi esa hamkor bo‘ldi. Demak, odamlar uchrashuvga rozilik bilan taqdimotga kelish orasida yo‘qolmoqda — aynan shu bosqichni tahlil qilish kerak."
+   "why": "Rozi bo‘lgan 12 kishidan faqat uchtasi keldi, kelganlarning hammasi esa hamkor bo‘ldi. Demak, odamlar uchrashuvga rozilik bilan suhbatga kelish orasida yo‘qolmoqda — aynan shu bosqichni tahlil qilish kerak."
   }
  ]
 }

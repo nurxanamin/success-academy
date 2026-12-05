@@ -768,7 +768,7 @@
    "options": [
     {
      "id": "en-exam-q29-c25d1d24",
-     "t": "Call three acquaintances from the list and ask when it would suit them to meet."
+     "t": "Call three acquaintances from the list, ask the invitation question and ask when they will have an hour free to meet."
     },
     {
      "id": "en-exam-q29-5f4ee29f",
@@ -791,7 +791,7 @@
    "n": 30,
    "lesson": "Module 26",
    "lessonTitle": "Statistics and pace of development",
-   "q": "Twelve people agreed to come to the presentation. Three came, and all three became partners. Which stage should be reviewed with the leader first?",
+   "q": "Twelve people agreed to come to the interview. Three came, and all three became partners. Which stage should be reviewed with the leader first?",
    "options": [
     {
      "id": "en-exam-q30-ed41b4c2",
@@ -799,19 +799,19 @@
     },
     {
      "id": "en-exam-q30-dae156bd",
-     "t": "The step from agreeing to a meeting to attending the presentation."
+     "t": "The step from agreeing to a meeting to attending the interview."
     },
     {
      "id": "en-exam-q30-70c8915c",
-     "t": "Running the presentation itself."
+     "t": "Running the interview itself."
     },
     {
      "id": "en-exam-q30-6fa7a794",
-     "t": "Registering partners after the presentation."
+     "t": "Registering partners after the interview."
     }
    ],
    "correct": "en-exam-q30-dae156bd",
-   "why": "Of the 12 people who agreed, only three came, and everyone who came became a partner. So people are lost between agreeing to a meeting and attending the presentation — that is the stage to review."
+   "why": "Of the 12 people who agreed, only three came, and everyone who came became a partner. So people are lost between agreeing to a meeting and attending the interview — that is the stage to review."
   }
  ]
 }

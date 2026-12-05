@@ -768,7 +768,7 @@
    "options": [
     {
      "id": "az-exam-q29-c25d1d24",
-     "t": "Siyahıdan üç tanışa zəng etmək və görüşmək üçün onlara nə vaxt rahat olduğunu soruşmaq."
+     "t": "Siyahıdan üç tanışa zəng etmək, dəvət sualını vermək və görüş üçün nə vaxt bir saat boş vaxtları olacağını soruşmaq."
     },
     {
      "id": "az-exam-q29-5f4ee29f",
@@ -791,7 +791,7 @@
    "n": 30,
    "lesson": "Modul 26",
    "lessonTitle": "Statistika və inkişaf tempi",
-   "q": "Təqdimata gəlməyə 12 nəfər razılaşdı. Üç nəfər gəldi və üçü də tərəfdaş oldu. Rəhbərlə ilk növbədə hansı mərhələni araşdırmaq lazımdır?",
+   "q": "Müsahibəyə gəlməyə 12 nəfər razılaşdı. Üç nəfər gəldi və üçü də tərəfdaş oldu. Rəhbərlə ilk növbədə hansı mərhələni araşdırmaq lazımdır?",
    "options": [
     {
      "id": "az-exam-q30-ed41b4c2",
@@ -799,19 +799,19 @@
     },
     {
      "id": "az-exam-q30-dae156bd",
-     "t": "Görüşə razılıqdan təqdimatda iştiraka keçidi."
+     "t": "Görüşə razılıqdan müsahibədə iştiraka keçidi."
     },
     {
      "id": "az-exam-q30-70c8915c",
-     "t": "Təqdimatın özünün keçirilməsini."
+     "t": "Müsahibənin özünün keçirilməsini."
     },
     {
      "id": "az-exam-q30-6fa7a794",
-     "t": "Təqdimatdan sonra tərəfdaşların qeydiyyatını."
+     "t": "Müsahibədən sonra tərəfdaşların qeydiyyatını."
     }
    ],
    "correct": "az-exam-q30-dae156bd",
-   "why": "Razılaşan 12 nəfərdən yalnız üçü gəlib, gələnlərin hamısı isə tərəfdaş olub. Deməli, insanlar görüşə razılıqla təqdimata gəliş arasında itir — məhz bu mərhələni araşdırmaq lazımdır."
+   "why": "Razılaşan 12 nəfərdən yalnız üçü gəlib, gələnlərin hamısı isə tərəfdaş olub. Deməli, insanlar görüşə razılıqla müsahibəyə gəliş arasında itir — məhz bu mərhələni araşdırmaq lazımdır."
   }
  ]
 }

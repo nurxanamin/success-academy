@@ -768,7 +768,7 @@
    "options": [
     {
      "id": "tr-exam-q29-c25d1d24",
-     "t": "Listeden üç tanıdığını aramak ve görüşmek için ne zaman uygun olduklarını sormak."
+     "t": "Listeden üç tanıdığını aramak, davet sorusunu sormak ve görüşme için ne zaman bir saat boş vakitleri olacağını sormak."
     },
     {
      "id": "tr-exam-q29-5f4ee29f",
@@ -791,7 +791,7 @@
    "n": 30,
    "lesson": "Modül 26",
    "lessonTitle": "İstatistik ve gelişim hızı",
-   "q": "Sunuma gelmeyi 12 kişi kabul etti. Üç kişi geldi ve üçü de ortak oldu. Liderle ilk olarak hangi aşama incelenmeli?",
+   "q": "İş görüşmesine gelmeyi 12 kişi kabul etti. Üç kişi geldi ve üçü de ortak oldu. Liderle ilk olarak hangi aşama incelenmeli?",
    "options": [
     {
      "id": "tr-exam-q30-ed41b4c2",
@@ -799,19 +799,19 @@
     },
     {
      "id": "tr-exam-q30-dae156bd",
-     "t": "Görüşmeyi kabul etmekten sunuma katılmaya geçiş."
+     "t": "Görüşmeyi kabul etmekten iş görüşmesine katılmaya geçiş."
     },
     {
      "id": "tr-exam-q30-70c8915c",
-     "t": "Sunumun kendisinin yapılması."
+     "t": "İş görüşmesinin kendisinin yapılması."
     },
     {
      "id": "tr-exam-q30-6fa7a794",
-     "t": "Sunumdan sonra ortakların kaydı."
+     "t": "İş görüşmesinden sonra ortakların kaydı."
     }
    ],
    "correct": "tr-exam-q30-dae156bd",
-   "why": "Kabul eden 12 kişiden yalnızca üçü geldi ve gelenlerin hepsi ortak oldu. Demek ki kişiler görüşmeyi kabul etmekle sunuma gelmek arasında kaybediliyor — incelenmesi gereken aşama budur."
+   "why": "Kabul eden 12 kişiden yalnızca üçü geldi ve gelenlerin hepsi ortak oldu. Demek ki kişiler görüşmeyi kabul etmekle iş görüşmesine gelmek arasında kaybediliyor — incelenmesi gereken aşama budur."
   }
  ]
 }
