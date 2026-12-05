@@ -66,7 +66,7 @@
    "options": [
     {
      "id": "uz-exam-q03-3fb58cc6",
-     "t": "To‘rtinchi pozitsiya va 40% chegirmaga."
+     "t": "Beshinchi pozitsiya va 40% chegirmaga."
     },
     {
      "id": "uz-exam-q03-177a2172",
@@ -78,11 +78,11 @@
     },
     {
      "id": "uz-exam-q03-e1a2fe2e",
-     "t": "Uchinchi pozitsiya va 35% chegirmaga."
+     "t": "To‘rtinchi pozitsiya va 35% chegirmaga."
     }
    ],
    "correct": "uz-exam-q03-e1a2fe2e",
-   "why": "Pozitsiyalar hajmi mos ravishda 100, 250, 600 va 1 000 PV, chegirmalar esa 20%, 30%, 35% va 40%."
+   "why": "Beshta pozitsiya hajmi mos ravishda 10, 100, 250, 600 va 1 000 PV, chegirmalar esa 10%, 20%, 30%, 35% va 40%."
   },
   {
    "id": "uz-exam-q04",

@@ -66,7 +66,7 @@
    "options": [
     {
      "id": "en-exam-q03-3fb58cc6",
-     "t": "Fourth position and a 40% discount."
+     "t": "Fifth position and a 40% discount."
     },
     {
      "id": "en-exam-q03-177a2172",
@@ -78,11 +78,11 @@
     },
     {
      "id": "en-exam-q03-e1a2fe2e",
-     "t": "Third position and a 35% discount."
+     "t": "Fourth position and a 35% discount."
     }
    ],
    "correct": "en-exam-q03-e1a2fe2e",
-   "why": "The four positions require 100, 250, 600 and 1,000 PV. Their discounts are 20%, 30%, 35% and 40%, respectively."
+   "why": "The five positions require 10, 100, 250, 600 and 1,000 PV. Their discounts are 10%, 20%, 30%, 35% and 40%, respectively."
   },
   {
    "id": "en-exam-q04",

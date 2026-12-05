@@ -269,7 +269,7 @@
       setPage('marketing'); await wait(20);
       check('plan: renamed to План вознаграждения', $('h1')?.textContent === 'План вознаграждения' && document.body.innerText.includes('План вознаграждения') && !/Маркетинг-план/i.test(document.body.innerText));
       const row600 = $$('.plan-discounts tbody tr[data-pv="600"] td').map(td => td.textContent.trim());
-      check('plan: 600 PV -> 35% discount, 11% binary; 10 PV gives only the binary rate', row600[1] === '35%' && row600[2] === '11%' && $$('.plan-discounts tbody tr[data-pv="10"] td')[1]?.textContent.trim() === '—', JSON.stringify(row600));
+      check('plan: discounts 10 PV 10%, 100 PV 20%, 250 PV 30%, 600 PV 35% (11% binary), 1000 PV 40%', row600[1] === '35%' && row600[2] === '11%' && ['10','100','250','1000'].map(pv => $$('.plan-discounts tbody tr[data-pv="' + pv + '"] td')[1]?.textContent.trim()).join() === '10%,20%,30%,40%', JSON.stringify(row600));
       check('plan: car bonus and apartment bonus in the career table, sets 45-60%', $$('.plan-career .plan-tag').length === 2 && /45%/.test($('.plan-sets')?.textContent || '') && /60%/.test($('.plan-sets')?.textContent || ''));
       check('plan: 5+5 shows two fives of partners, travel bonus has the six-month table', $$('.plan-five-dots span').length === 10 && $$('.plan-six tbody tr').length === 6 && $$('.plan-allowance tbody tr').length === 5);
       const ranks = $$('.plan-career tbody tr');

@@ -66,7 +66,7 @@
    "options": [
     {
      "id": "az-exam-q03-3fb58cc6",
-     "t": "Dördüncü mövqeyə və 40% endirimə."
+     "t": "Beşinci mövqeyə və 40% endirimə."
     },
     {
      "id": "az-exam-q03-177a2172",
@@ -78,11 +78,11 @@
     },
     {
      "id": "az-exam-q03-e1a2fe2e",
-     "t": "Üçüncü mövqeyə və 35% endirimə."
+     "t": "Dördüncü mövqeyə və 35% endirimə."
     }
    ],
    "correct": "az-exam-q03-e1a2fe2e",
-   "why": "Mövqelər üzrə həcmlər 100, 250, 600 və 1 000 PV, müvafiq endirimlər isə 20%, 30%, 35% və 40%-dir."
+   "why": "Beş mövqe üzrə həcmlər 10, 100, 250, 600 və 1 000 PV, müvafiq endirimlər isə 10%, 20%, 30%, 35% və 40%-dir."
   },
   {
    "id": "az-exam-q04",

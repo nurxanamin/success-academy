@@ -2016,7 +2016,7 @@ function planGo(i){const el=document.getElementById('plan-b'+i);if(el)el.scrollI
 function renderMarketing(){
  const t=planTx(),kick=t.kicker,n=(i)=>String(i).padStart(2,'0')+'. '+t.names[i-1];
  const caption=String(kick).split('·')[0].trim()+' · TTS International';
- const s1=[[10,0,5],[100,20,7],[250,30,9],[600,35,11],[1000,40,13]].map(([pv,d,b])=>`<tr data-pv="${pv}"><td>${esc(t.from.replace('{n}',planNum(pv)))}</td><td class="hl">${d?planPct(d):'—'}</td><td class="hl">${planPct(b)}</td></tr>`);
+ const s1=[[10,10,5],[100,20,7],[250,30,9],[600,35,11],[1000,40,13]].map(([pv,d,b])=>`<tr data-pv="${pv}"><td>${esc(t.from.replace('{n}',planNum(pv)))}</td><td class="hl">${d?planPct(d):'—'}</td><td class="hl">${planPct(b)}</td></tr>`);
  const s2=[[1000,900,100],[3000,2700,300],[5000,4500,500],[10000,9500,500]].map(r=>`<tr><td>${planMoney(r[0])}</td><td>${planMoney(r[1])}</td><td class="hl">${planMoney(r[2])}</td></tr>`);
  const career=[['Star',1000,0],['Bronze Star',3000,0],['Silver Star',6000,25],['Gold Star',15000,100],['Crown Star',35000,200],['Shining Star',75000,500],['Diamond Star',150000,1000],['Royal Star',350000,3000],['King Star',750000,10000],['World Star',1500000,20000]]
   .map(([nm,pv,b],i)=>`<tr data-rank="${i+1}"><td><span class="plan-step">${i+1}</span>${esc(nm)}</td><td>${planNum(pv)}</td><td class="hl">${b?planMoney(b):'—'}${i===9?`<span class="plan-tag">${esc(t.autoB)}</span>`:''}</td></tr>`)
