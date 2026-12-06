@@ -185,6 +185,15 @@ class Meet:
                                 (row['code'], time.time() - PEER_TIMEOUT)).fetchone()[0]
         return {'room': self._public_room(row, live, who), 'max': MAX_PEERS}
 
+    def set_title(self, member, issuer, body: dict) -> dict:
+        """The topic of the partner's meeting, shown to everyone who opens the link (and live in the meeting)."""
+        who = self._who(member, issuer)
+        code = self.room(member, issuer)['room']['code']
+        title = ' '.join(str(body.get('title') or '').split())[:TITLE_LIMIT]
+        with transaction(self.db) as conn:
+            conn.execute('UPDATE meet_rooms SET title = ? WHERE code = ? AND owner = ?', (title, code, who))
+        return self.room(member, issuer)
+
     def renew(self, member, issuer, body: dict) -> dict:
         """A new link for the permanent room (the old link stops working), e.g. when it reached the wrong people."""
         who = self._who(member, issuer)
@@ -306,7 +315,7 @@ class Meet:
                              (row['code'], peer, got[-1]['id']))
             peers = [p for p in self._peers(conn, row['code']) if p['peer'] != peer]
             show = self._show_public(row['showing'], who)
-        return {'now': time.time(), 'show': show, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
+        return {'now': time.time(), 'title': row['title'], 'show': show, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
 
     # ------------------------------------------------------------ «Показать материал»
     @staticmethod

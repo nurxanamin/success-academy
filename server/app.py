@@ -44,6 +44,11 @@ ROOT = Path(__file__).resolve().parent.parent
 APP_FILE = ROOT / 'public' / 'academy.html'
 ADMIN_FILE = ROOT / 'public' / 'admin.html'
 PLAN_IMG_DIR = ROOT / 'public' / 'img' / 'plan'
+# Background blur in meetings: MediaPipe files served from the site itself (no outside service).
+VENDOR_FILES = {'mediapipe/vision_bundle.mjs': 'text/javascript; charset=utf-8',
+                'mediapipe/selfie_segmenter.tflite': 'application/octet-stream',
+                'mediapipe/wasm/vision_wasm_internal.js': 'text/javascript; charset=utf-8',
+                'mediapipe/wasm/vision_wasm_internal.wasm': 'application/wasm'}
 PLAN_IMG_RE = re.compile(r'^[a-z]{1,30}\.jpg$')
 COOKIE = 'academy_session'
 MAX_BODY = 32 * 1024
@@ -176,7 +181,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def send_html(self, status, body: bytes, extra=None):
         frame = urlsplit(self.cfg.products_url)
-        csp = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+        csp = ("default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; "
                f"img-src 'self' data: https:; connect-src 'self'; frame-src 'self' {frame.scheme}://{frame.netloc}; "
                "frame-ancestors 'self'; form-action 'self'; base-uri 'none'")
         # The cabinet page is ~2 MB: with an ETag the browser keeps its copy and only asks "changed?" (304),
@@ -290,6 +295,15 @@ class Handler(BaseHTTPRequestHandler):
             if self.command != 'HEAD':
                 self.wfile.write(data)
             return
+        if path.startswith('/vendor/') and path[len('/vendor/'):] in VENDOR_FILES:
+            target = ROOT / 'public' / 'vendor' / path[len('/vendor/'):]
+            if not target.is_file():
+                return self.send_json(HTTPStatus.NOT_FOUND, {'error': 'notFound'})
+            data = target.read_bytes()
+            self._headers(HTTPStatus.OK, VENDOR_FILES[path[len('/vendor/'):]], len(data), [('Cache-Control', 'public, max-age=604800')])
+            if self.command != 'HEAD':
+                self.wfile.write(data)
+            return
         if path in ('/manifest.webmanifest', '/sw.js', '/favicon.ico'):   # installable on a phone (PWA) + tab icon
             data = (APP_FILE.parent / path.lstrip('/')).read_bytes()
             mime = {'webmanifest': 'application/manifest+json', 'js': 'text/javascript; charset=utf-8',
@@ -298,7 +312,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.command != 'HEAD':
                 self.wfile.write(data)
             return
-        bm = re.match(r'^/img/(birthday|ai|app|exam)/([a-z0-9\-]{2,12}\.(?:jpg|png))$', path)
+        bm = re.match(r'^/img/(birthday|ai|app|exam|meetbg)/([a-z0-9\-]{2,12}\.(?:jpg|png))$', path)
         if bm and (APP_FILE.parent / 'img' / bm.group(1) / bm.group(2)).is_file():
             data = (APP_FILE.parent / 'img' / bm.group(1) / bm.group(2)).read_bytes()
             mime = 'image/png' if bm.group(2).endswith('.png') else 'image/jpeg'
@@ -486,17 +500,23 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     member, issuer = self.quiz._sender_conn(sess, self.bearer())
                 except ApiError as err:            # a candidate without a cabinet joins a room by its link as a guest
-                    if err.code != 'restricted' or act not in ('info', 'join', 'poll', 'leave'):
+                    if err.code != 'restricted' or act not in ('info', 'join', 'poll', 'leave', 'diag'):
                         raise
                     member, issuer = None, None
                 if method == 'GET' and act == 'room':
                     return self.send_json(200, self.meet.room(member, issuer))
+                if method == 'POST' and act == 'title':
+                    return self.send_json(200, self.meet.set_title(member, issuer, data))
                 if method == 'POST' and act == 'renew':
                     return self.send_json(200, self.meet.renew(member, issuer, data))
                 if method == 'GET' and act == 'mine':
                     return self.send_json(200, self.meet.mine(member, issuer))
                 if method == 'GET' and act == 'info':
                     return self.send_json(200, self.meet.info(member, issuer, data.get('code')))
+                if method == 'POST' and act == 'diag':      # a meeting feature failed in someone's browser: one log line
+                    sys.stderr.write('meet diag: ' + json.dumps({k: str(data.get(k, ''))[:300] for k in ('what', 'why', 'ua')},
+                                                              ensure_ascii=False) + '\n')
+                    return self.send_json(200, {'ok': True})
                 if method == 'POST' and act in ('create', 'join', 'poll', 'leave', 'end', 'remove', 'reopen', 'show'):
                     return self.send_json(200, getattr(self.meet, act)(member, issuer, data))
             if method == 'GET' and name == 'billing':

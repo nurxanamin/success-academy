@@ -160,6 +160,20 @@ class MeetTest(unittest.TestCase):
         self.assertEqual(Client(self.base).api('meet/join', {'code': n['room']['code'], 'name': 'Гость'})[0], 200)
         self.assertEqual(Client(self.base).api('meet/room')[0], 401)
 
+    def test_07_meeting_topic(self):
+        c = Client(self.base)
+        c.login('topic-owner', True)
+        code = c.api('meet/room')[1]['room']['code']
+        st, d = c.api('meet/title', {'title': '  Академия   успеха  '})
+        self.assertEqual((st, d['room']['title'], d['room']['code']), (200, 'Академия успеха', code))
+        g = Client(self.base)
+        self.assertEqual(g.api('meet/info?code=' + code)[1]['room']['title'], 'Академия успеха')
+        j = g.api('meet/join', {'code': code, 'name': 'Гость'})[1]
+        c.api('meet/title', {'title': 'Знакомство'})
+        d = g.api('meet/poll', {'code': code, 'peer': j['peer'], 'guestKey': j['guestKey'], 'signals': []})[1]
+        self.assertEqual(d['title'], 'Знакомство')                     # changes reach those already inside
+        self.assertEqual(g.api('meet/title', {'title': 'x'})[0], 401)   # a guest cannot change it
+
 
 if __name__ == '__main__':
     unittest.main()
