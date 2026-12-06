@@ -798,6 +798,9 @@ function lessonMaterials(key) {""",
     #     a candidate opens the test in the language the partner works in, not in the browser's language.
     ("  const url=livePage('#take='+encodeURIComponent(token));",
      "  const url=livePage('#'+new URLSearchParams({take:token,lang:state.lang}));", 1),
+    # 57. (patch 57) «Объём»: the same colours and background with depth (layered shadows, raised cards, convex
+    #     buttons) and the background circles brighter and larger. Styles: tools/patches/depth.css (last, so it wins).
+    ('</style>', (ROOT / 'tools' / 'patches' / 'depth.css').read_text(encoding='utf-8') + '</style>', 1),
 ]
 
 

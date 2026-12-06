@@ -710,7 +710,63 @@ body.mt-on{overflow:hidden}
 .mt-title-form input{flex:1;min-width:0;background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:10px;padding:7px 10px;font-weight:700;font-size:14px}
 .mt-title-form input::placeholder{color:#ffffff88}
 .mt-title-form input:focus{outline:2px solid var(--teal);background:#ffffff22}
-.rs-btns{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.rs-del{color:#a23b2a}.nx-next{margin-left:auto;display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--teal-action);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}.nx-next:hover{background:var(--teal-deep)}.nx-next b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}.nx-label{opacity:.85}@media (max-width:640px){.nx-next{margin-left:0;flex-basis:100%;justify-content:center}}</style>
+.rs-btns{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.rs-del{color:#a23b2a}.nx-next{margin-left:auto;display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--teal-action);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}.nx-next:hover{background:var(--teal-deep)}.nx-next b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}.nx-label{opacity:.85}@media (max-width:640px){.nx-next{margin-left:0;flex-basis:100%;justify-content:center}}/* «Объём» — the current design, same colours and background, with depth (3D) and brighter, larger decoration */
+:root{
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(0,60,62,.06),0 10px 22px rgba(0,60,62,.09),0 24px 48px rgba(0,60,62,.08);
+  --lift:0 1px 0 rgba(255,255,255,.95) inset,0 4px 8px rgba(0,60,62,.08),0 18px 34px rgba(0,60,62,.13),0 36px 70px rgba(0,60,62,.10);
+}
+/* background decoration: the same turquoise circles, brighter and larger */
+body{background:
+  radial-gradient(circle at 104% -12%,rgba(24,163,154,.16) 0 33%,rgba(24,163,154,0) 33.4%),
+  radial-gradient(circle at 88% -24%,rgba(24,163,154,.10) 0 44%,rgba(24,163,154,0) 44.4%),
+  radial-gradient(circle at -6% 108%,rgba(24,163,154,.12) 0 31%,rgba(24,163,154,0) 31.4%),
+  radial-gradient(circle at 8% 122%,rgba(24,163,154,.07) 0 42%,rgba(24,163,154,0) 42.4%),
+  var(--bg)!important;background-attachment:fixed!important}
+.side{background:
+  radial-gradient(circle at 125% 104%,rgba(255,255,255,.13) 0 40%,rgba(255,255,255,0) 40.6%),
+  radial-gradient(circle at -18% 112%,rgba(255,255,255,.09) 0 46%,rgba(255,255,255,0) 46.6%),
+  radial-gradient(circle at 115% -6%,rgba(255,255,255,.07) 0 26%,rgba(255,255,255,0) 26.6%),
+  linear-gradient(180deg,#006a71,var(--sidebar) 40%,#004c51)!important;
+  box-shadow:6px 0 24px rgba(0,60,62,.18),inset -1px 0 0 rgba(255,255,255,.08)}
+.banner::before{background:radial-gradient(circle,rgba(255,255,255,.19) 0 64%,rgba(255,255,255,.07) 68%,rgba(255,255,255,0) 71%)!important;width:640px!important;height:640px!important}
+.banner::after{background:radial-gradient(circle,rgba(255,255,255,.14) 0 64%,rgba(255,255,255,.05) 68%,rgba(255,255,255,0) 71%)!important;width:900px!important;height:900px!important}
+/* cards: raised slabs — light edge on top, soft layered shadow below */
+.card,.lesson,.plan-card,.inv-card,.mt-mine,.mt-how{background:linear-gradient(180deg,#ffffff 0%,#fbfdfd 100%)!important;
+  box-shadow:var(--shadow)!important;border:1px solid rgba(0,94,101,.10)!important;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.lesson:hover,.plan-card:hover{transform:translateY(-3px);box-shadow:var(--lift)!important}
+.stat{position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle,rgba(24,163,154,.16),rgba(24,163,154,0) 70%)}
+.stat strong{background:linear-gradient(180deg,var(--teal-ink),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent!important;
+  filter:drop-shadow(0 2px 2px rgba(0,94,101,.18))}
+/* banner: deeper, with a lit top edge */
+.banner{box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 -10px 30px rgba(0,0,0,.08) inset,0 14px 30px rgba(0,86,91,.25),0 30px 60px rgba(0,86,91,.18)!important}
+/* buttons: convex, pressed when clicked */
+.btn{background:linear-gradient(180deg,#0aa3ad 0%,var(--teal-action) 55%,#00838c 100%)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -2px 0 rgba(0,0,0,.12) inset,0 3px 0 #006d74,0 6px 14px rgba(0,116,124,.28)!important;
+  transform:translateY(0);transition:transform .1s,box-shadow .1s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 0 0 #006d74,0 2px 6px rgba(0,116,124,.25)!important}
+.btn.ghost,.filter-btn{background:linear-gradient(180deg,#fff,#f2f7f7)!important;box-shadow:0 1px 0 #fff inset,0 2px 0 rgba(0,94,101,.14),0 4px 10px rgba(0,60,62,.07)!important}
+.banner .btn{background:linear-gradient(180deg,#fff,#eef7f7)!important;box-shadow:0 2px 0 rgba(0,0,0,.12),0 8px 18px rgba(0,0,0,.18)!important}
+/* sidebar: the active section stands out like a raised tab */
+.navbutton.active{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.10))!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 6px 14px rgba(0,0,0,.18),inset 3px 0 0 #7fe0e6}
+.academy-logo-tile{box-shadow:0 1px 0 #fff inset,0 10px 24px rgba(0,0,0,.28),0 0 0 4px rgba(255,255,255,.08)!important;transform:translateZ(0)}
+.side-lang{box-shadow:inset 0 2px 6px rgba(0,0,0,.18)}
+.side-lang button[aria-pressed=true]{box-shadow:0 2px 0 rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.15)}
+/* lesson covers: a little depth inside the card */
+.lesson-cover,.lesson img{border-radius:10px;box-shadow:0 8px 18px rgba(0,60,62,.16)}
+/* invitation examples: raised strips */
+.top-invite{box-shadow:0 1px 0 #fff inset,0 4px 12px rgba(0,94,101,.12)!important}
+.top-invite-hint{box-shadow:0 4px 12px rgba(150,110,20,.10)}
+h1{text-shadow:0 2px 0 rgba(255,255,255,.8),0 6px 14px rgba(0,60,62,.10)}
+
+/* the 3D emblem from the Success Academy picture in place of the flat logo, straight on the turquoise menu (no white tile) */
+.academy-logo-tile{background:transparent!important;box-shadow:none!important;overflow:visible!important;width:150px!important;height:100px!important;border-radius:0!important}
+.academy-sidebar-logo{content:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwIDIwIDE0NTAgOTYwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0id2luZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1ZmQ2YzYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iIzIyYTg5OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBkNzQ2OSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0id2luZ1IiIHgxPSIxIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGNjYmJiIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiMxYzllOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjZjNjIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvZHkiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWY5YThjIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMwZDc0NjkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTVhNTIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJhbGwiIGN4PSIuMzUiIGN5PSIuMyIgcj0iLjc1Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2NlNmQ4Ii8+PHN0b3Agb2Zmc2V0PSIuMzUiIHN0b3AtY29sb3I9IiMyYmIzYTMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjZhNjEiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8IS0tIDNEOiByYWlzZWQgZWRnZXMgbGl0IGZyb20gdGhlIHRvcCBsZWZ0LCBhIHNvZnQgc2hhZG93IHVuZGVyIHRoZSBzaGFwZXMgLS0+CiAgICA8ZmlsdGVyIGlkPSJlbWJvc3MiIHg9Ii0xMCUiIHk9Ii0xMCUiIHdpZHRoPSIxMjAlIiBoZWlnaHQ9IjEyNSUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgaW49IlNvdXJjZUFscGhhIiBzdGREZXZpYXRpb249IjkiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVTcGVjdWxhckxpZ2h0aW5nIGluPSJibHVyIiBzdXJmYWNlU2NhbGU9IjciIHNwZWN1bGFyQ29uc3RhbnQ9IjEuMTUiIHNwZWN1bGFyRXhwb25lbnQ9IjE4IiBsaWdodGluZy1jb2xvcj0iI2ZmZmZmZiIgcmVzdWx0PSJzcGVjIj4KICAgICAgICA8ZmVQb2ludExpZ2h0IHg9Ii00MDAiIHk9Ii02MDAiIHo9IjcwMCIvPgogICAgICA8L2ZlU3BlY3VsYXJMaWdodGluZz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJzcGVjIiBpbjI9IlNvdXJjZUFscGhhIiBvcGVyYXRvcj0iaW4iIHJlc3VsdD0ic3BlY0luIi8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJzcGVjSW4iIG9wZXJhdG9yPSJhcml0aG1ldGljIiBrMT0iMCIgazI9IjEiIGszPSIuNyIgazQ9IjAiIHJlc3VsdD0ibGl0Ii8+CiAgICAgIDxmZURyb3BTaGFkb3cgaW49ImxpdCIgZHg9IjAiIGR5PSIxNCIgc3RkRGV2aWF0aW9uPSIxMiIgZmxvb2QtY29sb3I9IiMwMDI2MmEiIGZsb29kLW9wYWNpdHk9Ii41NSIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDwhLS0gdGhpY2tuZXNzOiB0aGUgc2FtZSBzaGFwZXMsIGRhcmtlciwgc2xpZ2h0bHkgbG93ZXIgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAxNikiIHN0cm9rZT0iIzAzMmUyOSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOTUiPgogICAgPGNpcmNsZSBjeD0iNzU1IiBjeT0iMTYyIiByPSIxMjIiIGZpbGw9IiMwNjRhNDMiLz4KICAgIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjMxOCIgcj0iOTIiIGZpbGw9IiMwNjRhNDMiLz4KICAgIDxjaXJjbGUgY3g9IjExMTAiIGN5PSIzMTgiIHI9IjkyIiBmaWxsPSIjMDY0YTQzIi8+CiAgICA8cGF0aCBkPSJNNDkwIDQzOCBRNzU1IDE2NSAxMDIyIDQzOCBDOTU1IDYxMCA4MDAgODIwIDc1NSA5NDggQzcxMCA4MjAgNTU3IDYxMCA0OTAgNDM4IFoiIGZpbGw9IiMwNjRhNDMiLz4KICAgIDxwYXRoIGQ9Ik0yMDUgNDM2IFE1NjUgNDA1IDc0OCA5NDYgUTQ0MCA3MDAgOTIgNzE2IFoiIGZpbGw9IiMwNjRhNDMiLz4KICAgIDxwYXRoIGQ9Ik0xMzA1IDQzNiBROTQ1IDQwNSA3NjIgOTQ2IFExMDcwIDcwMCAxNDE4IDcxNiBaIiBmaWxsPSIjMDY0YTQzIi8+CiAgICA8cGF0aCBkPSJNNzggNzgyIFE0NzAgNzUyIDc0OCA5NTIgUTQyMCA4NTggNjIgOTM2IFoiIGZpbGw9IiMwNjRhNDMiLz4KICAgIDxwYXRoIGQ9Ik0xNDMyIDc4MiBRMTA0MCA3NTIgNzYyIDk1MiBRMTA5MCA4NTggMTQ0OCA5MzYgWiIgZmlsbD0iIzA2NGE0MyIvPgogIDwvZz4KICA8ZyBmaWx0ZXI9InVybCgjZW1ib3NzKSIgc3Ryb2tlPSIjMDY0NjNmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPCEtLSBwZW9wbGU6IHRocmVlIGhlYWRzIC0tPgogICAgPGNpcmNsZSBjeD0iNzU1IiBjeT0iMTYyIiByPSIxMjIiIGZpbGw9InVybCgjYmFsbCkiLz4KICAgIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjMxOCIgcj0iOTIiIGZpbGw9InVybCgjYmFsbCkiLz4KICAgIDxjaXJjbGUgY3g9IjExMTAiIGN5PSIzMTgiIHI9IjkyIiBmaWxsPSJ1cmwoI2JhbGwpIi8+CiAgICA8IS0tIGNlbnRyZSBmaWd1cmUgLS0+CiAgICA8cGF0aCBkPSJNNDkwIDQzOCBRNzU1IDE2NSAxMDIyIDQzOCBDOTU1IDYxMCA4MDAgODIwIDc1NSA5NDggQzcxMCA4MjAgNTU3IDYxMCA0OTAgNDM4IFoiIGZpbGw9InVybCgjYm9keSkiLz4KICAgIDwhLS0gYm9vayBwYWdlcywgdXBwZXIgcGFpciAtLT4KICAgIDxwYXRoIGQ9Ik0yMDUgNDM2IFE1NjUgNDA1IDc0OCA5NDYgUTQ0MCA3MDAgOTIgNzE2IFoiIGZpbGw9InVybCgjd2luZykiLz4KICAgIDxwYXRoIGQ9Ik0xMzA1IDQzNiBROTQ1IDQwNSA3NjIgOTQ2IFExMDcwIDcwMCAxNDE4IDcxNiBaIiBmaWxsPSJ1cmwoI3dpbmdSKSIvPgogICAgPCEtLSBib29rIHBhZ2VzLCBsb3dlciBwYWlyIC0tPgogICAgPHBhdGggZD0iTTc4IDc4MiBRNDcwIDc1MiA3NDggOTUyIFE0MjAgODU4IDYyIDkzNiBaIiBmaWxsPSJ1cmwoI3dpbmcpIi8+CiAgICA8cGF0aCBkPSJNMTQzMiA3ODIgUTEwNDAgNzUyIDc2MiA5NTIgUTEwOTAgODU4IDE0NDggOTM2IFoiIGZpbGw9InVybCgjd2luZ1IpIi8+CiAgPC9nPgo8L3N2Zz4K);width:150px!important;height:100px!important;object-fit:contain;transform:none!important;filter:drop-shadow(0 0 12px rgba(255,255,255,.28)) drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+@media (max-width:760px){.academy-logo-tile{width:86px!important;height:58px!important}.academy-sidebar-logo{width:86px!important;height:58px!important}}
+</style>
 
 
 
