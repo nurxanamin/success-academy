@@ -165,6 +165,37 @@ class Meet:
             row = conn.execute('SELECT * FROM meet_rooms WHERE code = ?', (code,)).fetchone()
             return {'room': self._public_room(row, 0, who)}
 
+    def room(self, member, issuer) -> dict:
+        """The partner's one permanent meeting room (created on first use): one link to send every time.
+        Rooms made before (several per person) keep working; the newest one becomes the permanent room."""
+        who = self._who(member, issuer)
+        with transaction(self.db) as conn:
+            row = conn.execute('SELECT * FROM meet_rooms WHERE owner = ? ORDER BY created_at DESC LIMIT 1', (who,)).fetchone()
+            if not row:
+                code = secrets.token_urlsafe(9)
+                conn.execute('INSERT INTO meet_rooms (code, owner, owner_name, title, created_at) VALUES (?,?,?,?,?)',
+                             (code, who, self._display_name(member), '', now_iso()))
+                row = conn.execute('SELECT * FROM meet_rooms WHERE code = ?', (code,)).fetchone()
+            elif row['ended_at']:                      # a permanent link always works
+                conn.execute('UPDATE meet_rooms SET ended_at = NULL WHERE code = ?', (row['code'],))
+                row = conn.execute('SELECT * FROM meet_rooms WHERE code = ?', (row['code'],)).fetchone()
+            elif member and row['owner_name'] != self._display_name(member):
+                conn.execute('UPDATE meet_rooms SET owner_name = ? WHERE code = ?', (self._display_name(member), row['code']))
+            live = conn.execute('SELECT COUNT(*) FROM meet_peers WHERE room = ? AND seen_at >= ?',
+                                (row['code'], time.time() - PEER_TIMEOUT)).fetchone()[0]
+        return {'room': self._public_room(row, live, who), 'max': MAX_PEERS}
+
+    def renew(self, member, issuer, body: dict) -> dict:
+        """A new link for the permanent room (the old link stops working), e.g. when it reached the wrong people."""
+        who = self._who(member, issuer)
+        cur = self.room(member, issuer)['room']['code']
+        with transaction(self.db) as conn:
+            code = secrets.token_urlsafe(9)
+            conn.execute('DELETE FROM meet_signals WHERE room = ?', (cur,))
+            conn.execute('DELETE FROM meet_peers WHERE room = ?', (cur,))
+            conn.execute('UPDATE meet_rooms SET code = ?, showing = NULL WHERE code = ? AND owner = ?', (code, cur, who))
+        return self.room(member, issuer)
+
     def mine(self, member, issuer) -> dict:
         who = self._who(member, issuer)
         conn = connect(self.db)

@@ -81,3 +81,8 @@ body.mt-on{overflow:hidden}
 .mt-miss{position:absolute;top:10px;right:10px;font-size:12.5px;font-weight:700;color:#fff;background:#cf5461;border-radius:8px;padding:2px 8px}
 .mt-miss:empty{display:none}
 .mt-note-act{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.mt-mine{display:grid;gap:12px;max-width:860px;margin:4px 0 14px}
+.mt-mine .mt-link code{font-size:14px;padding:10px 12px}
+.mt-bylink{max-width:860px;margin-bottom:14px}
+.mt-unmute{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:6;background:var(--teal);color:#fff;border:0;border-radius:16px;padding:16px 22px;font-weight:800;font-size:16px;box-shadow:0 10px 30px #0007}
+.mt-err{opacity:.6;font-family:ui-monospace,monospace}

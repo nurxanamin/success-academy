@@ -142,6 +142,24 @@ class MeetTest(unittest.TestCase):
         owner.api('meet/show', {'code': code, 'peer': host['peer'], 'show': None})
         self.assertIsNone(guest.api('meet/poll', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'signals': []})[1]['show'])
 
+    def test_06_one_permanent_room_per_partner(self):
+        c = Client(self.base)
+        c.login('perm-owner', True)
+        status, a = c.api('meet/room')
+        self.assertEqual(status, 200, a)
+        b = c.api('meet/room')[1]
+        self.assertEqual(a['room']['code'], b['room']['code'])           # the same link every time
+        code = a['room']['code']
+        c.api('meet/end', {'code': code})
+        self.assertEqual(c.api('meet/room')[1]['room']['code'], code)    # a permanent link keeps working
+        self.assertFalse(c.api('meet/info?code=' + code)[1]['room']['ended'])
+        status, n = c.api('meet/renew', {})
+        self.assertEqual(status, 200)
+        self.assertNotEqual(n['room']['code'], code)
+        self.assertEqual(c.api('meet/info?code=' + code)[0], 404)       # the old link stops working
+        self.assertEqual(Client(self.base).api('meet/join', {'code': n['room']['code'], 'name': 'Гость'})[0], 200)
+        self.assertEqual(Client(self.base).api('meet/room')[0], 401)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -487,6 +487,10 @@ class Handler(BaseHTTPRequestHandler):
                     if err.code != 'restricted' or act not in ('info', 'join', 'poll', 'leave'):
                         raise
                     member, issuer = None, None
+                if method == 'GET' and act == 'room':
+                    return self.send_json(200, self.meet.room(member, issuer))
+                if method == 'POST' and act == 'renew':
+                    return self.send_json(200, self.meet.renew(member, issuer, data))
                 if method == 'GET' and act == 'mine':
                     return self.send_json(200, self.meet.mine(member, issuer))
                 if method == 'GET' and act == 'info':
