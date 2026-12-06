@@ -52,6 +52,7 @@ VENDOR_FILES = {'mediapipe/vision_bundle.mjs': 'text/javascript; charset=utf-8',
 PLAN_IMG_RE = re.compile(r'^[a-z]{1,30}\.jpg$')
 COOKIE = 'academy_session'
 MAX_BODY = 32 * 1024
+DIAG_SEEN: dict = {}   # (address, hour) -> count of meeting diagnostic lines
 MAX_KB_FILE = 25 * 1024 * 1024
 
 
@@ -514,6 +515,13 @@ class Handler(BaseHTTPRequestHandler):
                 if method == 'GET' and act == 'info':
                     return self.send_json(200, self.meet.info(member, issuer, data.get('code')))
                 if method == 'POST' and act == 'diag':      # a meeting feature failed in someone's browser: one log line
+                    now_h, ip = int(time.time() // 3600), self.client_ip()
+                    seen = DIAG_SEEN.setdefault((ip, now_h), [0])
+                    seen[0] += 1
+                    if len(DIAG_SEEN) > 5000:
+                        DIAG_SEEN.clear()
+                    if seen[0] > 20:                          # at most 20 lines per address per hour
+                        return self.send_json(200, {'ok': True})
                     sys.stderr.write('meet diag: ' + json.dumps({k: str(data.get(k, ''))[:300] for k in ('what', 'why', 'ua')},
                                                               ensure_ascii=False) + '\n')
                     return self.send_json(200, {'ok': True})

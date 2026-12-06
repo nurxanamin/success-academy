@@ -794,6 +794,10 @@ function lessonMaterials(key) {""",
     ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'next_video.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
     ("if(typeof plSpeedBar==='function') plSpeedBar(key);", "if(typeof plSpeedBar==='function') plSpeedBar(key);\n  if(typeof nxButton==='function') nxButton(key);", 1),
     ('</style>', '.nx-next{margin-left:auto;display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--teal-action);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}.nx-next:hover{background:var(--teal-deep)}.nx-next b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}.nx-label{opacity:.85}@media (max-width:640px){.nx-next{margin-left:0;flex-basis:100%;justify-content:center}}</style>', 1),
+    # 56. (patch 56) The candidate test link carries the sender's cabinet language (like the referral links):
+    #     a candidate opens the test in the language the partner works in, not in the browser's language.
+    ("  const url=livePage('#take='+encodeURIComponent(token));",
+     "  const url=livePage('#'+new URLSearchParams({take:token,lang:state.lang}));", 1),
 ]
 
 

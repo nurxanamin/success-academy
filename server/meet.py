@@ -150,6 +150,10 @@ class Meet:
 
     # ------------------------------------------------------------ rooms
     def create(self, member, issuer, body: dict) -> dict:
+        """Kept for old open pages: there is one permanent room per partner now, so it returns that room."""
+        return self.room(member, issuer)
+
+    def _create_extra(self, member, issuer, body: dict) -> dict:
         who = self._who(member, issuer)
         title = str(body.get('title') or '').strip()[:TITLE_LIMIT]
         with transaction(self.db) as conn:

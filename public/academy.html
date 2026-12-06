@@ -5927,7 +5927,7 @@ async function mtEnter(){
   if(!mt) {apiRaw('meet/leave',{code:d.room.code,peer:d.peer}).catch(()=>{}); return;}
   Object.assign(mt,{peer:d.peer,ice:d.iceServers||[],room:d.room,phase:'in',fails:0,guestKey:d.guestKey||null});
   mtDraw();
-  await mtFxRestore();
+  mtFxRestore();          // not awaited: the connections start at once, the background effect follows when loaded
   for(const p of d.peers){mt.names[p.peer]=p.name; await mtCall(p.peer);}
   mtPoll();
 }
@@ -6679,7 +6679,7 @@ async function createServerTestLink(id,takeNow){
   catch(e){return toast(ui(e.message==='restricted'?'testSender':(Object.hasOwn(uiText,e.message)?e.message:'serviceError')));}
   web.testLinks=[...(web.testLinks||[]),{token,testId:id,owner:memberName(activeMember()||{})||'—',created:new Date().toISOString(),used:false}];
   if(takeNow){closeModal();location.hash='take='+token;return;}
-  const url=livePage('#take='+encodeURIComponent(token));
+  const url=livePage('#'+new URLSearchParams({take:token,lang:state.lang}));
   if(state.active==='tests') render();
   showModal('Ссылка кандидату · '+t.name,`<p class="muted small">${esc(ui('testLinkHint'))}</p><div class="linktext">${esc(url)}</div>`,
     `<button class="btn ghost" onclick="copyText('${esc(url)}')">Копировать ссылку</button><button class="btn" onclick="closeModal();location.hash='take=${token}'">Протестировать →</button>`);

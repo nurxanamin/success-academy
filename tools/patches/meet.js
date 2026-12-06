@@ -131,7 +131,7 @@ async function mtEnter(){
   if(!mt) {apiRaw('meet/leave',{code:d.room.code,peer:d.peer}).catch(()=>{}); return;}
   Object.assign(mt,{peer:d.peer,ice:d.iceServers||[],room:d.room,phase:'in',fails:0,guestKey:d.guestKey||null});
   mtDraw();
-  await mtFxRestore();
+  mtFxRestore();          // not awaited: the connections start at once, the background effect follows when loaded
   for(const p of d.peers){mt.names[p.peer]=p.name; await mtCall(p.peer);}
   mtPoll();
 }

@@ -12,7 +12,10 @@ class MeetTest(unittest.TestCase):
     next_n, admin, owner = base.ApiTest.next_n, base.ApiTest.admin, base.ApiTest.owner
 
     def room(self, client, title='Собеседование'):
-        status, data = client.api('meet/create', {'title': title})
+        """The partner's one permanent room, with a fresh link and the given topic (an empty room for each test)."""
+        status, data = client.api('meet/renew', {})
+        self.assertEqual(status, 200, data)
+        status, data = client.api('meet/title', {'title': title})
         self.assertEqual(status, 200, data)
         return data['room']['code']
 
@@ -173,6 +176,13 @@ class MeetTest(unittest.TestCase):
         d = g.api('meet/poll', {'code': code, 'peer': j['peer'], 'guestKey': j['guestKey'], 'signals': []})[1]
         self.assertEqual(d['title'], 'Знакомство')                     # changes reach those already inside
         self.assertEqual(g.api('meet/title', {'title': 'x'})[0], 401)   # a guest cannot change it
+
+    def test_08_old_create_returns_the_permanent_room(self):
+        c = Client(self.base)
+        c.login('legacy-owner', True)
+        a = c.api('meet/room')[1]['room']['code']
+        self.assertEqual(c.api('meet/create', {'title': 'x'})[1]['room']['code'], a)
+        self.assertEqual(len(c.api('meet/mine')[1]['items']), 1)
 
 
 if __name__ == '__main__':
