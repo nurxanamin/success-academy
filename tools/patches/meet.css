@@ -112,3 +112,7 @@ body.mt-on{overflow:hidden}
 .mt-title-form input{flex:1;min-width:0;background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:10px;padding:7px 10px;font-weight:700;font-size:14px}
 .mt-title-form input::placeholder{color:#ffffff88}
 .mt-title-form input:focus{outline:2px solid var(--teal);background:#ffffff22}
+.mt-vol{display:flex;align-items:center;gap:6px;background:#ffffff14;border:1px solid #ffffff2e;border-radius:999px;padding:3px 10px 3px 4px;flex:0 0 auto}
+.mt-vol-ic{background:none;border:0;color:#fff;font-size:17px;padding:2px 4px;cursor:pointer}
+.mt-vol input[type=range]{width:120px;accent-color:var(--teal);margin:0}
+@media (max-width:640px){.mt-vol input[type=range]{width:90px}}
