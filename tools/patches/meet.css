@@ -67,10 +67,14 @@ body.mt-on{overflow:hidden}
 .mt-showpanel video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
 .mt-sound{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:16px;padding:12px 18px}
 .mt-pick{position:absolute;inset:0;z-index:5;background:#0c1d1ecc;display:grid;place-items:center;padding:16px}
-.mt-pick-box{width:min(720px,100%);max-height:calc(100% - 20px);display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.mt-pick-box{width:min(820px,100%);max-height:calc(100% - 20px);overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
 .mt-pick-head{display:flex;align-items:center;gap:10px}.mt-pick-head b{flex:1}
 .mt-pick-box p{margin:0}
-.mt-pick-list{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;padding:2px}
+.mt-pick-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;gap:22px;padding:2px 4px 6px 2px}
+.mt-pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.mt-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mt-pick-group h4{margin:0 0 8px;font-size:14px;color:var(--teal-ink)}
+.mt-pick-group+.mt-pick-group{border-top:1px solid var(--line);padding-top:18px}
 .mt-pick-item{display:grid;gap:6px;text-align:left;background:var(--teal-wash);border:1px solid var(--line);border-radius:12px;padding:8px;color:var(--ink);font-weight:700;font-size:13px}
 .mt-pick-item:hover{border-color:var(--teal)}
 .mt-pick-item img,.mt-pick-ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--teal-soft);display:grid;place-items:center;font-size:24px}
@@ -86,3 +90,6 @@ body.mt-on{overflow:hidden}
 .mt-bylink{max-width:860px;margin-bottom:14px}
 .mt-unmute{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:6;background:var(--teal);color:#fff;border:0;border-radius:16px;padding:16px 22px;font-weight:800;font-size:16px;box-shadow:0 10px 30px #0007}
 .mt-err{opacity:.6;font-family:ui-monospace,monospace}
+.mt-next{background:var(--teal);border-color:var(--teal);max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-next b{font-weight:800}
+@media (max-width:640px){.mt-show-head{flex-wrap:wrap}.mt-next{max-width:100%;order:3;flex-basis:100%}}

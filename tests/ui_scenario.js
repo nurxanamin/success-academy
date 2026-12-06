@@ -339,7 +339,7 @@
       check('profile: password change form with the current password', !!$('#au-pass [name=current]') && !!$('#au-pass [name=password2]'));
       // the first viewing goes in order: a lesson further down is turned away, the page goes to the next one
       setPage('academy'); await wait(60);
-      check('top bar: the instruction stands above the three invitations', document.querySelector('.top-invites')?.firstElementChild?.classList.contains('top-invite-hint') && /три мысли|three ideas|üç fikri|üç düşünce/.test($('.top-invite-hint')?.textContent || ''), $('.top-invite-hint')?.textContent);
+      check('top bar: the instruction stands above the three invitations', document.querySelector('.top-invites')?.firstElementChild?.classList.contains('top-invite-hint') && /три факта|three facts|üç fakt|üç gerçe/.test($('.top-invite-hint')?.textContent || ''), $('.top-invite-hint')?.textContent);
       check('top bar: a second invitation line under the first', document.querySelectorAll('.top-invites > .top-invite').length === 3 && /^\(.+\) /.test($('.top-invite3')?.textContent || '') && /Academy|Академия|Akademiyas/.test($('.top-invite3')?.textContent || '') && /бизнес с простой в применении|easy-to-follow|asan tətbiq/i.test($('.top-invite2')?.textContent || ''), $('.top-invite2')?.textContent);
       check('top bar: the invitation line next to the section name', /надёжный бизнес|etibarlı biznes|reliable business/.test($('.top-invite')?.textContent || ''), $('.top-invite')?.textContent);
       check('academy: teal warning above the modules', !!$('.course-modules .exam-warn') && getComputedStyle($('.exam-warn')).color === 'rgb(11, 107, 102)' && getComputedStyle($('.exam-warn')).backgroundColor === 'rgb(226, 245, 243)');
@@ -586,7 +586,8 @@
       $$('.filter-btn')[0].click(); await wait(50);
       check('results: demo-example button hidden online', !$('#app button[onclick="makeDemoResult()"]'));
       check('sender: sees candidate result from the server', row && /16\s*\/\s*16/.test(row.textContent), row?.textContent);
-      row?.querySelector('button')?.click(); await wait(100);
+      check('results: a delete button stands before the report', !!row?.querySelector('.rs-del'));
+      row?.querySelector('button[onclick^="openReport"]')?.click(); await wait(100);
       check('sender: report shows 4 answers', $$('.modal .reportrow').length === 4);
       closeModal();
       setPage('tests'); await wait(100);

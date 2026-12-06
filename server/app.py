@@ -414,6 +414,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(200, self.quiz.my_links(sess, self.bearer()))
             if method == 'GET' and name == 'test-results':
                 return self.send_json(200, self.quiz.my_results(sess, self.bearer()))
+            if method == 'POST' and name == 'test-results/hide':
+                return self.send_json(200, self.quiz.hide_result(sess, self.bearer(), data))
             if method == 'POST' and name == 'test-links':
                 return self.send_json(200, self.quiz.create_link(sess, self.bearer(), data))
             if method == 'POST' and name == 'test-submit':

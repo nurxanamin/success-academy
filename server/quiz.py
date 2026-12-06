@@ -61,6 +61,10 @@ class Quiz:
         conn = connect(db)
         try:
             conn.executescript(SCHEMA)
+            if 'owner_hidden' not in {r[1] for r in conn.execute('PRAGMA table_info(test_results)')}:
+                # the sender removed the result from their own list (the admin panel still has it)
+                conn.execute('ALTER TABLE test_results ADD COLUMN owner_hidden INTEGER NOT NULL DEFAULT 0')
+                conn.commit()
             if 'self_take' not in {r[1] for r in conn.execute('PRAGMA table_info(test_links)')}:
                 conn.execute('ALTER TABLE test_links ADD COLUMN self_take INTEGER NOT NULL DEFAULT 0')
                 conn.commit()
@@ -121,10 +125,24 @@ class Quiz:
         try:
             member, issuer = self._sender(conn, sess, bearer)
             rows = conn.execute("""SELECT r.* FROM test_results r JOIN test_links l ON l.id = r.link_id
-                                   WHERE l.issuer = ? ORDER BY r.id DESC LIMIT 500""", (issuer,)).fetchall()
+                                   WHERE l.issuer = ? AND r.owner_hidden = 0 ORDER BY r.id DESC LIMIT 500""", (issuer,)).fetchall()
             return {'rows': [self.result_row(r) for r in rows]}
         finally:
             conn.close()
+
+    def hide_result(self, sess, bearer, body) -> dict:
+        """The sender deletes a result from «Результаты тестирования» (only their own; the admin keeps it)."""
+        rid = body.get('id')
+        if not isinstance(rid, int) or isinstance(rid, bool):
+            raise ApiError(400, 'badForm')
+        with transaction(self.db) as conn:
+            member, issuer = self._sender(conn, sess, bearer)
+            row = conn.execute('SELECT r.id FROM test_results r JOIN test_links l ON l.id = r.link_id '
+                               'WHERE r.id = ? AND l.issuer = ?', (rid, issuer)).fetchone()
+            if not row:
+                raise ApiError(404, 'notFound')
+            conn.execute('UPDATE test_results SET owner_hidden = 1 WHERE id = ?', (rid,))
+        return self.my_results(sess, bearer)
 
     # ------------------------------------------------------------ candidate
     def take(self, token) -> dict:

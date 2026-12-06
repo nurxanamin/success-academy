@@ -786,6 +786,14 @@ function lessonMaterials(key) {""",
     ("case'invites':return renderInvites();", "case'invites':return renderInvites();case'meet':return renderMeet();", 1),
     ("if(typeof authGate==='function'&&authGate())return;", "if(typeof meetGuest==='function'&&meetGuest())return;if(typeof authGate==='function'&&authGate())return;if(typeof meetHash==='function')meetHash();", 1),
     ('</style>', (ROOT / 'tools' / 'patches' / 'meet.css').read_text(encoding='utf-8') + '</style>', 1),
+    # 54. (patch 54) «Результаты тестирования»: a Delete button before «Отчёт →» (hidden from the sender's list only).
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'results_delete.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    ("""<td><button class="btn ghost sm" onclick="openReport('${esc(r.id)}')">Отчёт →</button></td></tr>""",
+     """<td><span class="rs-btns"><button class="btn ghost sm rs-del" onclick="rsDelete('${esc(r.id)}')">${esc(translatedText('Удалить'))}</button><button class="btn ghost sm" onclick="openReport('${esc(r.id)}')">Отчёт →</button></span></td></tr>""", 1),
+    ('</style>', '.rs-btns{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.rs-del{color:#a23b2a}</style>', 1),    # 55. (patch 55) «Следующий: <next lesson> →» at the right of the speed buttons in the lesson video window.
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'next_video.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    ("if(typeof plSpeedBar==='function') plSpeedBar(key);", "if(typeof plSpeedBar==='function') plSpeedBar(key);\n  if(typeof nxButton==='function') nxButton(key);", 1),
+    ('</style>', '.nx-next{margin-left:auto;display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--teal-action);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}.nx-next:hover{background:var(--teal-deep)}.nx-next b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}.nx-label{opacity:.85}@media (max-width:640px){.nx-next{margin-left:0;flex-basis:100%;justify-content:center}}</style>', 1),
 ]
 
 

@@ -665,10 +665,14 @@ body.mt-on{overflow:hidden}
 .mt-showpanel video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
 .mt-sound{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:16px;padding:12px 18px}
 .mt-pick{position:absolute;inset:0;z-index:5;background:#0c1d1ecc;display:grid;place-items:center;padding:16px}
-.mt-pick-box{width:min(720px,100%);max-height:calc(100% - 20px);display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.mt-pick-box{width:min(820px,100%);max-height:calc(100% - 20px);overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
 .mt-pick-head{display:flex;align-items:center;gap:10px}.mt-pick-head b{flex:1}
 .mt-pick-box p{margin:0}
-.mt-pick-list{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;padding:2px}
+.mt-pick-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;gap:22px;padding:2px 4px 6px 2px}
+.mt-pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.mt-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mt-pick-group h4{margin:0 0 8px;font-size:14px;color:var(--teal-ink)}
+.mt-pick-group+.mt-pick-group{border-top:1px solid var(--line);padding-top:18px}
 .mt-pick-item{display:grid;gap:6px;text-align:left;background:var(--teal-wash);border:1px solid var(--line);border-radius:12px;padding:8px;color:var(--ink);font-weight:700;font-size:13px}
 .mt-pick-item:hover{border-color:var(--teal)}
 .mt-pick-item img,.mt-pick-ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--teal-soft);display:grid;place-items:center;font-size:24px}
@@ -684,7 +688,10 @@ body.mt-on{overflow:hidden}
 .mt-bylink{max-width:860px;margin-bottom:14px}
 .mt-unmute{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:6;background:var(--teal);color:#fff;border:0;border-radius:16px;padding:16px 22px;font-weight:800;font-size:16px;box-shadow:0 10px 30px #0007}
 .mt-err{opacity:.6;font-family:ui-monospace,monospace}
-</style>
+.mt-next{background:var(--teal);border-color:var(--teal);max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-next b{font-weight:800}
+@media (max-width:640px){.mt-show-head{flex-wrap:wrap}.mt-next{max-width:100%;order:3;flex-basis:100%}}
+.rs-btns{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.rs-del{color:#a23b2a}.nx-next{margin-left:auto;display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--teal-action);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}.nx-next:hover{background:var(--teal-deep)}.nx-next b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}.nx-label{opacity:.85}@media (max-width:640px){.nx-next{margin-left:0;flex-basis:100%;justify-content:center}}</style>
 
 
 
@@ -1021,6 +1028,7 @@ function openLessonVideo(key){
   if(typeof plFitModal==='function') plFitModal(key);
   lnTrackVideo(key);
   if(typeof plSpeedBar==='function') plSpeedBar(key);
+  if(typeof nxButton==='function') nxButton(key);
 }
 function renderLesson(item,isModule) {
   const done = Boolean(currentProgress()[item.key]);
@@ -4950,7 +4958,7 @@ const EX_TX={
  ru:{invite:'Есть надёжный бизнес с удобной системой работы и достойным доходом. Могу показать. Когда у тебя будет час свободного времени?',
   invite2:'Есть надёжный бизнес с простой в применении системой и хорошим потенциалом дохода. Могу тебе показать. Когда у тебя будет свободный час?',
   invite3:'Я начал продуктовый сетевой бизнес. Особенно мне нравится наша система «Академия успеха» — с ней удобно работать полностью онлайн. Хочу показать тебе, как она устроена, и услышать твоё мнение. Когда у тебя будет свободный час?',invite3Note:'Как пример обращения к третьему лицу',
-  inviteHint:'Для приглашения кандидата в бизнес вы можете выбрать любой вариант. Главное — донести до кандидата три мысли: бизнес надёжный, система работы удобная, а доход может быть достойным.',
+  inviteHint:'Приглашая кандидата на бизнес-собеседование, вы можете использовать примеры ниже или составить своё предложение на основе трёх фактов. Главное — донести до кандидата три факта: бизнес надёжный, система работы удобная, доход достойный.',
   warn:'Внимательно слушайте учебные материалы. В конце обучения вы сдадите экзамен и получите сертификат, подтверждающий ваш статус.',
   title:'Экзамен',sub:'Проверка знаний · {0} вопросов · проходной балл — {1}',start:'Пройти экзамен',retry:'Пройти экзамен ещё раз',
   answers:'Правильные ответы',myCert:'Мой сертификат',passedLine:'Экзамен сдан: {0} из {1}',lastLine:'Последний результат: {0} из {1}. Нужно минимум {2}.',
@@ -4967,7 +4975,7 @@ const EX_TX={
  az:{invite:'Rahat iş sistemi və yaxşı gəlir imkanı olan etibarlı biznes var. Sənə göstərə bilərəm. Nə vaxt bir saat boş vaxtın olar?',
   invite2:'Asan tətbiq olunan sistemi və yaxşı gəlir potensialı olan etibarlı bir biznes var. Sənə göstərə bilərəm. Nə vaxt bir saatlıq boş vaxtın olar?',
   invite3:'Məhsul üzrə şəbəkə biznesinə başlamışam. Xüsusilə «Uğur Akademiyası» sistemimiz xoşuma gəlir — onunla tamamilə onlayn işləmək rahatdır. Sənə onun necə qurulduğunu göstərmək və fikrini eşitmək istəyirəm. Nə vaxt bir saat boş vaxtın olar?',invite3Note:'Üçüncü şəxsə müraciət nümunəsi kimi',
-  inviteHint:'Namizədi biznesə dəvət etmək üçün istənilən variantı seçə bilərsiniz. Əsas odur ki, namizədə üç fikri çatdırasınız: biznes etibarlıdır, iş sistemi rahatdır, gəlir isə layiqli ola bilər.',
+  inviteHint:'Namizədi biznes müsahibəsinə dəvət edərkən aşağıdakı nümunələrdən istifadə edə və ya üç fakt əsasında öz təklifinizi qura bilərsiniz. Əsas odur ki, namizədə üç faktı çatdırasınız: biznes etibarlıdır, iş sistemi rahatdır, gəlir layiqlidir.',
   warn:'Tədris materiallarını diqqətlə dinləyin. Təlimin sonunda imtahan verəcək və statusunuzu təsdiq edən sertifikat alacaqsınız.',
   title:'İmtahan',sub:'Biliklərin yoxlanması · {0} sual · keçid balı — {1}',start:'İmtahan ver',retry:'İmtahanı yenidən ver',
   answers:'Düzgün cavablar',myCert:'Sertifikatım',passedLine:'İmtahan keçildi: {0} / {1}',lastLine:'Son nəticə: {0} / {1}. Ən azı {2} lazımdır.',
@@ -4984,7 +4992,7 @@ const EX_TX={
  en:{invite:'There’s a reliable business with a straightforward way of working and the opportunity to earn a good income. I can show you. When would you have an hour free?',
   invite2:'There’s a reliable business with an easy-to-follow system and good income potential. I can show you. When will you have a free hour?',
   invite3:'I’ve started a product-based network business. What I especially like is our “Success Academy” system — it makes it easy to work completely online. I’d like to show you how it works and hear what you think. When will you have a free hour?',invite3Note:'As an example of addressing a third person',
-  inviteHint:'You can choose any of the options to invite a candidate to the business. The main thing is to get three ideas across to the candidate: the business is reliable, the way of working is convenient, and the income can be good.',
+  inviteHint:'When inviting a candidate to a business interview, you can use the examples below or build your own invitation on three facts. The main thing is to get three facts across to the candidate: the business is reliable, the way of working is convenient, the income is decent.',
   warn:'Listen to the training materials carefully. At the end of the course you will take an exam and receive a certificate confirming your status.',
   title:'Exam',sub:'Knowledge check · {0} questions · pass mark {1}',start:'Take the exam',retry:'Take the exam again',
   answers:'Correct answers',myCert:'My certificate',passedLine:'Exam passed: {0} of {1}',lastLine:'Last result: {0} of {1}. At least {2} is needed.',
@@ -5001,7 +5009,7 @@ const EX_TX={
  tr:{invite:'Çalışma sistemi kolay, iyi gelir sağlayan güvenilir bir iş var. İstersen sana gösterebilirim. Bir saatini ne zaman ayırabilirsin?',
   invite2:'Kolay uygulanabilir bir sisteme ve iyi bir gelir potansiyeline sahip güvenilir bir iş var. Sana gösterebilirim. Bir saatlik boş vaktin ne zaman olur?',
   invite3:'Ürün odaklı bir ağ pazarlama işine başladım. Özellikle «Başarı Akademisi» sistemimizi çok seviyorum — onunla tamamen online çalışmak çok rahat. Sana nasıl işlediğini göstermek ve fikrini duymak istiyorum. Bir saatlik boş vaktin ne zaman olur?',invite3Note:'Üçüncü bir kişiye hitap örneği olarak',
-  inviteHint:'Adayı işe davet etmek için herhangi bir seçeneği kullanabilirsiniz. Önemli olan adaya üç düşünceyi aktarmaktır: iş güvenilirdir, çalışma sistemi kolaydır ve gelir tatmin edici olabilir.',
+  inviteHint:'Adayı iş görüşmesine davet ederken aşağıdaki örnekleri kullanabilir ya da üç gerçeğe dayanarak kendi davetinizi oluşturabilirsiniz. Önemli olan adaya üç gerçeği iletmektir: iş güvenilir, çalışma sistemi kolay, gelir tatmin edici.',
   warn:'Eğitim materyallerini dikkatle dinleyin. Eğitimin sonunda sınava girecek ve statünüzü onaylayan bir sertifika alacaksınız.',
   title:'Sınav',sub:'Bilgi değerlendirmesi · {0} soru · geçme puanı {1}',start:'Sınava gir',retry:'Sınava yeniden gir',
   answers:'Doğru cevaplar',myCert:'Sertifikam',passedLine:'Sınav geçildi: {0} / {1}',lastLine:'Son sonuç: {0} / {1}. En az {2} gerekli.',
@@ -5018,7 +5026,7 @@ const EX_TX={
  uk:{invite:'Є надійний бізнес зі зручною системою роботи й гідним доходом. Можу показати. Коли в тебе буде година вільного часу?',
   invite2:'Є надійний бізнес із простою у застосуванні системою та добрим потенціалом доходу. Можу тобі показати. Коли в тебе буде вільна година?',
   invite3:'Я почав продуктовий мережевий бізнес. Особливо мені подобається наша система «Академія успіху» — з нею зручно працювати повністю онлайн. Хочу показати тобі, як вона влаштована, і почути твою думку. Коли в тебе буде вільна година?',invite3Note:'Як приклад звернення до третьої особи',
-  inviteHint:'Для запрошення кандидата в бізнес ви можете обрати будь-який варіант. Головне — донести до кандидата три думки: бізнес надійний, система роботи зручна, а дохід може бути гідним.',
+  inviteHint:'Запрошуючи кандидата на бізнес-співбесіду, ви можете використати приклади нижче або скласти власну пропозицію на основі трьох фактів. Головне — донести до кандидата три факти: бізнес надійний, система роботи зручна, дохід гідний.',
   warn:'Уважно слухайте навчальні матеріали. Наприкінці навчання ви складете іспит і отримаєте сертифікат, що підтверджує ваш статус.',
   title:'Іспит',sub:'Перевірка знань · {0} запитань · прохідний бал — {1}',start:'Скласти іспит',retry:'Скласти іспит ще раз',
   answers:'Правильні відповіді',myCert:'Мій сертифікат',passedLine:'Іспит складено: {0} з {1}',lastLine:'Останній результат: {0} з {1}. Потрібно щонайменше {2}.',
@@ -5035,7 +5043,7 @@ const EX_TX={
  ka:{invite:'არის საიმედო ბიზნესი, მუშაობის მოსახერხებელი სისტემითა და ღირსეული შემოსავლით. შემიძლია გაჩვენო. როდის გექნება ერთი საათი თავისუფალი?',
   invite2:'არის საიმედო ბიზნესი მარტივად გამოსაყენებელი სისტემითა და კარგი შემოსავლის პოტენციალით. შემიძლია გაჩვენო. როდის გექნება ერთი საათი თავისუფალი დრო?',
   invite3:'პროდუქტზე დაფუძნებული ქსელური ბიზნესი დავიწყე. განსაკუთრებით მომწონს ჩვენი სისტემა «წარმატების აკადემია» — მასთან სრულად ონლაინ მუშაობა მოსახერხებელია. მინდა გაჩვენო, როგორ არის მოწყობილი, და მოვისმინო შენი აზრი. როდის გექნება თავისუფალი საათი?',invite3Note:'როგორც მესამე პირისადმი მიმართვის მაგალითი',
-  inviteHint:'კანდიდატის ბიზნესში მოსაწვევად შეგიძლიათ აირჩიოთ ნებისმიერი ვარიანტი. მთავარია, კანდიდატს სამი აზრი მიაწოდოთ: ბიზნესი საიმედოა, მუშაობის სისტემა მოსახერხებელია, შემოსავალი კი შეიძლება ღირსეული იყოს.',
+  inviteHint:'კანდიდატის ბიზნეს-გასაუბრებაზე მოწვევისას შეგიძლიათ გამოიყენოთ ქვემოთ მოცემული მაგალითები ან სამ ფაქტზე დაყრდნობით შეადგინოთ საკუთარი შეთავაზება. მთავარია, კანდიდატს სამი ფაქტი მიაწოდოთ: ბიზნესი საიმედოა, მუშაობის სისტემა მოსახერხებელია, შემოსავალი ღირსეულია.',
   warn:'ყურადღებით მოუსმინეთ სასწავლო მასალებს. სწავლის ბოლოს ჩააბარებთ გამოცდას და მიიღებთ სერტიფიკატს, რომელიც თქვენს სტატუსს ადასტურებს.',
   title:'გამოცდა',sub:'ცოდნის შემოწმება · {0} კითხვა · გამსვლელი ქულა — {1}',start:'გამოცდის ჩაბარება',retry:'გამოცდის თავიდან ჩაბარება',
   answers:'სწორი პასუხები',myCert:'ჩემი სერტიფიკატი',passedLine:'გამოცდა ჩაბარებულია: {0} / {1}',lastLine:'ბოლო შედეგი: {0} / {1}. საჭიროა მინიმუმ {2}.',
@@ -5052,7 +5060,7 @@ const EX_TX={
  uz:{invite:'Qulay ish tizimi va munosib daromadga ega ishonchli biznes bor. Ko‘rsatishim mumkin. Qachon bir soat bo‘sh vaqting bo‘ladi?',
   invite2:'Oson qo‘llanadigan tizim va yaxshi daromad salohiyatiga ega ishonchli biznes bor. Senga ko‘rsatishim mumkin. Qachon bir soatlik bo‘sh vaqting bo‘ladi?',
   invite3:'Men mahsulotga asoslangan tarmoq biznesini boshladim. Ayniqsa, bizning «Muvaffaqiyat akademiyasi» tizimimiz menga yoqadi — u bilan to‘liq onlayn ishlash qulay. Senga u qanday tuzilganini ko‘rsatib, fikringni eshitmoqchiman. Qachon bir soat bo‘sh vaqting bo‘ladi?',invite3Note:'Uchinchi shaxsga murojaat namunasi sifatida',
-  inviteHint:'Nomzodni biznesga taklif qilish uchun istalgan variantni tanlashingiz mumkin. Asosiysi — nomzodga uchta fikrni yetkazish: biznes ishonchli, ish tizimi qulay, daromad esa munosib bo‘lishi mumkin.',
+  inviteHint:'Nomzodni biznes-suhbatga taklif qilayotganda quyidagi namunalardan foydalanishingiz yoki uchta fakt asosida oʻz taklifingizni tuzishingiz mumkin. Asosiysi — nomzodga uchta faktni yetkazish: biznes ishonchli, ish tizimi qulay, daromad munosib.',
   warn:'Oʻquv materiallarini diqqat bilan tinglang. Oʻqish oxirida imtihon topshirasiz va maqomingizni tasdiqlovchi sertifikat olasiz.',
   title:'Imtihon',sub:'Bilimni tekshirish · {0} ta savol · o‘tish bali — {1}',start:'Imtihon topshirish',retry:'Imtihonni qayta topshirish',
   answers:'To‘g‘ri javoblar',myCert:'Mening sertifikatim',passedLine:'Imtihon topshirildi: {0} / {1}',lastLine:'Oxirgi natija: {0} / {1}. Kamida {2} kerak.',
@@ -5069,7 +5077,7 @@ const EX_TX={
  kk:{invite:'Жұмыс жүйесі ыңғайлы, табысы лайықты сенімді бизнес бар. Көрсете аламын. Қашан бір сағат бос уақытың болады?',
   invite2:'Қолдануы оңай жүйесі және жақсы табыс әлеуеті бар сенімді бизнес бар. Саған көрсете аламын. Қашан бір сағаттық бос уақытың болады?',
   invite3:'Мен өнімге негізделген желілік бизнесті бастадым. Әсіресе біздің «Табыс академиясы» жүйесі ұнайды — онымен толығымен онлайн жұмыс істеу ыңғайлы. Саған оның қалай құрылғанын көрсетіп, пікіріңді естігім келеді. Қашан бір сағат бос уақытың болады?',invite3Note:'Үшінші тұлғаға үндеу үлгісі ретінде',
-  inviteHint:'Үміткерді бизнеске шақыру үшін кез келген нұсқаны таңдай аласыз. Ең бастысы — үміткерге үш ойды жеткізу: бизнес сенімді, жұмыс жүйесі ыңғайлы, ал табыс лайықты болуы мүмкін.',
+  inviteHint:'Үміткерді бизнес-сұхбатқа шақырғанда төмендегі мысалдарды пайдалана аласыз немесе үш фактіге сүйеніп, өз ұсынысыңызды құра аласыз. Ең бастысы — үміткерге үш фактіні жеткізу: бизнес сенімді, жұмыс жүйесі ыңғайлы, табыс лайықты.',
   warn:'Оқу материалдарын мұқият тыңдаңыз. Оқудың соңында емтихан тапсырып, мәртебеңізді растайтын сертификат аласыз.',
   title:'Емтихан',sub:'Білімді тексеру · {0} сұрақ · өту балы — {1}',start:'Емтихан тапсыру',retry:'Емтиханды қайта тапсыру',
   answers:'Дұрыс жауаптар',myCert:'Менің сертификатым',passedLine:'Емтихан тапсырылды: {0} / {1}',lastLine:'Соңғы нәтиже: {0} / {1}. Кемінде {2} қажет.',
@@ -5086,7 +5094,7 @@ const EX_TX={
  mn:{invite:'Ажлын тогтолцоо нь тохиромжтой, зохистой орлоготой найдвартай бизнес бий. Би харуулж чадна. Чамд хэзээ нэг цаг чөлөөт цаг гарах вэ?',
   invite2:'Хэрэгжүүлэхэд хялбар систем, сайн орлогын боломжтой найдвартай бизнес бий. Би чамд харуулж чадна. Чамд хэзээ нэг цагийн чөлөөт цаг гарах вэ?',
   invite3:'Би бүтээгдэхүүний сүлжээ бизнес эхлүүлсэн. Ялангуяа манай «Амжилтын академи» систем надад их таалагддаг — түүгээр бүрэн онлайнаар ажиллахад тохиромжтой. Энэ нь хэрхэн ажилладгийг чамд үзүүлж, санаа бодлыг чинь сонсмоор байна. Чамд хэзээ нэг цаг чөлөө гарах вэ?',invite3Note:'Гуравдагч этгээдэд хандах жишээ болгон',
-  inviteHint:'Нэр дэвшигчийг бизнест урихдаа та аль ч хувилбарыг сонгож болно. Хамгийн гол нь нэр дэвшигчид гурван санааг хүргэх: бизнес найдвартай, ажлын систем тохиромжтой, орлого нь зохистой байж болно.',
+  inviteHint:'Нэр дэвшигчийг бизнес ярилцлагад урихдаа доорх жишээнүүдийг ашиглаж болно, эсвэл гурван баримтад тулгуурлан өөрийн саналаа бүтээж болно. Гол нь нэр дэвшигчид гурван баримтыг хүргэх: бизнес найдвартай, ажлын тогтолцоо тохиромжтой, орлого зохистой.',
   warn:'Сургалтын материалыг анхааралтай сонсоорой. Сургалтын төгсгөлд шалгалт өгч, таны статусыг баталгаажуулсан гэрчилгээ авна.',
   title:'Шалгалт',sub:'Мэдлэгээ сорих · {0} асуулт · тэнцэх оноо — {1}',start:'Шалгалт өгөх',retry:'Шалгалтыг дахин өгөх',
   answers:'Зөв хариултууд',myCert:'Миний гэрчилгээ',passedLine:'Шалгалтад тэнцсэн: {0} / {1}',lastLine:'Сүүлийн дүн: {0} / {1}. Дор хаяж {2} шаардлагатай.',
@@ -5103,7 +5111,7 @@ const EX_TX={
  ky:{invite:'Иштөө системасы ыңгайлуу, кирешеси татыктуу ишенимдүү бизнес бар. Көрсөтө алам. Качан бир саат бош убактың болот?',
   invite2:'Колдонууга оңой системасы жана жакшы киреше мүмкүнчүлүгү бар ишенимдүү бизнес бар. Сага көрсөтө алам. Качан бир сааттык бош убактың болот?',
   invite3:'Мен продукцияга негизделген тармактык бизнести баштадым. Өзгөчө биздин «Ийгилик академиясы» системасы жагат — аны менен толугу менен онлайн иштөө ыңгайлуу. Сага анын кантип түзүлгөнүн көрсөтүп, пикириңди уккум келет. Качан бир саат бош убактың болот?',invite3Note:'Үчүнчү жакка кайрылуунун үлгүсү катары',
-  inviteHint:'Талапкерди бизнеске чакыруу үчүн каалаган вариантты тандай аласыз. Эң негизгиси — талапкерге үч ойду жеткирүү: бизнес ишенимдүү, иштөө системасы ыңгайлуу, ал эми киреше татыктуу болушу мүмкүн.',
+  inviteHint:'Талапкерди бизнес-маекке чакырганда төмөндөгү мисалдарды колдонсоңуз же үч фактыга таянып, өз сунушуңузду түзсөңүз болот. Эң негизгиси — талапкерге үч фактыны жеткирүү: бизнес ишенимдүү, иштөө системасы ыңгайлуу, киреше татыктуу.',
   warn:'Окуу материалдарын кунт коюп угуңуз. Окуунун аягында экзамен тапшырып, статусуңузду тастыктаган сертификат аласыз.',
   title:'Экзамен',sub:'Билимди текшерүү · {0} суроо · өтүү упайы — {1}',start:'Экзамен тапшыруу',retry:'Экзаменди кайра тапшыруу',
   answers:'Туура жооптор',myCert:'Менин сертификатым',passedLine:'Экзамен тапшырылды: {0} / {1}',lastLine:'Акыркы жыйынтык: {0} / {1}. Кеминде {2} керек.',
@@ -6056,13 +6064,23 @@ function mtWaitNote(alone){const el=document.getElementById('mt-wait'); if(el) e
 
 // ---- «Показать материал»: a lesson video opens on every participant's own device, the presenter controls it
 function mtVideos(){
+  // every lesson video that can be shown, each marked with its block: intro lectures, final meeting, modules, technical
   const p=typeof currentProgress==='function'?currentProgress():{}, next=typeof seqNext==='function'?seqNext():null;
   const locked=k=>typeof seqRuleOn==='function'&&seqRuleOn()&&typeof SEQ_ORDER!=='undefined'&&SEQ_ORDER.includes(k)&&!p[k]&&k!==next;
-  return [...preparatory,...modules].map(item=>{
+  const tech=typeof TECH_KEYS!=='undefined'?TECH_KEYS.map((key,i)=>({key,tech:i+1})):[];
+  return [...preparatory,...modules,...tech].map(item=>{
     const url=state.videoLinks[item.key]||''; let src='';
     try{const u=new URL(url,location.href); if(u.origin===location.origin&&/^\/media\/[0-9a-f]{32}\.[a-z0-9]{2,5}$/.test(u.pathname)) src=u.pathname;}catch{}
-    return src&&!locked(item.key)?{key:item.key,src,title:lessonName(item),cover:coverOf((web.lessons||{})[item.key]||{})}:null;
+    if(!src||item.testId||locked(item.key)) return null;
+    const group=item.tech?'tech':item.key==='p5'?'final':item.key[0]==='p'?'intro':'modules';
+    const title=item.tech?`${typeof techt==='function'?techt('item'):'🛠'} ${item.tech}`:lessonName(item);
+    return {key:item.key,src,title,group,cover:coverOf((web.lessons||{})[item.key]||{})};
   }).filter(Boolean);
+}
+// the next lesson of the same block (preparatory videos, then modules 1 … 27; tests skipped), as in the Academy
+function mtNextVideo(src){
+  const list=mtVideos(), cur=list.find(v=>v.src===src); if(!cur||typeof nxNext!=='function') return null;
+  const next=nxNext(cur.key); return next?list.find(v=>v.key===next.key)||null:null;
 }
 function mtPick(){
   document.getElementById('mt-pick')?.remove();
@@ -6070,8 +6088,9 @@ function mtPick(){
   const el=document.createElement('div'); el.id='mt-pick'; el.className='mt-pick';
   el.innerHTML=`<div class="mt-pick-box card"><div class="mt-pick-head"><b>📺 ${esc(mtt('material'))}</b><button class="btn ghost sm" type="button" data-mt-pick-close>✕</button></div>
     <p class="small muted">${esc(mtt('pickLead'))}</p>
-    ${list.length?`<div class="mt-pick-list">${list.map(v=>`<button type="button" class="mt-pick-item" data-mt-pick-src="${esc(v.src)}" data-mt-pick-title="${esc(v.title)}">
-      ${v.cover?`<img src="${esc(v.cover)}" alt="" loading="lazy">`:'<span class="mt-pick-ph">▶</span>'}<span>${esc(v.title)}</span></button>`).join('')}</div>`
+    ${list.length?`<div class="mt-pick-list">${['intro','final','modules','tech'].map(g=>{ const items=list.filter(v=>v.group===g); if(!items.length) return '';
+      return `<div class="mt-pick-group">${g==='tech'&&typeof techt==='function'?`<h4>🛠 ${esc(techt('title'))}</h4>`:''}<div class="mt-pick-grid">${items.map(v=>`<button type="button" class="mt-pick-item" data-mt-pick-src="${esc(v.src)}" data-mt-pick-title="${esc(v.title)}">
+      ${v.cover?`<img src="${esc(v.cover)}" alt="" loading="lazy">`:'<span class="mt-pick-ph">▶</span>'}<span>${esc(v.title)}</span></button>`).join('')}</div></div>`; }).join('')}</div>`
       :`<p>${esc(mtt('noVideos'))}</p>`}</div>`;
   mtStage().append(el);
 }
@@ -6087,13 +6106,14 @@ function mtShowApply(show,now){
   let panel=document.getElementById('mt-show');
   if(!show){ if(panel){panel.remove(); mtLayout(); grid.classList.toggle('mt-has-screen',!!grid.querySelector('.mt-screen'));} mt.show=null; return; }
   const skew=(now||Date.now()/1000)-Date.now()/1000;           // server clock minus this device's clock
-  const fresh=!mt.show||mt.show.src!==show.src||!panel;
+  const fresh=!mt.show||mt.show.src!==show.src||mt.show.title!==show.title||!panel;
   if(!fresh&&mt.show.v===show.v&&show.mine) return;             // the presenter's own video is the source of truth
   mt.show=show;
   if(fresh){
     panel?.remove();
     panel=document.createElement('div'); panel.id='mt-show'; panel.className='mt-showpanel mt-screen';
-    panel.innerHTML=`<div class="mt-show-head"><b>📺 ${esc(show.title)}</b>${show.mine?`<button class="mt-ghost" type="button" data-mt-show-close>✕ ${esc(mtt('closeShow'))}</button>`:''}</div>
+    const nx=show.mine?mtNextVideo(show.src):null;
+    panel.innerHTML=`<div class="mt-show-head"><b>📺 ${esc(show.title)}</b>${nx?`<button class="mt-ghost mt-next" type="button" data-mt-pick-src="${esc(nx.src)}" data-mt-pick-title="${esc(nx.title)}">${esc(NX_TX[state.lang]||NX_TX.en)}: <b>${esc(nx.title)}</b> →</button>`:''}${show.mine?`<button class="mt-ghost" type="button" data-mt-show-close>✕ ${esc(mtt('closeShow'))}</button>`:''}</div>
       <video playsinline preload="auto" controlsList="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"${show.mine?' controls':''} src="${esc(show.src)}"></video>`;
     grid.prepend(panel); mtLayout(); grid.classList.add('mt-has-screen');
     const v=panel.querySelector('video');
@@ -6267,6 +6287,37 @@ document.addEventListener('click',async e=>{
 });
 Object.assign(T.ru,{meet:'Онлайн-встречи'});Object.assign(T.az,{meet:'Onlayn görüşlər'});Object.assign(T.en,{meet:'Online meetings'});Object.assign(T.tr,{meet:'Çevrimiçi görüşmeler'});
 
+// ---- «Результаты тестирования»: the sender can delete a result from their list (the admin panel keeps it) ----
+const RSD_ASK={ru:'Удалить этот результат из списка?',az:'Bu nəticə siyahıdan silinsin?',en:'Delete this result from the list?',tr:'Bu sonuç listeden silinsin mi?',uk:'Видалити цей результат зі списку?',ka:'წაიშალოს ეს შედეგი სიიდან?',uz:'Bu natija roʻyxatdan oʻchirilsinmi?',kk:'Бұл нәтиже тізімнен жойылсын ба?',mn:'Энэ үр дүнг жагсаалтаас устгах уу?',ky:'Бул жыйынтык тизмеден өчүрүлсүнбү?'};
+async function rsDelete(id){
+  if(!await siteDialog({text:RSD_ASK[state.lang]||RSD_ASK.en,ok:translatedText('Удалить'),cancel:ui('cancel')||'×',danger:true})) return;
+  if(!online){ state.results=state.results.filter(r=>r.id!==id); save(); render(); return; }
+  try{
+    await apiRaw('test-results/hide',{id:Number(String(id).replace(/^s/,''))});
+    web.results=(web.results||[]).filter(r=>r.id!==id); render();
+  }catch{ siteDialog({text:ui('serviceError')||'Error'}); }
+}
+
+// ---- «Следующий»: in the lesson video window, a button to the next video lesson of the same block ----
+// Order as in the Academy: preparatory videos (tests skipped: they have no video), then modules 1 … 27
+// (the final exam skipped). After the last lesson of a block there is no button. Forward only.
+const NX_TX={ru:'Следующий',az:'Növbəti',en:'Next',tr:'Sonraki',uk:'Наступний',ka:'შემდეგი',uz:'Keyingi',kk:'Келесі',mn:'Дараах',ky:'Кийинки'};
+function nxNext(key){
+  for(const group of [preparatory,modules]){
+    const i=group.findIndex(x=>x.key===key); if(i<0) continue;
+    return group.slice(i+1).find(x=>!x.testId&&/^https?:\/\//i.test(state.videoLinks[x.key]||''))||null;
+  }
+  return null;
+}
+function nxButton(key){
+  const bar=document.querySelector('#overlay .pl-speed'), next=nxNext(key);
+  if(!bar||!next||bar.querySelector('.nx-next')) return;
+  const b=document.createElement('button'); b.type='button'; b.className='nx-next';
+  b.innerHTML=`<span class="nx-label">${esc(NX_TX[state.lang]||NX_TX.en)}:</span> <b>${esc(lessonName(next))}</b> <span aria-hidden="true">→</span>`;
+  b.addEventListener('click',()=>openLessonVideo(next.key));
+  bar.append(b);
+}
+
 function ruFixPairs(){return [["пока не делает четкого шага", "пока не делает чёткого шага"], ["Я принимаю быстрые, четкие и взвешенные решения", "Я принимаю быстрые, чёткие и взвешенные решения"], ["Его все устраивает в жизни", "Его всё устраивает в жизни"], ["взвешиваю все за и против", "взвешиваю всё за и против"], ["сделаю все возможное", "сделаю всё возможное"], ["Если бы я нашел клад", "Если бы я нашёл клад"], ["попадет в серьезную аварию", "попадёт в серьёзную аварию"], ["что-то действительно серьезное", "что-то действительно серьёзное"], ["чтобы быстрее продвинуться вперед", "чтобы быстрее продвинуться вперёд"], ["Я двигаюсь вперед, если меня направляют", "Я двигаюсь вперёд, если меня направляют"], ["Я уделяю 4+ часа в день, я серьезен", "Я уделяю 4+ часа в день, я серьёзен"], ["Я бы позвал его только если бы был вынужден", "Я бы позвал его, только если бы был вынужден"], ["В модели бинарного маркетинга, что является", "В модели бинарного маркетинга что является"], ["данная бизнес возможность", "данная бизнес-возможность"], ["получить доступ к всем трём рычагам на стоимость более чем 3 миллиона долларов", "получить доступ ко всем трём рычагам общей стоимостью более 3 миллионов долларов"], ["требуется более чем 1 миллион долларов", "требуется более 1 миллиона долларов"], ["Вариант на 2 балл.", "Вариант на 2 балла."], ["Вариант на 4 балл.", "Вариант на 4 балла."], ["Administrator может внести URL видео в разделе «Administrator».", "Администратор может добавить ссылку на видео в разделе «Администратор»."], ["Возможно, но сложно верится.", "Возможно, но в это сложно поверить."], ["Заманчиво, у меня сейчас нет таких денег, но я могу организовать в короткие сроки.", "Заманчиво. Сейчас у меня нет таких денег, но я смогу найти их в короткие сроки."], ["желание есть, но собрать такую сумму может занять некоторое время.", "желание есть, но на то, чтобы собрать такую сумму, может уйти некоторое время."], ["Calendar: встречи и действия. AI и Virtual Sponsor: платные модули позднего этапа.", "Календарь: встречи и действия. ИИ и виртуальный спонсор: платные модули следующего этапа."], ["только в свободное мне время", "только в своё свободное время"], ["Я попробую, и если получится, продолжу", "Я попробую и, если получится, продолжу"], ["подключение в следующем этапе", "подключение на следующем этапе"]];}
 function ruFixText(s){if(typeof s!=='string'||!s)return s;for(const [o,n] of ruFixPairs())if(s.includes(o))s=s.split(o).join(n);return s;}
 function ruFixQuestions(qs){return (qs||[]).map(q=>({...q,text:ruFixText(q.text),short:ruFixText(q.short),opts:Array.isArray(q.opts)?q.opts.map(ruFixText):q.opts}));}
@@ -6311,7 +6362,7 @@ function resultsFilterBar(all){
   return `<div class="results-filter" role="group" aria-label="${esc(ui('resultsFilter'))}">${[['all',ui('allTests')],['1',testNameRu(1)],['2',testNameRu(2)]].map(([k,l])=>
     `<button type="button" class="filter-btn ${rf===k?'active':''}" aria-pressed="${rf===k}" onclick="setResultsFilter('${k}')">${esc(l)}<span class="count" data-preserve>${n(k)}</span></button>`).join('')}</div>`;
 }
-function renderResults(){const all=visibleResults();const bar=resultsFilterBar(all);const rf=window.__resultsFilter;let rs=rf==='all'?all:all.filter(r=>String(r.testId)===rf);return `<h1>Результаты тестирования</h1><p class="lead">${esc(tx('privacy'))} Кандидат видит лишь подтверждение отправки.</p><div class="card"><div class="row card-head"><h2>${esc(tx('recent'))}</h2>${online?'':'<button class="btn ghost sm" onclick="makeDemoResult()">+ Создать учебный пример</button>'}</div>${bar}${rs.length?`<div class="tablewrap"><table class="tabled"><thead><tr><th>Кандидат</th><th>Тест</th><th>Дата</th><th>Баллы</th><th></th></tr></thead><tbody>${rs.slice().reverse().map(r=>`<tr><td><b>${esc(r.name)}</b><div class="micro muted">${esc(r.phone)}</div></td><td>${esc(r.testName)}</td><td>${fmtDate(r.created)}</td><td><span class="score" style="font-size:15px">${r.score}</span> / ${r.max}</td><td><button class="btn ghost sm" onclick="openReport('${esc(r.id)}')">Отчёт →</button></td></tr>`).join('')}</tbody></table></div>`:(all.length?`<div class="empty">${esc(ui('noResultsForTest'))}</div>`:'<div class="empty">Нет результатов. Для проверки можно создать «Учебный пример» без персональных данных.</div>')}</div>`}
+function renderResults(){const all=visibleResults();const bar=resultsFilterBar(all);const rf=window.__resultsFilter;let rs=rf==='all'?all:all.filter(r=>String(r.testId)===rf);return `<h1>Результаты тестирования</h1><p class="lead">${esc(tx('privacy'))} Кандидат видит лишь подтверждение отправки.</p><div class="card"><div class="row card-head"><h2>${esc(tx('recent'))}</h2>${online?'':'<button class="btn ghost sm" onclick="makeDemoResult()">+ Создать учебный пример</button>'}</div>${bar}${rs.length?`<div class="tablewrap"><table class="tabled"><thead><tr><th>Кандидат</th><th>Тест</th><th>Дата</th><th>Баллы</th><th></th></tr></thead><tbody>${rs.slice().reverse().map(r=>`<tr><td><b>${esc(r.name)}</b><div class="micro muted">${esc(r.phone)}</div></td><td>${esc(r.testName)}</td><td>${fmtDate(r.created)}</td><td><span class="score" style="font-size:15px">${r.score}</span> / ${r.max}</td><td><span class="rs-btns"><button class="btn ghost sm rs-del" onclick="rsDelete('${esc(r.id)}')">${esc(translatedText('Удалить'))}</button><button class="btn ghost sm" onclick="openReport('${esc(r.id)}')">Отчёт →</button></span></td></tr>`).join('')}</tbody></table></div>`:(all.length?`<div class="empty">${esc(ui('noResultsForTest'))}</div>`:'<div class="empty">Нет результатов. Для проверки можно создать «Учебный пример» без персональных данных.</div>')}</div>`}
 function makeDemoResult(){if(online)return toast(ui('resultsOnlineOnly'));let t=getTest(2),answers=t.questions.map((q,i)=>({question:q.text,option:q.opts[i%q.opts.length],score:q.scores[i%q.opts.length]})),score=answers.reduce((n,a)=>n+a.score,0);state.results.push({id:uid(),token:'demo',testId:2,testName:t.name,name:'Пример (учебные данные)',phone:'—',answers,score,max:maxScore(t),owner:owner(),created:new Date().toISOString()});save();render();toast('Создан учебный отчёт для проверки интерфейса')}
 function openReport(id){let r=visibleResults().find(x=>x.id===id);if(!r)return toast('Нет доступа к отчёту');let body=`<div class="printheader"><h1>${esc(ui('academy'))}</h1><p>${esc(r.testName)}</p></div><div class="duo"><div><h2>${esc(r.name)}</h2><div class="muted small">${esc(r.phone)} · ${fmtDate(r.created)}</div><div class="small muted" style="margin-top:4px">${esc(r.testName)}</div></div><div class="alignright"><div class="score" style="font-size:26px">${r.score} <span style="font-size:15px;color:var(--muted)">/ ${r.max}</span></div><div class="micro muted">Общий балл</div></div></div><div class="line"></div>${r.answers.map((a,i)=>`<div class="reportrow"><div class="duo"><div class="q" style="max-width:85%">${esc(a.question)}</div><b style="color:${a.score===0?'#d45968':'#169874'};white-space:nowrap">${esc(quizPoints(a.score))}</b></div><div class="a">${esc(a.option)}</div></div>`).join('')}<div class="note">${esc(tx('privacy'))} Для PDF используйте печать браузера и сохранение как PDF.</div>`;showModal('Анкета кандидата',body,`<button class="btn ghost" onclick="closeModal()">Закрыть</button><button class="btn" style="background:#e38620" onclick="window.print()">▤ Сохранить PDF</button><button class="btn" onclick="shareResult('${esc(id)}','telegram')">Telegram</button><button class="btn mint" onclick="shareResult('${esc(id)}','whatsapp')">WhatsApp</button>`)}
 function shareResult(id,service){let r=visibleResults().find(x=>x.id===id);if(!r)return;let message=`${ui('academy')}\n${r.testName}\nКандидат: ${r.name}\nИтог: ${r.score}/${r.max}\n${r.answers.map((a,i)=>`${i+1}. ${a.score} балл. — ${a.option}`).join('\n')}`;if(window.__shareOk!==id+service)return askShare(id,service);window.__shareOk=null;let url=service==='whatsapp'?'https://wa.me/?text='+encodeURIComponent(message):'https://t.me/share/url?url='+encodeURIComponent('https://tts-international.example')+'&text='+encodeURIComponent(message);if(service==='telegram')url='https://t.me/share/url?text='+encodeURIComponent(message);window.open(url,'_blank','noopener,noreferrer')}

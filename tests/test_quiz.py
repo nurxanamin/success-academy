@@ -135,6 +135,24 @@ class QuizTest(unittest.TestCase):
         self.assertEqual(self.c.api('test-links', {'testId': 1, 'requestKey': 'blk'}, bearer=self.c.issuer)[0], 403)
         self.admin.call(f'/api/admin/members/{c_id}', body={'status': 'active'})
 
+    def test_99_sender_deletes_a_result_from_own_list(self):
+        tok = self.link(self.b, 1, 'del-1')
+        self.assertEqual(self.submit(tok, D4)[0], 200)
+        rows = self.b.api('test-results', bearer=self.b.issuer)[1]['rows']
+        rid = next(r['id'] for r in rows if r['name'] == 'Namizəd Bir')
+        # someone else cannot delete it
+        self.assertEqual(self.c.api('test-results/hide', {'id': rid}, bearer=self.c.issuer)[0], 404)
+        self.assertEqual(Client(self.base).api('test-results/hide', {'id': rid})[0], 401)
+        self.assertEqual(self.b.api('test-results/hide', {'id': 'x'}, bearer=self.b.issuer)[0], 400)
+        st, d = self.b.api('test-results/hide', {'id': rid}, bearer=self.b.issuer)
+        self.assertEqual(st, 200, d)
+        self.assertNotIn(rid, [r['id'] for r in d['rows']])
+        self.assertNotIn(rid, [r['id'] for r in self.b.api('test-results', bearer=self.b.issuer)[1]['rows']])
+        # the admin panel still has it
+        st, adm = self.admin.call('/api/admin/test-results')
+        self.assertEqual(st, 200, adm)
+        self.assertIn(rid, [r['id'] for r in adm['rows']])
+
 
 if __name__ == '__main__':
     unittest.main()

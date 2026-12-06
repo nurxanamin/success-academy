@@ -287,13 +287,23 @@ function mtWaitNote(alone){const el=document.getElementById('mt-wait'); if(el) e
 
 // ---- «Показать материал»: a lesson video opens on every participant's own device, the presenter controls it
 function mtVideos(){
+  // every lesson video that can be shown, each marked with its block: intro lectures, final meeting, modules, technical
   const p=typeof currentProgress==='function'?currentProgress():{}, next=typeof seqNext==='function'?seqNext():null;
   const locked=k=>typeof seqRuleOn==='function'&&seqRuleOn()&&typeof SEQ_ORDER!=='undefined'&&SEQ_ORDER.includes(k)&&!p[k]&&k!==next;
-  return [...preparatory,...modules].map(item=>{
+  const tech=typeof TECH_KEYS!=='undefined'?TECH_KEYS.map((key,i)=>({key,tech:i+1})):[];
+  return [...preparatory,...modules,...tech].map(item=>{
     const url=state.videoLinks[item.key]||''; let src='';
     try{const u=new URL(url,location.href); if(u.origin===location.origin&&/^\/media\/[0-9a-f]{32}\.[a-z0-9]{2,5}$/.test(u.pathname)) src=u.pathname;}catch{}
-    return src&&!locked(item.key)?{key:item.key,src,title:lessonName(item),cover:coverOf((web.lessons||{})[item.key]||{})}:null;
+    if(!src||item.testId||locked(item.key)) return null;
+    const group=item.tech?'tech':item.key==='p5'?'final':item.key[0]==='p'?'intro':'modules';
+    const title=item.tech?`${typeof techt==='function'?techt('item'):'🛠'} ${item.tech}`:lessonName(item);
+    return {key:item.key,src,title,group,cover:coverOf((web.lessons||{})[item.key]||{})};
   }).filter(Boolean);
+}
+// the next lesson of the same block (preparatory videos, then modules 1 … 27; tests skipped), as in the Academy
+function mtNextVideo(src){
+  const list=mtVideos(), cur=list.find(v=>v.src===src); if(!cur||typeof nxNext!=='function') return null;
+  const next=nxNext(cur.key); return next?list.find(v=>v.key===next.key)||null:null;
 }
 function mtPick(){
   document.getElementById('mt-pick')?.remove();
@@ -301,8 +311,9 @@ function mtPick(){
   const el=document.createElement('div'); el.id='mt-pick'; el.className='mt-pick';
   el.innerHTML=`<div class="mt-pick-box card"><div class="mt-pick-head"><b>📺 ${esc(mtt('material'))}</b><button class="btn ghost sm" type="button" data-mt-pick-close>✕</button></div>
     <p class="small muted">${esc(mtt('pickLead'))}</p>
-    ${list.length?`<div class="mt-pick-list">${list.map(v=>`<button type="button" class="mt-pick-item" data-mt-pick-src="${esc(v.src)}" data-mt-pick-title="${esc(v.title)}">
-      ${v.cover?`<img src="${esc(v.cover)}" alt="" loading="lazy">`:'<span class="mt-pick-ph">▶</span>'}<span>${esc(v.title)}</span></button>`).join('')}</div>`
+    ${list.length?`<div class="mt-pick-list">${['intro','final','modules','tech'].map(g=>{ const items=list.filter(v=>v.group===g); if(!items.length) return '';
+      return `<div class="mt-pick-group">${g==='tech'&&typeof techt==='function'?`<h4>🛠 ${esc(techt('title'))}</h4>`:''}<div class="mt-pick-grid">${items.map(v=>`<button type="button" class="mt-pick-item" data-mt-pick-src="${esc(v.src)}" data-mt-pick-title="${esc(v.title)}">
+      ${v.cover?`<img src="${esc(v.cover)}" alt="" loading="lazy">`:'<span class="mt-pick-ph">▶</span>'}<span>${esc(v.title)}</span></button>`).join('')}</div></div>`; }).join('')}</div>`
       :`<p>${esc(mtt('noVideos'))}</p>`}</div>`;
   mtStage().append(el);
 }
@@ -318,13 +329,14 @@ function mtShowApply(show,now){
   let panel=document.getElementById('mt-show');
   if(!show){ if(panel){panel.remove(); mtLayout(); grid.classList.toggle('mt-has-screen',!!grid.querySelector('.mt-screen'));} mt.show=null; return; }
   const skew=(now||Date.now()/1000)-Date.now()/1000;           // server clock minus this device's clock
-  const fresh=!mt.show||mt.show.src!==show.src||!panel;
+  const fresh=!mt.show||mt.show.src!==show.src||mt.show.title!==show.title||!panel;
   if(!fresh&&mt.show.v===show.v&&show.mine) return;             // the presenter's own video is the source of truth
   mt.show=show;
   if(fresh){
     panel?.remove();
     panel=document.createElement('div'); panel.id='mt-show'; panel.className='mt-showpanel mt-screen';
-    panel.innerHTML=`<div class="mt-show-head"><b>📺 ${esc(show.title)}</b>${show.mine?`<button class="mt-ghost" type="button" data-mt-show-close>✕ ${esc(mtt('closeShow'))}</button>`:''}</div>
+    const nx=show.mine?mtNextVideo(show.src):null;
+    panel.innerHTML=`<div class="mt-show-head"><b>📺 ${esc(show.title)}</b>${nx?`<button class="mt-ghost mt-next" type="button" data-mt-pick-src="${esc(nx.src)}" data-mt-pick-title="${esc(nx.title)}">${esc(NX_TX[state.lang]||NX_TX.en)}: <b>${esc(nx.title)}</b> →</button>`:''}${show.mine?`<button class="mt-ghost" type="button" data-mt-show-close>✕ ${esc(mtt('closeShow'))}</button>`:''}</div>
       <video playsinline preload="auto" controlsList="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"${show.mine?' controls':''} src="${esc(show.src)}"></video>`;
     grid.prepend(panel); mtLayout(); grid.classList.add('mt-has-screen');
     const v=panel.querySelector('video');
