@@ -27,7 +27,7 @@ SHOTS = ROOT / 'tests' / 'screenshots'
 
 
 def chrome(url, profile_dir, *, dump=True, size=(1440, 900), shot=None, budget=120000):
-    args = [str(CHROME), '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+    args = [str(CHROME), '--headless=new', '--mute-audio', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
             '--disable-extensions', '--disable-sync', '--disable-background-networking', '--use-mock-keychain',
             '--password-store=basic', '--hide-scrollbars', '--allow-file-access-from-files',
             f'--user-data-dir={profile_dir}', f'--window-size={size[0]},{size[1]}', f'--virtual-time-budget={budget}']
