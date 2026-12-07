@@ -297,7 +297,7 @@ function mtTile(id){
   el.querySelector('.mt-name b').textContent=name;
   const role=me?{owner:!!(mt.room&&mt.room.mine),host:mtIsHost(),member:!mt.guest,present:mtCanPresent()}:(mt.roles[id]||{});
   let badge=el.querySelector('.mt-role'); if(!badge){ badge=document.createElement('span'); badge.className='mt-role'; el.querySelector('.mt-name').prepend(badge); }
-  badge.textContent=(role.owner||role.host)?'👑 '+mtt('organizer'):role.member?(role.present?'🖥 ':'')+mtt('partnerTag'):(mtIsHost()?mtt('guestTag'):'');
+  if(role.owner||role.host) badge.innerHTML='👑 <span class="mt-role-t">'+esc(mtt('organizer'))+'</span>'; else badge.textContent=role.member?(role.present?'🖥 ':'')+mtt('partnerTag'):(mtIsHost()?mtt('guestTag'):'');
   badge.classList.toggle('mt-role-p',!!role.member&&!(role.owner||role.host));
   badge.title=(role.owner||role.host)?mtt('organizer'):role.present?mtt('canPresent'):'';
   let gb=el.querySelector('[data-mt-menu]');

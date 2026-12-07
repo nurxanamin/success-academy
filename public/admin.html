@@ -346,6 +346,25 @@ progress{width:180px;height:8px;accent-color:var(--teal)}
 .nr-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.nr-tab{border:1.5px solid var(--line);background:var(--card,#fff);color:inherit;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;gap:6px;align-items:center}.nr-tab.on{border-color:var(--teal,#18a39a);background:rgba(24,163,154,.12)}.ex-filter{display:inline-flex;gap:8px;align-items:center;margin-bottom:12px;font-weight:600}.chip.ex-ok{background:rgba(29,107,51,.14);color:#1d6b33;font-weight:800}.chip.ex-bad{background:rgba(198,40,40,.12);color:#c62828;font-weight:800}.ex-score{font-size:17px}.ex-who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ex-sponsor{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}.ex-qa{margin:10px 0 0;padding-left:22px;display:grid;gap:8px;max-height:560px;overflow:auto}.ex-qa li.ok .ex-q{color:#1d6b33}.ex-qa li.bad .ex-q{color:#c62828}.ex-qa .ex-q{font-weight:700}
 .lp-form-view{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0}.lp-form-view dt{color:var(--muted)}.lp-form-view dd{margin:0;font-weight:600}.lp-pack{margin-top:8px}
 a.going{cursor:progress;opacity:.75}a.going::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.45em;vertical-align:-.1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:goSpin .7s linear infinite}html.going-academy,html.going-academy *{cursor:progress!important}@keyframes goSpin{to{transform:rotate(360deg)}}
+
+/* phone: slim top bar — current section, language, «☰ Menu»; sections open as one list */
+.anav-bar{display:none}
+@media (max-width:760px){
+  aside{position:sticky!important;top:0;z-index:50;display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:flex-start!important;align-items:center;gap:0 8px;padding:8px 12px!important;padding-top:max(8px,env(safe-area-inset-top))!important;box-shadow:0 6px 20px #0003}
+  aside .brand{padding:0!important;flex:0 0 auto;margin:0!important;text-align:start}aside .side-foot{display:none!important}aside .brand small{display:none}aside .brand b{font-size:15px}
+  .anav-bar{display:flex;flex:1 1 0;min-width:0;align-items:center;gap:8px}
+  .anav-cur{flex:1 1 auto;min-width:0;color:#fff;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+  .anav-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-radius:12px;border:1px solid #ffffff38;background:#ffffff1c;color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+  .anav-btn[aria-expanded="true"]{background:#fff;color:var(--teal-ink)}
+  aside .lang-switch,aside .nav{display:none!important}
+  body.anav-lang aside .lang-switch{display:grid!important;grid-template-columns:repeat(5,1fr);gap:6px;flex:1 0 100%;max-width:none;margin:8px 0 4px}
+  body.anav-lang aside .lang-switch button{min-height:42px}
+  body.anav-menu aside .nav{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;flex:1 0 100%;overflow:auto;max-height:calc(100dvh - 120px);padding:8px 0 6px}
+  body.anav-menu aside .nav button{white-space:normal;text-align:start;min-height:50px;line-height:1.2}
+  body.anav-menu,body.anav-lang{overflow:hidden}
+  body.anav-menu main::before,body.anav-lang main::before{content:"";position:fixed;inset:0;background:#0006;z-index:40}
+  .mobile-foot a,.mobile-foot .theme-btn{padding:10px 6px}
+}
 </style>
 </head>
 <body>
@@ -1896,6 +1915,36 @@ document.addEventListener('click', e => {
   document.documentElement.classList.add('going-academy');
 });
 addEventListener('pageshow', () => { document.querySelectorAll('a.going').forEach(x => x.classList.remove('going')); document.documentElement.classList.remove('going-academy'); });
+
+// phone: slim top bar with the current section, language and «☰ Menu» (the sections open as one list)
+(function(){
+  const MENU={ru:'Меню',az:'Menyu',en:'Menu',tr:'Menü',uk:'Меню',ka:'მენიუ',uz:'Menyu',kk:'Мәзір',mn:'Цэс',ky:'Меню'};
+  const CLOSE={ru:'Закрыть',az:'Bağla',en:'Close',tr:'Kapat',uk:'Закрити',ka:'დახურვა',uz:'Yopish',kk:'Жабу',mn:'Хаах',ky:'Жабуу'};
+  const side=document.querySelector('aside'), brand=side&&side.querySelector('.brand'); if(!brand) return;
+  const bar=document.createElement('div'); bar.className='anav-bar';
+  bar.innerHTML='<span class="anav-cur"></span><button type="button" class="anav-btn" data-anav="lang" aria-expanded="false"></button><button type="button" class="anav-btn" data-anav="menu" aria-expanded="false"><span class="anav-ic" aria-hidden="true">☰</span><span class="anav-lbl"></span></button>';
+  brand.after(bar);
+  const lang=()=>{ const b=side.querySelector('.lang-switch [aria-pressed="true"]'); return b?b.dataset.lang:'ru'; };
+  function sync(){
+    const b=document.body, open=b.classList.contains('anav-menu');
+    const cur=side.querySelector('.nav button[aria-current=page]');
+    bar.querySelector('.anav-cur').textContent=cur?cur.textContent.replace(/\s*\d+\s*$/,'').trim():'';
+    const lb=side.querySelector('.lang-switch [aria-pressed="true"]'); bar.querySelector('[data-anav=lang]').textContent=(lb?lb.textContent:'RU')+' ▾';
+    bar.querySelector('.anav-ic').textContent=open?'✕':'☰';
+    bar.querySelector('.anav-lbl').textContent=(open?CLOSE:MENU)[lang()]||(open?CLOSE:MENU).ru;
+    bar.querySelectorAll('[data-anav]').forEach(x=>x.setAttribute('aria-expanded',String(b.classList.contains('anav-'+x.dataset.anav))));
+  }
+  function set(which){ const b=document.body, on=which&&!b.classList.contains('anav-'+which); b.classList.remove('anav-menu','anav-lang'); if(on) b.classList.add('anav-'+which); sync(); }
+  document.addEventListener('click',e=>{
+    const t=e.target.closest&&e.target.closest('[data-anav],aside .nav button,aside .lang-switch button');
+    if(t&&t.dataset.anav){ set(t.dataset.anav); return; }
+    if(t){ set(null); setTimeout(sync,50); return; }
+    if((document.body.classList.contains('anav-menu')||document.body.classList.contains('anav-lang'))&&!(e.target.closest&&e.target.closest('aside'))) set(null);
+  },true);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') set(null); });
+  const mo=new MutationObserver(sync); for(const el of side.querySelectorAll('.nav,.lang-switch')) mo.observe(el,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-pressed'],childList:true,characterData:true});
+  sync();
+})();
 </script>
 </body>
 </html>

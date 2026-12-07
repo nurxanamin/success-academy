@@ -801,6 +801,14 @@ function lessonMaterials(key) {""",
     # 57. (patch 57) «Объём»: the same colours and background with depth (layered shadows, raised cards, convex
     #     buttons) and the background circles brighter and larger. Styles: tools/patches/depth.css (last, so it wins).
     ('</style>', (ROOT / 'tools' / 'patches' / 'depth.css').read_text(encoding='utf-8') + '</style>', 1),
+    # 58. (patch 58) Phone layout: the sidebar becomes a slim top bar (logo, current section, language, «☰ Menu»);
+    #     all sections open as one list. Code and styles: tools/patches/mobile.{js,css} (styles last, so they win).
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'mobile.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    ('</style>', (ROOT / 'tools' / 'patches' / 'mobile.css').read_text(encoding='utf-8') + '</style>', 1),
+    # 59. (patch 59) Russian number agreement: «4 вопроса», «1 вопрос», «9 вопросов» (was always «вопросов»).
+    ('${t.questions.length} вопросов · до', "${t.questions.length} ${ruQuestions(t.questions.length)} · до", 2),
+    ('<span class="chip">${t.questions.length} вопросов</span>', '<span class="chip">${t.questions.length} ${ruQuestions(t.questions.length)}</span>', 1),
+    ('function renderPage(){', "function ruQuestions(n){if(typeof state!=='undefined'&&state.lang!=='ru')return 'вопросов';const a=n%10,b=n%100;return a===1&&b!==11?'вопрос':a>=2&&a<=4&&(b<12||b>14)?'вопроса':'вопросов';}\nfunction renderPage(){", 1),
 ]
 
 

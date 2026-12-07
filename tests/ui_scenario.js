@@ -407,7 +407,15 @@
         navScroll: $('.navarea')?.scrollWidth, navClient: $('.navarea')?.clientWidth,
         tableCards: $('.priority-table') ? getComputedStyle($('.priority-table tbody tr') || de).display : null };
       check('no horizontal page scroll', m.scroll <= m.client, JSON.stringify(m));
-      if (innerWidth <= 750) check('phone: menu scrolls horizontally', m.navScroll > m.navClient, JSON.stringify(m));
+      if (innerWidth <= 750) {
+        // phone: a slim top bar with «☰ Menu»; the menu opens as one list with every section
+        const bar = $('.mnav-bar'), side = $('aside.side');
+        check('phone: slim top bar with the menu button', !!bar && !!$('[data-mnav=menu]') && side.getBoundingClientRect().height < 90, JSON.stringify(m) + ' h=' + (side && Math.round(side.getBoundingClientRect().height)));
+        $('[data-mnav=menu]')?.click();
+        const shown = [...document.querySelectorAll('.navarea .navbutton')].filter(b => b.getBoundingClientRect().width > 0 && b.getBoundingClientRect().right <= innerWidth + 1).length;
+        check('phone: the menu shows every section at once', shown === document.querySelectorAll('.navarea .navbutton').length && shown > 5, 'shown ' + shown);
+        $('[data-mnav=menu]')?.click();
+      }
       if (phase === 'measure-contacts' && innerWidth <= 750) check('phone: contact table turns into cards', m.tableCards !== 'table-row', m.tableCards);
       if (phase === 'measure-marketing') {
         const wide = $$('.plan-card, .plan-banner, .plan-photo, .plan-index button').filter(el => el.getBoundingClientRect().right > de.clientWidth + 1).length;
@@ -632,7 +640,7 @@
         location.hash = 'register'; await wait(40); collect(lang, 'register'); location.hash = ''; await wait(40);
       }
       // Ukrainian: flag Russian-only letters, or text that is exactly the same as on the Russian pages.
-      const SAME_OK = /^(\d+\. )?(← )?(Модуль( \d+)?( · Промоушен)?|Тест( \d+)?|Дата|Статус|Телефон|Контакт:?|Кандидат|Анкета кандидата|Доставка|Маркетплейс|Матчинг(-бонус)?|Промоушен|Пройдено|Ваш бонус|Назад|до [\d %$]+|[\d\s.,:/%$+–—-]*)$/;
+      const SAME_OK = /^(\d+\. )?(← )?(Модуль( \d+)?( · Промоушен)?|Тест( \d+)?|Дата|Статус|Телефон|Контакт:?|Кандидат|Анкета кандидата|Доставка|Маркетплейс|Матчинг(-бонус)?|Промоушен|Пройдено|Ваш бонус|Назад|Меню|@aria-label: Меню|до [\d %$]+|[\d\s.,:/%$+–—-]*)$/;
       for (const [t, where] of Object.entries(raw.uk || {})) if (RU_ONLY.test(t) || ((raw.ru || {})[t] && !SAME_OK.test(t))) (found.uk ||= {})[t] = where;
       const pre = document.createElement('pre'); pre.id = 'i18n-scan'; pre.hidden = true; pre.textContent = JSON.stringify(found); document.body.append(pre);
       results.push({ name: 'scan', ok: true, detail: '' });
