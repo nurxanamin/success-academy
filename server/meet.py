@@ -40,6 +40,7 @@ CODE_RE = re.compile(r'^[A-Za-z0-9_\-]{8,24}$')
 PEER_RE = re.compile(r'^[A-Za-z0-9_\-]{8,32}$')
 STUN = 'stun:stun.l.google.com:19302'
 SHOW_SRC_RE = re.compile(r'^/media/[0-9a-f]{32}\.[a-z0-9]{2,5}$')   # only the Academy's own lesson videos
+SHOW_RATES = (1.0, 1.25, 1.5, 1.75, 2.0)        # the lesson video speed the presenter sets for everyone
 
 
 class Meet:
@@ -377,9 +378,11 @@ class Meet:
                     t = max(0.0, float(new.get('t') or 0))
                 except (TypeError, ValueError):
                     raise ApiError(400, 'badForm')
+                rate = new.get('rate', 1)
+                rate = float(rate) if isinstance(rate, (int, float)) and float(rate) in SHOW_RATES else 1.0
                 old = json.loads(row['showing']) if row['showing'] else {}
                 value = json.dumps({'src': new['src'], 'title': str(new.get('title') or '')[:120], 't': round(t, 2),
-                                    'playing': bool(new.get('playing')), 'at': time.time(), 'by': who,
+                                    'playing': bool(new.get('playing')), 'rate': rate, 'at': time.time(), 'by': who,
                                     'v': int(old.get('v') or 0) + 1}, ensure_ascii=False)
             conn.execute('UPDATE meet_rooms SET showing = ? WHERE code = ?', (value, row['code']))
         return {'now': time.time(), 'show': self._show_public(value, who)}

@@ -4,22 +4,37 @@
       <stop offset="0" stop-color="#5fd6c6"/><stop offset=".45" stop-color="#22a898"/><stop offset="1" stop-color="#0d7469"/>
     </linearGradient>
     <linearGradient id="wingR" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4ccbbb"/><stop offset=".45" stop-color="#1c9e8f"/><stop offset="1" stop-color="#0b6c62"/>
+      <stop offset="0" stop-color="#33c2c6"/><stop offset=".5" stop-color="#20a9b1"/><stop offset="1" stop-color="#178d95"/>
     </linearGradient>
     <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f9a8c"/><stop offset=".55" stop-color="#0d7469"/><stop offset="1" stop-color="#095a52"/>
     </linearGradient>
     <radialGradient id="ball" cx=".35" cy=".3" r=".75">
-      <stop offset="0" stop-color="#7ce6d8"/><stop offset=".35" stop-color="#2bb3a3"/><stop offset="1" stop-color="#0b6a61"/>
+      <stop offset="0" stop-color="#5fd5d6"/><stop offset=".4" stop-color="#22adb4"/><stop offset="1" stop-color="#147f87"/>
+    </radialGradient>
+    <linearGradient id="wingB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a6fa3"/><stop offset=".5" stop-color="#1d5a8a"/><stop offset="1" stop-color="#164a73"/>
+    </linearGradient>
+    <linearGradient id="wingBR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#286ca0"/><stop offset=".5" stop-color="#1c5888"/><stop offset="1" stop-color="#154870"/>
+    </linearGradient>
+    <linearGradient id="bodyT" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#30bfc4"/><stop offset=".55" stop-color="#20a9b1"/><stop offset="1" stop-color="#178d95"/>
+    </linearGradient>
+    <radialGradient id="ballY" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#ffd36b"/><stop offset=".4" stop-color="#f6b335"/><stop offset="1" stop-color="#d48d14"/>
+    </radialGradient>
+    <radialGradient id="ballB" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#4b8cc0"/><stop offset=".4" stop-color="#1f5e90"/><stop offset="1" stop-color="#133f63"/>
     </radialGradient>
     <!-- 3D: raised edges lit from the top left, a soft shadow under the shapes -->
     <filter id="emboss" x="-10%" y="-10%" width="120%" height="125%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/>
-      <feSpecularLighting in="blur" surfaceScale="7" specularConstant="1.15" specularExponent="18" lighting-color="#ffffff" result="spec">
+      <feSpecularLighting in="blur" surfaceScale="7" specularConstant=".75" specularExponent="18" lighting-color="#ffffff" result="spec">
         <fePointLight x="-400" y="-600" z="700"/>
       </feSpecularLighting>
       <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
-      <feComposite in="SourceGraphic" in2="specIn" operator="arithmetic" k1="0" k2="1" k3=".7" k4="0" result="lit"/>
+      <feComposite in="SourceGraphic" in2="specIn" operator="arithmetic" k1="0" k2="1" k3=".38" k4="0" result="lit"/>
       <feDropShadow in="lit" dx="0" dy="14" stdDeviation="12" flood-color="#00262a" flood-opacity=".55"/>
     </filter>
   </defs>
@@ -36,16 +51,16 @@
   </g>
   <g filter="url(#emboss)" stroke="#06463f" stroke-width="5" stroke-linejoin="round">
     <!-- people: three heads -->
-    <circle cx="755" cy="162" r="122" fill="url(#ball)"/>
-    <circle cx="400" cy="318" r="92" fill="url(#ball)"/>
+    <circle cx="755" cy="162" r="122" fill="url(#ballY)"/>
+    <circle cx="400" cy="318" r="92" fill="url(#ballB)"/>
     <circle cx="1110" cy="318" r="92" fill="url(#ball)"/>
     <!-- centre figure -->
-    <path d="M490 438 Q755 165 1022 438 C955 610 800 820 755 948 C710 820 557 610 490 438 Z" fill="url(#body)"/>
+    <path d="M490 438 Q755 165 1022 438 C955 610 800 820 755 948 C710 820 557 610 490 438 Z" fill="url(#bodyT)"/>
     <!-- book pages, upper pair -->
-    <path d="M205 436 Q565 405 748 946 Q440 700 92 716 Z" fill="url(#wing)"/>
+    <path d="M205 436 Q565 405 748 946 Q440 700 92 716 Z" fill="url(#wingB)"/>
     <path d="M1305 436 Q945 405 762 946 Q1070 700 1418 716 Z" fill="url(#wingR)"/>
     <!-- book pages, lower pair -->
-    <path d="M78 782 Q470 752 748 952 Q420 858 62 936 Z" fill="url(#wing)"/>
-    <path d="M1432 782 Q1040 752 762 952 Q1090 858 1448 936 Z" fill="url(#wingR)"/>
+    <path d="M78 782 Q470 752 748 952 Q420 858 62 936 Z" fill="url(#wingB)"/>
+    <path d="M1432 782 Q1040 752 762 952 Q1090 858 1448 936 Z" fill="url(#wingBR)"/>
   </g>
 </svg>

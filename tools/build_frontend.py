@@ -8,6 +8,7 @@ Usage: python3 -I tools/build_frontend.py
 """
 from pathlib import Path
 import hashlib
+import re
 import sys
 
 import json
@@ -897,6 +898,13 @@ def main() -> int:
             print(f'stale-text patch anchor found {text.count(old)} times: {old[:70]!r}', file=sys.stderr)
             return 1
         text = text.replace(old, new)
+    # the sidebar logo in the colours of the office background (yellow centre head, teal and dark blue): tools/brand/logo.webp
+    logo_old = re.search(r'(class="academy-sidebar-logo" width="120" height="120" src=")data:image/webp;base64,[^"]+"', text)
+    if not logo_old:
+        print('sidebar logo anchor not found', file=sys.stderr)
+        return 1
+    text = text.replace(logo_old.group(0), logo_old.group(1) + 'data:image/webp;base64,'
+                        + __import__('base64').b64encode((ROOT / 'tools' / 'brand' / 'logo.webp').read_bytes()).decode() + '"', 1)
     # language button labels: Georgian GEO, Kazakh KZ, Kyrgyz KG (the language codes ka/kk/ky stay as they are)
     for old, new, expected in LANG_LABEL_PATCHES:
         count = text.count(old)

@@ -140,3 +140,11 @@ body.mt-site #app{isolation:isolate}
 @container (max-width:260px){.mt-name{flex-direction:column;align-items:flex-start;gap:3px;left:6px;bottom:6px;max-width:calc(100% - 12px);padding:4px 7px}.mt-name b{max-width:100%;font-size:12.5px}.mt-role{font-size:11px}}
 @media (max-width:640px){.mt-show-head>b{flex:1 0 100%}.mt-show-head{gap:8px}.mt-vol{flex:1 1 0;min-width:0}.mt-vol input[type=range]{width:100%;min-width:50px}}
 @container (max-width:200px){.mt-role-t{display:none}}
+.mt-show-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:6px 10px;background:#0009;border-top:1px solid #ffffff1a}
+.mt-left{font-size:15px;color:#fff;white-space:nowrap}
+.mt-left b{font-variant-numeric:tabular-nums;font-size:17px;color:#7fe3dc}
+.mt-rates{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-left:auto}
+.mt-rates-l{font-size:13px;color:#ffffffb3;margin-right:2px}
+.mt-rates button{min-width:44px;min-height:32px;border-radius:999px;border:1px solid #ffffff3a;background:#ffffff14;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.mt-rates button[aria-pressed="true"]{background:var(--teal,#1aa6a0);border-color:var(--teal,#1aa6a0)}
+@media (max-width:640px){.mt-rates{margin-left:0}.mt-rates-l{display:none}.mt-rates button{min-width:40px;min-height:36px}}
