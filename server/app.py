@@ -525,7 +525,7 @@ class Handler(BaseHTTPRequestHandler):
                     sys.stderr.write('meet diag: ' + json.dumps({k: str(data.get(k, ''))[:300] for k in ('what', 'why', 'ua')},
                                                               ensure_ascii=False) + '\n')
                     return self.send_json(200, {'ok': True})
-                if method == 'POST' and act in ('create', 'join', 'poll', 'leave', 'end', 'remove', 'reopen', 'show'):
+                if method == 'POST' and act in ('create', 'join', 'poll', 'leave', 'end', 'remove', 'reopen', 'show', 'grant', 'cohost', 'cmd'):
                     return self.send_json(200, getattr(self.meet, act)(member, issuer, data))
             if method == 'GET' and name == 'billing':
                 member, _ = self.quiz._sender_conn(sess, self.bearer())

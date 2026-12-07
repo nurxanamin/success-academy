@@ -184,6 +184,77 @@ class MeetTest(unittest.TestCase):
         self.assertEqual(c.api('meet/create', {'title': 'x'})[1]['room']['code'], a)
         self.assertEqual(len(c.api('meet/mine')[1]['items']), 1)
 
+    def test_09_organiser_and_presenting_rights(self):
+        owner = self.owner()
+        code = self.room(owner)
+        host = owner.api('meet/join', {'code': code})[1]
+        self.assertEqual(host['me'], {'owner': True, 'host': True, 'member': True, 'present': True})
+        partner = Client(self.base)
+        partner.login('partner-2', True)                    # a second registered person (not the room owner)
+        p = partner.api('meet/join', {'code': code})[1]
+        self.assertEqual(p['me'], {'owner': False, 'host': False, 'member': True, 'present': False})
+        guest = Client(self.base)
+        g = guest.api('meet/join', {'code': code, 'name': 'Кандидат'})[1]
+        self.assertEqual(g['me'], {'owner': False, 'host': False, 'member': False, 'present': False})
+        show = {'src': '/media/' + 'ab' * 16 + '.mp4', 'title': 'Урок', 't': 0, 'playing': True}
+        # a registered participant shows nothing until the organiser allows it
+        self.assertEqual(partner.api('meet/show', {'code': code, 'peer': p['peer'], 'show': show})[0], 403)
+        # only the organiser grants; a candidate cannot be allowed
+        self.assertEqual(partner.api('meet/grant', {'code': code, 'peer': p['peer'], 'target': p['peer'], 'on': True})[0], 403)
+        self.assertEqual(owner.api('meet/grant', {'code': code, 'peer': host['peer'], 'target': g['peer'], 'on': True}),
+                         (400, {'error': 'meetGuest'}))
+        st, d = owner.api('meet/grant', {'code': code, 'peer': host['peer'], 'target': p['peer'], 'on': True})
+        self.assertEqual(st, 200, d)
+        mine = partner.api('meet/poll', {'code': code, 'peer': p['peer'], 'signals': []})[1]
+        self.assertTrue(mine['me']['present'])
+        roles = {x['peer']: x for x in mine['peers']}
+        self.assertTrue(roles[host['peer']]['owner'])
+        self.assertFalse(roles[g['peer']]['member'])
+        self.assertEqual(partner.api('meet/show', {'code': code, 'peer': p['peer'], 'show': show})[0], 200)
+        # taking the right back also closes what they were showing
+        owner.api('meet/grant', {'code': code, 'peer': host['peer'], 'target': p['peer'], 'on': False})
+        d = guest.api('meet/poll', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'signals': []})[1]
+        self.assertIsNone(d['show'])
+        self.assertEqual(partner.api('meet/show', {'code': code, 'peer': p['peer'], 'show': show})[0], 403)
+
+    def test_10_organiser_commands_and_co_organisers(self):
+        owner = self.owner()
+        code = self.room(owner)
+        host = owner.api('meet/join', {'code': code})[1]
+        partner = Client(self.base)
+        partner.login('partner-3', True)
+        p = partner.api('meet/join', {'code': code})[1]
+        guest = Client(self.base)
+        g = guest.api('meet/join', {'code': code, 'name': 'Кандидат'})[1]
+        gp = lambda: guest.api('meet/poll', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'signals': []})[1]
+        pp = lambda: partner.api('meet/poll', {'code': code, 'peer': p['peer'], 'signals': []})[1]
+        hp = lambda: owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})[1]
+        # a participant who is not an organiser gives no commands
+        self.assertEqual(partner.api('meet/cmd', {'code': code, 'peer': p['peer'], 'target': g['peer'], 'action': 'mute'})[0], 403)
+        self.assertEqual(guest.api('meet/cmd', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'target': 'all', 'action': 'mute'})[0], 401)
+        self.assertEqual(owner.api('meet/cmd', {'code': code, 'peer': host['peer'], 'target': 'all', 'action': 'explode'})[0], 400)
+        # the organiser asks the candidate to turn the camera and microphone on
+        st, d = owner.api('meet/cmd', {'code': code, 'peer': host['peer'], 'target': g['peer'], 'action': 'askboth'})
+        self.assertEqual((st, d['sent']), (200, 1))
+        self.assertEqual([(x['kind'], x['data']) for x in gp()['signals']], [('cmd', {'action': 'askboth'})])
+        # browsers cannot fake a command
+        partner.api('meet/poll', {'code': code, 'peer': p['peer'], 'signals': [{'to': g['peer'], 'kind': 'cmd', 'data': {'action': 'mute'}}]})
+        self.assertEqual(gp()['signals'], [])
+        # «everyone»: all except the one who sends it
+        self.assertEqual(owner.api('meet/cmd', {'code': code, 'peer': host['peer'], 'target': 'all', 'action': 'mute'})[1]['sent'], 2)
+        self.assertEqual(pp()['signals'][0]['data'], {'action': 'mute'})
+        # a co-organiser: same commands, but cannot switch off the owner and cannot remove the owner's role
+        self.assertEqual(owner.api('meet/cohost', {'code': code, 'peer': host['peer'], 'target': g['peer'], 'on': True}), (400, {'error': 'meetGuest'}))
+        self.assertEqual(owner.api('meet/cohost', {'code': code, 'peer': host['peer'], 'target': p['peer'], 'on': True})[0], 200)
+        me = pp()['me']
+        self.assertTrue(me['host'] and me['present'])
+        self.assertEqual(partner.api('meet/cmd', {'code': code, 'peer': p['peer'], 'target': 'all', 'action': 'camoff'})[1]['sent'], 1)   # the guest only
+        hp()
+        self.assertEqual(partner.api('meet/cmd', {'code': code, 'peer': p['peer'], 'target': host['peer'], 'action': 'askmic'})[1]['sent'], 1)
+        self.assertEqual(partner.api('meet/cohost', {'code': code, 'peer': p['peer'], 'target': host['peer'], 'on': False})[0], 403)
+        owner.api('meet/cohost', {'code': code, 'peer': host['peer'], 'target': p['peer'], 'on': False})
+        self.assertFalse(pp()['me']['host'])
+
 
 if __name__ == '__main__':
     unittest.main()

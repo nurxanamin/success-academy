@@ -68,6 +68,12 @@ class Meet:
                 joined_at REAL NOT NULL,
                 seen_at   REAL NOT NULL,
                 PRIMARY KEY (room, peer))''')
+            if 'can_present' not in {r[1] for r in conn.execute('PRAGMA table_info(meet_peers)')}:
+                # the organiser let this (registered) participant show the screen and lesson videos
+                conn.execute('ALTER TABLE meet_peers ADD COLUMN can_present INTEGER NOT NULL DEFAULT 0')
+            if 'co_host' not in {r[1] for r in conn.execute('PRAGMA table_info(meet_peers)')}:
+                # an organiser made this registered participant an organiser too (same rights, except over the owner)
+                conn.execute('ALTER TABLE meet_peers ADD COLUMN co_host INTEGER NOT NULL DEFAULT 0')
             conn.execute('''CREATE TABLE IF NOT EXISTS meet_signals (
                 id        INTEGER PRIMARY KEY AUTOINCREMENT,
                 room      TEXT NOT NULL,
@@ -132,9 +138,27 @@ class Meet:
         conn.execute('DELETE FROM meet_signals WHERE at < ?', (now - SIGNAL_TTL,))
 
     @staticmethod
-    def _peers(conn, room):
-        return [{'peer': r['peer'], 'name': r['name'], 'mine': False}
-                for r in conn.execute('SELECT peer, name FROM meet_peers WHERE room = ? ORDER BY joined_at', (room,))]
+    def _role(who, can_present, owner, co_host=0) -> dict:
+        """owner: the link's owner; host: an organiser (the owner or one it appointed); member: has a cabinet (only
+        members may be appointed or allowed to present); present: may show the screen and lesson videos."""
+        is_owner = who == owner
+        member = not who.startswith('guest:')
+        host = is_owner or (member and bool(co_host))
+        return {'owner': is_owner, 'host': host, 'member': member, 'present': host or (member and bool(can_present))}
+
+    @classmethod
+    def _peers(cls, conn, room, owner=''):
+        return [dict({'peer': r['peer'], 'name': r['name'], 'mine': False}, **cls._role(r['who'], r['can_present'], owner, r['co_host']))
+                for r in conn.execute('SELECT peer, name, who, can_present, co_host FROM meet_peers WHERE room = ? ORDER BY joined_at', (room,))]
+
+    def _caller_host(self, conn, row, who, peer):
+        me = conn.execute('SELECT who, can_present, co_host FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], peer)).fetchone()
+        if not me or me['who'] != who:
+            raise ApiError(410, 'meetGone')
+        role = self._role(who, me['can_present'], row['owner'], me['co_host'])
+        if not role['host']:
+            raise ApiError(403, 'restricted')
+        return role
 
     @staticmethod
     def _public_room(row, live=0, me=None) -> dict:
@@ -277,13 +301,13 @@ class Meet:
             if row['ended_at']:
                 raise ApiError(410, 'meetEnded')
             self._sweep(conn, row['code'])
-            peers = self._peers(conn, row['code'])
+            peers = self._peers(conn, row['code'], row['owner'])
             if len(peers) >= MAX_PEERS:
                 raise ApiError(409, 'meetFull')
             peer, now = secrets.token_urlsafe(12), time.time()
             conn.execute('INSERT INTO meet_peers (room, peer, who, name, joined_at, seen_at) VALUES (?,?,?,?,?,?)',
                          (row['code'], peer, who, name, now, now))
-        return {'peer': peer, 'peers': peers, 'room': self._public_room(row, len(peers) + 1, who),
+        return {'peer': peer, 'peers': peers, 'me': self._role(who, 0, row['owner']), 'room': self._public_room(row, len(peers) + 1, who),
                 'iceServers': self.ice_servers(who), 'max': MAX_PEERS, 'guestKey': guest_key}
 
     def poll(self, member, issuer, body: dict) -> dict:
@@ -317,9 +341,10 @@ class Meet:
             if got:
                 conn.execute('DELETE FROM meet_signals WHERE room = ? AND to_peer = ? AND id <= ?',
                              (row['code'], peer, got[-1]['id']))
-            peers = [p for p in self._peers(conn, row['code']) if p['peer'] != peer]
+            peers = [p for p in self._peers(conn, row['code'], row['owner']) if p['peer'] != peer]
+            mine = self._role(who, me['can_present'], row['owner'], me['co_host'])
             show = self._show_public(row['showing'], who)
-        return {'now': time.time(), 'title': row['title'], 'show': show, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
+        return {'now': time.time(), 'title': row['title'], 'me': mine, 'show': show, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
 
     # ------------------------------------------------------------ «Показать материал»
     @staticmethod
@@ -338,9 +363,11 @@ class Meet:
         new = body.get('show')
         with transaction(self.db) as conn:
             row = self._room(conn, body.get('code'))
-            me = conn.execute('SELECT who FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], peer)).fetchone()
+            me = conn.execute('SELECT who, can_present, co_host FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], peer)).fetchone()
             if row['ended_at'] or not me or me['who'] != who:
                 raise ApiError(410, 'meetGone')
+            if not self._role(who, me['can_present'], row['owner'], me['co_host'])['present']:
+                raise ApiError(403, 'restricted')
             if new is None:
                 value = None
             else:
@@ -356,6 +383,76 @@ class Meet:
                                     'v': int(old.get('v') or 0) + 1}, ensure_ascii=False)
             conn.execute('UPDATE meet_rooms SET showing = ? WHERE code = ?', (value, row['code']))
         return {'now': time.time(), 'show': self._show_public(value, who)}
+
+    def grant(self, member, issuer, body: dict) -> dict:
+        """The organiser lets a registered participant show the screen and lesson videos, or takes it back."""
+        who = self._who(member, issuer)
+        self._peer_id(body)
+        target = body.get('target')
+        if not isinstance(target, str) or not PEER_RE.match(target):
+            raise ApiError(400, 'badForm')
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            self._caller_host(conn, row, who, self._peer_id(body))
+            t = conn.execute('SELECT who FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], target)).fetchone()
+            if not t:
+                raise ApiError(410, 'meetGone')
+            if t['who'].startswith('guest:'):
+                raise ApiError(400, 'meetGuest')      # a candidate without a cabinet never presents
+            on = 1 if body.get('on') else 0
+            conn.execute('UPDATE meet_peers SET can_present = ? WHERE room = ? AND peer = ?', (on, row['code'], target))
+            if not on and row['showing'] and json.loads(row['showing']).get('by') == t['who']:
+                conn.execute('UPDATE meet_rooms SET showing = NULL WHERE code = ?', (row['code'],))   # their video closes
+            peers = self._peers(conn, row['code'], row['owner'])
+        return {'peers': peers}
+
+    def cohost(self, member, issuer, body: dict) -> dict:
+        """An organiser appoints a registered participant as an organiser too, or takes it back (never the owner)."""
+        who = self._who(member, issuer)
+        peer = self._peer_id(body)
+        target = body.get('target')
+        if not isinstance(target, str) or not PEER_RE.match(target):
+            raise ApiError(400, 'badForm')
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            self._caller_host(conn, row, who, peer)
+            t = conn.execute('SELECT who FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], target)).fetchone()
+            if not t:
+                raise ApiError(410, 'meetGone')
+            if t['who'].startswith('guest:'):
+                raise ApiError(400, 'meetGuest')
+            if t['who'] == row['owner']:
+                raise ApiError(403, 'restricted')     # the owner stays the organiser
+            conn.execute('UPDATE meet_peers SET co_host = ? WHERE room = ? AND peer = ?', (1 if body.get('on') else 0, row['code'], target))
+            peers = self._peers(conn, row['code'], row['owner'])
+        return {'peers': peers}
+
+    CMD_ACTIONS = ('mute', 'camoff', 'askmic', 'askcam', 'askboth')
+
+    def cmd(self, member, issuer, body: dict) -> dict:
+        """An organiser's command to one participant or to everyone: switch the microphone / camera off, or ask to turn
+        them on (the participant decides). It travels as a message only the server writes (browsers cannot send it)."""
+        who = self._who(member, issuer)
+        peer = self._peer_id(body)
+        action, target = body.get('action'), body.get('target')
+        if action not in self.CMD_ACTIONS or not isinstance(target, str) or not (target == 'all' or PEER_RE.match(target)):
+            raise ApiError(400, 'badForm')
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            role = self._caller_host(conn, row, who, peer)
+            rows = conn.execute('SELECT peer, who FROM meet_peers WHERE room = ? AND peer != ?', (row['code'], peer)).fetchall()
+            if target != 'all':
+                rows = [r for r in rows if r['peer'] == target]
+                if not rows:
+                    raise ApiError(410, 'meetGone')
+            # an appointed organiser cannot switch off the owner; asking is always fine
+            if action in ('mute', 'camoff') and not role['owner']:
+                rows = [r for r in rows if r['who'] != row['owner']]
+            now, data = time.time(), json.dumps({'action': action})
+            for r in rows:
+                conn.execute('INSERT INTO meet_signals (room, to_peer, from_peer, kind, data, at) VALUES (?,?,?,?,?,?)',
+                             (row['code'], r['peer'], peer, 'cmd', data, now))
+        return {'sent': len(rows)}
 
     def leave(self, member, issuer, body: dict) -> dict:
         who = self._caller(member, issuer, body)
