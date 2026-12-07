@@ -1679,7 +1679,50 @@ function lessonsPoll(){
       if(before !== JSON.stringify(app.optimizing)) drawLessons(); else lessonsPoll(); }catch{ lessonsPoll(); }
   }, 15000);
 }
+// big files go in 16 MB pieces: Cloudflare lets through at most 100 MB in one request (the server joins the pieces)
+const UP_CHUNK = 16 * 1024 * 1024;
 function uploadFile(k, kind, file){
+  if(file.size > UP_CHUNK) return uploadChunked(k, kind, file);
+  return uploadPlain(k, kind, file);
+}
+function upSend(k, kind, file, blob, extra, onProgress){
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `/api/admin/lessons/${encodeURIComponent(k)}/${kind==='video'?'video':kind==='cover'?'cover':'materials'}`);
+    xhr.setRequestHeader('X-File-Name', encodeURIComponent(file.name));
+    xhr.setRequestHeader('X-Lesson-Lang', app.clang);
+    xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+    for(const [h, v] of Object.entries(extra)) xhr.setRequestHeader(h, String(v));
+    xhr.upload.onprogress = e => { if(e.lengthComputable) onProgress(e.loaded); };
+    xhr.onload = () => { let d; try{ d = JSON.parse(xhr.responseText); }catch{ d = {error:'serviceError'}; }
+      xhr.status < 300 ? resolve(d) : reject(Object.assign(new Error(d.error||'serviceError'), {status:xhr.status})); };
+    xhr.onerror = () => reject(Object.assign(new Error('serviceError'), {status:0}));
+    xhr.send(blob);
+  });
+}
+async function uploadChunked(k, kind, file){
+  const id = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+  app.uploads[k] = {kind, p:0, loaded:0, total:file.size, name:file.name}; drawLessons();
+  let last = 0, out = null;
+  for(let offset = 0; offset < file.size; offset += UP_CHUNK){
+    const blob = file.slice(offset, Math.min(file.size, offset + UP_CHUNK));
+    for(let attempt = 1; ; attempt++){
+      try{
+        out = await upSend(k, kind, file, blob, {'X-Upload-Id': id, 'X-Upload-Offset': offset, 'X-Upload-Total': file.size}, loaded => {
+          const done = offset + loaded;
+          app.uploads[k] = {kind, p:done/file.size, loaded:done, total:file.size, name:file.name};
+          const now = Date.now(); if(now - last < 200 && done < file.size) return; last = now; upPaint(k);
+        });
+        break;
+      }catch(err){
+        if(attempt >= 4 || (err.status && err.status < 500 && err.status !== 408 && err.status !== 429)) throw err;
+        await new Promise(r => setTimeout(r, 2000 * attempt));          // the connection dropped: send this piece again
+      }
+    }
+  }
+  return out;
+}
+function uploadPlain(k, kind, file){
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `/api/admin/lessons/${encodeURIComponent(k)}/${kind==='video'?'video':kind==='cover'?'cover':'materials'}`);

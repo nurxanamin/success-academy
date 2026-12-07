@@ -9,6 +9,7 @@ import io
 import json
 import re
 import secrets
+import time
 from datetime import datetime, timedelta, timezone
 import sqlite3
 from pathlib import Path
@@ -583,6 +584,50 @@ class Admin:
         finally:
             if tmp.exists():
                 tmp.unlink()
+        return stored, clean_name(filename), allowed[ext]
+
+    def save_chunk(self, rfile, length: int, filename: str, allowed: dict, limit: int,
+                   upload_id: str, offset: int, total: int):
+        """One piece of a big upload (Cloudflare lets through at most 100 MB per request, so the admin panel sends
+        large files in pieces). Pieces arrive in order; a piece sent again after a lost answer is accepted once.
+        Returns None until the last piece, then (stored, name, mime) like save_upload."""
+        ext = file_ext(filename)
+        if ext not in allowed:
+            raise ApiError(415, 'badFile')
+        if not re.match(r'^[0-9a-f]{32}$', upload_id or '') or length <= 0 or offset < 0 or total <= 0:
+            raise ApiError(400, 'badFile')
+        if total > limit:
+            raise ApiError(413, 'tooLarge')
+        if offset + length > total:
+            raise ApiError(400, 'badFile')
+        part = self.media / ('.up-' + upload_id)
+        if offset == 0:                                  # a new upload: drop pieces of uploads abandoned a day ago
+            for old in self.media.glob('.up-*'):
+                try:
+                    if time.time() - old.stat().st_mtime > 86400:
+                        old.unlink()
+                except OSError:
+                    pass
+        have = part.stat().st_size if part.exists() else 0
+        if offset + length <= have:                      # this piece is already here (its answer was lost)
+            for _ in range(0, length, 1 << 20):
+                rfile.read(min(1 << 20, length))
+        elif offset != have:
+            raise ApiError(409, 'badFile')
+        else:
+            left = length
+            with open(part, 'ab') as fh:
+                while left:
+                    chunk = rfile.read(min(1 << 20, left))
+                    if not chunk:
+                        raise ApiError(400, 'badFile')
+                    fh.write(chunk)
+                    left -= len(chunk)
+            have += length
+        if have < total:
+            return None
+        stored = secrets.token_hex(16) + '.' + ext
+        part.rename(self.media / stored)
         return stored, clean_name(filename), allowed[ext]
 
     def _remove_file(self, stored):

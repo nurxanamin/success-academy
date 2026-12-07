@@ -750,16 +750,33 @@ class Handler(BaseHTTPRequestHandler):
         if key not in __import__('admin').MEDIA_KEYS:
             raise ApiError(404, 'notFound')
         lang = self.admin._cover_lang(self.headers.get('X-Lesson-Lang') or self.headers.get('X-Cover-Lang') or 'ru')
+        kinds = {'video': (VIDEO_EXT, self.cfg.max_video), 'cover': (COVER_EXT, self.cfg.max_cover),
+                 'materials': (MATERIAL_EXT, self.cfg.max_material)}
+        upload_id = self.headers.get('X-Upload-Id')
+        if upload_id:                                    # a big file in pieces (see Admin.save_chunk)
+            try:
+                offset, total = int(self.headers.get('X-Upload-Offset', '')), int(self.headers.get('X-Upload-Total', ''))
+            except ValueError:
+                raise ApiError(400, 'badFile')
+            exts, limit = kinds[action]
+            done = self.admin.save_chunk(self.rfile, length, filename, exts, limit, upload_id, offset, total)
+            if done is None:
+                return self.send_json(200, {'received': offset + length})
+            stored, name, mime = done
+            length = total
         if action == 'video':
-            stored, name, _ = self.admin.save_upload(self.rfile, length, filename, VIDEO_EXT, self.cfg.max_video)
+            if not upload_id:
+                stored, name, _ = self.admin.save_upload(self.rfile, length, filename, VIDEO_EXT, self.cfg.max_video)
             out = self.admin.add_draft('video', key, lang, account, file=stored, name=name)
             self.optimizer.enqueue(stored)                 # a light phone-friendly MP4 is made in the background
             out['optimizing'] = ['/media/' + f for f in self.optimizer.pending()]
             return self.send_json(200, out)
         if action == 'cover':
-            stored, name, _ = self.admin.save_upload(self.rfile, length, filename, COVER_EXT, self.cfg.max_cover)
+            if not upload_id:
+                stored, name, _ = self.admin.save_upload(self.rfile, length, filename, COVER_EXT, self.cfg.max_cover)
             return self.send_json(200, self.admin.add_draft('cover', key, lang, account, file=stored, name=name))
-        stored, name, mime = self.admin.save_upload(self.rfile, length, filename, MATERIAL_EXT, self.cfg.max_material)
+        if not upload_id:
+            stored, name, mime = self.admin.save_upload(self.rfile, length, filename, MATERIAL_EXT, self.cfg.max_material)
         return self.send_json(200, self.admin.add_draft('material', key, lang, account, file=stored, name=name, mime=mime, size=length))
 
     def send_catalog(self, path, query):
