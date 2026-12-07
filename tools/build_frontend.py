@@ -898,6 +898,15 @@ def main() -> int:
             print(f'stale-text patch anchor found {text.count(old)} times: {old[:70]!r}', file=sys.stderr)
             return 1
         text = text.replace(old, new)
+    # a link with lang=… opened for the first time on a phone in another of our languages opens in the phone's language:
+    # otherwise Chrome translates the page itself (Google turned «Отчество» into a second «Soyadı» for a partner in Turkey)
+    entry_old = "if(uiLanguages.includes(entryHash.get('lang'))){ state.lang=entryHash.get('lang');"
+    if text.count(entry_old) != 1:
+        print('entry language anchor not found', file=sys.stderr)
+        return 1
+    text = text.replace(entry_old, "var browserLang=(()=>{ let saved=null; try{saved=localStorage.getItem('academy-lang')}catch{} if(saved) return null; "
+                        "const c=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().split('-')[0]; return c!=='en'&&uiLanguages.includes(c)?c:null; })();\n"
+                        "if(browserLang&&entryHash.has('lang')) entryHash.set('lang',browserLang);\n" + entry_old, 1)
     # the sidebar logo in the colours of the office background (yellow centre head, teal and dark blue): tools/brand/logo.webp
     logo_old = re.search(r'(class="academy-sidebar-logo" width="120" height="120" src=")data:image/webp;base64,[^"]+"', text)
     if not logo_old:

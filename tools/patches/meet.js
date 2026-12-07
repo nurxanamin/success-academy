@@ -762,7 +762,7 @@ let mtLangSet=false;
 function meetGuest(){
   if(!online||!web.ready||!mtIsGuest()) return false;
   if(!new URLSearchParams(location.hash.slice(1)).has('meet')&&!(mt&&mt.guest)) return false;
-  const lang=new URLSearchParams(location.hash.slice(1)).get('lang');
+  const lang=(typeof browserLang!=='undefined'&&browserLang)||new URLSearchParams(location.hash.slice(1)).get('lang');   // the phone's own language first (see the entry language)
   if(lang&&MEET_TX[lang]&&state.lang!==lang&&!mtLangSet){ mtLangSet=true; state.lang=lang; save(); }
   document.getElementById('overlay').innerHTML='';
   registerShell(`<h1>🎥 ${esc(mtt('title'))}</h1><p class="muted">${esc(mtt('guestLead'))}</p>`);

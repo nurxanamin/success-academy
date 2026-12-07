@@ -831,6 +831,14 @@ h1{text-shadow:0 2px 0 rgba(255,255,255,.8),0 6px 14px rgba(0,60,62,.10)}
 }
 /* login / registration: the language picker is easy to hit */
 .reg-head select{min-height:40px;padding:4px 10px;font-size:15px;border-radius:10px}
+/* touch screens (phones, tablets): comfortable tap targets */
+@media (pointer:coarse){
+  .side-lang button{box-sizing:border-box;min-height:36px;display:grid;place-items:center}
+  .au-notes a[href="#privacy"]{display:inline-block;padding:8px 0}
+  .au-foot-logout{display:inline-block;padding:10px 6px}
+  .mt-vol-ic{min-width:36px;min-height:36px}
+  .mt-show-head .mt-ghost,.mt-top .mt-ghost,.mt-bar-top .mt-ghost{min-height:38px}
+}
 </style>
 
 
@@ -6679,7 +6687,7 @@ let mtLangSet=false;
 function meetGuest(){
   if(!online||!web.ready||!mtIsGuest()) return false;
   if(!new URLSearchParams(location.hash.slice(1)).has('meet')&&!(mt&&mt.guest)) return false;
-  const lang=new URLSearchParams(location.hash.slice(1)).get('lang');
+  const lang=(typeof browserLang!=='undefined'&&browserLang)||new URLSearchParams(location.hash.slice(1)).get('lang');   // the phone's own language first (see the entry language)
   if(lang&&MEET_TX[lang]&&state.lang!==lang&&!mtLangSet){ mtLangSet=true; state.lang=lang; save(); }
   document.getElementById('overlay').innerHTML='';
   registerShell(`<h1>🎥 ${esc(mtt('title'))}</h1><p class="muted">${esc(mtt('guestLead'))}</p>`);
@@ -13742,6 +13750,8 @@ const kaDate = (d, withTime) => handDate(d, withTime, 'ka');
 // the cabinet has no Administrator page any more: a page saved earlier opens the overview
 if (state.active === 'admin') state.active = 'dashboard';
 const entryHash=new URLSearchParams(location.hash.slice(1));
+var browserLang=(()=>{ let saved=null; try{saved=localStorage.getItem('academy-lang')}catch{} if(saved) return null; const c=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().split('-')[0]; return c!=='en'&&uiLanguages.includes(c)?c:null; })();
+if(browserLang&&entryHash.has('lang')) entryHash.set('lang',browserLang);
 if(uiLanguages.includes(entryHash.get('lang'))){ state.lang=entryHash.get('lang'); try{localStorage.setItem('academy-lang',state.lang)}catch{} }
 if(online) state.role='user';
 save();render();localizeDom();startWeb();
