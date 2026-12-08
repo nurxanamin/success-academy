@@ -6394,7 +6394,7 @@ async function mtShowSend(show){
   if(!mt||!mt.peer) return;
   try{ const d=await apiRaw('meet/show',{code:mt.code,peer:mt.peer,show}); mtShowApply(d.show,d.now); }catch(e){ if(e.message!=='meetGone') mtNotice(mtt('error')); }
 }
-function mtShowState(v){ return {src:mt.show.src,title:mt.show.title,t:v.currentTime||0,playing:!v.paused&&!v.ended&&v.readyState>=3,rate:v.playbackRate||1}; }
+function mtShowState(v){ return {src:mt.show.src,title:mt.show.title,t:v.currentTime||0,playing:!v.paused&&!v.ended&&!v._stalled,rate:v.playbackRate||1}; }
 // ---- the presenter: speed for everyone (like in the Academy) and the time left until the end of the video
 const MT_RATES=[1,1.12,1.2];          // «Стандартный», «Быстрый», «Очень быстрый»
 function mtClock(sec){ sec=Math.max(0,Math.round(sec)); const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); }
@@ -6491,7 +6491,12 @@ function mtShowApply(show,now){
       const push=()=>{ clearTimeout(panel._tm); panel._tm=setTimeout(()=>{ if(mt&&mt.show&&v.isConnected&&mt.show.src===mySrc&&(!mt.showNext||mt.showNext===mySrc)) mtShowSend(mtShowState(v)); },150); };
       // the presenter's video waiting for data counts as a pause for everyone (otherwise the others ran ahead and were
       // later thrown back — the «repeats»); a reminder every 15 s keeps everyone on the same second
-      ['play','pause','seeked','ended','ratechange','waiting','playing'].forEach(ev=>v.addEventListener(ev,push));
+      ['play','pause','seeked','ended','ratechange'].forEach(ev=>v.addEventListener(ev,push));
+      // the presenter's video standing still for 2 s to load is a pause for everyone; a short load is not (it made the guests
+      // stop and go — the speaker «stuttered»); when it plays again everyone continues
+      v.addEventListener('waiting',()=>{ clearTimeout(v._stallT); v._stallT=setTimeout(()=>{ if(!v.paused&&v.readyState<3){ v._stalled=true; push(); } },2000); });
+      v.addEventListener('playing',()=>{ clearTimeout(v._stallT); if(v._stalled){ v._stalled=false; push(); } });
+      v.addEventListener('pause',()=>{ clearTimeout(v._stallT); v._stalled=false; });
       const beat=setInterval(()=>{ if(!v.isConnected||!mt||!mt.show||mt.show.src!==mySrc){ clearInterval(beat); return; } if(!v.paused&&v.readyState>=3) push(); },15000);
       mtShowTools(panel,v);
     }
@@ -6685,8 +6690,11 @@ function mtAudioCtx(){
   }catch{ return null; }
 }
 function mtVolPref(v){ try{ if(v!==undefined) localStorage.setItem('academy:meet-vol',String(v)); const x=parseInt(localStorage.getItem('academy:meet-vol')??'100',10); return isNaN(x)?100:Math.max(0,Math.min(100,x)); }catch{ return v??100; } }
+const MT_VOL_BOOST=2.5;
 function mtVolApply(){
-  const pct=mtVolPref(), g=Math.pow(pct/100,2);                 // the ear hears loudness roughly squared
+  // the ear hears loudness roughly squared; up to 2.5x the video's own level (phones play a call's other sound quietly),
+  // a limiter after it keeps loud parts from distorting
+  const pct=mtVolPref(), g=Math.pow(pct/100,2)*MT_VOL_BOOST;
   if(mt.vol&&mt.vol.gain) mt.vol.gain.gain.value=g;
   else { const v=document.querySelector('#mt-show video'); if(v) v.volume=Math.min(1,g); }
   const ic=document.querySelector('.mt-vol-ic'); if(ic) ic.textContent=pct===0?'🔇':pct<40?'🔈':'🔊';
@@ -6695,7 +6703,9 @@ function mtVolSet(pct){ mtVolPref(pct); mtAudioCtx(); mtVolApply(); }
 function mtVolAttach(v){
   mt.vol=null;
   const ctx=mtAudioCtx();
-  if(ctx){ try{ const src=ctx.createMediaElementSource(v), gain=ctx.createGain(); src.connect(gain); gain.connect(ctx.destination); mt.vol={src,gain}; }catch{} }
+  if(ctx){ try{ const src=ctx.createMediaElementSource(v), gain=ctx.createGain(), lim=ctx.createDynamicsCompressor();
+    lim.threshold.value=-3; lim.knee.value=0; lim.ratio.value=20; lim.attack.value=0.003; lim.release.value=0.15;
+    src.connect(gain); gain.connect(lim); lim.connect(ctx.destination); mt.vol={src,gain}; }catch{} }
   mtVolApply();
   setTimeout(()=>{ if(mt&&mt.actx&&mt.actx.state!=='running') mtSoundBlocked(); },800);   // the phone kept the sound engine asleep: one tap wakes it
 }
