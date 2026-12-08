@@ -386,7 +386,7 @@ async function mtShowSend(show){
   if(!mt||!mt.peer) return;
   try{ const d=await apiRaw('meet/show',{code:mt.code,peer:mt.peer,show}); mtShowApply(d.show,d.now); }catch(e){ if(e.message!=='meetGone') mtNotice(mtt('error')); }
 }
-function mtShowState(v){ return {src:mt.show.src,title:mt.show.title,t:v.currentTime||0,playing:!v.paused&&!v.ended,rate:v.playbackRate||1}; }
+function mtShowState(v){ return {src:mt.show.src,title:mt.show.title,t:v.currentTime||0,playing:!v.paused&&!v.ended&&v.readyState>=3,rate:v.playbackRate||1}; }
 // ---- the presenter: speed for everyone (like in the Academy) and the time left until the end of the video
 const MT_RATES=[1,1.12,1.2];          // «Стандартный», «Быстрый», «Очень быстрый»
 function mtClock(sec){ sec=Math.max(0,Math.round(sec)); const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); }
@@ -420,15 +420,19 @@ function mtShowWatch(panel,v,show){
   }
   // how long the video stood still although it should play (not paused by the presenter)
   const t=v.currentTime||0, moving=Math.abs(t-(panel._lt??-1))>0.05;
-  const stuck=show.playing&&!moving&&!v.ended&&!(v.paused&&v.readyState>=3);
+  // really waiting for data (not just a slow time update, as on iPhone); the first seconds after opening or switching
+  // the video are loading time, not a sign of a weak connection
+  if(!panel._grace) panel._grace=now+10000;
+  const fresh=now<panel._grace;
+  const stuck=show.playing&&!moving&&!v.ended&&(v.readyState<3||v.seeking)&&!fresh;
   if(stuck){ panel._since=panel._since||now; } else panel._since=0;
   panel._lt=t;
   const stalled=panel._since?now-panel._since:0;
-  panel._stall=(panel._stall||[]).filter(x=>now-x<30000);
-  if(stalled>1500&&!panel._counted){ panel._stall.push(now); panel._counted=1; } if(!stalled) panel._counted=0;
+  panel._stall=(panel._stall||[]).filter(x=>now-x<45000);
+  if(stalled>2000&&!panel._counted){ panel._stall.push(now); panel._counted=1; } if(!stalled) panel._counted=0;
   mtShowState2(stalled>1500?'loading':q==='full'?'':q);
-  // 6 s in a row, or the third stop within 30 s: go one step lighter (when the light copies exist)
-  if((stalled>6000||panel._stall.length>=3)&&mt.showQ<2&&mtShowSrc(show,MT_Q[mt.showQ+1])){
+  // 8 s in a row, or the third stop within 45 s: go one step lighter (when the light copies exist)
+  if((stalled>8000||panel._stall.length>=3)&&mt.showQ<2&&mtShowSrc(show,MT_Q[mt.showQ+1])){
     // a step up that did not hold for a minute: wait twice as long before the next try (2 → 4 → 8 → 10 min)
     if(mt.showUpAt&&now-mt.showUpAt<60000) mt.showUpWait=Math.min(600000,(mt.showUpWait||120000)*2);
     mt.showUpAt=0; mt.showQ++; panel._stall=[]; panel._since=0; panel._okSince=now; mtShowSwitch(panel,v,show);
@@ -445,7 +449,7 @@ function mtShowWatch(panel,v,show){
 }
 function mtShowSwitch(panel,v,show){
   const src=mtShowSrc(show,MT_Q[mt.showQ||0])||show.src; if(!src||v.getAttribute('src')===src) return;
-  const muted=v.muted; v.setAttribute('src',src); v.muted=muted; v.load();
+  const muted=v.muted; v.setAttribute('src',src); v.muted=muted; v.load(); panel._grace=Date.now()+15000;
   if(show.playing) v.addEventListener('loadedmetadata',()=>mtShowApply(mt.show,null),{once:true});
   mtShowState2(MT_Q[mt.showQ||0]==='full'?'':MT_Q[mt.showQ]);
 }
@@ -475,7 +479,10 @@ function mtShowApply(show,now){
       // play / pause / seek of THIS video only: once another lesson is chosen, a late event of the old one must not bring it back
       const mySrc=show.src;
       const push=()=>{ clearTimeout(panel._tm); panel._tm=setTimeout(()=>{ if(mt&&mt.show&&v.isConnected&&mt.show.src===mySrc&&(!mt.showNext||mt.showNext===mySrc)) mtShowSend(mtShowState(v)); },150); };
-      ['play','pause','seeked','ended','ratechange'].forEach(ev=>v.addEventListener(ev,push));
+      // the presenter's video waiting for data counts as a pause for everyone (otherwise the others ran ahead and were
+      // later thrown back — the «repeats»); a reminder every 15 s keeps everyone on the same second
+      ['play','pause','seeked','ended','ratechange','waiting','playing'].forEach(ev=>v.addEventListener(ev,push));
+      const beat=setInterval(()=>{ if(!v.isConnected||!mt||!mt.show||mt.show.src!==mySrc){ clearInterval(beat); return; } if(!v.paused&&v.readyState>=3) push(); },15000);
       mtShowTools(panel,v);
     }
   }
@@ -490,7 +497,12 @@ function mtShowApply(show,now){
     const diff=want-(v.currentTime||0), loading=v.readyState<3||v.seeking;
     let r=rate;
     if(Math.abs(diff)>(show.playing?8:1.5)&&!(loading&&Math.abs(diff)<20)) try{v.currentTime=want;}catch{}
-    else if(show.playing&&!loading&&Math.abs(diff)>0.5) r=rate*(diff>0?1.1:0.9);
+    else if(show.playing&&!loading){
+      // catch up gently and only when really off (start above 1.5 s, stop below 0.3 s): changing the speed every second
+      // made the speaker's voice stutter, especially on iPhone
+      if(Math.abs(diff)>1.5) v._catch=diff>0?1:-1; else if(Math.abs(diff)<0.3) v._catch=0;
+      if(v._catch) r=rate*(v._catch>0?1.06:0.94);
+    } else v._catch=0;
     if(v.playbackRate!==r){ v.playbackRate=r; v.defaultPlaybackRate=r; }
     if(show.playing&&v.paused) v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{});
       if(!panel.querySelector('[data-mt-sound]')) panel.insertAdjacentHTML('beforeend',`<button class="mt-ghost mt-sound" type="button" data-mt-sound>🔊 ${esc(mtt('soundOn'))}</button>`); });
