@@ -43,6 +43,7 @@ const plt=k=>(PL_TX[state.lang]||PL_TX.en)[k];
 function plTime(t){ t=Math.max(0,Math.floor(t||0)); const h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0'); }
 function hpMapKey(key){ const m=activeMember(); return 'academy:watch:'+(m?m.code:'')+':'+key; }
 function lnTrackVideo(key){
+  { const v0=document.querySelector('#overlay video.lesson-video'); if(v0&&typeof nxNext==='function') v0.addEventListener('playing',()=>{ const nx=nxNext(key); if(nx) vpPreload(state.videoLinks[nx.key],20); }); }
   const v=document.querySelector('#overlay video.lesson-video');
   if(!v||!online||typeof authHasCabinet!=='function'||!authHasCabinet()||!course.some(c=>c.key===key)) return;   // technical videos are not counted
   let seen=''; try{ seen=localStorage.getItem(hpMapKey(key))||''; }catch{}
@@ -188,3 +189,40 @@ function plFitModal(key){
   // the player bar, the speed buttons and the notes are added after the window opens: measure again when they appear
   if(window.ResizeObserver){ const ro=new ResizeObserver(()=>{ if(!document.body.contains(m)){ ro.disconnect(); return; } if(v.videoWidth&&m.scrollHeight>m.clientHeight+1) size(v.videoWidth/v.videoHeight); }); ro.observe(m.querySelector('.modalbody')||m); }
 }
+
+// ---- Preloading lesson videos (only the start, ~20 s): the next lesson opens without waiting.
+// A hidden muted video fills the browser cache; it never takes the connection from a video being watched:
+// it waits while a playing lesson video has less than 30 s loaded ahead, and stops at once if that happens.
+const VP_DONE=new Set(); let vpQueue=[], vpBusy=null;
+function vpAhead(v){ let a=0; try{ const t=v.currentTime; for(let i=0;i<v.buffered.length;i++) if(v.buffered.start(i)<=t+0.5&&v.buffered.end(i)>t) a=v.buffered.end(i)-t; }catch{} return a; }
+function vpAllowed(){
+  if(typeof mtSlowNet==='function'&&mtSlowNet()) return false;
+  return [...document.querySelectorAll('#mt-show video,#overlay video.lesson-video')].every(v=>v.paused||v.ended||!isFinite(v.duration)||vpAhead(v)>=Math.min(30,Math.max(0,v.duration-v.currentTime-1)));
+}
+function vpOwn(src){ try{ const u=new URL(src,location.href); return u.origin===location.origin&&u.pathname.startsWith('/media/'); }catch{ return false; } }
+function vpPreload(src,sec){
+  if(!src||!vpOwn(src)) return;
+  src=new URL(src,location.href).href;
+  if(VP_DONE.has(src)||(vpBusy&&vpBusy.src===src)||vpQueue.some(x=>x.src===src)) return;
+  vpQueue.push({src,sec:sec||20}); vpNext();
+}
+function vpStop(){ if(!vpBusy) return; clearInterval(vpBusy.tm); try{ vpBusy.v.removeAttribute('src'); vpBusy.v.load(); }catch{} vpBusy=null; }
+function vpNext(){
+  if(vpBusy||!vpQueue.length) return;
+  if(!vpAllowed()){ clearTimeout(vpNext._t); vpNext._t=setTimeout(vpNext,5000); return; }
+  const it=vpQueue.shift(), v=document.createElement('video'), started=Date.now();
+  v.muted=true; v.preload='auto'; v.playsInline=true;
+  vpBusy={v,src:it.src,tm:setInterval(()=>{
+    let end=0; try{ if(v.buffered.length) end=v.buffered.end(0); }catch{}
+    if(end>=it.sec||Date.now()-started>60000){ VP_DONE.add(it.src); vpStop(); setTimeout(vpNext,500); return; }
+    if(!vpAllowed()){ vpStop(); vpQueue.unshift(it); clearTimeout(vpNext._t); vpNext._t=setTimeout(vpNext,5000); }   // the lesson being watched needs the connection
+  },700)};
+  v.src=it.src; v.load();
+}
+// in the cabinet: the two lessons people start with — financial literacy and module 1 — are loaded ahead
+function vpWarm(){
+  if(!online||typeof state!=='object'||!state.videoLinks) return;
+  for(const k of ['p2','m1']) if(state.videoLinks[k]) vpPreload(state.videoLinks[k],20);
+}
+setInterval(()=>{ if(document.visibilityState==='visible') vpWarm(); },10000);
+setTimeout(vpWarm,6000);
