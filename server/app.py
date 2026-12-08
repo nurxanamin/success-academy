@@ -52,6 +52,7 @@ VENDOR_FILES = {'mediapipe/vision_bundle.mjs': 'text/javascript; charset=utf-8',
 PLAN_IMG_RE = re.compile(r'^[a-z]{1,30}\.jpg$')
 COOKIE = 'academy_session'
 MAX_BODY = 32 * 1024
+MEET_POLL_BODY = 256 * 1024
 DIAG_SEEN: dict = {}   # (address, hour) -> count of meeting diagnostic lines
 MAX_KB_FILE = 25 * 1024 * 1024
 
@@ -260,7 +261,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def read_body(self):
         length = int(self.headers.get('Content-Length') or 0)
-        if length > MAX_BODY:
+        # a meeting poll carries connection descriptions (Safari's are long; several after a reconnect)
+        limit = MEET_POLL_BODY if self.path.split('?')[0] == '/api/academy/meet/poll' else MAX_BODY
+        if length > limit:
             raise ApiError(413, 'badForm')
         return self.rfile.read(length) if length else b''
 
@@ -825,7 +828,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._headers(416, 'text/plain', 0, [('Content-Range', f'bytes */{size}')])
             status = 206
         disp = ('inline' if inline else 'attachment') + f"; filename*=UTF-8''{quote(name)}"
-        extra = [('Accept-Ranges', 'bytes'), ('Cache-Control', 'private, max-age=31536000, immutable'), ('Content-Disposition', disp)]
+        st = path.stat()
+        # validators: browsers keep parts of a video (byte ranges) in their cache only with them — lessons loaded ahead
+        # in a meeting then play from the cache. Stored files never change (a new upload gets a new name).
+        from email.utils import formatdate
+        extra = [('Accept-Ranges', 'bytes'), ('Cache-Control', 'private, max-age=31536000, immutable'), ('Content-Disposition', disp),
+                 ('ETag', f'"{st.st_size:x}-{int(st.st_mtime):x}"'), ('Last-Modified', formatdate(st.st_mtime, usegmt=True))]
         if status == 206:
             extra.append(('Content-Range', f'bytes {start}-{end}/{size}'))
         self._headers(status, mime, end - start + 1, extra)

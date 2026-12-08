@@ -31,7 +31,7 @@ MAX_PEERS = 4                 # mesh video: every browser sends its video to eve
 PEER_TIMEOUT = 15.0           # seconds without a poll: the participant has left (closed the tab, lost network)
 AWAY_GRACE = 180.0            # a phone that minimized the browser (WhatsApp, Telegram …) stays in the meeting this long
 SIGNAL_TTL = 120.0            # undelivered connection messages are dropped after this
-MAX_SIGNAL = 16 * 1024        # one offer / answer / candidate
+MAX_SIGNAL = 64 * 1024        # one offer / answer / candidate (Safari's descriptions are long)
 MAX_BATCH = 40
 ROOM_LIMIT = 30               # rooms one person keeps (the oldest ended ones are removed first)
 TITLE_LIMIT = 80
@@ -339,7 +339,7 @@ class Meet:
                     continue
                 data = json.dumps(s.get('data'), ensure_ascii=False, separators=(',', ':'))
                 if len(data) > MAX_SIGNAL:
-                    raise ApiError(413, 'badForm')
+                    continue                               # not the whole poll: the other messages still go through
                 conn.execute('INSERT INTO meet_signals (room, to_peer, from_peer, kind, data, at) VALUES (?,?,?,?,?,?)',
                              (row['code'], s['to'], peer, s['kind'], data, now))
             got = conn.execute('SELECT * FROM meet_signals WHERE room = ? AND to_peer = ? ORDER BY id',

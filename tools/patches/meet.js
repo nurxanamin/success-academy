@@ -137,7 +137,7 @@ async function mtEnter(){
   for(const p of d.peers){mt.names[p.peer]=p.name; await mtCall(p.peer);}
   clearInterval(mt.rtcTimer); mt.rtcTimer=setInterval(mtRtcWatch,5000);
   // the lessons a meeting starts with are loaded ahead while people greet each other
-  setTimeout(()=>{ if(mt&&typeof vpPreload==='function'&&!mt.show) for(const k of ['p2','m1']){ const x=mtVideos().find(v=>v.key===k); if(x) vpPreload(x.src,20); } },8000);
+  setTimeout(()=>{ if(mt&&typeof vpPreload==='function'&&!mt.show) for(const k of ['p2','m1']){ const x=mtVideos().find(v=>v.key===k); if(x) vpPreload(x.src,180,true); } },8000);
   mtPoll();
 }
 // ---- connections: the newcomer offers to everyone already in the room; every pair has one connection
@@ -207,7 +207,9 @@ function mtClosePc(id){
 async function mtPoll(){
   if(!mt||mt.phase!=='in'||mt.busy) return;
   clearTimeout(mt.timer); mt.busy=true;
-  const out=mt.out.splice(0, 40);
+  // signals go in portions of at most ~24 KB (one connection description can be 10 KB+): a too big request was refused
+  let n=0, size=0; while(n<mt.out.length&&n<40){ const l=JSON.stringify(mt.out[n]).length; if(n&&size+l>24000) break; size+=l; n++; }
+  const out=mt.out.splice(0, n);
   let d=null;
   try{ d=await apiRaw('meet/poll',{code:mt.code,peer:mt.peer,signals:out,guestKey:mt.guestKey||undefined,away:mt.away||undefined}); mt.fails=0; mtBanner(''); }
   catch(e){
@@ -407,7 +409,9 @@ const MT_Q=['full','lite','audio'];
 function mtSlowNet(){ const c=navigator.connection; return !!(c&&(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||'')||(c.downlink&&c.downlink<1.2))); }
 function mtShowSrc(show,q){ return q==='audio'?show.audio:q==='lite'?show.lite:show.src; }
 function mtShowPick(show){
-  if(mt.showQ==null) mt.showQ=mtSlowNet()&&show.lite?1:0;
+  // the start of the full video is already loaded ahead: it plays from there first (a weak connection steps down later if needed)
+  const pre=typeof VP_DONE!=='undefined'&&(VP_DONE.get(new URL(show.src,location.href).href)||0)>=60;
+  if(mt.showQ==null||pre&&mt.showQ>0&&!mt.showDown) mt.showQ=!pre&&mtSlowNet()&&show.lite?1:0;
   while(mt.showQ>0&&!mtShowSrc(show,MT_Q[mt.showQ])) mt.showQ--;
   return mtShowSrc(show,MT_Q[mt.showQ]);
 }
@@ -437,7 +441,7 @@ function mtShowWatch(panel,v,show){
   if((stalled>8000||panel._stall.length>=3)&&mt.showQ<2&&mtShowSrc(show,MT_Q[mt.showQ+1])){
     // a step up that did not hold for a minute: wait twice as long before the next try (2 → 4 → 8 → 10 min)
     if(mt.showUpAt&&now-mt.showUpAt<60000) mt.showUpWait=Math.min(600000,(mt.showUpWait||120000)*2);
-    mt.showUpAt=0; mt.showQ++; panel._stall=[]; panel._since=0; panel._okSince=now; mtShowSwitch(panel,v,show);
+    mt.showUpAt=0; mt.showQ++; mt.showDown=true; panel._stall=[]; panel._since=0; panel._okSince=now; mtShowSwitch(panel,v,show);
     mtDiagSend('show-q',{q:MT_Q[mt.showQ],net:(navigator.connection||{}).effectiveType||''});
     return;
   }
@@ -493,7 +497,7 @@ function mtShowApply(show,now){
   const rate=MT_RATES.includes(+show.rate)?+show.rate:1;
   const want=show.t+(show.playing?Math.max(0,Date.now()/1000+skew-show.at)*rate:0);
   if(!show.mine) mtShowWatch(panel,v,show);
-  if(typeof vpPreload==='function'){ const nx=mtNextVideo(show.src); if(nx) vpPreload(nx.src,20); }
+  if(typeof vpPreload==='function'){ if(fresh) vpCancelWarm(); const nx=mtNextVideo(show.src); if(nx) vpPreload(nx.src,180); }
   const go=()=>{
     // behind or ahead a little: catch up by playing 10% faster / slower; jump only when far off.
     // While the video is still loading, a jump would start the loading again — the cause of a black screen on a weak connection.

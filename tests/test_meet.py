@@ -109,6 +109,22 @@ class MeetTest(unittest.TestCase):
         status, d = owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})
         self.assertEqual([p['away'] for p in d['peers']], [False])
 
+    def test_02c_long_connection_descriptions_go_through(self):
+        """Safari's connection descriptions are long and several pile up after a reconnect: a poll over 32 KB is accepted,
+        a single oversized message is skipped without refusing the others."""
+        owner = self.owner()
+        code = self.room(owner)
+        status, host = owner.api('meet/join', {'code': code})
+        guest = Client(self.base)
+        status, g = guest.api('meet/join', {'code': code, 'name': 'Кандидат'})
+        sdp = 'a=candidate ' + 'x' * 12000
+        signals = [{'to': host['peer'], 'kind': 'offer', 'data': {'type': 'offer', 'sdp': sdp}} for _ in range(4)]
+        signals.append({'to': host['peer'], 'kind': 'offer', 'data': {'type': 'offer', 'sdp': 'y' * 70000}})
+        status, d = guest.api('meet/poll', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'signals': signals})
+        self.assertEqual(status, 200, d)
+        status, d = owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})
+        self.assertEqual(len([x for x in d['signals'] if x['kind'] == 'offer']), 4)
+
     def test_03_room_limit_and_ended_rooms(self):
         owner = self.owner()
         code = self.room(owner)
