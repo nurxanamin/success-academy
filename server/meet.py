@@ -40,7 +40,7 @@ CODE_RE = re.compile(r'^[A-Za-z0-9_\-]{8,24}$')
 PEER_RE = re.compile(r'^[A-Za-z0-9_\-]{8,32}$')
 STUN = 'stun:stun.l.google.com:19302'
 SHOW_SRC_RE = re.compile(r'^/media/[0-9a-f]{32}\.[a-z0-9]{2,5}$')   # only the Academy's own lesson videos
-SHOW_RATES = (1.0, 1.25, 1.5, 1.75, 2.0)        # the lesson video speed the presenter sets for everyone
+SHOW_RATES = (1.0, 1.15, 1.25, 1.5, 1.75, 2.0)        # the lesson video speed the presenter sets for everyone
 
 
 class Meet:

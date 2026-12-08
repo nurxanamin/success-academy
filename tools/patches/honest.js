@@ -133,7 +133,7 @@ function hpAfterClose(fn){
 }
 
 // ---- Playback speed (1x … 2x, like YouTube): free after the lesson is completed, 1x on the first viewing ----
-const PL_SPEEDS=[1,1.25,1.5,1.75,2];
+const PL_SPEEDS=[1,1.15,1.25,1.5,1.75,2];
 const PL_SP_TX={"ru": ["Скорость", "Скорость откроется после первого полного просмотра урока"], "az": ["Sürət", "Sürət dərsə ilk tam baxışdan sonra açılacaq"], "en": ["Speed", "Speed unlocks after the first full viewing of the lesson"], "tr": ["Hız", "Hız, dersin ilk tam izlenmesinden sonra açılır"], "uk": ["Швидкість", "Швидкість відкриється після першого повного перегляду уроку"], "ka": ["სიჩქარე", "სიჩქარე გაიხსნება გაკვეთილის პირველი სრული ნახვის შემდეგ"], "uz": ["Tezlik", "Tezlik darsni birinchi toʻliq koʻrgandan keyin ochiladi"], "kk": ["Жылдамдық", "Жылдамдық сабақты алғаш толық көргеннен кейін ашылады"], "mn": ["Хурд", "Хурд хичээлийг анх бүрэн үзсэний дараа нээгдэнэ"], "ky": ["Ылдамдык", "Ылдамдык сабакты биринчи толук көргөндөн кийин ачылат"]};
 function plSpeedBar(key){
   const v=document.querySelector('#overlay video.lesson-video'); if(!v) return;

@@ -358,7 +358,7 @@ async function mtShowSend(show){
 }
 function mtShowState(v){ return {src:mt.show.src,title:mt.show.title,t:v.currentTime||0,playing:!v.paused&&!v.ended,rate:v.playbackRate||1}; }
 // ---- the presenter: speed for everyone (like in the Academy) and the time left until the end of the video
-const MT_RATES=[1,1.25,1.5,1.75,2];
+const MT_RATES=[1,1.15,1.25,1.5,1.75,2];
 function mtClock(sec){ sec=Math.max(0,Math.round(sec)); const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); }
 function mtShowTools(panel,v){
   const bar=panel.querySelector('.mt-show-tools'); if(!bar) return;
