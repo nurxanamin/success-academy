@@ -97,7 +97,7 @@ body.mt-on{overflow:hidden}
 .mt-fxmenu button{display:flex;align-items:center;gap:10px;background:transparent;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:700;font-size:14px;text-align:left}
 .mt-fxmenu button:hover{background:#ffffff1a}
 .mt-fxmenu button.on{background:var(--teal)}
-.mt-mirror.mt-fx video{transform:none}
+/* your own picture is shown like a mirror also with a background picture (the others always get it the right way round) */
 .mt-fx-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:4px;border-top:1px solid #ffffff22}
 .mt-fxmenu .mt-fx-pic{padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;aspect-ratio:16/10}
 .mt-fxmenu .mt-fx-pic.on{border-color:var(--teal);background:transparent}
@@ -145,7 +145,7 @@ body.mt-site #app{isolation:isolate}
 .mt-left b{font-variant-numeric:tabular-nums;font-size:17px;color:#7fe3dc}
 .mt-rates{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-left:auto}
 .mt-rates-l{font-size:13px;color:#ffffffb3;margin-right:2px}
-.mt-rates button{min-width:44px;min-height:32px;border-radius:999px;border:1px solid #ffffff3a;background:#ffffff14;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.mt-rates button{min-width:44px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid #ffffff3a;background:#ffffff14;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
 .mt-rates button[aria-pressed="true"]{background:var(--teal,#1aa6a0);border-color:var(--teal,#1aa6a0)}
 @media (max-width:640px){.mt-rates{margin-left:0}.mt-rates-l{display:none}.mt-rates button{min-width:40px;min-height:36px}}
 

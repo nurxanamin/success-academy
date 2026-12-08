@@ -153,3 +153,18 @@ function refLockedHtml(){
   return `<div class="ref-locked"><div class="ref-lock-top">🔒 <b>${done} / ${total}</b><span class="ref-lock-bar"><i style="width:${Math.round(100*done/total)}%"></i></span></div>
     <button type="button" class="btn" onclick="setPage('academy')">${esc(ui('academy'))} →</button></div>`;
 }
+
+// ---- «Академия»: the intro lessons by meeting day (the tests are taken in the «Тесты» section only)
+const PREP_DAYS=[['p2','p3','p4'],['p5']];
+const PREP_DAY_TX={ru:['Первый день встречи','Второй день встречи'],az:['Görüşün birinci günü','Görüşün ikinci günü'],
+  en:['Meeting day 1','Meeting day 2'],tr:['Görüşmenin birinci günü','Görüşmenin ikinci günü'],
+  uk:['Перший день зустрічі','Другий день зустрічі'],ka:['შეხვედრის პირველი დღე','შეხვედრის მეორე დღე'],
+  uz:['Uchrashuvning birinchi kuni','Uchrashuvning ikkinchi kuni'],kk:['Кездесудің бірінші күні','Кездесудің екінші күні'],
+  mn:['Уулзалтын эхний өдөр','Уулзалтын хоёр дахь өдөр'],ky:['Жолугушуунун биринчи күнү','Жолугушуунун экинчи күнү']};
+function prepDaysHtml(){
+  const tx=PREP_DAY_TX[state.lang]||PREP_DAY_TX.en;
+  return PREP_DAYS.map((keys,i)=>{
+    const items=keys.map(k=>preparatory.find(p=>p.key===k)).filter(Boolean);
+    return items.length?`<h3 class="prep-day">${esc(tx[i])}</h3><div class="lesson-grid prep-grid">${items.map(item=>renderLesson(item,false)).join('')}</div>`:'';
+  }).join('');
+}

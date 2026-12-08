@@ -74,9 +74,9 @@
 
       // Academy
       setPage('academy'); await wait(20);
-      check('academy: 6 intro steps', $$('.prep-grid .lesson').length === 6, $$('.prep-grid .lesson').length);
+      check('academy: 4 intro lessons by meeting day, no tests', $$('.prep-grid .lesson').length === 4 && $$('.prep-day').length === 2 && !$('.prep-grid').closest('section').innerHTML.includes('createTestLink'), $$('.prep-grid .lesson').length);
       check('academy: 27 modules', $$('.lesson-grid:not(.prep-grid) .lesson:not(.tech-lesson)').length === 27);
-      check('academy: p-final is 4th and opens test 2', preparatory[3].key === 'p-final' && $$('.prep-grid .lesson')[3].innerHTML.includes('createTestLink(2,true)'));
+      check('academy: day 1 financial literacy, presentation, conditions; day 2 final meeting', $$('.prep-grid')[0].querySelectorAll('.lesson').length === 3 && $$('.prep-grid')[1].querySelector('[data-lesson="p5"]') !== null);
       check('academy: starts at 0 / 31', $('.course-progress strong').textContent.trim() === '0 / 31');
       $('input[onchange*="\'m26\'"]').click(); await wait(20);
       check('academy: m26 ticked -> 1 / 31', $('.course-progress strong').textContent.trim() === '1 / 31', $('.course-progress strong').textContent);

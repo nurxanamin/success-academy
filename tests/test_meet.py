@@ -83,6 +83,32 @@ class MeetTest(unittest.TestCase):
         status, d = owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})
         self.assertEqual(d['peers'], [])
 
+    def test_02b_minimized_phone_stays_in_the_room(self):
+        """A guest who opens WhatsApp (browser minimized) is shown as away and is not dropped after the usual 15 s."""
+        import sqlite3
+        import meet as meet_mod
+        owner = self.owner()
+        code = self.room(owner)
+        status, host = owner.api('meet/join', {'code': code})
+        guest = Client(self.base)
+        status, g = guest.api('meet/join', {'code': code, 'name': 'Кандидат'})
+        self.assertEqual(status, 200, g)
+        self.assertEqual(guest.api('meet/away', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey']}), (200, {'ok': True}))
+        # no poll from the phone for longer than the usual timeout
+        db = sqlite3.connect(str(self.db))
+        db.execute('UPDATE meet_peers SET seen_at = seen_at - ? WHERE peer = ?', (meet_mod.PEER_TIMEOUT + 30, g['peer']))
+        db.commit(); db.close()
+        status, d = owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})
+        self.assertEqual([(p['peer'], p['away']) for p in d['peers']], [(g['peer'], True)])
+        # someone else's key changes nothing (like leaving): the host is not marked away
+        Client(self.base).api('meet/away', {'code': code, 'peer': host['peer'], 'guestKey': 'x' * 32})
+        status, d2 = Client(self.base).api('meet/away', {'code': code, 'peer': host['peer']})
+        self.assertEqual(status, 401)
+        # back in the browser: an ordinary poll, no longer away
+        guest.api('meet/poll', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'signals': []})
+        status, d = owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})
+        self.assertEqual([p['away'] for p in d['peers']], [False])
+
     def test_03_room_limit_and_ended_rooms(self):
         owner = self.owner()
         code = self.room(owner)

@@ -29,6 +29,7 @@ from store import ApiError, connect, now_iso, transaction
 
 MAX_PEERS = 4                 # mesh video: every browser sends its video to every other one
 PEER_TIMEOUT = 15.0           # seconds without a poll: the participant has left (closed the tab, lost network)
+AWAY_GRACE = 180.0            # a phone that minimized the browser (WhatsApp, Telegram …) stays in the meeting this long
 SIGNAL_TTL = 120.0            # undelivered connection messages are dropped after this
 MAX_SIGNAL = 16 * 1024        # one offer / answer / candidate
 MAX_BATCH = 40
@@ -40,7 +41,7 @@ CODE_RE = re.compile(r'^[A-Za-z0-9_\-]{8,24}$')
 PEER_RE = re.compile(r'^[A-Za-z0-9_\-]{8,32}$')
 STUN = 'stun:stun.l.google.com:19302'
 SHOW_SRC_RE = re.compile(r'^/media/[0-9a-f]{32}\.[a-z0-9]{2,5}$')   # only the Academy's own lesson videos
-SHOW_RATES = (1.0, 1.15, 1.25, 1.5, 1.75, 2.0)        # the lesson video speed the presenter sets for everyone
+SHOW_RATES = (1.0, 1.12, 1.2)                   # «Стандартный», «Быстрый», «Очень быстрый»        # the lesson video speed the presenter sets for everyone
 
 
 class Meet:
@@ -149,8 +150,10 @@ class Meet:
 
     @classmethod
     def _peers(cls, conn, room, owner=''):
-        return [dict({'peer': r['peer'], 'name': r['name'], 'mine': False}, **cls._role(r['who'], r['can_present'], owner, r['co_host']))
-                for r in conn.execute('SELECT peer, name, who, can_present, co_host FROM meet_peers WHERE room = ? ORDER BY joined_at', (room,))]
+        now = time.time()
+        return [dict({'peer': r['peer'], 'name': r['name'], 'mine': False, 'away': r['seen_at'] > now + 1},
+                     **cls._role(r['who'], r['can_present'], owner, r['co_host']))
+                for r in conn.execute('SELECT peer, name, who, can_present, co_host, seen_at FROM meet_peers WHERE room = ? ORDER BY joined_at', (room,))]
 
     def _caller_host(self, conn, row, who, peer):
         me = conn.execute('SELECT who, can_present, co_host FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], peer)).fetchone()
@@ -326,7 +329,9 @@ class Meet:
             if not me or me['who'] != who:
                 raise ApiError(410, 'meetGone')          # timed out or never joined: the browser joins again
             now = time.time()
-            conn.execute('UPDATE meet_peers SET seen_at = ? WHERE room = ? AND peer = ?', (now, row['code'], peer))
+            # minimized on a phone: kept in the room for AWAY_GRACE even if the phone stops the page for a while
+            seen = now + AWAY_GRACE - PEER_TIMEOUT if body.get('away') else now
+            conn.execute('UPDATE meet_peers SET seen_at = ? WHERE room = ? AND peer = ?', (seen, row['code'], peer))
             self._sweep(conn, row['code'])
             present = {r['peer'] for r in conn.execute('SELECT peer FROM meet_peers WHERE room = ?', (row['code'],))}
             for s in out:
@@ -462,6 +467,17 @@ class Meet:
                 conn.execute('INSERT INTO meet_signals (room, to_peer, from_peer, kind, data, at) VALUES (?,?,?,?,?,?)',
                              (row['code'], r['peer'], peer, 'cmd', data, now))
         return {'sent': len(rows)}
+
+    def away(self, member, issuer, body: dict) -> dict:
+        """The browser was minimized (another app opened): the participant stays in the room for AWAY_GRACE."""
+        who = self._caller(member, issuer, body)
+        peer = self._peer_id(body)
+        code = body.get('code')
+        if isinstance(code, str) and CODE_RE.match(code):
+            with transaction(self.db) as conn:
+                conn.execute('UPDATE meet_peers SET seen_at = MAX(seen_at, ?) WHERE room = ? AND peer = ? AND who = ?',
+                             (time.time() + AWAY_GRACE - PEER_TIMEOUT, code, peer, who))
+        return {'ok': True}
 
     def leave(self, member, issuer, body: dict) -> dict:
         who = self._caller(member, issuer, body)
