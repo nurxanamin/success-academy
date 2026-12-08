@@ -4938,7 +4938,7 @@ function lnTrackVideo(key){
     if(unlocked||!bits) return;
     if(v.currentTime>maxOk+1){ v.currentTime=maxOk; if(!warned){ warned=true; toast('🔒 '+plt('noSkip')); } }
   });
-  v.addEventListener('ratechange',()=>{ if(!unlocked&&v.playbackRate!==1) v.playbackRate=1; });
+  v.addEventListener('ratechange',()=>{ if(!unlocked&&v.playbackRate>PL_FIRST_MAX) v.playbackRate=PL_FIRST_MAX; });   // first viewing: up to 1.5x
   async function push(){
     ensure(); if(!bits||busy) return;
     const c=count(); if(c===sentCount&&!v.ended) return;
@@ -4973,9 +4973,9 @@ function hpAfterClose(fn){
   tick();
 }
 
-// ---- Playback speed (1x … 2x, like YouTube): free after the lesson is completed, 1x on the first viewing ----
-const PL_SPEEDS=[1,1.15,1.25,1.5,1.75,2];
-const PL_SP_TX={"ru": ["Скорость", "Скорость откроется после первого полного просмотра урока"], "az": ["Sürət", "Sürət dərsə ilk tam baxışdan sonra açılacaq"], "en": ["Speed", "Speed unlocks after the first full viewing of the lesson"], "tr": ["Hız", "Hız, dersin ilk tam izlenmesinden sonra açılır"], "uk": ["Швидкість", "Швидкість відкриється після першого повного перегляду уроку"], "ka": ["სიჩქარე", "სიჩქარე გაიხსნება გაკვეთილის პირველი სრული ნახვის შემდეგ"], "uz": ["Tezlik", "Tezlik darsni birinchi toʻliq koʻrgandan keyin ochiladi"], "kk": ["Жылдамдық", "Жылдамдық сабақты алғаш толық көргеннен кейін ашылады"], "mn": ["Хурд", "Хурд хичээлийг анх бүрэн үзсэний дараа нээгдэнэ"], "ky": ["Ылдамдык", "Ылдамдык сабакты биринчи толук көргөндөн кийин ачылат"]};
+// ---- Playback speed (1x … 2x, like YouTube): up to 1.5x on the first viewing, every speed after the lesson is completed ----
+const PL_SPEEDS=[1,1.15,1.25,1.5,1.75,2], PL_FIRST_MAX=1.5;
+const PL_SP_TX={"ru": ["Скорость", "1.75x и 2x откроются после первого полного просмотра урока"], "az": ["Sürət", "1.75x və 2x dərsə ilk tam baxışdan sonra açılacaq"], "en": ["Speed", "1.75x and 2x unlock after the first full viewing of the lesson"], "tr": ["Hız", "1.75x ve 2x, dersin ilk tam izlenmesinden sonra açılır"], "uk": ["Швидкість", "1.75x і 2x відкриються після першого повного перегляду уроку"], "ka": ["სიჩქარე", "1.75x და 2x გაიხსნება გაკვეთილის პირველი სრული ნახვის შემდეგ"], "uz": ["Tezlik", "1.75x va 2x darsni birinchi toʻliq koʻrgandan keyin ochiladi"], "kk": ["Жылдамдық", "1.75x және 2x сабақты алғаш толық көргеннен кейін ашылады"], "mn": ["Хурд", "1.75x ба 2x хичээлийг анх бүрэн үзсэний дараа нээгдэнэ"], "ky": ["Ылдамдык", "1.75x жана 2x сабакты биринчи толук көргөндөн кийин ачылат"]};
 function plSpeedBar(key){
   const v=document.querySelector('#overlay video.lesson-video'); if(!v) return;
   const tx=PL_SP_TX[state.lang]||PL_SP_TX.en;
@@ -4988,19 +4988,20 @@ function plSpeedBar(key){
   const paint=()=>bar.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rate===v.playbackRate)));
   const setLocked=locked=>{
     bar.classList.toggle('pl-locked',locked);
-    bar.querySelectorAll('[data-rate]').forEach(b=>{ b.disabled=locked&&b.dataset.rate!=='1'; });
+    bar.querySelectorAll('[data-rate]').forEach(b=>{ b.hidden=b.disabled=locked&&+b.dataset.rate>PL_FIRST_MAX; });   // 1.75x and 2x appear after the lesson is completed
     bar.querySelector('.pl-speed-lock').textContent=locked?'🔒 '+tx[1]:'';
   };
   setLocked(!counted);
-  if(counted){ v.playbackRate=saved; v.defaultPlaybackRate=saved; }
+  const first=counted?saved:Math.min(saved,PL_FIRST_MAX);   // the chosen speed (up to 1.5x while the lesson is watched the first time)
+  v.playbackRate=first; v.defaultPlaybackRate=first;
   bar.addEventListener('click',e=>{
     const b=e.target.closest('[data-rate]'); if(!b||b.disabled) return;
-    const r=+b.dataset.rate; v.playbackRate=r; v.defaultPlaybackRate=r;
+    const r=+b.dataset.rate; v.playbackRate=r; v.defaultPlaybackRate=r; saved=r;
     try{ localStorage.setItem('academy:speed',String(r)); }catch{}
     paint();
   });
   v.addEventListener('ratechange',paint);
-  v.addEventListener('pl-unlocked',()=>{ setLocked(false); const w=document.querySelector('#overlay .pl-wrap'); (w||v).after(bar); });
+  v.addEventListener('pl-unlocked',()=>{ setLocked(false); if(saved>v.playbackRate&&saved>PL_FIRST_MAX){ v.playbackRate=saved; v.defaultPlaybackRate=saved; } const w=document.querySelector('#overlay .pl-wrap'); (w||v).after(bar); });
   paint();
 }
 
@@ -5632,19 +5633,22 @@ const LP_TX={
 };
 const lpt=(k,...a)=>String((LP_TX[state.lang]||LP_TX.en)[k]??LP_TX.en[k]).replace(/\{(\d)\}/g,(_,i)=>a[+i]??'');
 for(const l of Object.keys(LP_TX)) if(typeof T==='object'&&T[l]) T[l].linkpack=LP_TX[l].menu;
-let lpBusy=false;
+let lpBusy=false, lpFailed=0, lpOpenTry=0;
 async function lpLoad(force){
   if(!online||web.lnFree||lpBusy) return;
   if(web.lp&&!force) return;
-  lpBusy=true;
-  try{ web.lp=await apiRaw('link-pack'); }catch{ web.lp=web.lp||null; } finally{ lpBusy=false; }
-  if(['dashboard','linkpack'].includes(state.active)) render();
+  // a failed request is tried again only after 30 s: otherwise every redraw asked again and redrew the page
+  // in a loop (an open lesson video was closed by it)
+  if(Date.now()-lpFailed<30000) return;
+  lpBusy=true; let ok=false;
+  try{ web.lp=await apiRaw('link-pack'); ok=true; }catch{ web.lp=web.lp||null; lpFailed=Date.now(); } finally{ lpBusy=false; }
+  if(ok&&['dashboard','linkpack'].includes(state.active)&&!document.getElementById('overlay').innerHTML) render();
 }
 function lpUrl(token){ return livePage('#'+new URLSearchParams({ref:token,lang:state.lang})); }
 function lpLinksHtml(){
   const d=web.lp; if(!d){ lpLoad(); return `<p class="muted">${esc(ui('loading'))}</p>`; }
   if(d.unlimited) return '';
-  if(d.open===false&&web.linkOpen===true) setTimeout(()=>lpLoad(true),0);   // the exam was just passed: the links open
+  if(d.open===false&&web.linkOpen===true&&Date.now()-lpOpenTry>30000){ lpOpenTry=Date.now(); setTimeout(()=>lpLoad(true),0); }   // the exam was just passed: the links open
   return `<div class="lp-links"><p class="small muted lp-count">${esc(lpt('count',d.used,d.pack))}</p>${d.links.map(x=>x.used
     ?`<div class="lp-row lp-used"><span class="lp-mark" aria-hidden="true">✕</span><span class="lp-text"><b>${esc(lpt('used'))}</b>${x.usedBy?` · ${esc(lpt('usedBy',x.usedBy))}`:''}</span></div>`
     :`<div class="lp-row"><span class="lp-mark" title="${esc(x.copied?'✕':'✓')}" aria-hidden="true">${x.copied?'✕':'✓'}</span><input class="ref-value lp-value" readonly value="${esc(x.token?lpUrl(x.token):'')}" aria-label="${esc(lpt('yourLinks'))} ${x.slot}"><button type="button" class="btn sm" onclick="${web.lnFree?`toast(lpDemoT(3))`:`lpCopy(${x.slot})`}">${esc(ui('copy'))}</button></div>`).join('')}</div>`;
@@ -6347,7 +6351,7 @@ function mtShowWatch(panel,v,show){
   if(box){ box.hidden=q==='full'; box.querySelector('span').textContent=q==='audio'?'🔈 '+mtt('qAudioNote'):q==='lite'?'📶 '+mtt('qLiteNote'):''; }
   panel.classList.toggle('mt-audio-only',q==='audio');
   if(!panel._qw){ panel._qw=1;
-    panel.querySelector('[data-mt-best]')?.addEventListener('click',()=>{ mt.showQ=0; panel._stall=[]; mtShowSwitch(panel,v,mt.show); });
+    panel.querySelector('[data-mt-best]')?.addEventListener('click',()=>{ mt.showQ=0; mt.showUpAt=Date.now(); panel._okSince=Date.now(); panel._stall=[]; mtShowSwitch(panel,v,mt.show); });
   }
   // how long the video stood still although it should play (not paused by the presenter)
   const t=v.currentTime||0, moving=Math.abs(t-(panel._lt??-1))>0.05;
@@ -6360,8 +6364,18 @@ function mtShowWatch(panel,v,show){
   mtShowState2(stalled>1500?'loading':q==='full'?'':q);
   // 6 s in a row, or the third stop within 30 s: go one step lighter (when the light copies exist)
   if((stalled>6000||panel._stall.length>=3)&&mt.showQ<2&&mtShowSrc(show,MT_Q[mt.showQ+1])){
-    mt.showQ++; panel._stall=[]; panel._since=0; mtShowSwitch(panel,v,show);
+    // a step up that did not hold for a minute: wait twice as long before the next try (2 → 4 → 8 → 10 min)
+    if(mt.showUpAt&&now-mt.showUpAt<60000) mt.showUpWait=Math.min(600000,(mt.showUpWait||120000)*2);
+    mt.showUpAt=0; mt.showQ++; panel._stall=[]; panel._since=0; panel._okSince=now; mtShowSwitch(panel,v,show);
     mtDiagSend('show-q',{q:MT_Q[mt.showQ],net:(navigator.connection||{}).effectiveType||''});
+    return;
+  }
+  // the connection got better: after smooth playing (2 min, longer after failed tries) with the video loaded ahead, one step up
+  if(stalled||!show.playing) panel._okSince=now; else panel._okSince=panel._okSince||now;
+  if(mt.showUpAt&&now-mt.showUpAt>60000){ mt.showUpAt=0; mt.showUpWait=120000; }      // the better quality held
+  let ahead=0; try{ for(let i=0;i<v.buffered.length;i++) if(v.buffered.start(i)<=t+0.5&&v.buffered.end(i)>t) ahead=v.buffered.end(i)-t; }catch{}
+  if(mt.showQ>0&&now-panel._okSince>(mt.showUpWait||120000)&&ahead>=10){
+    mt.showQ--; mt.showUpAt=now; panel._okSince=now; panel._stall=[]; mtShowSwitch(panel,v,show);
   }
 }
 function mtShowSwitch(panel,v,show){

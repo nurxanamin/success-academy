@@ -415,7 +415,7 @@ function mtShowWatch(panel,v,show){
   if(box){ box.hidden=q==='full'; box.querySelector('span').textContent=q==='audio'?'🔈 '+mtt('qAudioNote'):q==='lite'?'📶 '+mtt('qLiteNote'):''; }
   panel.classList.toggle('mt-audio-only',q==='audio');
   if(!panel._qw){ panel._qw=1;
-    panel.querySelector('[data-mt-best]')?.addEventListener('click',()=>{ mt.showQ=0; panel._stall=[]; mtShowSwitch(panel,v,mt.show); });
+    panel.querySelector('[data-mt-best]')?.addEventListener('click',()=>{ mt.showQ=0; mt.showUpAt=Date.now(); panel._okSince=Date.now(); panel._stall=[]; mtShowSwitch(panel,v,mt.show); });
   }
   // how long the video stood still although it should play (not paused by the presenter)
   const t=v.currentTime||0, moving=Math.abs(t-(panel._lt??-1))>0.05;
@@ -428,8 +428,18 @@ function mtShowWatch(panel,v,show){
   mtShowState2(stalled>1500?'loading':q==='full'?'':q);
   // 6 s in a row, or the third stop within 30 s: go one step lighter (when the light copies exist)
   if((stalled>6000||panel._stall.length>=3)&&mt.showQ<2&&mtShowSrc(show,MT_Q[mt.showQ+1])){
-    mt.showQ++; panel._stall=[]; panel._since=0; mtShowSwitch(panel,v,show);
+    // a step up that did not hold for a minute: wait twice as long before the next try (2 → 4 → 8 → 10 min)
+    if(mt.showUpAt&&now-mt.showUpAt<60000) mt.showUpWait=Math.min(600000,(mt.showUpWait||120000)*2);
+    mt.showUpAt=0; mt.showQ++; panel._stall=[]; panel._since=0; panel._okSince=now; mtShowSwitch(panel,v,show);
     mtDiagSend('show-q',{q:MT_Q[mt.showQ],net:(navigator.connection||{}).effectiveType||''});
+    return;
+  }
+  // the connection got better: after smooth playing (2 min, longer after failed tries) with the video loaded ahead, one step up
+  if(stalled||!show.playing) panel._okSince=now; else panel._okSince=panel._okSince||now;
+  if(mt.showUpAt&&now-mt.showUpAt>60000){ mt.showUpAt=0; mt.showUpWait=120000; }      // the better quality held
+  let ahead=0; try{ for(let i=0;i<v.buffered.length;i++) if(v.buffered.start(i)<=t+0.5&&v.buffered.end(i)>t) ahead=v.buffered.end(i)-t; }catch{}
+  if(mt.showQ>0&&now-panel._okSince>(mt.showUpWait||120000)&&ahead>=10){
+    mt.showQ--; mt.showUpAt=now; panel._okSince=now; panel._stall=[]; mtShowSwitch(panel,v,show);
   }
 }
 function mtShowSwitch(panel,v,show){

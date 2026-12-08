@@ -687,7 +687,11 @@
       await wait(100);
       { const box = v.getBoundingClientRect(); check('player: window takes the video proportions (no black bars)', Math.abs(box.width / box.height - v.videoWidth / v.videoHeight) < 0.06, (box.width / box.height).toFixed(3) + ' vs ' + (v.videoWidth / v.videoHeight).toFixed(3)); }
       check('player: big window (about 2x)', $('#overlay .modal').classList.contains('modal-video') && $('#overlay .modal').getBoundingClientRect().width > 700, $('#overlay .modal').getBoundingClientRect().width);
-      check('player: speed fixed at 1x on the first viewing', $$('.pl-speed [data-rate]').length === 5 && $('.pl-speed [data-rate="1.5"]').disabled && !$('.pl-speed [data-rate="1"]').disabled);
+      check('player: first viewing up to 1.5x, 1.75x and 2x locked', $$('.pl-speed [data-rate]').length === 6 && !$('.pl-speed [data-rate="1"]').disabled && !$('.pl-speed [data-rate="1.15"]').disabled && !$('.pl-speed [data-rate="1.25"]').disabled && !$('.pl-speed [data-rate="1.5"]').disabled && $('.pl-speed [data-rate="1.75"]').disabled && $('.pl-speed [data-rate="2"]').disabled);
+      $('.pl-speed [data-rate="1.5"]').click(); await wait(50);
+      v.playbackRate = 2; await wait(50);
+      check('player: first viewing plays at 1.5x, never faster', v.playbackRate === 1.5, v.playbackRate);
+      $('.pl-speed [data-rate="1"]').click(); await wait(50);
       v.muted = true; await v.play().catch(() => {}); await wait(2500); v.pause();
       const at = v.currentTime;
       v.currentTime = 30; await wait(400);
@@ -701,8 +705,8 @@
       await until(() => v2.readyState >= 1, 8000);
       v2.currentTime = 30; await wait(400);
       check('player: after the lesson is completed the normal player with free seeking returns', v2.controls && !$('.pl-bar') && v2.currentTime > 25, v2.currentTime);
-      $('.pl-speed [data-rate="1.5"]').click(); await wait(50);
-      check('player: speed 1.5x after the lesson is completed', !$('.pl-speed [data-rate="1.5"]').disabled && v2.playbackRate === 1.5 && $('.pl-speed [data-rate="1.5"]').getAttribute('aria-pressed') === 'true', v2.playbackRate);
+      $('.pl-speed [data-rate="2"]').click(); await wait(50);
+      check('player: speed 2x after the lesson is completed', !$('.pl-speed [data-rate="2"]').disabled && v2.playbackRate === 2 && $('.pl-speed [data-rate="2"]').getAttribute('aria-pressed') === 'true', v2.playbackRate);
       closeModal();
     }
     if (phase === 'scan-online') {

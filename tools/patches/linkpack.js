@@ -15,19 +15,22 @@ const LP_TX={
 };
 const lpt=(k,...a)=>String((LP_TX[state.lang]||LP_TX.en)[k]??LP_TX.en[k]).replace(/\{(\d)\}/g,(_,i)=>a[+i]??'');
 for(const l of Object.keys(LP_TX)) if(typeof T==='object'&&T[l]) T[l].linkpack=LP_TX[l].menu;
-let lpBusy=false;
+let lpBusy=false, lpFailed=0, lpOpenTry=0;
 async function lpLoad(force){
   if(!online||web.lnFree||lpBusy) return;
   if(web.lp&&!force) return;
-  lpBusy=true;
-  try{ web.lp=await apiRaw('link-pack'); }catch{ web.lp=web.lp||null; } finally{ lpBusy=false; }
-  if(['dashboard','linkpack'].includes(state.active)) render();
+  // a failed request is tried again only after 30 s: otherwise every redraw asked again and redrew the page
+  // in a loop (an open lesson video was closed by it)
+  if(Date.now()-lpFailed<30000) return;
+  lpBusy=true; let ok=false;
+  try{ web.lp=await apiRaw('link-pack'); ok=true; }catch{ web.lp=web.lp||null; lpFailed=Date.now(); } finally{ lpBusy=false; }
+  if(ok&&['dashboard','linkpack'].includes(state.active)&&!document.getElementById('overlay').innerHTML) render();
 }
 function lpUrl(token){ return livePage('#'+new URLSearchParams({ref:token,lang:state.lang})); }
 function lpLinksHtml(){
   const d=web.lp; if(!d){ lpLoad(); return `<p class="muted">${esc(ui('loading'))}</p>`; }
   if(d.unlimited) return '';
-  if(d.open===false&&web.linkOpen===true) setTimeout(()=>lpLoad(true),0);   // the exam was just passed: the links open
+  if(d.open===false&&web.linkOpen===true&&Date.now()-lpOpenTry>30000){ lpOpenTry=Date.now(); setTimeout(()=>lpLoad(true),0); }   // the exam was just passed: the links open
   return `<div class="lp-links"><p class="small muted lp-count">${esc(lpt('count',d.used,d.pack))}</p>${d.links.map(x=>x.used
     ?`<div class="lp-row lp-used"><span class="lp-mark" aria-hidden="true">✕</span><span class="lp-text"><b>${esc(lpt('used'))}</b>${x.usedBy?` · ${esc(lpt('usedBy',x.usedBy))}`:''}</span></div>`
     :`<div class="lp-row"><span class="lp-mark" title="${esc(x.copied?'✕':'✓')}" aria-hidden="true">${x.copied?'✕':'✓'}</span><input class="ref-value lp-value" readonly value="${esc(x.token?lpUrl(x.token):'')}" aria-label="${esc(lpt('yourLinks'))} ${x.slot}"><button type="button" class="btn sm" onclick="${web.lnFree?`toast(lpDemoT(3))`:`lpCopy(${x.slot})`}">${esc(ui('copy'))}</button></div>`).join('')}</div>`;
