@@ -911,9 +911,14 @@ def make_handler(cfg: Config):
     return handler
 
 
+class AcademyServer(ThreadingHTTPServer):
+    # many people at once (meetings poll every second): the default queue of 5 waiting connections refused visitors
+    request_queue_size = 512
+
+
 def make_server(cfg: Config) -> ThreadingHTTPServer:
     handler = make_handler(cfg)
-    server = ThreadingHTTPServer((cfg.host, cfg.port), handler)
+    server = AcademyServer((cfg.host, cfg.port), handler)
     server.daemon_threads = True
     return server
 

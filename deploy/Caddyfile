@@ -27,6 +27,21 @@ YOUR-DOMAIN.com {
 	}
 	# Preview copy (optional, see DEPLOY.md): PREVIEW-TOKEN = ACADEMY_PREVIEW_TOKEN from config.env.
 	# One-time link that puts the owner's browser on the preview copy:
+	# lesson videos straight from disk (the site program is not needed for them; tested: 400 viewers at once);
+	# missing names go to the program (it redirects an old name to the converted copy)
+	@lessonvideo {
+		path_regexp ^/media/[0-9a-f]{32}\.mp4$
+		file {
+			root /opt/academy/data
+		}
+	}
+	handle @lessonvideo {
+		root * /opt/academy/data
+		header Cache-Control "private, max-age=31536000, immutable"
+		header X-Content-Type-Options "nosniff"
+		file_server
+	}
+
 	handle /__preview/PREVIEW-TOKEN {
 		header Set-Cookie "ac_preview=PREVIEW-TOKEN; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax"
 		redir * /admin 302
