@@ -344,17 +344,22 @@ class Meet:
                              (row['code'], peer, got[-1]['id']))
             peers = [p for p in self._peers(conn, row['code'], row['owner']) if p['peer'] != peer]
             mine = self._role(who, me['can_present'], row['owner'], me['co_host'])
-            show = self._show_public(row['showing'], who)
+            show = self._show_public(row['showing'], who, conn)
         return {'now': time.time(), 'title': row['title'], 'me': mine, 'show': show, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
 
     # ------------------------------------------------------------ «Показать материал»
     @staticmethod
-    def _show_public(raw, who):
+    def _show_public(raw, who, conn=None):
         if not raw:
             return None
         d = json.loads(raw)
         by = d.pop('by', '')
         d['mine'] = by == who
+        if conn is not None and isinstance(d.get('src'), str):   # light copies for a weak connection, when made
+            from video_opt import lite_for
+            lite = lite_for(conn, d['src'].rsplit('/', 1)[-1])
+            if lite:
+                d['lite'], d['audio'] = '/media/' + lite['lite'], '/media/' + lite['audio']
         return d
 
     def show(self, member, issuer, body: dict) -> dict:
@@ -385,7 +390,8 @@ class Meet:
                                     'playing': bool(new.get('playing')), 'rate': rate, 'at': time.time(), 'by': who,
                                     'v': int(old.get('v') or 0) + 1}, ensure_ascii=False)
             conn.execute('UPDATE meet_rooms SET showing = ? WHERE code = ?', (value, row['code']))
-        return {'now': time.time(), 'show': self._show_public(value, who)}
+            out = self._show_public(value, who, conn)
+        return {'now': time.time(), 'show': out}
 
     def grant(self, member, issuer, body: dict) -> dict:
         """The organiser lets a registered participant show the screen and lesson videos, or takes it back."""

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'server'))
 import admin as admin_mod  # noqa: E402
 from store import Store  # noqa: E402
-from video_opt import VideoOptimizer  # noqa: E402
+from video_opt import VideoOptimizer, lite_for  # noqa: E402
 
 TMP = ROOT / '.test-tmp-video'
 
@@ -64,6 +64,31 @@ class VideoOptTest(unittest.TestCase):
         # a page opened before the conversion still links the original: it leads to the light copy
         self.assertEqual(opt.replacement(stored), new)
         self.assertIsNone(opt.replacement('b' * 32 + '.mov'))
+
+    def test_light_copies_for_weak_connections(self):
+        """Every lesson video gets a 480p copy and a sound-only copy; they are served with the lesson's name
+        and removed when the lesson gets another video."""
+        stored = 'd' * 32 + '.mp4'
+        (TMP / 'media' / stored).write_bytes(b'x' * 5000)
+        self.admin.set_video_file('m1', stored, 'talk.mp4', 'test', 'ru')
+        fake_ffmpeg(TMP / 'ffmpeg', True)
+        opt = VideoOptimizer(self.db, TMP / 'media', {'ACADEMY_FFMPEG': str(TMP / 'ffmpeg')})
+        sqlite3.connect(self.db).execute("UPDATE video_jobs SET status = 'done'").connection.commit()
+        self.assertTrue(opt._lite_next())
+        self.assertFalse(opt._lite_next())
+        conn = sqlite3.connect(self.db)
+        lite = lite_for(conn, stored)
+        self.assertEqual(set(lite), {'lite', 'audio'})
+        info = self.admin.media_info(lite['lite'])
+        self.assertIsNotNone(info)
+        self.assertEqual(info[2], 'talk.mp4')
+        self.assertIsNone(self.admin.media_info('e' * 32 + '.mp4'))
+        conn.execute("UPDATE lessons SET video_file = NULL WHERE key = 'm1'")
+        conn.commit()
+        self.assertFalse(opt._lite_next())
+        self.assertEqual(lite_for(conn, stored), {})
+        self.assertFalse((TMP / 'media' / lite['lite']).exists())
+        self.assertFalse((TMP / 'media' / lite['audio']).exists())
 
     def test_failed_conversion_keeps_the_original(self):
         stored = self.upload()

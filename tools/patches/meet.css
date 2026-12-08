@@ -148,3 +148,10 @@ body.mt-site #app{isolation:isolate}
 .mt-rates button{min-width:44px;min-height:32px;border-radius:999px;border:1px solid #ffffff3a;background:#ffffff14;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
 .mt-rates button[aria-pressed="true"]{background:var(--teal,#1aa6a0);border-color:var(--teal,#1aa6a0)}
 @media (max-width:640px){.mt-rates{margin-left:0}.mt-rates-l{display:none}.mt-rates button{min-width:40px;min-height:36px}}
+
+/* weak connection: light video / sound only */
+.mt-show-q{position:absolute;left:10px;right:10px;bottom:58px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;pointer-events:none}
+.mt-show-q span{background:#000b;color:#fff;border-radius:10px;padding:6px 10px;font-size:13px}
+.mt-show-q button{pointer-events:auto;font-size:13px}
+.mt-showpanel.mt-audio-only video{opacity:0}
+.mt-showpanel.mt-audio-only .mt-show-q{top:50%;bottom:auto;transform:translateY(-50%)}

@@ -832,6 +832,12 @@ class Admin:
             c = (conn.execute('SELECT cover_name FROM lessons WHERE cover_file = ?', (stored,)).fetchone()
                  or conn.execute('SELECT name AS cover_name FROM lesson_covers WHERE file = ?', (stored,)).fetchone())
             d = conn.execute('SELECT kind, name FROM lesson_drafts WHERE file = ?', (stored,)).fetchone()
+            if not (m or v or c or d):                      # a light copy for weak connections (meetings)
+                from video_opt import lite_source
+                src = lite_source(conn, stored)
+                if src:
+                    v = (conn.execute('SELECT video_name FROM lessons WHERE video_file = ?', (src,)).fetchone()
+                         or conn.execute('SELECT video_name FROM lesson_videos WHERE video_file = ?', (src,)).fetchone())
             if d and not (m or v or c):
                 m = {'name': d['name']} if d['kind'] == 'material' else None
                 v = {'video_name': d['name']} if d['kind'] == 'video' else None
