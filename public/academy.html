@@ -600,6 +600,11 @@ button.lesson-cover:focus-visible{outline:3px solid var(--teal-action);outline-o
 .clg-r{min-height:38px;border-radius:999px;font-weight:500;transition:box-shadow .15s}
 .clg-r.on{outline:none;font-weight:650;box-shadow:0 0 0 2px #a9dcd5}
 @media(min-width:901px){.priority-table .priority-person{width:50%;min-width:420px}}
+
+/* the site's buttons are teal (depth.css): the words on the contact buttons are white so they can be read */
+.priority-leading .btn.priority-rate,.priority-leading .remove-contact,.priority-leading .btn.clg-open,.priority-leading .btn.clg-tel,
+.btn.clg-open,.btn.clg-tel{color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+.priority-leading .btn .clg-count,.btn.clg-open .clg-count{background:rgba(255,255,255,.25);color:#fff}
 .mt-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;max-width:1280px;margin:4px 0 18px}
 .mt-new{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .mt-new input{flex:1 1 200px;min-width:0}
