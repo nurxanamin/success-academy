@@ -1010,5 +1010,21 @@
 "Экономия в примере — 40 $: 20 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.": "Misoldagi tejash — 40 $: 20 $ chegirmadan, 20 $ kupondan. Bitta buyurtma uchun kupon yoki Shopping Money tanlanadi.",
 "Фиксированный состав. Скидка зависит от набора — до 60%. Состав и скидка видны в кабинете до оплаты.": "Tarkibi qatʼiy. Chegirma toʻplamga bogʻliq — 60% gacha. Tarkib va chegirma toʻlovdan oldin kabinetda koʻrinadi.",
 "до 60%": "60% gacha",
-"Онлайн-встречи": "Onlayn uchrashuvlar"
+"Онлайн-встречи": "Onlayn uchrashuvlar",
+"«Ежемесячная зарплата лидера» — 2% от объёма меньшей ветки, до 500 $ в месяц на поездки и встречи с командой в регионах": "«Liderning oylik maoshi» — kichik tarmoq hajmining 2%, hududlarda jamoa bilan safarlar va uchrashuvlar uchun oyiga 500 $ gacha",
+"Квалификация": "Kvalifikatsiya",
+"Три месяца подряд от 10 000 CV в каждой ветке.": "Ketma-ket uch oy har bir tarmoqda kamida 10 000 CV.",
+"Начисляется за третий месяц квалификации.": "Kvalifikatsiyaning uchinchi oyi uchun hisoblanadi.",
+"Каждый следующий месяц": "Har bir keyingi oy",
+"2% от нового объёма меньшей ветки за месяц.": "Kichik tarmoqning oylik yangi hajmidan 2%.",
+"Пример расчёта": "Hisob-kitob namunasi",
+"Новый объём меньшей ветки за месяц": "Kichik tarmoqning oylik yangi hajmi",
+"Выплата (2%)": "Toʻlov (2%)",
+"максимум": "maksimum",
+"Пока новый объём меньшей ветки не ниже 5 000 CV, каждый месяц начисляется 2% от него — заново проходить квалификацию не нужно": "Kichik tarmoqning yangi hajmi 5 000 CV dan tushmasa, har oy undan 2% hisoblanadi — kvalifikatsiyani qayta oʻtish shart emas",
+"Если новый объём меньшей ветки за месяц ниже 5 000 CV, начисление приостанавливается": "Agar kichik tarmoqning oylik yangi hajmi 5 000 CV dan past boʻlsa, hisoblash toʻxtaydi",
+"Максимум — 500 $ в месяц, независимо от объёма. Учитывается только новый объём каждого месяца.": "Maksimum — hajmdan qatʼi nazar oyiga 500 $. Faqat har oyning yangi hajmi hisobga olinadi.",
+"10 000 CV": "10 000 CV",
+"200 $": "200 $",
+"2%": "2%"
 }

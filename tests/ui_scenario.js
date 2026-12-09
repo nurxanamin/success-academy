@@ -269,12 +269,12 @@
       const row600 = $$('.plan-discounts tbody tr[data-pv="600"] td').map(td => td.textContent.trim());
       check('plan: discounts 10 PV 10%, 100 PV 20%, 250 PV 30%, 600 PV 35% (11% binary), 1000 PV 40%', row600[1] === '35%' && row600[2] === '11%' && ['10','100','250','1000'].map(pv => $$('.plan-discounts tbody tr[data-pv="' + pv + '"] td')[1]?.textContent.trim()).join() === '10%,20%,30%,40%', JSON.stringify(row600));
       check('plan: car bonus and apartment bonus in the career table, sets up to 60%', $$('.plan-career .plan-tag').length === 2 && /до 60%/.test($('.plan-sets')?.textContent || '') && !/45%/.test($('.plan-sets')?.textContent || ''));
-      check('plan: 5+5 shows two fives of partners, travel bonus has the six-month table', $$('.plan-five-dots span').length === 10 && $$('.plan-six tbody tr').length === 6 && $$('.plan-allowance tbody tr').length === 5);
+      check('plan: 5+5 shows two fives of partners, travel bonus: 2% of the smaller branch up to 500 $, with the picture', $$('.plan-five-dots span').length === 10 && !$('.plan-six') && $$('.plan-allowance tbody tr').length === 5 && /500/.test($$('.plan-allowance tbody tr')[4].textContent) && /100/.test($$('.plan-allowance tbody tr')[0].textContent) && /img\/plan\/trip(ru|tr)?\.jpg/.test($('#plan-b7')?.parentElement?.querySelector('img')?.getAttribute('src') || ''));
       const ranks = $$('.plan-career tbody tr');
       check('plan: 11 career ranks, World Star 20 000 $, Double World Star 50 000 $', ranks.length === 11 && /World Star/.test(ranks[9].textContent) && ranks[9].textContent.includes('20\u00a0000') && /Double World Star/.test(ranks[10].textContent) && ranks[10].textContent.includes('50\u00a0000'));
       check('plan: 9 matching levels, level 9 has five lines', $$('.plan-matching tbody tr').length === 9 && $$('.plan-matching tbody tr')[8].querySelectorAll('.plan-rates span').length === 5);
       check('page: no style code shown as text', !/grid-template-columns|\.plan-[a-z-]+\{|<\/style>/.test(document.body.innerText), (document.body.innerText.match(/.{0,60}grid-template-columns.{0,60}/) || [''])[0]);
-      check('plan: ten bonus sections, ten index buttons, six advantages, five photos', $$('[id^="plan-b"]').length === 10 && $$('.plan-index button').length === 10 && $$('.plan-photo').length === 5 && $$('.plan-section:last-of-type .plan-mini').length === 6);
+      check('plan: ten bonus sections, ten index buttons, six advantages, six photos', $$('[id^="plan-b"]').length === 10 && $$('.plan-index button').length === 10 && $$('.plan-photo').length === 6 && $$('.plan-section:last-of-type .plan-mini').length === 6);
 
       // Future modules
       setPage('ai'); await wait(20);

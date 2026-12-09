@@ -232,6 +232,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .plan-hero-card h2{font-size:24px;margin:16px 0 8px}
 .plan-figure{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
 .plan-photo{width:100%;flex:1;min-height:250px;max-height:430px;object-fit:cover;border-radius:16px;display:block;background:var(--teal-wash)}
+.plan-photo-info{object-fit:contain;flex:none;height:auto;min-height:0;max-height:none;background:#fff}
 .plan-caption{background:var(--teal-wash);color:var(--teal-ink);border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .plan-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
 .plan-fact{background:var(--teal-wash);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -1632,10 +1633,10 @@ const PLAN_TX = {
    ]
   ],
   "b6Note": "Учитывается годовой объём, совпавший в двух ветках с 1 января по 31 декабря. За время работы компании партнёры получали по этому бонусу от 5 000 $ до 50 000 $.",
-  "b7Sub": "«Ежемесячная зарплата лидера» — от 100 до 500 $ в месяц на поездки и встречи с командой в регионах",
+  "b7Sub": "«Ежемесячная зарплата лидера» — 2% от объёма меньшей ветки, до 500 $ в месяц на поездки и встречи с командой в регионах",
   "b7Cols": [
-   "Новый объём в каждой ветке",
-   "Выплата в месяц"
+   "Новый объём меньшей ветки за месяц",
+   "Выплата (2%)"
   ],
   "andMore": "и выше",
   "pauseTitle": "Как сохранить или восстановить бонус",
@@ -1643,12 +1644,12 @@ const PLAN_TX = {
    [
     "от 5 000 CV",
     "Сохранение",
-    "После первой квалификации достаточно 5 000 CV в каждой ветке — заново проходить квалификацию не нужно"
+    "Пока новый объём меньшей ветки не ниже 5 000 CV, каждый месяц начисляется 2% от него — заново проходить квалификацию не нужно"
    ],
    [
     "менее 5 000 CV",
     "Пауза",
-    "Если хотя бы в одной ветке новый объём ниже 5 000 CV, начисление приостанавливается"
+    "Если новый объём меньшей ветки за месяц ниже 5 000 CV, начисление приостанавливается"
    ],
    [
     "3",
@@ -1656,7 +1657,7 @@ const PLAN_TX = {
     "Снова три месяца подряд от 10 000 CV в каждой ветке"
    ]
   ],
-  "b7Note": "Учитывается только новый объём каждого месяца.",
+  "b7Note": "Максимум — 500 $ в месяц, независимо от объёма. Учитывается только новый объём каждого месяца.",
   "b8Sub": "Накопленные PV по меньшей ветке; без ограничения по сроку",
   "b8Cols": [
    "Карьерный статус",
@@ -1777,32 +1778,22 @@ const PLAN_TX = {
   ],
   "b7Intro": [
    [
-    "CV",
-    "Новый объём месяца",
-    "Левая и правая ветки считаются отдельно. Остатки прошлых месяцев идут в бинар, сюда их не прибавляют."
+    "10 000 CV",
+    "Квалификация",
+    "Три месяца подряд от 10 000 CV в каждой ветке."
    ],
    [
-    "3",
+    "200 $",
     "Первая выплата",
-    "Три месяца подряд от 10 000 CV в каждой ветке — первую выплату начисляют за третий месяц."
+    "Начисляется за третий месяц квалификации."
    ],
    [
-    "3",
-    "Уровень выплаты",
-    "Берут самый высокий порог, который обе ветки удерживали три месяца подряд. Каждый месяц период сдвигается вперёд."
+    "2%",
+    "Каждый следующий месяц",
+    "2% от нового объёма меньшей ветки за месяц."
    ]
   ],
-  "levelsTitle": "Уровни выплат",
-  "keepLabel": "5 000–9 999 CV в одной ветке, в другой — от 5 000 CV",
-  "sixTitle": "Пример за шесть месяцев",
-  "sixSub": "Новый объём в каждой ветке и выплата за месяц",
-  "sixCols": [
-   "Месяц",
-   "Левая ветка",
-   "Правая ветка",
-   "Выплата"
-  ],
-  "sixNote": "Месяцы 1–2 — стартовая квалификация, бонус не начисляется. Обе ветки держали по 15 000 CV со второго по четвёртый месяц, а 300 $ в примере указаны за шестой месяц: правило, по которому определяется месяц перехода на повышенную выплату, ещё уточняется.",
+  "levelsTitle": "Пример расчёта",
   "autoB": "Авто-бонус",
   "flatB": "Квартирный бонус",
   "ffSub": "До 500 $ дополнительно к обычным реферальным и бинарным выплатам",
@@ -1878,7 +1869,8 @@ const PLAN_TX = {
     "20 000 $ × 50%"
    ]
   ],
-  "mNote": "В компании есть партнёры, которые получали только по матчинг-бонусу 20 000, 30 000, 50 000 $ и больше за неделю."
+  "mNote": "В компании есть партнёры, которые получали только по матчинг-бонусу 20 000, 30 000, 50 000 $ и больше за неделю.",
+  "maxTag": "максимум"
  },
  "az": {
   "nav": "Mükafatlandırma planı",
@@ -2129,31 +2121,31 @@ const PLAN_TX = {
    ]
   ],
   "b6Note": "1 yanvardan 31 dekabradək iki qolda üst-üstə düşən illik həcm nəzərə alınır. Şirkətin fəaliyyəti ərzində partnyorlar bu bonusdan 5 000 $-dan 50 000 $-a qədər alıblar.",
-  "b7Sub": "«Liderin aylıq maaşı» — regionlarda komanda ilə səfərlər və görüşlər üçün ayda 100–500 $",
+  "b7Sub": "«Liderin aylıq maaşı» — kiçik qolun həcminin 2%-i, regionlarda komanda ilə səfərlər və görüşlər üçün ayda 500 $-a qədər",
   "b7Cols": [
-   "Hər qolda yeni həcm",
-   "Aylıq ödəniş"
+   "Kiçik qolun aylıq yeni həcmi",
+   "Ödəniş (2%)"
   ],
-  "andMore": "və yuxarı",
+  "andMore": "və daha çox",
   "pauseTitle": "Bonusu necə saxlamaq və ya bərpa etmək olar",
   "pauseCards": [
    [
     "5 000 CV-dən",
     "Saxlanma",
-    "İlk kvalifikasiyadan sonra hər qolda 5 000 CV kifayətdir — yenidən kvalifikasiya keçmək lazım deyil"
+    "Kiçik qolun yeni həcmi 5 000 CV-dən aşağı düşmədikcə hər ay ondan 2% hesablanır — kvalifikasiyanı yenidən keçmək lazım deyil"
    ],
    [
     "5 000 CV-dən az",
     "Fasilə",
-    "Ən azı bir qolda yeni həcm 5 000 CV-dən aşağı düşərsə, hesablama dayanır"
+    "Kiçik qolun aylıq yeni həcmi 5 000 CV-dən aşağı olarsa, hesablama dayandırılır"
    ],
    [
     "3",
     "Bərpa",
-    "Yenidən ardıcıl üç ay hər qolda ən azı 10 000 CV"
+    "Yenidən ardıcıl üç ay hər qolda 10 000 CV və daha çox"
    ]
   ],
-  "b7Note": "Yalnız hər ayın yeni həcmi nəzərə alınır.",
+  "b7Note": "Maksimum — həcmdən asılı olmayaraq ayda 500 $. Yalnız hər ayın yeni həcmi nəzərə alınır.",
   "b8Sub": "Kiçik budaq üzrə toplanmış PV; müddət məhdudiyyəti yoxdur",
   "b8Cols": [
    "Karyera statusu",
@@ -2274,32 +2266,22 @@ const PLAN_TX = {
   ],
   "b7Intro": [
    [
-    "CV",
-    "Ayın yeni həcmi",
-    "Sol və sağ qol ayrıca hesablanır. Keçmiş aylardan qalan xallar binara gedir, buraya əlavə olunmur."
+    "10 000 CV",
+    "Kvalifikasiya",
+    "Ardıcıl üç ay hər qolda 10 000 CV və daha çox."
    ],
    [
-    "3",
+    "200 $",
     "İlk ödəniş",
-    "Ardıcıl üç ay hər qolda ən azı 10 000 CV — ilk ödəniş üçüncü ay üçün hesablanır."
+    "Kvalifikasiyanın üçüncü ayı üçün hesablanır."
    ],
    [
-    "3",
-    "Ödəniş səviyyəsi",
-    "Hər iki qolun ardıcıl üç ay saxladığı ən yüksək hədd götürülür. Hər ay dövr bir ay irəli sürüşür."
+    "2%",
+    "Hər növbəti ay",
+    "Kiçik qolun aylıq yeni həcminin 2%-i."
    ]
   ],
-  "levelsTitle": "Ödəniş səviyyələri",
-  "keepLabel": "Bir qolda 5 000–9 999 CV, digərində ən azı 5 000 CV",
-  "sixTitle": "Altı aylıq nümunə",
-  "sixSub": "Hər qolda yeni həcm və ay üzrə ödəniş",
-  "sixCols": [
-   "Ay",
-   "Sol qol",
-   "Sağ qol",
-   "Ödəniş"
-  ],
-  "sixNote": "1–2-ci aylar start kvalifikasiyasıdır, bonus hesablanmır. Hər iki qol ikinci aydan dördüncü aya qədər 15 000 CV saxlayıb, nümunədə isə 300 $ altıncı ay üçün göstərilib: artırılmış ödənişə keçid ayını müəyyən edən qayda hələ dəqiqləşdirilir.",
+  "levelsTitle": "Hesablama nümunəsi",
   "autoB": "Avto-bonus",
   "flatB": "Mənzil bonusu",
   "ffSub": "Adi referal və binar ödənişlərinə əlavə olaraq 500 $-a qədər",
@@ -2375,7 +2357,8 @@ const PLAN_TX = {
     "20 000 $ × 50%"
    ]
   ],
-  "mNote": "Şirkətdə yalnız matçinq bonusundan həftədə 20 000, 30 000, 50 000 $ və daha çox alan partnyorlar var."
+  "mNote": "Şirkətdə yalnız matçinq bonusundan həftədə 20 000, 30 000, 50 000 $ və daha çox alan partnyorlar var.",
+  "maxTag": "maksimum"
  },
  "en": {
   "nav": "Compensation plan",
@@ -2626,31 +2609,31 @@ const PLAN_TX = {
    ]
   ],
   "b6Note": "The annual volume matched in two branches from 1 January to 31 December counts. Since the company started, partners have received from $5,000 to $50,000 from this bonus.",
-  "b7Sub": "«The leader's monthly salary»: $100 to $500 a month for trips and team meetings in the regions",
+  "b7Sub": "«The leader’s monthly salary»: 2% of the smaller branch’s volume, up to $500 a month for trips and team meetings in the regions",
   "b7Cols": [
-   "New volume in each branch",
-   "Monthly payout"
+   "New volume of the smaller branch for the month",
+   "Payment (2%)"
   ],
   "andMore": "and more",
   "pauseTitle": "How to keep or restore the bonus",
   "pauseCards": [
    [
     "from 5,000 CV",
-    "Keeping",
-    "After the first qualification 5,000 CV in each branch is enough; no need to qualify again"
+    "Keeping it",
+    "As long as the smaller branch’s new volume stays at 5,000 CV or more, you get 2% of it every month — no need to qualify again"
    ],
    [
-    "below 5,000 CV",
+    "under 5,000 CV",
     "Pause",
-    "If the new volume of even one branch falls below 5,000 CV, the bonus stops"
+    "If the smaller branch’s new volume for the month is under 5,000 CV, payments are paused"
    ],
    [
     "3",
-    "Restoring",
+    "Restoring it",
     "Again three months in a row with at least 10,000 CV in each branch"
    ]
   ],
-  "b7Note": "Only the new volume of each month counts.",
+  "b7Note": "The maximum is $500 a month, whatever the volume. Only the new volume of each month counts.",
   "b8Sub": "Accumulated PV in the weaker branch, with no time limit",
   "b8Cols": [
    "Career rank",
@@ -2771,32 +2754,22 @@ const PLAN_TX = {
   ],
   "b7Intro": [
    [
-    "CV",
-    "New volume of the month",
-    "The left and right branches are counted separately. Carry-over from past months goes to the binary bonus and is not added here."
+    "10,000 CV",
+    "Qualification",
+    "Three months in a row with at least 10,000 CV in each branch."
    ],
    [
-    "3",
-    "First payout",
-    "Three months in a row with at least 10,000 CV in each branch; the first payout is for the third month."
+    "$200",
+    "First payment",
+    "Paid for the third month of qualification."
    ],
    [
-    "3",
-    "Payout level",
-    "The highest threshold both branches held for three months in a row. The period moves forward every month."
+    "2%",
+    "Every month after that",
+    "2% of the smaller branch’s new volume for the month."
    ]
   ],
-  "levelsTitle": "Payout levels",
-  "keepLabel": "5,000–9,999 CV in one branch, at least 5,000 CV in the other",
-  "sixTitle": "A six-month example",
-  "sixSub": "New volume in each branch and the payout for the month",
-  "sixCols": [
-   "Month",
-   "Left branch",
-   "Right branch",
-   "Payout"
-  ],
-  "sixNote": "Months 1–2 are the starting qualification; no bonus is paid. Both branches held 15,000 CV from the second to the fourth month, yet the example shows $300 for the sixth month: the rule that sets the month of the higher payout is still being clarified.",
+  "levelsTitle": "Calculation example",
   "autoB": "Car bonus",
   "flatB": "Apartment bonus",
   "ffSub": "Up to $500 on top of the usual referral and binary payouts",
@@ -2872,7 +2845,8 @@ const PLAN_TX = {
     "$20,000 × 50%"
    ]
   ],
-  "mNote": "The company has partners who received $20,000, $30,000, $50,000 and more per week from the matching bonus alone."
+  "mNote": "The company has partners who received $20,000, $30,000, $50,000 and more per week from the matching bonus alone.",
+  "maxTag": "maximum"
  },
  "tr": {
   "nav": "Kazanç planı",
@@ -3123,31 +3097,31 @@ const PLAN_TX = {
    ]
   ],
   "b6Note": "1 Ocak–31 Aralık arasında iki kolda eşleşen yıllık hacim dikkate alınır. Şirket faaliyete geçtiğinden bu yana ortaklar bu primden 5 000 $ ile 50 000 $ arasında ödeme aldı.",
-  "b7Sub": "«Liderin aylık maaşı» — bölgelerdeki ekip seyahatleri ve toplantıları için ayda 100–500 $",
+  "b7Sub": "«Liderin aylık maaşı» — küçük kolun hacminin %2’si, bölgelerdeki ekip seyahatleri ve toplantıları için ayda 500 $’a kadar",
   "b7Cols": [
-   "Her koldaki yeni hacim",
-   "Aylık ödeme"
+   "Küçük kolun aylık yeni hacmi",
+   "Ödeme (%2)"
   ],
   "andMore": "ve üzeri",
-  "pauseTitle": "Primi korumak ve yeniden kazanmak",
+  "pauseTitle": "Bonus nasıl korunur veya geri kazanılır",
   "pauseCards": [
    [
     "5 000 CV’den itibaren",
     "Koruma",
-    "İlk hak kazanımdan sonra her kolda 5 000 CV yeterlidir — yeniden hak kazanmanız gerekmez"
+    "Küçük kolun yeni hacmi 5 000 CV’nin altına düşmediği sürece her ay bunun %2’si ödenir — kalifikasyonu yeniden geçmek gerekmez"
    ],
    [
     "5 000 CV’nin altı",
     "Duraklama",
-    "Kollardan birinde bile yeni hacim 5 000 CV’nin altına düşerse ödeme durur"
+    "Küçük kolun aylık yeni hacmi 5 000 CV’nin altında kalırsa ödeme durdurulur"
    ],
    [
     "3",
-    "Yeniden başlama",
-    "Yine art arda üç ay her kolda en az 10 000 CV"
+    "Geri kazanma",
+    "Yeniden üst üste üç ay, her kolda en az 10 000 CV"
    ]
   ],
-  "b7Note": "Yalnızca her ayın yeni hacmi dikkate alınır.",
+  "b7Note": "Hacimden bağımsız olarak üst sınır ayda 500 $’dır. Yalnızca her ayın yeni hacmi dikkate alınır.",
   "b8Sub": "Zayıf kolda biriken PV; süre sınırı yok",
   "b8Cols": [
    "Kariyer statüsü",
@@ -3268,32 +3242,22 @@ const PLAN_TX = {
   ],
   "b7Intro": [
    [
-    "CV",
-    "Ayın yeni hacmi",
-    "Sol ve sağ kol ayrı ayrı hesaplanır. Önceki aylardan devreden puanlar ikili sisteme gider, buraya eklenmez."
+    "10 000 CV",
+    "Kalifikasyon",
+    "Üst üste üç ay, her kolda en az 10 000 CV."
    ],
    [
-    "3",
+    "200 $",
     "İlk ödeme",
-    "Art arda üç ay her kolda en az 10 000 CV — ilk ödeme üçüncü ay için yapılır."
+    "Kalifikasyonun üçüncü ayı için ödenir."
    ],
    [
-    "3",
-    "Ödeme düzeyi",
-    "Her iki kolun art arda üç ay koruduğu en yüksek eşik esas alınır. Dönem her ay bir ay ileri kayar."
+    "%2",
+    "Sonraki her ay",
+    "Küçük kolun aylık yeni hacminin %2’si."
    ]
   ],
-  "levelsTitle": "Ödeme düzeyleri",
-  "keepLabel": "Bir kolda 5 000–9 999 CV, diğerinde en az 5 000 CV",
-  "sixTitle": "Altı aylık örnek",
-  "sixSub": "Her koldaki yeni hacim ve aylık ödeme",
-  "sixCols": [
-   "Ay",
-   "Sol kol",
-   "Sağ kol",
-   "Ödeme"
-  ],
-  "sixNote": "1–2. aylar başlangıç yeterliliğidir, prim ödenmez. Her iki kol ikinci aydan dördüncü aya kadar 15 000 CV korudu; örnekte ise 300 $ altıncı aya ait: yüksek ödemeye geçiş ayını belirleyen kural henüz netleştiriliyor.",
+  "levelsTitle": "Hesaplama örneği",
   "autoB": "Araba primi",
   "flatB": "Ev primi",
   "ffSub": "Olağan yönlendirme ve ikili sistem ödemelerine ek olarak 500 $’a kadar",
@@ -3369,7 +3333,8 @@ const PLAN_TX = {
     "20 000 $ × %50"
    ]
   ],
-  "mNote": "Şirketimizde yalnızca eşleşme priminden haftada 20 000, 30 000, 50 000 $ ve daha fazlasını almış ortaklar var."
+  "mNote": "Şirketimizde yalnızca eşleşme priminden haftada 20 000, 30 000, 50 000 $ ve daha fazlasını almış ortaklar var.",
+  "maxTag": "azami"
  }
 };
 ['ru','az','en','tr'].forEach(l=>{if(T[l])T[l].marketing=PLAN_TX[l].nav;});
@@ -3407,8 +3372,8 @@ function renderMarketing(){
  const career=[['Star',1000,0],['Bronze Star',3000,0],['Silver Star',6000,25],['Gold Star',15000,100],['Crown Star',35000,200],['Shining Star',75000,500],['Diamond Star',150000,1000],['Royal Star',350000,3000],['King Star',750000,10000],['World Star',1500000,20000]]
   .map(([nm,pv,b],i)=>`<tr data-rank="${i+1}"><td><span class="plan-step">${i+1}</span>${esc(nm)}</td><td>${planNum(pv)}</td><td class="hl">${b?planMoney(b):'—'}${i===9?`<span class="plan-tag">${esc(t.autoB)}</span>`:''}</td></tr>`)
   .concat([`<tr class="plan-row-top" data-rank="11"><td><span class="plan-step">11</span>Double World Star</td><td>World Star × 2</td><td class="hl">${planMoney(50000)}<span class="plan-tag">${esc(t.flatB)}</span></td></tr>`]);
- const allowance=[[5000,100],[10000,200],[15000,300],[20000,400],[25000,500]].map(([cv,pay],i)=>`<tr${i?'':' class="plan-row-keep"'}><td>${i?planCV(cv)+(i===4?' '+esc(t.andMore):''):esc(t.keepLabel)}</td><td class="hl">${planMoney(pay)}</td></tr>`);
- const six=[[10000,0],[15000,0],[15000,200],[15000,200],[15000,200],[15000,300]].map(([cv,pay],i)=>`<tr data-month="${i+1}"><td><span class="plan-step">${i+1}</span></td><td>${planCV(cv)}</td><td>${planCV(cv)}</td><td class="hl">${pay?planMoney(pay):'—'}</td></tr>`);
+ const allowance=[5000,10000,15000,20000,25000].map((cv,i)=>`<tr><td>${planCV(cv)+(i===4?' '+esc(t.andMore):'')}</td><td class="hl">${planMoney(Math.min(cv*0.02,500))}${i===4?`<span class="plan-tag">${esc(t.maxTag)}</span>`:''}</td></tr>`);
+ const tripImg=state.lang==='ru'?'tripru':state.lang==='tr'?'triptr':'trip';
  const lv=[[300,0,0,[10]],[750,0,0,[15]],[1500,1,0,[20,5]],[3000,1,0,[40,10]],[6000,1,4,[50,10,5]],[12500,2,4,[50,15,10,5]],[25000,4,4,[50,15,10,10]],[60000,4,5,[50,20,10,10]],[125000,5,6,[50,25,15,10,5]]]
   .map(([v,k,m,r],i)=>`<tr><td><span class="plan-step">${i+1}</span></td><td>${planCV(v)}</td><td>${k?esc(t.req.replace('{k}',k))+(m?`<br><span class="muted">${esc(t.reqPlus.replace('{m}',m))}</span>`:''):`<span class="muted">${esc(t.noReq)}</span>`}</td><td><div class="plan-rates">${r.map((x,j)=>`<span>${esc(t.line)} ${j+1}: ${planPct(x)}</span>`).join('')}</div></td></tr>`);
  const [mt1,mt2]=t.b3Cards;
@@ -3461,10 +3426,10 @@ function renderMarketing(){
   <div class="plan-cards c3">${t.share.map((x,i)=>planCard(['globe','team','wallet'][i],x[0],x[1],x[2])).join('')}</div>${planBanner(t.b6Note)}</section>
 
  <section class="plan-section">${planHead(kick,n(7),t.b7Sub,'plan-b7')}
-  <div class="plan-cards c3">${t.b7Intro.map((x,i)=>planCard(['team','calendar','award'][i],x[0],x[1],x[2])).join('')}</div>
-  <div class="two" style="margin-top:16px"><div class="card"><h3 class="plan-sub" style="margin-top:0">${esc(t.levelsTitle)}</h3>${planTable(t.b7Cols,allowance,'plan-allowance')}</div>
+  <div class="plan-cards c3">${t.b7Intro.map((x,i)=>planCard(['calendar','wallet','team'][i],x[0],x[1],x[2])).join('')}</div>
+  <div class="plan-media"><figure class="plan-figure"><img class="plan-photo${tripImg==='trip'?'':' plan-photo-info'}" src="img/plan/${tripImg}.jpg" alt="${esc(t.names[6])}" loading="lazy" decoding="async"><figcaption class="plan-caption">${esc(caption)}</figcaption></figure>
   <div class="plan-stack"><h3 class="plan-sub" style="margin:0">${esc(t.pauseTitle)}</h3>${t.pauseCards.map((x,i)=>planMini(['check','clock','calendar'][i],x[1],x[0],x[2])).join('')}</div></div>
-  <div class="card" style="margin-top:16px"><h3 class="plan-sub" style="margin-top:0">${esc(t.sixTitle)}</h3><p class="small muted" style="margin-top:0">${esc(t.sixSub)}</p>${planTable(t.sixCols,six,'plan-six')}<div class="note" style="margin-top:14px">${esc(t.sixNote)}</div></div>${planBanner(t.b7Note)}</section>
+  <div class="card" style="margin-top:16px"><h3 class="plan-sub" style="margin-top:0">${esc(t.levelsTitle)}</h3>${planTable(t.b7Cols,allowance,'plan-allowance')}</div>${planBanner(t.b7Note)}</section>
 
  <section class="plan-section">${planHead(kick,n(8),t.b8Sub,'plan-b8')}
   <div class="card">${planTable(t.b8Cols,career,'plan-career')}</div>
@@ -8969,7 +8934,23 @@ installLanguage('uk', {
 "Экономия в примере — 40 $: 20 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.": "Економія в прикладі — 40 $: 20 $ дала знижка, 20 $ — купон. Для одного замовлення обирають купон або Shopping Money.",
 "Фиксированный состав. Скидка зависит от набора — до 60%. Состав и скидка видны в кабинете до оплаты.": "Фіксований склад. Знижка залежить від набору — до 60%. Склад і знижку видно в кабінеті до оплати.",
 "до 60%": "до 60%",
-"Онлайн-встречи": "Онлайн-зустрічі"
+"Онлайн-встречи": "Онлайн-зустрічі",
+"«Ежемесячная зарплата лидера» — 2% от объёма меньшей ветки, до 500 $ в месяц на поездки и встречи с командой в регионах": "«Щомісячна зарплата лідера» — 2% від обсягу меншої гілки, до 500 $ на місяць на поїздки та зустрічі з командою в регіонах",
+"Квалификация": "Кваліфікація",
+"Три месяца подряд от 10 000 CV в каждой ветке.": "Три місяці поспіль від 10 000 CV у кожній гілці.",
+"Начисляется за третий месяц квалификации.": "Нараховується за третій місяць кваліфікації.",
+"Каждый следующий месяц": "Кожного наступного місяця",
+"2% от нового объёма меньшей ветки за месяц.": "2% від нового обсягу меншої гілки за місяць.",
+"Пример расчёта": "Приклад розрахунку",
+"Новый объём меньшей ветки за месяц": "Новий обсяг меншої гілки за місяць",
+"Выплата (2%)": "Виплата (2%)",
+"максимум": "щонайбільше",
+"Пока новый объём меньшей ветки не ниже 5 000 CV, каждый месяц начисляется 2% от него — заново проходить квалификацию не нужно": "Поки новий обсяг меншої гілки не нижчий за 5 000 CV, щомісяця нараховується 2% від нього — знову проходити кваліфікацію не потрібно",
+"Если новый объём меньшей ветки за месяц ниже 5 000 CV, начисление приостанавливается": "Якщо новий обсяг меншої гілки за місяць нижчий за 5 000 CV, нарахування призупиняється",
+"Максимум — 500 $ в месяц, независимо от объёма. Учитывается только новый объём каждого месяца.": "Максимум — 500 $ на місяць, незалежно від обсягу. Враховується лише новий обсяг кожного місяця.",
+"10 000 CV": "10 000 CV",
+"200 $": "200 $",
+"2%": "2%"
 });
 installLanguage('ka', {
 "Обзор": "მიმოხილვა",
@@ -9983,7 +9964,23 @@ installLanguage('ka', {
 "Экономия в примере — 40 $: 20 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.": "დანაზოგი მაგალითში — 40 $: 20 $ ფასდაკლებამ მისცა, 20 $ — კუპონმა. ერთი შეკვეთისთვის ირჩევენ კუპონს ან Shopping Money-ს.",
 "Фиксированный состав. Скидка зависит от набора — до 60%. Состав и скидка видны в кабинете до оплаты.": "ფიქსირებული შემადგენლობა. ფასდაკლება ნაკრებზეა დამოკიდებული — 60%-მდე. შემადგენლობა და ფასდაკლება კაბინეტში გადახდამდე ჩანს.",
 "до 60%": "60%-მდე",
-"Онлайн-встречи": "ონლაინ შეხვედრები"
+"Онлайн-встречи": "ონლაინ შეხვედრები",
+"«Ежемесячная зарплата лидера» — 2% от объёма меньшей ветки, до 500 $ в месяц на поездки и встречи с командой в регионах": "«ლიდერის ყოველთვიური ხელფასი» — პატარა შტოს მოცულობის 2%, თვეში 500 $-მდე რეგიონებში გუნდთან მოგზაურობისა და შეხვედრებისთვის",
+"Квалификация": "კვალიფიკაცია",
+"Три месяца подряд от 10 000 CV в каждой ветке.": "ზედიზედ სამი თვე არანაკლებ 10 000 CV თითოეულ შტოში.",
+"Начисляется за третий месяц квалификации.": "ირიცხება კვალიფიკაციის მესამე თვისთვის.",
+"Каждый следующий месяц": "ყოველი მომდევნო თვე",
+"2% от нового объёма меньшей ветки за месяц.": "პატარა შტოს თვიური ახალი მოცულობის 2%.",
+"Пример расчёта": "გაანგარიშების მაგალითი",
+"Новый объём меньшей ветки за месяц": "პატარა შტოს ახალი მოცულობა თვეში",
+"Выплата (2%)": "გადახდა (2%)",
+"максимум": "მაქსიმუმი",
+"Пока новый объём меньшей ветки не ниже 5 000 CV, каждый месяц начисляется 2% от него — заново проходить квалификацию не нужно": "სანამ პატარა შტოს ახალი მოცულობა 5 000 CV-ზე დაბლა არ ჩამოდის, ყოველთვიურად ირიცხება მისი 2% — კვალიფიკაციის ხელახლა გავლა საჭირო არ არის",
+"Если новый объём меньшей ветки за месяц ниже 5 000 CV, начисление приостанавливается": "თუ პატარა შტოს თვიური ახალი მოცულობა 5 000 CV-ზე დაბლაა, დარიცხვა ჩერდება",
+"Максимум — 500 $ в месяц, независимо от объёма. Учитывается только новый объём каждого месяца.": "მაქსიმუმი — თვეში 500 $, მოცულობის მიუხედავად. მხედველობაში მიიღება მხოლოდ ყოველი თვის ახალი მოცულობა.",
+"10 000 CV": "10 000 CV",
+"200 $": "200 $",
+"2%": "2%"
 });
 installLanguage('uz', {
 "Обзор": "Umumiy ko‘rinish",
@@ -10997,7 +10994,23 @@ installLanguage('uz', {
 "Экономия в примере — 40 $: 20 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.": "Misoldagi tejash — 40 $: 20 $ chegirmadan, 20 $ kupondan. Bitta buyurtma uchun kupon yoki Shopping Money tanlanadi.",
 "Фиксированный состав. Скидка зависит от набора — до 60%. Состав и скидка видны в кабинете до оплаты.": "Tarkibi qatʼiy. Chegirma toʻplamga bogʻliq — 60% gacha. Tarkib va chegirma toʻlovdan oldin kabinetda koʻrinadi.",
 "до 60%": "60% gacha",
-"Онлайн-встречи": "Onlayn uchrashuvlar"
+"Онлайн-встречи": "Onlayn uchrashuvlar",
+"«Ежемесячная зарплата лидера» — 2% от объёма меньшей ветки, до 500 $ в месяц на поездки и встречи с командой в регионах": "«Liderning oylik maoshi» — kichik tarmoq hajmining 2%, hududlarda jamoa bilan safarlar va uchrashuvlar uchun oyiga 500 $ gacha",
+"Квалификация": "Kvalifikatsiya",
+"Три месяца подряд от 10 000 CV в каждой ветке.": "Ketma-ket uch oy har bir tarmoqda kamida 10 000 CV.",
+"Начисляется за третий месяц квалификации.": "Kvalifikatsiyaning uchinchi oyi uchun hisoblanadi.",
+"Каждый следующий месяц": "Har bir keyingi oy",
+"2% от нового объёма меньшей ветки за месяц.": "Kichik tarmoqning oylik yangi hajmidan 2%.",
+"Пример расчёта": "Hisob-kitob namunasi",
+"Новый объём меньшей ветки за месяц": "Kichik tarmoqning oylik yangi hajmi",
+"Выплата (2%)": "Toʻlov (2%)",
+"максимум": "maksimum",
+"Пока новый объём меньшей ветки не ниже 5 000 CV, каждый месяц начисляется 2% от него — заново проходить квалификацию не нужно": "Kichik tarmoqning yangi hajmi 5 000 CV dan tushmasa, har oy undan 2% hisoblanadi — kvalifikatsiyani qayta oʻtish shart emas",
+"Если новый объём меньшей ветки за месяц ниже 5 000 CV, начисление приостанавливается": "Agar kichik tarmoqning oylik yangi hajmi 5 000 CV dan past boʻlsa, hisoblash toʻxtaydi",
+"Максимум — 500 $ в месяц, независимо от объёма. Учитывается только новый объём каждого месяца.": "Maksimum — hajmdan qatʼi nazar oyiga 500 $. Faqat har oyning yangi hajmi hisobga olinadi.",
+"10 000 CV": "10 000 CV",
+"200 $": "200 $",
+"2%": "2%"
 });
 installLanguage('kk', {
 "Обзор": "Шолу",
@@ -12011,7 +12024,23 @@ installLanguage('kk', {
 "Экономия в примере — 40 $: 20 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.": "Мысалдағы үнем — 40 $: 20 $ жеңілдіктен, 20 $ купоннан. Бір тапсырыс үшін купон немесе Shopping Money таңдалады.",
 "Фиксированный состав. Скидка зависит от набора — до 60%. Состав и скидка видны в кабинете до оплаты.": "Құрамы тұрақты. Жеңілдік жиынтыққа байланысты — 60%-ға дейін. Құрамы мен жеңілдігі төлемге дейін кабинетте көрінеді.",
 "до 60%": "60%-ға дейін",
-"Онлайн-встречи": "Онлайн кездесулер"
+"Онлайн-встречи": "Онлайн кездесулер",
+"«Ежемесячная зарплата лидера» — 2% от объёма меньшей ветки, до 500 $ в месяц на поездки и встречи с командой в регионах": "«Көшбасшының ай сайынғы жалақысы» — кіші тармақ көлемінің 2%-ы, аймақтардағы командамен сапарлар мен кездесулерге айына 500 $-ға дейін",
+"Квалификация": "Біліктілік",
+"Три месяца подряд от 10 000 CV в каждой ветке.": "Қатарынан үш ай әр тармақта кемінде 10 000 CV.",
+"Начисляется за третий месяц квалификации.": "Біліктіліктің үшінші айы үшін есептеледі.",
+"Каждый следующий месяц": "Әр келесі ай",
+"2% от нового объёма меньшей ветки за месяц.": "Кіші тармақтың айлық жаңа көлемінің 2%-ы.",
+"Пример расчёта": "Есептеу мысалы",
+"Новый объём меньшей ветки за месяц": "Кіші тармақтың айлық жаңа көлемі",
+"Выплата (2%)": "Төлем (2%)",
+"максимум": "ең көбі",
+"Пока новый объём меньшей ветки не ниже 5 000 CV, каждый месяц начисляется 2% от него — заново проходить квалификацию не нужно": "Кіші тармақтың жаңа көлемі 5 000 CV-ден төмендемейінше, ай сайын оның 2%-ы есептеледі — біліктілікті қайта өтудің қажеті жоқ",
+"Если новый объём меньшей ветки за месяц ниже 5 000 CV, начисление приостанавливается": "Кіші тармақтың айлық жаңа көлемі 5 000 CV-ден төмен болса, есептеу тоқтатылады",
+"Максимум — 500 $ в месяц, независимо от объёма. Учитывается только новый объём каждого месяца.": "Ең көбі — көлемге қарамастан айына 500 $. Әр айдың тек жаңа көлемі ескеріледі.",
+"10 000 CV": "10 000 CV",
+"200 $": "200 $",
+"2%": "2%"
 });
 installLanguage('mn', {
 "Обзор": "Тойм",
@@ -13025,7 +13054,23 @@ installLanguage('mn', {
 "Экономия в примере — 40 $: 20 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.": "Жишээн дэх хэмнэлт — 40 $: 20 $ хөнгөлөлтөөс, 20 $ купоноос. Нэг захиалгад купон эсвэл Shopping Money-г сонгоно.",
 "Фиксированный состав. Скидка зависит от набора — до 60%. Состав и скидка видны в кабинете до оплаты.": "Бүрэлдэхүүн тогтмол. Хөнгөлөлт багцаас хамаарна — 60% хүртэл. Бүрэлдэхүүн, хөнгөлөлт төлбөрөөс өмнө кабинетад харагдана.",
 "до 60%": "60% хүртэл",
-"Онлайн-встречи": "Онлайн уулзалт"
+"Онлайн-встречи": "Онлайн уулзалт",
+"«Ежемесячная зарплата лидера» — 2% от объёма меньшей ветки, до 500 $ в месяц на поездки и встречи с командой в регионах": "«Удирдагчийн сарын цалин» — жижиг салбарын хэмжээний 2%, бүс нутагт багтайгаа аялах, уулзахад сард 500 $ хүртэл",
+"Квалификация": "Шалгуур хангах",
+"Три месяца подряд от 10 000 CV в каждой ветке.": "Дараалан гурван сар салбар бүрт дор хаяж 10 000 CV.",
+"Начисляется за третий месяц квалификации.": "Шалгуур хангасан гурав дахь сард олгоно.",
+"Каждый следующий месяц": "Дараагийн сар бүр",
+"2% от нового объёма меньшей ветки за месяц.": "Жижиг салбарын сарын шинэ хэмжээний 2%.",
+"Пример расчёта": "Тооцооны жишээ",
+"Новый объём меньшей ветки за месяц": "Жижиг салбарын сарын шинэ хэмжээ",
+"Выплата (2%)": "Төлбөр (2%)",
+"максимум": "дээд тал",
+"Пока новый объём меньшей ветки не ниже 5 000 CV, каждый месяц начисляется 2% от него — заново проходить квалификацию не нужно": "Жижиг салбарын шинэ хэмжээ 5 000 CV-ээс доош орохгүй бол сар бүр түүний 2%-ийг олгоно — шалгуурыг дахин хангах шаардлагагүй",
+"Если новый объём меньшей ветки за месяц ниже 5 000 CV, начисление приостанавливается": "Жижиг салбарын сарын шинэ хэмжээ 5 000 CV-ээс доош байвал олголт зогсоно",
+"Максимум — 500 $ в месяц, независимо от объёма. Учитывается только новый объём каждого месяца.": "Дээд тал нь хэмжээнээс үл хамааран сард 500 $. Зөвхөн сар бүрийн шинэ хэмжээг тооцно.",
+"10 000 CV": "10 000 CV",
+"200 $": "200 $",
+"2%": "2%"
 });
 installLanguage('ky', {
 "Обзор": "Сереп",
@@ -14039,7 +14084,23 @@ installLanguage('ky', {
 "Экономия в примере — 40 $: 20 $ дала скидка, 20 $ — купон. Для одного заказа выбирают купон или Shopping Money.": "Мисалдагы үнөм — 40 $: 20 $ арзандатуудан, 20 $ купондон. Бир буйрутма үчүн купон же Shopping Money тандалат.",
 "Фиксированный состав. Скидка зависит от набора — до 60%. Состав и скидка видны в кабинете до оплаты.": "Курамы туруктуу. Арзандатуу топтомго жараша — 60%га чейин. Курамы жана арзандатуусу төлөмгө чейин кабинетте көрүнөт.",
 "до 60%": "60%га чейин",
-"Онлайн-встречи": "Онлайн жолугушуулар"
+"Онлайн-встречи": "Онлайн жолугушуулар",
+"«Ежемесячная зарплата лидера» — 2% от объёма меньшей ветки, до 500 $ в месяц на поездки и встречи с командой в регионах": "«Лидердин айлык маянасы» — кичи бутактын көлөмүнүн 2%ы, аймактарда команда менен сапарларга жана жолугушууларга айына 500 $га чейин",
+"Квалификация": "Квалификация",
+"Три месяца подряд от 10 000 CV в каждой ветке.": "Катары менен үч ай ар бир бутакта кеминде 10 000 CV.",
+"Начисляется за третий месяц квалификации.": "Квалификациянын үчүнчү айы үчүн эсептелет.",
+"Каждый следующий месяц": "Ар бир кийинки ай",
+"2% от нового объёма меньшей ветки за месяц.": "Кичи бутактын айлык жаңы көлөмүнүн 2%ы.",
+"Пример расчёта": "Эсептөө мисалы",
+"Новый объём меньшей ветки за месяц": "Кичи бутактын айлык жаңы көлөмү",
+"Выплата (2%)": "Төлөм (2%)",
+"максимум": "эң көп",
+"Пока новый объём меньшей ветки не ниже 5 000 CV, каждый месяц начисляется 2% от него — заново проходить квалификацию не нужно": "Кичи бутактын жаңы көлөмү 5 000 CVдан төмөндөбөсө, ай сайын анын 2%ы эсептелет — квалификациядан кайра өтүүнүн кереги жок",
+"Если новый объём меньшей ветки за месяц ниже 5 000 CV, начисление приостанавливается": "Кичи бутактын айлык жаңы көлөмү 5 000 CVдан төмөн болсо, эсептөө токтотулат",
+"Максимум — 500 $ в месяц, независимо от объёма. Учитывается только новый объём каждого месяца.": "Эң көп — көлөмгө карабастан айына 500 $. Ар бир айдын жаңы көлөмү гана эсепке алынат.",
+"10 000 CV": "10 000 CV",
+"200 $": "200 $",
+"2%": "2%"
 });
 
 // Ukrainian plural for "question": 1 запитання, 2–4 запитання, 5+ запитань.

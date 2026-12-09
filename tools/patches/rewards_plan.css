@@ -8,6 +8,7 @@
 .plan-hero-card h2{font-size:24px;margin:16px 0 8px}
 .plan-figure{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
 .plan-photo{width:100%;flex:1;min-height:250px;max-height:430px;object-fit:cover;border-radius:16px;display:block;background:var(--teal-wash)}
+.plan-photo-info{object-fit:contain;flex:none;height:auto;min-height:0;max-height:none;background:#fff}
 .plan-caption{background:var(--teal-wash);color:var(--teal-ink);border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .plan-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
 .plan-fact{background:var(--teal-wash);border:1px solid var(--line);border-radius:12px;padding:14px}
