@@ -137,7 +137,8 @@
       // Contacts: add via form, partial stars, ranking, delete with confirmation
       state.contacts = []; save(); render();
       addContact();
-      fill($('#contactForm'), { name: 'Yarımçıq Kontakt', phone: '+994 50 111 22 33', status: 'Приглашён', note: 'qeyd' });
+      check('contacts: add form asks name and surname, no note field', !$('#contactForm textarea[name=note]') && /Имя и фамилия/.test($('#contactForm').textContent));
+      fill($('#contactForm'), { name: 'Yarımçıq Kontakt', phone: '+994 50 111 22 33', status: 'Приглашён' });
       $('#contactForm').requestSubmit(); await wait(20);
       check('contacts: saving does not open rating (rate the list later)', !$('.modal'));
       evaluateContact(state.contacts.find(c => c.name === 'Yarımçıq Kontakt').id); await wait(20);
@@ -180,10 +181,13 @@
       check('call notes: history kept, one calendar entry per contact', xc.log.length === 2 && state.events.filter(e => e.contactId === 'x').length === 1 && state.events.find(e => e.contactId === 'x').date === '2030-05-03T10:00');
       clgSetFilter('call'); await wait(20);
       check('call notes: filter "call back" shows only that contact', $$('.priority-table tbody tr[data-contact-id]').map(tr => tr.dataset.contactId).join() === 'x');
+      clgOpen('y'); await wait(20); clgChoose('partner'); $('#clgForm').requestSubmit(); await wait(30);
+      clgSetFilter('partner'); await wait(20);
+      check('call notes: «Partner» before «Declined», filter shows partners', CLG_RESULTS.indexOf('partner') === CLG_RESULTS.indexOf('no') - 1 && $$('.priority-table tbody tr[data-contact-id]').map(tr => tr.dataset.contactId).join() === 'y');
       clgSetFilter('none'); await wait(20);
       check('call notes: filter "not called yet" hides it', !$('tr[data-contact-id="x"]') && $$('.priority-table tbody tr[data-contact-id]').length > 0);
       clgSetFilter('all'); await wait(20);
-      check('call notes: "called 1 of N"', /Обзвонено: 1 из \d+/.test($('.clg-progress')?.textContent || ''));
+      check('call notes: "called 2 of N" (the partner counts as called)', /Обзвонено: 2 из \d+/.test($('.clg-progress')?.textContent || ''));
       clgOpen('x'); await wait(20);
       check('call notes: history newest first', $$('.clg-item').length === 2 && /Перезвонить/.test($$('.clg-item')[0].textContent));
       closeModal();

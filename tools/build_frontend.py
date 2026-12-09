@@ -35,6 +35,13 @@ def extra_langs_js() -> str:
 LEFTOVER_TX = {"В кабинет": {"az": "Kabinetə keç", "en": "Go to the cabinet", "tr": "Kabinete git", "uk": "До кабінету", "ka": "კაბინეტში გადასვლა", "uz": "Kabinetga oʻtish", "kk": "Кабинетке өту", "mn": "Кабинет руу орох", "ky": "Кабинетке өтүү"}, "Новый": {"az": "Yeni", "en": "New", "tr": "Yeni", "uk": "Новий", "ka": "ახალი", "uz": "Yangi", "kk": "Жаңа", "mn": "Шинэ", "ky": "Жаңы"}, "Приглашён": {"az": "Dəvət olunub", "en": "Invited", "tr": "Davet edildi", "uk": "Запрошений", "ka": "მოწვეულია", "uz": "Taklif qilingan", "kk": "Шақырылды", "mn": "Урьсан", "ky": "Чакырылды"}, "На встрече": {"az": "Görüşdə", "en": "At a meeting", "tr": "Görüşmede", "uk": "На зустрічі", "ka": "შეხვედრაზე", "uz": "Uchrashuvda", "kk": "Кездесуде", "mn": "Уулзалтад", "ky": "Жолугушууда"}, "В обучении": {"az": "Təlimdə", "en": "In training", "tr": "Eğitimde", "uk": "Навчається", "ka": "სწავლობს", "uz": "Oʻqishda", "kk": "Оқуда", "mn": "Сургалтад", "ky": "Окууда"}, "Без заметки": {"az": "Qeyd yoxdur", "en": "No note", "tr": "Not yok", "uk": "Без нотатки", "ka": "შენიშვნის გარეშე", "uz": "Eslatmasiz", "kk": "Жазбасыз", "mn": "Тэмдэглэлгүй", "ky": "Эскертмесиз"}, "Оценка не выбрана": {"az": "Qiymət seçilməyib", "en": "No rating selected", "tr": "Puan seçilmedi", "uk": "Оцінку не обрано", "ka": "შეფასება არ არის არჩეული", "uz": "Baho tanlanmagan", "kk": "Баға таңдалмады", "mn": "Үнэлгээ сонгоогүй", "ky": "Баа тандалган жок"}, "Сохранено": {"az": "Yadda saxlanıldı", "en": "Saved", "tr": "Kaydedildi", "uk": "Збережено", "ka": "შენახულია", "uz": "Saqlandi", "kk": "Сақталды", "mn": "Хадгалсан", "ky": "Сакталды"}}
 
 PATCHES = [
+    # «Добавить контакт»: name and surname in one field, no note field (notes live in the contact's «Заметка» window)
+    ('<label class="field"><span>Имя *</span><input name="name" required maxlength="120"></label>',
+     '<label class="field"><span data-preserve>${esc(({"ru":"Имя и фамилия","az":"Ad və soyad","en":"Name and surname","tr":"Ad ve soyad","uk":"Ім’я та прізвище","ka":"სახელი და გვარი","uz":"Ism va familiya","kk":"Аты-жөні","mn":"Нэр, овог","ky":"Аты-жөнү"})[state.lang]||"Name and surname")} *</span><input name="name" required maxlength="120" autocomplete="off"></label>'),
+    ('<label class="field"><span>Заметка</span><textarea name="note" maxlength="2000"></textarea></label><button class="btn" type="submit">Сохранить контакт</button>',
+     '<button class="btn" type="submit">Сохранить контакт</button>'),
+    ('status:f.status.value,note:f.note.value.trim(),stars:[0,0,0,0]};state.contacts.push(c)',
+     "status:f.status.value,note:'',stars:[0,0,0,0]};state.contacts.push(c)"),
     # «Академия»: the tests are only in the «Тесты» section; the intro lessons are grouped by meeting day
     # (day 1: financial literacy, presentation, starting conditions; day 2: final meeting), numbered 1 … 4
     ("].map((item,index)=>({...item,number:index+1}));",
@@ -394,11 +401,11 @@ function lessonMaterials(key) {""",
     ),
     (
         "    ['Близость', rated ? factors.closeness.toFixed(1) + ' ★' : '—'],\n    ['Потенциал', rated ? factors.potential + ' ★' : '—'],\n    ['Готовность', rated ? factors.readiness + ' ★' : '—']",
-        "    ['Ответы', rated ? contact.stars.join(' · ') : '—']",
+        "",   # no «Ответы» column (the stars stay in the evaluation; the user found the column unnecessary)
     ),
     (
         '<th scope="col">Близость</th><th scope="col">Потенциал</th><th scope="col">Готовность</th>',
-        '<th scope="col">Ответы</th>',
+        '',
     ),
     (
         '<p class="lead">Сначала добавьте контакты, затем оцените каждого по четырём вопросам. Выбирайте от 1 до 5 звёзд; оценка сохраняется сразу.</p></div><button class="btn" onclick="addContact()">+ ${esc(tx(\'newContact\'))}</button></div>',
@@ -816,6 +823,13 @@ function lessonMaterials(key) {""",
     ('${t.questions.length} вопросов · до', "${t.questions.length} ${ruQuestions(t.questions.length)} · до", 2),
     ('<span class="chip">${t.questions.length} вопросов</span>', '<span class="chip">${t.questions.length} ${ruQuestions(t.questions.length)}</span>', 1),
     ('function renderPage(){', "function ruQuestions(n){if(typeof state!=='undefined'&&state.lang!=='ru')return 'вопросов';const a=n%10,b=n%100;return a===1&&b!==11?'вопрос':a>=2&&a<=4&&(b<12||b>14)?'вопроса':'вопросов';}\nfunction renderPage(){", 1),
+    # 60. «Список контактов»: no stat cards (contacts / fully rated / how priority works) — more room; the count «N / 100»
+    #     moves next to the «Контакты по приоритетности» heading.
+    ('<div class="grid grid-3"><div class="card stat"><label>Контактов</label><strong>${items.length} / 100</strong></div><div class="card stat"><label>Полностью оценено</label><strong>${rated.length}</strong></div><div class="card stat"><label>${esc(cl(\'statModel\'))}</label><strong style="font-size:16px">${esc(cl(\'statModelVal\'))}</strong></div></div>', ''),
+    ('<h2>Контакты по приоритетности</h2><span class="chip">',
+     '<h2>Контакты по приоритетности</h2><span class="priority-chips"><span class="chip contacts-count" data-preserve>${items.length} / 100</span><span class="chip">'),
+    ('<span data-preserve>${rated.length}</span> оценены</span></div>${clgBar(items)}',
+     '<span data-preserve>${rated.length}</span> оценены</span></span></div>${clgBar(items)}'),
 ]
 
 

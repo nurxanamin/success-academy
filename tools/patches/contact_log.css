@@ -25,7 +25,7 @@
 .clg-f{min-height:38px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;font:inherit;font-size:13px;font-weight:650;cursor:pointer;color:inherit}
 .clg-f span{opacity:.6;font-weight:800;margin-left:2px}
 .clg-f.on{outline:2px solid #13a789;outline-offset:1px;font-weight:800}
-.clg-f:not(.clg-come):not(.clg-call):not(.clg-think):not(.clg-noans):not(.clg-no).on{background:var(--teal-soft)}
+.clg-f:not(.clg-called):not(.clg-msg):not(.clg-come):not(.clg-call):not(.clg-think):not(.clg-noans):not(.clg-partner):not(.clg-no).on{background:var(--teal-soft)}
 .clg-empty{text-align:center;color:var(--muted);padding:18px}
 .clg-who{font-size:15px;margin-bottom:12px}
 .clg-who a{color:#0d5f3f;font-weight:700;text-decoration:none}
@@ -69,3 +69,15 @@
 .priority-leading .btn.priority-rate,.priority-leading .remove-contact,.priority-leading .btn.clg-open,.priority-leading .btn.clg-tel,
 .btn.clg-open,.btn.clg-tel{color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.18)}
 .priority-leading .btn .clg-count,.btn.clg-open .clg-count{background:rgba(255,255,255,.25);color:#fff}
+
+/* search above the contact list */
+.clg-search{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:0 12px;border:1px solid var(--line,#d7e6e6);border-radius:12px;background:#fff;max-width:520px}
+.clg-search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:15px;padding:11px 0;min-width:0}
+.clg-search:focus-within{border-color:#13a789;box-shadow:0 0 0 3px rgba(19,167,137,.15)}
+
+.clg-partner{background:#fff8e1;color:#7a5600;border-color:#e6c25a}
+
+.clg-called{background:#eef4ff;color:#2a4f99;border-color:#a9bfe9}
+.clg-msg{background:#f3f0ff;color:#4b3a99;border-color:#c3b6ef}
+.priority-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.contacts-count{font-weight:700}
