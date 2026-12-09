@@ -41,7 +41,9 @@ PATCHES = [
     ('<label class="field"><span>Заметка</span><textarea name="note" maxlength="2000"></textarea></label><button class="btn" type="submit">Сохранить контакт</button>',
      '<button class="btn" type="submit">Сохранить контакт</button>'),
     ('status:f.status.value,note:f.note.value.trim(),stars:[0,0,0,0]};state.contacts.push(c)',
-     "status:f.status.value,note:'',stars:[0,0,0,0]};state.contacts.push(c)"),
+     "status:'Новый',note:'',stars:[0,0,0,0]};state.contacts.push(c)"),
+    # …and no old «Статус» list (Новый / Приглашён / …): the progress is marked in the contact's Note window now
+    ('<label class="field"><span>Статус</span><select name="status"><option>Новый</option><option>Приглашён</option><option>На встрече</option><option>В обучении</option><option>Пользователь</option></select></label>', ''),
     # «Академия»: the tests are only in the «Тесты» section; the intro lessons are grouped by meeting day
     # (day 1: financial literacy, presentation, starting conditions; day 2: final meeting), numbered 1 … 4
     ("].map((item,index)=>({...item,number:index+1}));",
@@ -789,8 +791,6 @@ function lessonMaterials(key) {""",
     # 52. (patch 52) Leftover Russian on other languages: the "В кабинет" button after a candidate test, the contact
     #     statuses (values stay Russian, only the text is translated), "Без заметки" in the calendar, the rating chip.
     ("onclick=\"location.hash='';render()\">В кабинет</button>", "onclick=\"location.hash='';render()\">${esc(translatedText('В кабинет'))}</button>", 1),
-    ('<select name="status"><option>Новый</option><option>Приглашён</option><option>На встрече</option><option>В обучении</option><option>Пользователь</option></select>',
-     '<select name="status"><option value="Новый">Новый</option><option value="Приглашён">Приглашён</option><option value="На встрече">На встрече</option><option value="В обучении">В обучении</option><option value="Пользователь">Пользователь</option></select>', 1),
     ("esc(e.note||'Без заметки')", "esc(e.note||translatedText('Без заметки'))", 1),
     ("${selected?`Сохранено: ${selected} ★`:'Оценка не выбрана'}", "${selected?`${translatedText('Сохранено')}: ${selected} ★`:translatedText('Оценка не выбрана')}", 1),
     ('Object.assign(FULL_I18N, I18N_ADDITIONS);', 'Object.assign(FULL_I18N, I18N_ADDITIONS);\nfor (const [ru, langs] of Object.entries(' + json.dumps(LEFTOVER_TX, ensure_ascii=False) + ')) FULL_I18N[ru] = Object.assign({}, FULL_I18N[ru] || {}, langs);', 1),    # 53. (patch 53) «Онлайн-встречи»: video meetings for up to 4 people inside the cabinet (WebRTC, browser to browser;
@@ -830,6 +830,11 @@ function lessonMaterials(key) {""",
      '<h2>Контакты по приоритетности</h2><span class="priority-chips"><span class="chip contacts-count" data-preserve>${items.length} / 100</span><span class="chip">'),
     ('<span data-preserve>${rated.length}</span> оценены</span></div>${clgBar(items)}',
      '<span data-preserve>${rated.length}</span> оценены</span></span></div>${clgBar(items)}'),
+    # 61. No «Календарь» section (the user removed it): not in the menu, no events card on the overview; an old saved page
+    #     «calendar» opens the overview. Call notes keep their dates in the contact's history.
+    ("${navItem('calendar','▦')}", ''),
+    ('<div class="card stat"><label>${esc(tx(\'events\'))}</label><strong>${es.length}</strong><div class="sub">Встречи и задачи</div></div>', ''),
+    ("case'calendar':return renderCalendar();", "case'calendar':state.active='dashboard';return renderDashboard();"),
 ]
 
 

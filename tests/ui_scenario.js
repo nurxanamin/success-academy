@@ -60,7 +60,7 @@
       // Clean local start
       check('clean start: ru + dashboard + one demo user', state.lang === 'ru' && state.active === 'dashboard' && state.users.length === 1 && state.users[0].id === 'u1',
         JSON.stringify({ lang: state.lang, active: state.active, users: state.users.length }));
-      check('dashboard: four counters', $$('.grid .stat').length === 4);
+      check('dashboard: three counters (no events: the calendar was removed)', $$('.grid .stat').length === 3);
       check('storage key and schema v3', JSON.parse(localStorage.getItem('academy_success_preview_v1')).version === 3);
 
       // Languages
@@ -138,7 +138,7 @@
       state.contacts = []; save(); render();
       addContact();
       check('contacts: add form asks name and surname, no note field', !$('#contactForm textarea[name=note]') && /Имя и фамилия/.test($('#contactForm').textContent));
-      fill($('#contactForm'), { name: 'Yarımçıq Kontakt', phone: '+994 50 111 22 33', status: 'Приглашён' });
+      fill($('#contactForm'), { name: 'Yarımçıq Kontakt', phone: '+994 50 111 22 33' });
       $('#contactForm').requestSubmit(); await wait(20);
       check('contacts: saving does not open rating (rate the list later)', !$('.modal'));
       evaluateContact(state.contacts.find(c => c.name === 'Yarımçıq Kontakt').id); await wait(20);
@@ -146,7 +146,7 @@
       $$('.ratingarea button')[1].click(); await wait(20);   // answer 2 on question 1, saved immediately
       closeModal();
       const partial = state.contacts.find(c => c.name === 'Yarımçıq Kontakt');
-      check('contacts: half-done stars kept after closing', partial.stars.join() === '2,0,0,0' && partial.status === 'Приглашён');
+      check('contacts: half-done stars kept after closing', partial.stars.join() === '2,0,0,0' && !$('#contactForm select[name=status]'));
       state.contacts.push({ id: 'x', owner: owner(), name: 'Bəşir', phone: '', status: 'Новый', note: '', stars: [5, 5, 3, 4] });
       state.contacts.push({ id: 'y', owner: owner(), name: 'Zaur', phone: '', status: 'Новый', note: '', stars: [4, 4, 4, 4] });
       state.contacts.push({ id: 'z', owner: owner(), name: 'Silinəcək', phone: '', status: 'Новый', note: '', stars: [1, 1, 1, 1] });
@@ -175,10 +175,10 @@
       $('#clgForm').requestSubmit(); await wait(30);
       const xc = state.contacts.find(c => c.id === 'x');
       check('call notes: entry saved on the contact', xc.log?.length === 1 && xc.log[0].r === 'come' && xc.log[0].at === '2030-05-02T19:00' && xc.log[0].n === 'Придёт с женой', JSON.stringify(xc.log));
-      check('call notes: meeting added to the calendar', state.events.length === evBefore + 1 && state.events.some(e => e.contactId === 'x' && e.date === '2030-05-02T19:00' && /Bəşir/.test(e.title)));
+      check('call notes: no calendar section, the date stays in the history', state.events.length === evBefore && !$('[onclick="setPage(\'calendar\')"]') && !$('#clgForm input[name=cal]'));
       check('call notes: result chip and last note in the row', $('tr[data-contact-id="x"] .clg-chip.clg-come') && /Придёт с женой/.test($('tr[data-contact-id="x"] .clg-last')?.textContent || ''));
       clgOpen('x'); await wait(20); clgChoose('call'); fill($('#clgForm'), { at: '2030-05-03T10:00', note: '' }); $('#clgForm').requestSubmit(); await wait(30);
-      check('call notes: history kept, one calendar entry per contact', xc.log.length === 2 && state.events.filter(e => e.contactId === 'x').length === 1 && state.events.find(e => e.contactId === 'x').date === '2030-05-03T10:00');
+      check('call notes: history kept', xc.log.length === 2 && xc.log[1].at === '2030-05-03T10:00');
       clgSetFilter('call'); await wait(20);
       check('call notes: filter "call back" shows only that contact', $$('.priority-table tbody tr[data-contact-id]').map(tr => tr.dataset.contactId).join() === 'x');
       clgOpen('y'); await wait(20); clgChoose('partner'); $('#clgForm').requestSubmit(); await wait(30);
@@ -225,15 +225,9 @@
         state.lang = keepLang;
         check('leftover Russian labels translated (TR)', !left.length, left.join(', ')); }
 
-      // Calendar
+      // No calendar section any more: an old saved page name opens the overview
       setPage('calendar'); await wait(20);
-      addEvent(); let f = $('.modal form');
-      fill(f, { title: '', date: '2030-05-02T10:00' }); f.requestSubmit();
-      check('calendar: title required', state.events.length === 0);
-      fill(f, { title: 'Gec görüş', date: '2030-05-02T10:00', note: '' }); f.requestSubmit(); await wait(20);
-      addEvent(); f = $('.modal form');
-      fill(f, { title: 'Erkən görüş', date: '2030-05-01T09:00', note: 'qeyd' }); f.requestSubmit(); await wait(20);
-      check('calendar: earlier event first', $$('.card .step h3').map(h => h.textContent).join('|') === 'Erkən görüş|Gec görüş', $$('.card .step h3').map(h => h.textContent).join('|'));
+      check('calendar: section removed, opens the overview', state.active === 'dashboard' && !$('[onclick="setPage(\'calendar\')"]'));
 
       // Products and marketing
       const opened = []; const realOpen = window.open;
@@ -299,7 +293,7 @@
       check('reload: m26 still ticked -> 1 / 31', $('.course-progress strong')?.textContent.trim() === '1 / 31');
       check('reload: m4 video kept', state.videoLinks.m4 === 'https://example.com/module-4');
       check('reload: half-done stars kept', state.contacts.find(c => c.name === 'Yarımçıq Kontakt')?.stars.join() === '2,0,0,0');
-      check('reload: 2 reports, 2 events kept', state.results.length === 2 && state.events.length === 2);
+      check('reload: 2 reports kept', state.results.length === 2);
     }
 
     if (phase === 'register') {
@@ -625,7 +619,7 @@
       };
       state.contacts = [{ id: 'c1', owner: owner(), name: 'Test', phone: '', status: 'Новый', note: '', stars: [3, 3, 3, 3] }];
       makeDemoResult(); save();
-      const pages = ['dashboard', 'registrations', 'academy', 'products', 'marketing', 'tests', 'results', 'calendar', 'contacts', 'sponsor', 'ai', 'admin'];
+      const pages = ['dashboard', 'registrations', 'academy', 'products', 'marketing', 'tests', 'results', 'contacts', 'sponsor', 'ai', 'admin'];
       const RU_ONLY = /[ЫыЭэЪъЁё]/, raw = {};
       for (const lang of ['az', 'en', 'tr', 'ka', 'ru', 'uk']) {
         setLanguage(lang); await wait(30);
@@ -633,7 +627,6 @@
         setPage('contacts'); addContact(); await wait(20); collect(lang, 'addContact'); closeModal();
         evaluateContact('c1'); await wait(20); collect(lang, 'evaluate'); closeModal();
         startListEvaluation(); await wait(20); collect(lang, 'listEvaluate'); closeModal();
-        setPage('calendar'); addEvent(); await wait(20); collect(lang, 'addEvent'); closeModal();
         setPage('tests'); for (const id of [1, 2]) { previewTest(id); await wait(20); collect(lang, 'preview' + id); closeModal(); }
         createTestLink(1); await wait(20); collect(lang, 'testLinkModal'); closeModal();
         setPage('results'); openReport(state.results.at(-1).id); await wait(20); collect(lang, 'report'); closeModal();
@@ -737,7 +730,7 @@
           if (RULES[lang](t)) ((found[lang] ||= {})[t.slice(0, 120)] = where);
         }
       };
-      const pages = ['dashboard','academy','marketing','tests','results','calendar','contacts','invites','sponsor','ai','profile','certificate','notices'];
+      const pages = ['dashboard','academy','marketing','tests','results','contacts','invites','sponsor','ai','profile','certificate','notices'];
       const ref = new URLSearchParams(location.search).get('ref');
       for (const lang of ['ru','az','en','tr','uk','ka','uz','kk','mn','ky']) {
         setLanguage(lang); await wait(80);

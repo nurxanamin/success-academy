@@ -137,7 +137,6 @@ function clgOpen(id){
       <div class="clg-results">${CLG_RESULTS.map(r=>`<button type="button" class="clg-r clg-${r}" data-r="${r}" aria-pressed="false" onclick="clgChoose('${r}')">${CLG_ICON[r]} ${esc(clt('r_'+r))}</button>`).join('')}</div>
       <div class="clg-when" id="clgWhen" hidden>
         <label class="field"><span id="clgWhenLabel">${esc(clt('whenCome'))}</span><input name="at" type="datetime-local"></label>
-        <label class="clg-cal"><input type="checkbox" name="cal" checked> 📅 ${esc(clt('toCal'))}</label>
       </div>
       <label class="field"><span>${esc(clt('text'))}</span><textarea name="note" rows="3" maxlength="${CLG_NOTE_MAX}" placeholder="${esc(clt('ph'))}"></textarea></label>
       <p class="clg-err" id="clgErr" role="alert" hidden></p>
@@ -171,7 +170,7 @@ function clgSave(ev,id){
   if(!r&&!n){const err=document.getElementById('clgErr');err.textContent=clt('need');err.hidden=false;return;}
   c.log=clgLog(c).concat([{t:new Date().toISOString(),r,n,at}]).slice(-CLG_LOG_MAX);
   let toCal=false;
-  if(at&&f.cal.checked){
+  if(at&&f.cal&&f.cal.checked){   // no calendar section any more: the date stays in the contact's history
     state.events=state.events.filter(e=>!(e.contactId===id&&currentOwner(e)));
     state.events.push({id:uid(),owner:owner(),title:`${CLG_ICON[r]} ${clt(r==='call'?'evCall':'evCome')}: ${c.name}`,date:at,note:n,contactId:id});
     toCal=true;

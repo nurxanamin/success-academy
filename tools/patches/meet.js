@@ -513,7 +513,9 @@ function mtShowApply(show,now){
     if(!show.playing&&isFinite(dur)&&(v.ended||want>=dur-0.5)){ if(!v.paused) v.pause(); return; }
     let r=rate;
     // iPhone: no speeding up / slowing down to catch up (Safari's sound breaks on every speed change) — a jump when 3 s off
-    if(Math.abs(diff)>(show.playing?(ios?3:8):1.5)&&!(loading&&Math.abs(diff)<20)) try{v.currentTime=want;}catch{}
+    // resuming after a pause: start exactly where the presenter is (that part is already loaded), not 1–2 s behind
+    if(show.playing&&v.paused&&Math.abs(diff)>0.4&&v.readyState>=2) try{v.currentTime=want;}catch{}
+    else if(Math.abs(diff)>(show.playing?(ios?3:8):1.5)&&!(loading&&Math.abs(diff)<20)) try{v.currentTime=want;}catch{}
     else if(show.playing&&!loading&&!ios){
       // catch up gently and only when really off (start above 1.5 s, stop below 0.3 s): changing the speed every second
       // made the speaker's voice stutter, especially on iPhone
