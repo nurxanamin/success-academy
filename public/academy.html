@@ -769,6 +769,7 @@ body.mt-site #app{isolation:isolate}
 @container (max-width:200px){.mt-role-t{display:none}}
 .mt-show-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:6px 10px;background:#0009;border-top:1px solid #ffffff1a}
 .mt-left{font-size:15px;color:#fff;white-space:nowrap}
+.mt-show-viewer{justify-content:center}
 .mt-left b{font-variant-numeric:tabular-nums;font-size:17px;color:#7fe3dc}
 .mt-rates{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-left:auto}
 .mt-rates-l{font-size:13px;color:#ffffffb3;margin-right:2px}
@@ -6461,6 +6462,16 @@ function mtShowTools(panel,v){
   ['timeupdate','loadedmetadata','durationchange','seeked'].forEach(ev=>v.addEventListener(ev,tick));
   paint(); tick();
 }
+// the guests and partners see the same «time left» as the presenter: the rest of the lesson at the presenter's speed
+// (this device's own small catch-up nudges of the speed are not counted)
+function mtShowLeft(panel,v){
+  const b=panel.querySelector('.mt-left b'); if(!b) return;
+  const tick=()=>{ const r=mt&&mt.show&&MT_RATES.includes(+mt.show.rate)?+mt.show.rate:1;
+    b.textContent=isFinite(v.duration)&&v.duration?mtClock(Math.max(0,v.duration-(v.currentTime||0))/r):'—'; };
+  panel._tick=tick;
+  ['timeupdate','loadedmetadata','durationchange','seeked','emptied'].forEach(ev=>v.addEventListener(ev,tick));
+  tick();
+}
 // ---- «Слабый интернет»: full video → light 480p copy → sound only, switched when the video keeps stopping to load
 const MT_Q=['full','lite','audio'];
 function mtSlowNet(){ const c=navigator.connection; return !!(c&&(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||'')||(c.downlink&&c.downlink<1.2))); }
@@ -6531,7 +6542,7 @@ function mtShowApply(show,now){
     panel=document.createElement('div'); panel.id='mt-show'; panel.className='mt-showpanel mt-screen';
     const nx=show.mine?mtNextVideo(show.src):null;
     panel.innerHTML=`<div class="mt-show-head"><b>📺 ${esc(show.title)}</b>${nx?`<button class="mt-ghost mt-next" type="button" data-mt-pick-src="${esc(nx.src)}" data-mt-pick-title="${esc(nx.title)}">${esc(NX_TX[state.lang]||NX_TX.en)}: <b>${esc(nx.title)}</b> →</button>`:''}<label class="mt-vol" title="${esc(mtt('volume'))}"><button type="button" class="mt-vol-ic" data-mt-vol-mute aria-label="${esc(mtt('volume'))}">🔊</button><input type="range" min="0" max="100" step="1" value="${mtVolPref()}" data-mt-vol aria-label="${esc(mtt('volume'))}"></label>${show.mine?`<button class="mt-ghost" type="button" data-mt-show-close>✕ ${esc(mtt('closeShow'))}</button>`:''}</div>
-      ${show.mine?`<div class="mt-show-tools"><span class="mt-left" title="${esc(mtt('timeLeft'))}">⏳ ${esc(mtt('timeLeft'))}: <b>—</b></span><span class="mt-rates" role="group" aria-label="${esc(mtt('speed'))}"><span class="mt-rates-l">⏩ ${esc(mtt('speed'))}</span>${MT_RATES.map((r,i)=>`<button type="button" data-mt-rate="${r}" aria-pressed="false" title="${r}x">${esc(mtt('rate'+i))}</button>`).join('')}</span></div>`:''}
+      ${show.mine?`<div class="mt-show-tools"><span class="mt-left" title="${esc(mtt('timeLeft'))}">⏳ ${esc(mtt('timeLeft'))}: <b>—</b></span><span class="mt-rates" role="group" aria-label="${esc(mtt('speed'))}"><span class="mt-rates-l">⏩ ${esc(mtt('speed'))}</span>${MT_RATES.map((r,i)=>`<button type="button" data-mt-rate="${r}" aria-pressed="false" title="${r}x">${esc(mtt('rate'+i))}</button>`).join('')}</span></div>`:`<div class="mt-show-tools mt-show-viewer"><span class="mt-left" title="${esc(mtt('timeLeft'))}">⏳ ${esc(mtt('timeLeft'))}: <b>—</b></span></div>`}
       <video playsinline preload="auto" controlsList="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"${show.mine?' controls':''} src="${esc(show.mine?show.src:mtShowPick(show))}"></video>
       ${show.mine?'':`<div class="mt-show-q" hidden><span></span><button type="button" class="mt-ghost" data-mt-best>⟳ ${esc(mtt('qBest'))}</button></div>`}`;
     grid.prepend(panel); mtLayout(); grid.classList.add('mt-has-screen');
@@ -6552,9 +6563,10 @@ function mtShowApply(show,now){
       v.addEventListener('pause',()=>{ clearTimeout(v._stallT); v._stalled=false; });
       const beat=setInterval(()=>{ if(!v.isConnected||!mt||!mt.show||mt.show.src!==mySrc){ clearInterval(beat); return; } if(!v.paused&&v.readyState>=3) push(); },15000);
       mtShowTools(panel,v);
-    }
+    } else mtShowLeft(panel,v);
   }
   const v=panel.querySelector('video');
+  if(panel._tick) panel._tick();
   if(show.mine&&!fresh) return;
   const rate=MT_RATES.includes(+show.rate)?+show.rate:1;
   const want=show.t+(show.playing?Math.max(0,Date.now()/1000+skew-show.at)*rate:0);

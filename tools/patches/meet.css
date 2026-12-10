@@ -145,6 +145,7 @@ body.mt-site #app{isolation:isolate}
 @container (max-width:200px){.mt-role-t{display:none}}
 .mt-show-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:6px 10px;background:#0009;border-top:1px solid #ffffff1a}
 .mt-left{font-size:15px;color:#fff;white-space:nowrap}
+.mt-show-viewer{justify-content:center}
 .mt-left b{font-variant-numeric:tabular-nums;font-size:17px;color:#7fe3dc}
 .mt-rates{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-left:auto}
 .mt-rates-l{font-size:13px;color:#ffffffb3;margin-right:2px}
