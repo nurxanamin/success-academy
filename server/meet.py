@@ -294,6 +294,10 @@ class Meet:
         guest_key = None
         if member or issuer:
             who, name = self._who(member, issuer), self._display_name(member)
+            # a name chosen during this meeting is kept when the browser joins again after a dropped connection
+            alias = ' '.join(str(body.get('alias') or '').split())[:NAME_LIMIT]
+            if alias:
+                name = alias
         else:
             name = ' '.join(str(body.get('name') or '').split())[:NAME_LIMIT]
             if not name:
@@ -312,7 +316,7 @@ class Meet:
             conn.execute('INSERT INTO meet_peers (room, peer, who, name, joined_at, seen_at) VALUES (?,?,?,?,?,?)',
                          (row['code'], peer, who, name, now, now))
         return {'peer': peer, 'peers': peers, 'me': self._role(who, 0, row['owner']), 'room': self._public_room(row, len(peers) + 1, who),
-                'iceServers': self.ice_servers(who), 'max': MAX_PEERS, 'guestKey': guest_key}
+                'iceServers': self.ice_servers(who), 'max': MAX_PEERS, 'guestKey': guest_key, 'name': name}
 
     def poll(self, member, issuer, body: dict) -> dict:
         """Send this browser's connection messages and collect the ones waiting for it, in one request."""
@@ -478,6 +482,20 @@ class Meet:
                 conn.execute('UPDATE meet_peers SET seen_at = MAX(seen_at, ?) WHERE room = ? AND peer = ? AND who = ?',
                              (time.time() + AWAY_GRACE - PEER_TIMEOUT, code, peer, who))
         return {'ok': True}
+
+    def rename(self, member, issuer, body: dict) -> dict:
+        """The name the others see during this meeting only; the next meeting starts with the profile name again."""
+        who = self._caller(member, issuer, body)
+        peer = self._peer_id(body)
+        name = ' '.join(str(body.get('name') or '').split())[:NAME_LIMIT]
+        code = body.get('code')
+        if not name or not isinstance(code, str) or not CODE_RE.match(code):
+            raise ApiError(400, 'badForm')
+        with transaction(self.db) as conn:
+            cur = conn.execute('UPDATE meet_peers SET name = ? WHERE room = ? AND peer = ? AND who = ?', (name, code, peer, who))
+            if not cur.rowcount:
+                raise ApiError(410, 'meetGone')
+        return {'ok': True, 'name': name}
 
     def leave(self, member, issuer, body: dict) -> dict:
         who = self._caller(member, issuer, body)

@@ -27,6 +27,9 @@ body.mt-on{overflow:hidden}
 .mt-pre-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .mt-bar-top{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 4px 8px}
 .mt-bar-top b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.mt-lang{display:inline-flex;gap:4px}.mt-lang[hidden]{display:none}.mt-lang .mt-ghost{padding:7px 10px}.mt-lang .mt-ghost.on{background:#fff;color:#0b6b66;border-color:#fff}
+.mt-rename-box{width:min(440px,100%)}.mt-rename-box .field input{width:100%}
+@media (max-width:640px){.mt-bar-top{flex-wrap:wrap;row-gap:6px;gap:8px}}
 .mt-status{flex:1;color:#ffd58a;font-size:13px}
 .mt-ghost{background:#ffffff1a;color:#fff;border:1px solid #ffffff33;border-radius:10px;padding:7px 12px;font-weight:700;font-size:12.5px;white-space:nowrap}
 .mt-ghost:hover{background:#ffffff2e}

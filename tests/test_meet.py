@@ -109,6 +109,31 @@ class MeetTest(unittest.TestCase):
         status, d = owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})
         self.assertEqual([p['away'] for p in d['peers']], [False])
 
+    def test_02d_a_name_changed_for_this_meeting(self):
+        """Host and guest change the name the others see; only their own row changes; a rejoin keeps the chosen name."""
+        owner = self.owner()
+        code = self.room(owner)
+        status, host = owner.api('meet/join', {'code': code})
+        guest = Client(self.base)
+        status, g = guest.api('meet/join', {'code': code, 'name': 'Кандидат'})
+        self.assertEqual(owner.api('meet/rename', {'code': code, 'peer': host['peer'], 'name': '  Али   Бей '}), (200, {'ok': True, 'name': 'Али Бей'}))
+        self.assertEqual(guest.api('meet/rename', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'name': 'Ayşe'})[0], 200)
+        status, d = guest.api('meet/poll', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'signals': []})
+        self.assertEqual([p['name'] for p in d['peers']], ['Али Бей'])
+        status, d = owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})
+        self.assertEqual([p['name'] for p in d['peers']], ['Ayşe'])
+        # someone else's row or an empty name: refused
+        self.assertEqual(guest.api('meet/rename', {'code': code, 'peer': host['peer'], 'guestKey': g['guestKey'], 'name': 'X'})[0], 410)
+        self.assertEqual(owner.api('meet/rename', {'code': code, 'peer': host['peer'], 'name': '   '})[0], 400)
+        # the browser joins again after a dropped connection: the chosen name stays; without it the profile name
+        status, again = owner.api('meet/join', {'code': code, 'alias': 'Али Бей'})
+        self.assertEqual([p['name'] for p in again['peers'] if p['peer'] == host['peer']], ['Али Бей'])
+        status, fresh = owner.api('meet/join', {'code': code})
+        self.assertNotIn(fresh['peer'], [p['peer'] for p in again['peers']])
+        status, d = guest.api('meet/poll', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'signals': []})
+        self.assertIn('Али Бей', [p['name'] for p in d['peers']])
+        self.assertTrue(any(p['name'] not in ('Али Бей', 'Ayşe') for p in d['peers']))
+
     def test_02c_long_connection_descriptions_go_through(self):
         """Safari's connection descriptions are long and several pile up after a reconnect: a poll over 32 KB is accepted,
         a single oversized message is skipped without refusing the others."""

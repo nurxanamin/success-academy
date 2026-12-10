@@ -504,7 +504,7 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     member, issuer = self.quiz._sender_conn(sess, self.bearer())
                 except ApiError as err:            # a candidate without a cabinet joins a room by its link as a guest
-                    if err.code != 'restricted' or act not in ('info', 'join', 'poll', 'leave', 'away', 'diag'):
+                    if err.code != 'restricted' or act not in ('info', 'join', 'poll', 'leave', 'away', 'diag', 'rename'):
                         raise
                     member, issuer = None, None
                 if method == 'GET' and act == 'room':
@@ -528,7 +528,7 @@ class Handler(BaseHTTPRequestHandler):
                     sys.stderr.write('meet diag: ' + json.dumps({k: str(data.get(k, ''))[:300] for k in ('what', 'why', 'ua')},
                                                               ensure_ascii=False) + '\n')
                     return self.send_json(200, {'ok': True})
-                if method == 'POST' and act in ('create', 'join', 'poll', 'leave', 'away', 'end', 'remove', 'reopen', 'show', 'grant', 'cohost', 'cmd'):
+                if method == 'POST' and act in ('create', 'join', 'poll', 'leave', 'away', 'end', 'remove', 'reopen', 'show', 'grant', 'cohost', 'cmd', 'rename'):
                     return self.send_json(200, getattr(self.meet, act)(member, issuer, data))
             if method == 'GET' and name == 'billing':
                 member, _ = self.quiz._sender_conn(sess, self.bearer())

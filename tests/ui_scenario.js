@@ -164,6 +164,12 @@
       // Contacts: call notes (result, date -> calendar, last note in the row, filter, call button)
       state.contacts.find(c => c.id === 'x').phone = '+994 50 123 45 67'; save(); render(); await wait(20);
       check('call notes: note and call buttons in the row', $('tr[data-contact-id="x"] .clg-open') && $('tr[data-contact-id="x"] a.clg-tel')?.getAttribute('href') === 'tel:+994501234567');
+      { const xe = state.contacts.find(c => c.id === 'x'), keep = [xe.name, xe.phone], logN = clgLog(xe).length;
+        $('tr[data-contact-id="x"] .clg-edit').click(); await wait(20);
+        const ef = $('#clgEditForm'); const had = !!ef && ef.name.value === keep[0] && ef.phone.value === keep[1];
+        ef.name.value = keep[0] + ' Правка'; ef.phone.value = '+994 55 000 11 22'; ef.requestSubmit(); await wait(30);
+        check('contacts: «Изменить» corrects the name and the phone, history kept', had && xe.name === keep[0] + ' Правка' && xe.phone === '+994 55 000 11 22' && clgLog(xe).length === logN && $('tr[data-contact-id="x"] a.clg-tel')?.getAttribute('href') === 'tel:+994550001122', JSON.stringify([had, xe.name, xe.phone]));
+        xe.name = keep[0]; xe.phone = keep[1]; save(); render(); await wait(20); }
       check('call notes: "called 0 of N" before any call', /Обзвонено: 0 из \d+/.test($('.clg-progress')?.textContent || ''), $('.clg-progress')?.textContent);
       clgOpen('x'); await wait(20);
       $('#clgForm').requestSubmit(); await wait(20);
