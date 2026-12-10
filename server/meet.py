@@ -331,6 +331,9 @@ class Meet:
             if row['ended_at']:
                 raise ApiError(410, 'meetEnded')
             if not me or me['who'] != who:
+                # removed by the organiser: this browser does not come back by itself (the note expires with SIGNAL_TTL)
+                if conn.execute("SELECT 1 FROM meet_signals WHERE room = ? AND to_peer = ? AND kind = 'kick'", (row['code'], peer)).fetchone():
+                    raise ApiError(410, 'meetKicked')
                 raise ApiError(410, 'meetGone')          # timed out or never joined: the browser joins again
             now = time.time()
             # minimized on a phone: kept in the room for AWAY_GRACE even if the phone stops the page for a while
@@ -471,6 +474,34 @@ class Meet:
                 conn.execute('INSERT INTO meet_signals (room, to_peer, from_peer, kind, data, at) VALUES (?,?,?,?,?,?)',
                              (row['code'], r['peer'], peer, 'cmd', data, now))
         return {'sent': len(rows)}
+
+    def kick(self, member, issuer, body: dict) -> dict:
+        """An organiser removes one window from the meeting: a guest, a partner or the organiser's own second window
+        (a page reloaded by mistake). The removed browser is told so and does not join again by itself; the person may
+        come back with the link. An appointed organiser cannot remove the owner."""
+        who = self._who(member, issuer)
+        peer = self._peer_id(body)
+        target = body.get('target')
+        if not isinstance(target, str) or not PEER_RE.match(target) or target == peer:
+            raise ApiError(400, 'badForm')
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            role = self._caller_host(conn, row, who, peer)
+            t = conn.execute('SELECT who FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], target)).fetchone()
+            if not t:
+                raise ApiError(410, 'meetGone')
+            if t['who'] == row['owner'] and not role['owner']:
+                raise ApiError(403, 'restricted')
+            conn.execute('DELETE FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], target))
+            conn.execute('DELETE FROM meet_signals WHERE room = ? AND (to_peer = ? OR from_peer = ?)', (row['code'], target, target))
+            conn.execute('INSERT INTO meet_signals (room, to_peer, from_peer, kind, data, at) VALUES (?,?,?,?,?,?)',
+                         (row['code'], target, peer, 'kick', '{}', time.time()))
+            # the lesson video they were showing closes, unless the same person is still here in another window
+            if row['showing'] and json.loads(row['showing']).get('by') == t['who'] and not conn.execute(
+                    'SELECT 1 FROM meet_peers WHERE room = ? AND who = ?', (row['code'], t['who'])).fetchone():
+                conn.execute('UPDATE meet_rooms SET showing = NULL WHERE code = ?', (row['code'],))
+            peers = self._peers(conn, row['code'], row['owner'])
+        return {'peers': peers}
 
     def away(self, member, issuer, body: dict) -> dict:
         """The browser was minimized (another app opened): the participant stays in the room for AWAY_GRACE."""

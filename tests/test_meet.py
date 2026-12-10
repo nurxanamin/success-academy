@@ -134,6 +134,29 @@ class MeetTest(unittest.TestCase):
         self.assertIn('Али Бей', [p['name'] for p in d['peers']])
         self.assertTrue(any(p['name'] not in ('Али Бей', 'Ayşe') for p in d['peers']))
 
+    def test_02e_organiser_removes_a_window(self):
+        """The organiser removes a guest and their own extra window; the removed browser is told, others cannot remove."""
+        owner = self.owner()
+        code = self.room(owner)
+        status, host = owner.api('meet/join', {'code': code})
+        status, extra = owner.api('meet/join', {'code': code})          # the same organiser, a page reloaded by mistake
+        guest = Client(self.base)
+        status, g = guest.api('meet/join', {'code': code, 'name': 'Кандидат'})
+        gk = g['guestKey']
+        # a guest cannot remove anybody; nobody removes their own current window
+        self.assertEqual(guest.api('meet/kick', {'code': code, 'peer': g['peer'], 'guestKey': gk, 'target': host['peer']})[0], 401)
+        self.assertEqual(owner.api('meet/kick', {'code': code, 'peer': host['peer'], 'target': host['peer']})[0], 400)
+        status, d = owner.api('meet/kick', {'code': code, 'peer': host['peer'], 'target': extra['peer']})
+        self.assertEqual(status, 200, d)
+        self.assertEqual(sorted(p['peer'] for p in d['peers']), sorted([host['peer'], g['peer']]))
+        self.assertEqual(owner.api('meet/poll', {'code': code, 'peer': extra['peer'], 'signals': []}), (410, {'error': 'meetKicked'}))
+        self.assertEqual(owner.api('meet/kick', {'code': code, 'peer': host['peer'], 'target': g['peer']})[0], 200)
+        self.assertEqual(guest.api('meet/poll', {'code': code, 'peer': g['peer'], 'guestKey': gk, 'signals': []}), (410, {'error': 'meetKicked'}))
+        # the person may come back with the link (a new window)
+        self.assertEqual(Client(self.base).api('meet/join', {'code': code, 'name': 'Кандидат'})[0], 200)
+        status, d = owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})
+        self.assertEqual(len(d['peers']), 1)
+
     def test_02c_long_connection_descriptions_go_through(self):
         """Safari's connection descriptions are long and several pile up after a reconnect: a poll over 32 KB is accepted,
         a single oversized message is skipped without refusing the others."""
