@@ -96,7 +96,6 @@ class QuizTest(unittest.TestCase):
             self.assertEqual(self.submit(token, picks), (400, {'error': 'badForm'}), picks)
         self.assertEqual(self.submit(token, D4, consent=False), (400, {'error': 'badForm'}))
         self.assertEqual(self.submit(token, D4, name='A'), (400, {'error': 'badForm'}))
-        self.assertEqual(self.submit(token, D4, phone=''), (400, {'error': 'badForm'}))
         self.assertEqual(self.submit(token, D4)[0], 200)     # still usable after rejected attempts
 
     def test_05_privacy_between_senders(self):

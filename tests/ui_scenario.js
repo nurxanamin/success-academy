@@ -39,12 +39,14 @@
     }
     const form = $('form[onsubmit^="submitCandidate"]');
     const before = state.results.length;
-    fill(form, { name: `Namizəd ${id}`, phone: '+994500000000' });
+    check(`test${id}: only name and surname asked, no phone`, !form.elements.phone && !!form.elements.name);
+    fill(form, { name: `Namizəd ${id}` });
     form.querySelector('input[type=checkbox]').checked = true;
     form.requestSubmit();
     const result = state.results.at(-1);
     const screen = $('#app').textContent;
     check(`test${id}: one report saved`, state.results.length === before + 1);
+    check(`test${id}: no «В кабинет» button after sending`, !$('#app .takebox button'), $('#app .takebox')?.innerHTML.slice(0, 200));
     check(`test${id}: confirmation hides score`, !screen.includes(String(result.score)) && !/балл|bal|point/i.test(screen), screen.slice(0, 120));
     await go('');
     await go('take=' + token);
@@ -552,8 +554,10 @@
       check('test cabinet: marked on screen, lessons in any order', /Тестовый кабинет|Test kabineti|Test cabinet/.test($('#free-mark')?.textContent || '') && web.lnFree === true && seqBlock('m9') === false, $('#free-mark')?.textContent);
       // the test video is uploaded in Russian; the birthday check may switch the site to the member's country language a moment later
       await until(() => { if (state.lang !== 'ru') setLanguage('ru'); return state.lang === 'ru' && !!state.videoLinks.m3; });
-      openLessonVideo('m3'); await wait(80);
-      check('test cabinet: the player has the full timeline at once', !!$('.modal video.lesson-video')?.controls && !$('.modal .pl-bar'));
+      await until(() => { try { return !!sessionStorage.getItem('academy-lang-auto'); } catch { return true; } });   // the country language was applied once
+      await until(() => { if (state.lang !== 'ru') { closeModal(); setLanguage('ru'); } if (!$('.modal video.lesson-video')) openLessonVideo('m3'); return state.lang === 'ru' && !!$('.modal video.lesson-video'); });
+      await wait(80);
+      check('test cabinet: the player has the full timeline at once', !!$('.modal video.lesson-video')?.controls && !$('.modal .pl-bar'), JSON.stringify({v:!!$('.modal video.lesson-video'),c:$('.modal video.lesson-video')?.controls,bar:!!$('.modal .pl-bar'),free:web.lnFree,lang:state.lang,modal:($('.modal')||{}).className,txt:($('.modal')?.textContent||'').slice(0,160)}));
       closeModal();
       setLanguage('en'); await wait(80);
       check('test cabinet: the mark follows the site language', ($('#free-mark')?.textContent || '').includes(FREE_TX[state.lang]), state.lang + ': ' + $('#free-mark')?.textContent);
@@ -578,7 +582,7 @@
         $('button[onclick="nextQuestion()"]').click(); await wait(30);
       }
       const form = await until(() => $('form[onsubmit^="submitCandidate"]'));
-      fill(form, { name: 'Namizəd Onlayn', phone: '+994 55 444 33 22' });
+      fill(form, { name: 'Namizəd Onlayn' });
       form.querySelector('input[type=checkbox]').checked = true;
       form.requestSubmit();
       const doneScreen = await until(() => /✓/.test($('#app').textContent) && $('#app').textContent);

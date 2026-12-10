@@ -164,8 +164,8 @@ class Quiz:
 
     def submit(self, body) -> dict:
         name = _short(body.get('name'), 120)
-        phone = _short(body.get('phone'), 100)
-        if len(name) < 2 or not phone or body.get('consent') is not True:
+        phone = _short(body.get('phone'), 100)        # the candidate gives only name and surname now; kept if sent
+        if len(name) < 2 or body.get('consent') is not True:
             raise ApiError(400, 'badForm')
         picks = body.get('picks')
         texts = body.get('texts') or []
