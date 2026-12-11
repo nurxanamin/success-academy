@@ -172,6 +172,14 @@ class ApiTest(unittest.TestCase):
     # tests -----------------------------------------------------------
     def test_01_pages_served(self):
         c = Client(self.base)
+        # a shared link carries ?l=<lang>: the link preview title follows the cabinet language
+        status, text = c.call('/academy.html?l=tr')
+        self.assertEqual(status, 200)
+        self.assertIn('<title>Başarı Akademisi</title>', text)
+        self.assertIn('og:title" content="Başarı Akademisi"', text)
+        self.assertIn('<html lang="tr">', text)
+        status, text = c.call('/academy?l=xx')
+        self.assertIn('<title>Академия успеха</title>', text)
         for path in ('/academy', '/academy.html'):
             status, text = c.call(path)
             self.assertEqual(status, 200)

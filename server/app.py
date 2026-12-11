@@ -112,6 +112,26 @@ def etag_matches(header: str | None, etag: str) -> bool:
     return False
 
 
+# Link preview (WhatsApp, Telegram...) cannot see the #lang of a shared link, so shared links carry ?l=<lang>
+# and the page head (title, og:title, og:locale, html lang) is written in that language.
+PAGE_TITLES = {'ru': 'Академия успеха', 'az': 'Uğur Akademiyası', 'en': 'Success Academy', 'tr': 'Başarı Akademisi',
+               'uk': 'Академія успіху', 'ka': 'წარმატების აკადემია', 'uz': 'Muvaffaqiyat akademiyasi',
+               'kk': 'Табыс академиясы', 'mn': 'Амжилтын академи', 'ky': 'Ийгилик академиясы'}
+OG_LOCALES = {'ru': 'ru_RU', 'az': 'az_AZ', 'en': 'en_US', 'tr': 'tr_TR', 'uk': 'uk_UA', 'ka': 'ka_GE',
+              'uz': 'uz_UZ', 'kk': 'kk_KZ', 'mn': 'mn_MN', 'ky': 'ky_KG'}
+
+
+def page_head_lang(page: bytes, lang: str) -> bytes:
+    lang = lang if lang in PAGE_TITLES else 'ru'
+    title = html.escape(PAGE_TITLES[lang])
+    head = (f'<title>{title}</title><meta property="og:title" content="{title}">'
+            f'<meta property="og:site_name" content="{title}"><meta property="og:type" content="website">'
+            f'<meta property="og:locale" content="{OG_LOCALES[lang]}">')
+    text = page.decode('utf-8')
+    text = text.replace('<title>Академия успеха</title>', head, 1).replace('<html lang="ru">', f'<html lang="{lang}">', 1)
+    return text.encode('utf-8')
+
+
 def page_with_config(cfg: Config) -> bytes:
     text = APP_FILE.read_text(encoding='utf-8')
     conf = json.dumps({'origin': cfg.public_url, 'signin': '/signin', 'signout': '/signout',
@@ -277,7 +297,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ('/', ''):
             return self.redirect('/academy')
         if path in ('/academy', '/academy.html', '/academy/'):
-            page = page_with_config(self.cfg)
+            page = page_head_lang(page_with_config(self.cfg), (parse_qs(url.query).get('l') or ['ru'])[0])
             if self.cfg.test_mode and 'uitest=' in url.query:
                 page = page.replace(b'</body>', b'<script src="/__test/scenario.js"></script></body>')
             return self.send_html(200, page)

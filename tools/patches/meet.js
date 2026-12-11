@@ -28,7 +28,7 @@ function mtNotice(text,ms){
   return d;
 }
 // the link carries the sender's cabinet language: a candidate without a cabinet sees the meeting in it
-function mtLink(code){return location.origin+'/academy#meet='+encodeURIComponent(code)+'&lang='+encodeURIComponent(state.lang||'ru');}
+function mtLink(code){return location.origin+'/academy?l='+encodeURIComponent(state.lang||'ru')+'#meet='+encodeURIComponent(code)+'&lang='+encodeURIComponent(state.lang||'ru');}
 function mtCodeFrom(v){
   v=String(v||'').trim(); const m=v.match(/meet=([A-Za-z0-9_\-]{8,24})/); if(m) return m[1];
   return /^[A-Za-z0-9_\-]{8,24}$/.test(v)?v:'';

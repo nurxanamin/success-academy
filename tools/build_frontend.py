@@ -848,6 +848,13 @@ function lessonMaterials(key) {""",
     ("<p>${esc(tx('success'))}</p><button class=\"btn ghost\" onclick=\"location.hash='';render()\">${esc(translatedText('В кабинет'))}</button></div></div>", "<p>${esc(tx('success'))}</p></div></div>"),
     ("name:form.name.value.trim(),phone:form.phone.value.trim(),answers,score", "name:form.name.value.trim(),phone:'',answers,score"),
     ("name:form.name.value.trim(),phone:form.phone.value.trim(),consent:true", "name:form.name.value.trim(),phone:'',consent:true"),
+    # 63. Everything sent from the site follows the language the cabinet is switched to: shared links carry ?l=<lang>
+    #     (the server writes the link preview title in that language) and the result message is translated.
+    ("const livePage = hash => (online ? new URL('/academy.html',location.href).href : academyOrigin+'/academy.html') + hash;",
+     "const livePage = hash => (online ? new URL('/academy.html',location.href).href : academyOrigin+'/academy.html') + '?l=' + encodeURIComponent((typeof state!=='undefined'&&state.lang)||'ru') + hash;", 1),
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'share_msg.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    ("let message=`${ui('academy')}\\n${r.testName}\\nКандидат: ${r.name}\\nИтог: ${r.score}/${r.max}\\n${r.answers.map((a,i)=>`${i+1}. ${a.score} балл. — ${a.option}`).join('\\n')}`;",
+     "let message=shareMsg(r);", 1),
 ]
 
 
