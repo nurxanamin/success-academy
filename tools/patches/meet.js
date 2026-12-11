@@ -467,7 +467,9 @@ function mtShowWatch(panel,v,show){
   // the video are loading time, not a sign of a weak connection
   if(!panel._grace) panel._grace=now+10000;
   const fresh=now<panel._grace;
-  const stuck=show.playing&&!moving&&!v.ended&&(v.readyState<3||v.seeking)&&!fresh;
+  // a video the phone did not let start (iPhone: no tap on the page yet) stands paused — that is not a weak connection;
+  // counting it stepped a guest down to «sound only» with a black screen. A real wait for data keeps it «playing».
+  const stuck=show.playing&&!v.paused&&!moving&&!v.ended&&(v.readyState<3||v.seeking)&&!fresh;
   if(stuck){ panel._since=panel._since||now; } else panel._since=0;
   panel._lt=t;
   const stalled=panel._since?now-panel._since:0;
