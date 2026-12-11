@@ -143,7 +143,7 @@ function plSpeedBar(key){
   let saved=1; try{ saved=+localStorage.getItem('academy:speed')||1; }catch{}
   if(!PL_SPEEDS.includes(saved)) saved=1;
   const bar=document.createElement('div'); bar.className='pl-speed'; bar.setAttribute('role','group'); bar.setAttribute('aria-label',tx[0]);
-  bar.innerHTML=`<span class="pl-speed-label">⏩ ${esc(tx[0])}</span>${PL_SPEEDS.map(r=>`<button type="button" data-rate="${r}">${r}x</button>`).join('')}<span class="pl-speed-lock small muted"></span>`;
+  bar.innerHTML=`<span class="pl-speed-label">⏩ ${esc(tx[0])}</span>${PL_SPEEDS.map(r=>`<button type="button" data-rate="${r}">${r}x</button>`).join('')}<span class="pl-left" role="timer" aria-live="off">⏳ ${esc((typeof MEET_TX!=='undefined'&&(MEET_TX[state.lang]||MEET_TX.en).timeLeft)||'Time left')}: <b>—</b></span><span class="pl-speed-lock small muted"></span>`;
   (v.closest('.pl-wrap')||v).after(bar);
   const paint=()=>bar.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rate===v.playbackRate)));
   const setLocked=locked=>{
@@ -161,6 +161,11 @@ function plSpeedBar(key){
     paint();
   });
   v.addEventListener('ratechange',paint);
+  // the time left at the chosen speed: 16:00 at 1x is 12:48 at 1.25x
+  const left=bar.querySelector('.pl-left b');
+  const tick=()=>{ left.textContent=isFinite(v.duration)&&v.duration?plTime(Math.max(0,v.duration-(v.currentTime||0))/(v.playbackRate||1)):'—'; };
+  ['timeupdate','loadedmetadata','durationchange','seeked','ratechange'].forEach(ev=>v.addEventListener(ev,tick));
+  tick();
   v.addEventListener('pl-unlocked',()=>{ setLocked(false); if(saved>v.playbackRate&&saved>PL_FIRST_MAX){ v.playbackRate=saved; v.defaultPlaybackRate=saved; } const w=document.querySelector('#overlay .pl-wrap'); (w||v).after(bar); });
   paint();
 }

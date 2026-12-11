@@ -732,7 +732,9 @@ function lessonMaterials(key) {""",
                  '.pl-speed-label{font-size:13px;font-weight:700;color:var(--ink);margin-right:4px}'
                  '.pl-speed button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}'
                  '.pl-speed button[aria-pressed="true"]{background:var(--teal-action);border-color:var(--teal-action);color:#fff}'
-                 '.pl-speed button:disabled{opacity:.4;cursor:not-allowed}.pl-speed-lock{flex-basis:100%;margin-top:2px}</style>', 1),
+                 '.pl-speed button:disabled{opacity:.4;cursor:not-allowed}.pl-speed-lock{flex-basis:100%;margin-top:2px}'
+                 '.pl-left{margin-left:auto;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}.pl-left b{font-variant-numeric:tabular-nums;color:var(--teal-action,#0b6b66);font-size:15px}'
+                 '@media(max-width:640px){.pl-left{margin-left:0;flex-basis:100%}}</style>', 1),
     # 46. (patch 46) Older iPhones (iOS before 15.4) lack Object.hasOwn / Array.prototype.at: small stand-ins so the page works there.
     ('<div id="overlay"></div><script>', '<div id="overlay"></div><script>if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};if(!Array.prototype.at)Object.defineProperty(Array.prototype,"at",{value:function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i]},writable:true,configurable:true});\n', 1),
     # 38. (patch 38) Academy: "Technical knowledge" — 6 extra video slots after the modules, outside the progress.
