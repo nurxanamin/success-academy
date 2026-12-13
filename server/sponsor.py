@@ -345,7 +345,9 @@ NORMALIZE += [(re.compile(rx), out) for rx, out in [
     (r'тест\w*\s+(?:на\s+)?(?:соответстви|відповідн)\w*|uy[ğg]unluq\s+test\w*|uygunluk\s+test\w*|'
      r'(?:compatibility|suitability|fit)\s+(?:test|assessment)\w*|შესაბამისობის\s+ტესტ[\u10d0-\u10ff]*', ' fittest '),
     (r'(?<![a-z])(?:scor(?:e|es|ed|ing)|pass(?:es|ed|ing)?)(?![a-z])', ' points '),
-    (rf'(?<![{_CY}])(?:набра|набира|набер|набрат|набрал)[{_CY}]*|(?<![a-z])topla[a-zəşçüöğı]*', ' points '),
+    (rf'(?<![{_CY}])(?:набра|набира|набер|набрат|набрал)[{_CY}]*|(?<![a-z])topla(?!nt)[a-zəşçüöğı]*', ' points '),
+    # «toplantı» (a meeting) is not «toplamak» (to collect points); the Turkish texts call a meeting «görüşme»
+    (r'(?<![a-z])toplant[ıi][a-zçşğüöı]*', ' görüşme '),
     (rf'(?<![{_CY}])(?:стоит|стоят|стоимост|стоить|кошту|вартіст|ціна|цена|цены|ціни)[{_CY}]*|qiym[əe]t[a-zəşçüöğı]*|'
      rf'fiyat[a-zçşğüöı]*|(?<![a-z])(?:cost[s]?|price[sd]?)(?![a-z])|ღირ[{_KA}]*|ფას[{_KA}]*', ' cost '),
     (r'(?<![a-z])(?:prim(?:i|e|in|ler[a-zçşğüöı]*)?|[öo]d[üu]l[a-zçşğüöı]*)(?![a-z])', ' bonus '),
@@ -498,6 +500,8 @@ STOP |= set("""қанша неше не қалай қандай бар ма ме
 хүртэл надад танд бид та би хэн
 necha nechta qancha kerak nima qanday qanaqa bor mi deganda degan boladi uchun va bilan bu shu qaysi qachon nega zarur
 haqida gacha menga sizga biz siz men u kim""".split())
+# Turkish: «birini» (someone) and «ederim» (I do) say nothing about the topic and pulled in passages that merely contain them
+STOP |= set("""biri birini birine birisi birisini ederim edebilirim edeyim ederiz edebiliriz""".split())
 STOP_STEMS = {stem(w) for w in STOP if len(w) > 3}
 
 
