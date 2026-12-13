@@ -18,6 +18,58 @@ from birthday import parse_birth_date, parse_country
 from store import (EMAIL_RE, MESSENGERS, REQUIRED, SOCIAL, TEXT_LIMITS, ApiError, now_iso, phone_digits, public_member,
                    transaction, connect, fold)
 
+# ---- Video length for the «N мин» badge on lesson covers: read from the mp4/mov header (moov/mvhd), no ffmpeg needed.
+_DURATION_CACHE: dict = {}
+
+
+def _mvhd_seconds(f, start: int, end: int) -> float | None:
+    """Walk the boxes in [start, end); return mvhd duration / timescale (descending into moov)."""
+    pos = start
+    while pos + 8 <= end:
+        f.seek(pos)
+        head = f.read(16)
+        if len(head) < 8:
+            return None
+        size, kind = int.from_bytes(head[:4], 'big'), head[4:8]
+        hdr = 8
+        if size == 1:
+            size, hdr = int.from_bytes(head[8:16], 'big'), 16
+        elif size == 0:
+            size = end - pos
+        if size < hdr:
+            return None
+        if kind == b'moov':
+            return _mvhd_seconds(f, pos + hdr, pos + size)
+        if kind == b'mvhd':
+            f.seek(pos + hdr)
+            body = f.read(32)
+            if len(body) < 20:
+                return None
+            if body[0] == 1:
+                scale, dur = int.from_bytes(body[20:24], 'big'), int.from_bytes(body[24:32], 'big')
+            else:
+                scale, dur = int.from_bytes(body[12:16], 'big'), int.from_bytes(body[16:20], 'big')
+            return dur / scale if scale else None
+        pos += size
+    return None
+
+
+def video_seconds(path: Path) -> float | None:
+    try:
+        st = path.stat()
+    except OSError:
+        return None
+    key = (str(path), st.st_mtime_ns, st.st_size)
+    if key not in _DURATION_CACHE:
+        try:
+            with open(path, 'rb') as f:
+                sec = _mvhd_seconds(f, 0, st.st_size)
+        except Exception:
+            sec = None
+        _DURATION_CACHE[key] = sec if sec and 0 < sec < 24 * 3600 else None
+    return _DURATION_CACHE[key]
+
+
 LESSON_KEYS = ['p1', 'p2', 'p3', 'p-final', 'p4', 'p5'] + [f'm{i}' for i in range(1, 28)]
 TEST_LESSONS = {'p1', 'p-final'}           # these open a test; no video
 TECH_KEYS = [f't{i}' for i in range(1, 7)]   # "Technical knowledge": extra video slots, not part of the course progress
@@ -514,6 +566,9 @@ class Admin:
                         # the site picks covers[its language], then English, then this one
                         'cover': v['covers'].get('ru') or v['covers'].get('en') or next(iter(v['covers'].values()), ''),
                         'covers': v['covers'],
+                        # whole minutes of each own video (by its address), for the badge on the cover
+                        'minutes': {x['file']: max(1, int(sec / 60 + 0.5)) for x in v['videos'].values()
+                                    if x['file'] and (sec := video_seconds(self.media / x['file'][len('/media/'):]))},
                         'materials': [{'name': m['name'], 'url': m['url'], 'size': m['size'], 'lang': m['lang']}
                                       for m in v['materials']]}
                     for k, v in lessons.items() if v['videos'] or v['materials'] or v['covers']}
