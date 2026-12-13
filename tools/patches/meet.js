@@ -296,7 +296,7 @@ function mtRename(){
 }
 function mtHtml(){
   const shareOk=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  return `<div class="mt-bar-top">${mt.room.mine?`<form class="mt-title-form" id="mt-title-form"><span aria-hidden="true">🎥</span><input name="title" maxlength="80" value="${esc(mt.room.title||'')}" placeholder="${esc(mtt('topicPh'))}" aria-label="${esc(mtt('topic'))}"><button type="submit" class="mt-ghost">✓</button></form>`:`<b id="mt-title">🎥 ${esc(mt.room.title||mtt('untitled'))}</b>`}<span class="mt-status" id="mt-status" role="status"></span>
+  return `<div class="mt-bar-top">${mt.room.mine?`<form class="mt-title-form" id="mt-title-form"><span aria-hidden="true">🎥</span><input name="title" maxlength="80" value="${esc(mt.room.title||'')}" placeholder="${esc(mtt('topicPh'))}" aria-label="${esc(mtt('topic'))}"><button type="submit" class="mt-ghost">✓</button></form>`:`<b id="mt-title">🎥 ${esc(mt.room.title||mtt('untitled'))}</b>`}${typeof mtScriptsHtml==='function'?mtScriptsHtml():''}<span class="mt-status" id="mt-status" role="status"></span>
       <button class="mt-ghost" type="button" data-mt-copy="${esc(mt.code)}">🔗 ${esc(mtt('link'))}</button>
       <button class="mt-ghost" type="button" data-mt-rename title="${esc(mtt('renameTitle'))}">✏️ ${esc(mtt('renameBtn'))}</button>
       ${mt.guest?'':`<span class="mt-lang" role="group" aria-label="${esc(mtt('langTitle'))}" title="${esc(mtt('langTitle'))}"${mtIsHost()?'':' hidden'}>${MT_LANGS.map(l=>`<button type="button" class="mt-ghost${state.lang===l?' on':''}" data-mt-lang="${l}" aria-pressed="${state.lang===l}">${l.toUpperCase()}</button>`).join('')}</span>`}</div>
@@ -323,6 +323,7 @@ function mtCtl(){
   const mi=s.querySelector('[data-mt-mini]'); if(mi){ const small=s.classList.contains('mt-mini'); mi.hidden=!mt.siteMode; mi.innerHTML=`${small?'⤢':'⤡'} <span>${esc(mtt(small?'expand':'collapse'))}</span>`; mi.title=mtt(small?'expand':'collapse'); }
   const mg=s.querySelector('[data-mt-manage]'); if(mg) mg.hidden=!mtIsHost();
   const lg=s.querySelector('.mt-lang'); if(lg) lg.hidden=!mtIsHost();
+  const sc2=s.querySelector('.mt-scripts'); if(sc2) sc2.hidden=!mtIsHost(); if(!mtIsHost()&&mt.scriptOpen&&typeof mtScriptOpen==='function') mtScriptOpen(null);
   const sc=s.querySelector('[data-mt-screen]'); if(sc){const on=!!mt.screenTrack&&!mt.siteMode; sc.innerHTML=`🖥 <span>${esc(mtt(on?'stopScreen':'screen'))}</span>`; sc.classList.toggle('on',on);}
 }
 function mtTile(id){
@@ -1108,7 +1109,7 @@ document.addEventListener('click',async e=>{
   if(t.hasAttribute('data-mt-rename-close')) return document.getElementById('mt-rename')?.remove();
   if(t.hasAttribute('data-mt-rename')) return mt&&mt.phase==='in'&&mtRename();
   if(d.mtLang){ if(!mt||!MT_LANGS.includes(d.mtLang)||state.lang===d.mtLang) return;
-    setLanguage(d.mtLang); mtRelabel(); if(mt.show&&mt.show.mine) mtNotice(mtt('langNote'),3500); return; }
+    setLanguage(d.mtLang); mtRelabel(); if(mt.scriptOpen&&typeof mtScriptOpen==='function') mtScriptOpen(mt.scriptOpen); if(mt.show&&mt.show.mine) mtNotice(mtt('langNote'),3500); return; }
   if(t.hasAttribute('data-mt-show-close')) return mtShowSend(null);
   if(t.hasAttribute('data-mt-sound')){ const v=document.querySelector('#mt-show video'); mtAudioCtx(); if(v){v.muted=false; v.play().catch(()=>{});} t.remove(); return; }
   if(t.hasAttribute('data-mt-vol-mute')){ const r=document.querySelector('[data-mt-vol]'); const now=mtVolPref(); mtVolSet(now>0?0:(mt.volBack||80)); if(now>0) mt.volBack=now; if(r) r.value=mtVolPref(); return; }

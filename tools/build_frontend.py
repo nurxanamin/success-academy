@@ -849,6 +849,10 @@ function lessonMaterials(key) {""",
     ("<p>${esc(tx('success'))}</p><button class=\"btn ghost\" onclick=\"location.hash='';render()\">${esc(translatedText('В кабинет'))}</button></div></div>", "<p>${esc(tx('success'))}</p></div></div>"),
     ("name:form.name.value.trim(),phone:form.phone.value.trim(),answers,score", "name:form.name.value.trim(),phone:'',answers,score"),
     ("name:form.name.value.trim(),phone:form.phone.value.trim(),consent:true", "name:form.name.value.trim(),phone:'',consent:true"),
+    # 67. Online meeting, organiser only: «После: <lesson>» buttons in the top bar open a text only the organiser sees
+    #     (to read aloud after that lesson). Code and styles: tools/patches/meet_scripts.{js,css}.
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'meet_scripts.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    ('</style>', (ROOT / 'tools' / 'patches' / 'meet_scripts.css').read_text(encoding='utf-8') + '</style>', 1),
     # 66. «Итоговая встреча» (p5): the cover says the name (TR «Karar görüşmesi», AZ «Qərar görüşü»); the line under
     #     the cover says its character (RU «Этап принятия решения», TR «Son görüşme», AZ «Yekun görüş»); the video
     #     window shows both: «Итоговая встреча — Этап принятия решения».
