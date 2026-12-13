@@ -1152,7 +1152,7 @@ const preparatory = [
   {key:'p3', names:['Презентация','Təqdimat','Presentation','Sunum']},
   {key:'p-final', testId:2, names:uiText.finalTest},
   {key:'p4', names:['Условия старта бизнеса','Biznesə başlama şərtləri','Conditions for starting the business','İşe başlama koşulları']},
-  {key:'p5', names:['Итоговая встреча','Yekun görüş','Final meeting','Son görüşme']},
+  {key:'p5', names:['Итоговая встреча','Qərar görüşü','Final meeting','Karar görüşmesi']},
 ].map((item,index,all)=>({...item,number:item.testId||all.slice(0,index+1).filter(x=>!x.testId).length}));
 const moduleTitles = [
   ['Введение','Giriş','Introduction','Giriş'],
@@ -1210,7 +1210,7 @@ function openLessonVideo(key){
   if(!own){ window.open(url,'_blank','noopener'); return; }
   const l=(web.lessons||{})[key]||{}, item=[...preparatory,...modules].find(x=>x.key===key);
   const poster=coverOf(l)?` poster="${esc(new URL(coverOf(l),location.href).href)}"`:'';
-  showModal(item?lessonName(item):ui('video'),`<video class="lesson-video" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"${poster} src="${esc(url)}"></video>`);
+  showModal(item?lessonName(item)+(lessonSub(key)?' — '+lessonSub(key):''):ui('video'),`<video class="lesson-video" controls playsinline preload="metadata" controlsList="nodownload" oncontextmenu="return false"${poster} src="${esc(url)}"></video>`);
   document.querySelector('#overlay .modal')?.classList.add('modal-video');
   document.getElementById('backdrop')?.classList.add('bd-video');
   if(typeof plFitModal==='function') plFitModal(key);
@@ -1223,7 +1223,7 @@ function renderLesson(item,isModule) {
   const url = state.videoLinks[item.key];
   const action = item.testId ? `<button type="button" class="btn sm ghost" onclick="createTestLink(${item.testId},true)">${esc(ui('testOpen'))}</button>` :
     /^(https?):\/\//i.test(url || '') ? `<button type="button" class="btn sm ghost" onclick="openLessonVideo('${item.key}')">${esc(ui('video'))}</button>` : '';
-  return `<article class="lesson ${done?'lesson-done':''}" data-lesson="${item.key}">${lessonCover(item.key,item)}<span class="lesson-no">${esc(ui(isModule?'module':'step'))} ${item.number}</span><h3>${esc(lessonName(item))}</h3><div class="lesson-foot">${lnLessonStatus(item,done)}${action}</div>${lessonMaterials(item.key)}</article>`;
+  return `<article class="lesson ${done?'lesson-done':''}" data-lesson="${item.key}">${lessonCover(item.key,item)}<span class="lesson-no">${esc(ui(isModule?'module':'step'))} ${item.number}</span><h3>${esc(lessonSub(item.key)||lessonName(item))}</h3><div class="lesson-foot">${lnLessonStatus(item,done)}${action}</div>${lessonMaterials(item.key)}</article>`;
 }
 function renderAcademy() {
   const progress=currentProgress();
@@ -5203,7 +5203,7 @@ const EX_TX={
   answers:'Düzgün cavablar',myCert:'Sertifikatım',passedLine:'İmtahan keçildi: {0} / {1}',lastLine:'Son nəticə: {0} / {1}. Ən azı {2} lazımdır.',
   lockedLine:'İmtahan bütün dərslərə baxdıqdan sonra açılacaq: {0} / {1}.',
   order:'Dərslərə ciddi ardıcıllıqla baxın. Növbəti dərs: «{0}».',
-  orderIntro:'İmtahandan əvvəl 4 giriş təlimini yenidən keçin: Uğur hekayəsi, Təqdimat, Biznesə başlama şərtləri və Yekun görüş. «{0}» ilə başlayın.',
+  orderIntro:'İmtahandan əvvəl 4 giriş təlimini yenidən keçin: Uğur hekayəsi, Təqdimat, Biznesə başlama şərtləri və Qərar görüşü. «{0}» ilə başlayın.',
   examLocked:'İmtahan bütün dərslərə ardıcıllıqla baxdıqdan sonra açılacaq. Növbəti dərs: «{0}».',
   q:'Sual {0} / {1}',back:'← Geri',next:'İrəli →',finish:'İmtahanı bitir',answered:'Cavablandırılıb: {0} / {1}',sending:'Cavablar yoxlanılır…',
   failTitle:'İmtahan keçilmədi',failText:'Siz {1} baldan {0} bal topladınız. Keçmək üçün ən azı {2} bal lazımdır, buna görə təlimi yenidən keçməyi tövsiyə edirik — bütün dərslər açıqdır, onlara istənilən ardıcıllıqla baxmaq və irəli çəkmək olar. Sonra imtahanı yenidən verin.',
@@ -5237,7 +5237,7 @@ const EX_TX={
   answers:'Doğru cevaplar',myCert:'Sertifikam',passedLine:'Sınav geçildi: {0} / {1}',lastLine:'Son sonuç: {0} / {1}. En az {2} gerekli.',
   lockedLine:'Sınav tüm dersler izlendikten sonra açılır: {0} / {1}.',
   order:'Dersleri kesinlikle sırayla izleyin. Sıradaki ders: «{0}».',
-  orderIntro:'Sınavdan önce 4 giriş eğitimini yeniden izleyin: Başarı hikâyesi, Sunum, İşe başlama koşulları ve Son görüşme. «{0}» ile başlayın.',
+  orderIntro:'Sınavdan önce 4 giriş eğitimini yeniden izleyin: Başarı hikâyesi, Sunum, İşe başlama koşulları ve Karar görüşmesi. «{0}» ile başlayın.',
   examLocked:'Sınav, tüm dersleri sırayla izlediğinizde açılır. Sıradaki ders: «{0}».',
   q:'Soru {0} / {1}',back:'← Geri',next:'İleri →',finish:'Sınavı bitir',answered:'Cevaplanan: {0} / {1}',sending:'Cevaplar kontrol ediliyor…',
   failTitle:'Sınav geçilmedi',failText:'{1} puan üzerinden {0} puan aldınız. Geçmek için en az {2} puan gerekir; bu yüzden eğitimi yeniden gözden geçirmenizi öneririz — tüm dersler artık açık, istediğiniz sırayla izleyip ileri sarabilirsiniz. Sonra sınava yeniden girin.',
@@ -7227,6 +7227,8 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') mnavOpen(null); })
 })();
 
 function ruQuestions(n){if(typeof state!=='undefined'&&state.lang!=='ru')return 'вопросов';const a=n%10,b=n%100;return a===1&&b!==11?'вопрос':a>=2&&a<=4&&(b<12||b>14)?'вопроса':'вопросов';}
+const LESSON_SUB={p5:{ru:'Этап принятия решения',az:'Yekun görüş',en:'Decision-making stage',tr:'Son görüşme',uk:'Етап прийняття рішення',ka:'გადაწყვეტილების მიღების ეტაპი',uz:'Qaror qabul qilish bosqichi',kk:'Шешім қабылдау кезеңі',mn:'Шийдвэр гаргах үе шат',ky:'Чечим кабыл алуу баскычы'}};
+function lessonSub(key){const m=LESSON_SUB[key];return m?(m[state.lang]||m.en):'';}
 // Candidate result sent to WhatsApp / Telegram: written in the language the cabinet is switched to.
 const SHARE_MSG_TX={
   ru:['Кандидат','Итог','балл.'], az:['Namizəd','Nəticə','bal'], en:['Candidate','Total','pts'], tr:['Aday','Sonuç','puan'],
