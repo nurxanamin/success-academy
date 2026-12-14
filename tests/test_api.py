@@ -177,7 +177,8 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn('<title>Başarı Akademisi</title>', text)
         self.assertIn('og:title" content="Başarı Akademisi"', text)
-        self.assertIn('<html lang="tr">', text)
+        self.assertIn('<html lang="tr" translate="no">', text)
+        self.assertIn('<meta name="google" content="notranslate">', text)
         status, text = c.call('/academy?l=xx')
         self.assertIn('<title>Академия успеха</title>', text)
         for path in ('/academy', '/academy.html'):

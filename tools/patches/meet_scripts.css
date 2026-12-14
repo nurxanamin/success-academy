@@ -1,9 +1,10 @@
-.mt-scripts{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.mt-scripts{display:flex;gap:4px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
 .mt-scripts::-webkit-scrollbar{display:none}
 .mt-scripts[hidden]{display:none}
-.mt-scripts .mt-script-btn{white-space:nowrap;padding:6px 9px;font-size:12px;flex:0 0 auto}
+.mt-scripts .mt-script-btn{white-space:nowrap;padding:6px 7px;font-size:11.5px;flex:0 0 auto}
 .mt-scripts .mt-script-btn.on{background:#fff;color:#0b6b66;border-color:#fff}
-.mt-bar-top .mt-title-form{flex:0 1 230px;min-width:150px}
+.mt-bar-top .mt-title-form{flex:0 1 170px;min-width:100px}
+.mt-bar-top:has(.mt-scripts:not([hidden])) .mt-title-form>span{display:none}
 .mt-bar-top:has(.mt-scripts:not([hidden])){gap:8px}
 .mt-script{position:fixed;z-index:60;right:16px;top:70px;width:min(480px,calc(100vw - 32px));max-height:min(72vh,640px);display:flex;flex-direction:column;background:#0f2a2a;color:#eafaf8;border:1px solid #ffffff2e;border-radius:14px;box-shadow:0 18px 50px #0008}
 .mt-script-head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 16px;border-bottom:1px solid #ffffff1f}
@@ -14,3 +15,4 @@
 .mt-script-empty{color:#ffffffaa;font-style:italic}
 .mt-script-foot{padding:8px 16px 14px;display:flex;justify-content:flex-end}
 @media (max-width:640px){.mt-scripts{order:5;flex-basis:100%}.mt-script{top:auto;bottom:90px;right:8px;width:calc(100vw - 16px);max-height:60vh}}
+.mt-script-say b{color:#9fe3da}

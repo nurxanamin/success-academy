@@ -128,7 +128,10 @@ def page_head_lang(page: bytes, lang: str) -> bytes:
             f'<meta property="og:site_name" content="{title}"><meta property="og:type" content="website">'
             f'<meta property="og:locale" content="{OG_LOCALES[lang]}">')
     text = page.decode('utf-8')
-    text = text.replace('<title>Академия успеха</title>', head, 1).replace('<html lang="ru">', f'<html lang="{lang}">', 1)
+    # the site has its own 10 languages: a browser's automatic translation would "translate" the text already in the chosen
+    # language again and garble it (seen: Turkish answers of the virtual sponsor changed by Chrome)
+    head += '<meta name="google" content="notranslate">'
+    text = text.replace('<title>Академия успеха</title>', head, 1).replace('<html lang="ru">', f'<html lang="{lang}" translate="no">', 1)
     return text.encode('utf-8')
 
 
