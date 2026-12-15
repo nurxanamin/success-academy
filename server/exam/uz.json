@@ -7,7 +7,7 @@
    "id": "uz-exam-q01",
    "n": 1,
    "lesson": "Kirish ma’ruzasi 1",
-   "lessonTitle": "Moliyaviy savodxonlik",
+   "lessonTitle": "Muvaffaqiyat tarixi",
    "q": "Usta ustaxona ochdi. U qachon ustaning shaxsiy ishtirokisiz ishlaydigan biznesga aylandi?",
    "options": [
     {
@@ -332,27 +332,27 @@
    "n": 13,
    "lesson": "Modul 9",
    "lessonTitle": "Biznes suhbati",
-   "q": "Nomzod yakuniy testdan o‘tsa, suhbatning birinchi kuni qanday tartibda o‘tadi?",
+   "q": "Nomzod yakuniy testdan o‘tsa, suhbat qanday tartibda o‘tadi?",
    "options": [
     {
      "id": "uz-exam-q13-b326915b",
-     "t": "Moliyaviy savodxonlik → taqdimot → yakuniy test → boshlash shartlari."
+     "t": "Muvaffaqiyat tarixi → taqdimot → yakuniy test → boshlash shartlari."
     },
     {
      "id": "uz-exam-q13-1b7e9b45",
-     "t": "Taqdimot → moliyaviy savodxonlik → yakuniy test → boshlash shartlari."
+     "t": "Taqdimot → muvaffaqiyat tarixi → yakuniy test → boshlash shartlari."
     },
     {
      "id": "uz-exam-q13-4c82044f",
-     "t": "Moliyaviy savodxonlik → taqdimot → boshlash shartlari → yakuniy test."
+     "t": "Muvaffaqiyat tarixi → taqdimot → boshlash shartlari → yakuniy test."
     },
     {
      "id": "uz-exam-q13-862ea66b",
-     "t": "Moliyaviy savodxonlik → yakuniy test → taqdimot → boshlash shartlari."
+     "t": "Muvaffaqiyat tarixi → yakuniy test → taqdimot → boshlash shartlari."
     }
    ],
    "correct": "uz-exam-q13-b326915b",
-   "why": "Moliyaviy savodxonlik va taqdimotdan so‘ng nomzod shaklni mustaqil to‘ldiradi. Yetarli ball olsa, boshlash shartlari ko‘rsatiladi."
+   "why": "Muvaffaqiyat tarixi va taqdimotdan so‘ng nomzod shaklni mustaqil to‘ldiradi. Yetarli ball olsa, boshlash shartlari ko‘rsatiladi."
   },
   {
    "id": "uz-exam-q14",

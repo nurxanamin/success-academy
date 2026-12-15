@@ -16,6 +16,6 @@
 .mt-script-body p{margin:0 0 12px}
 .mt-script-empty{color:#ffffffaa;font-style:italic}
 .mt-script-foot{padding:8px 16px 14px;display:flex;justify-content:flex-end}
-@media (max-width:640px){.mt-scripts{order:5;flex-basis:100%}.mt-script{top:auto;bottom:90px;right:8px;width:calc(100vw - 16px);max-height:60vh}}
+@media (max-width:640px){.mt-scripts:not([hidden]){order:5;flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.mt-scripts .mt-script-btn{font-size:11px;padding:5px 4px;min-height:36px;overflow-wrap:break-word}.mt-script{top:auto;bottom:90px;right:8px;width:calc(100vw - 16px);max-height:60vh}}
 .mt-script-say b{color:#9fe3da}
 .mt-script-note{opacity:.7;font-size:.92em;margin:4px 0 10px}

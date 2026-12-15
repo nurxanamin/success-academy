@@ -7,7 +7,7 @@
    "id": "az-exam-q01",
    "n": 1,
    "lesson": "Giriş mühazirəsi 1",
-   "lessonTitle": "Maliyyə savadlılığı",
+   "lessonTitle": "Uğur hekayəsi",
    "q": "Usta emalatxana açdı. O, nə vaxt ustanın şəxsi iştirakı olmadan işləyən biznesə çevrildi?",
    "options": [
     {
@@ -332,27 +332,27 @@
    "n": 13,
    "lesson": "Modul 9",
    "lessonTitle": "Biznes müsahibəsi",
-   "q": "Namizəd yekun testdən keçirsə, müsahibənin ilk günü hansı ardıcıllıqla keçir?",
+   "q": "Namizəd yekun testdən keçirsə, müsahibə hansı ardıcıllıqla keçir?",
    "options": [
     {
      "id": "az-exam-q13-b326915b",
-     "t": "Maliyyə savadlılığı → təqdimat → yekun test → başlanğıc şərtləri."
+     "t": "Uğur hekayəsi → təqdimat → yekun test → başlanğıc şərtləri."
     },
     {
      "id": "az-exam-q13-1b7e9b45",
-     "t": "Təqdimat → maliyyə savadlılığı → yekun test → başlanğıc şərtləri."
+     "t": "Təqdimat → uğur hekayəsi → yekun test → başlanğıc şərtləri."
     },
     {
      "id": "az-exam-q13-4c82044f",
-     "t": "Maliyyə savadlılığı → təqdimat → başlanğıc şərtləri → yekun test."
+     "t": "Uğur hekayəsi → təqdimat → başlanğıc şərtləri → yekun test."
     },
     {
      "id": "az-exam-q13-862ea66b",
-     "t": "Maliyyə savadlılığı → yekun test → təqdimat → başlanğıc şərtləri."
+     "t": "Uğur hekayəsi → yekun test → təqdimat → başlanğıc şərtləri."
     }
    ],
    "correct": "az-exam-q13-b326915b",
-   "why": "Namizəd maliyyə savadlılığı və təqdimatdan sonra formanı müstəqil doldurur. Keçid balı topladıqda başlanğıc şərtləri göstərilir."
+   "why": "Namizəd uğur hekayəsi və təqdimatdan sonra formanı müstəqil doldurur. Keçid balı topladıqda başlanğıc şərtləri göstərilir."
   },
   {
    "id": "az-exam-q14",

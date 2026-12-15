@@ -657,7 +657,8 @@ class Admin:
             raise ApiError(400, 'badFile')
         part = self.media / ('.up-' + upload_id)
         if offset == 0:                                  # a new upload: drop pieces of uploads abandoned a day ago
-            for old in self.media.glob('.up-*'):
+            # (.part-* stay behind when the service restarts in the middle of an upload)
+            for old in [*self.media.glob('.up-*'), *self.media.glob('.part-*')]:
                 try:
                     if time.time() - old.stat().st_mtime > 86400:
                         old.unlink()

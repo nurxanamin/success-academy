@@ -7,7 +7,7 @@
    "id": "tr-exam-q01",
    "n": 1,
    "lesson": "Giriş dersi 1",
-   "lessonTitle": "Finansal okuryazarlık",
+   "lessonTitle": "Başarı hikâyesi",
    "q": "Bir usta atölye açtı. Atölye ne zaman onun kişisel katılımı olmadan işleyen bir işletmeye dönüştü?",
    "options": [
     {
@@ -332,27 +332,27 @@
    "n": 13,
    "lesson": "Modül 9",
    "lessonTitle": "İş görüşmesi",
-   "q": "Aday son testi geçerse iş görüşmesinin ilk günü hangi sırayla ilerler?",
+   "q": "Aday son testi geçerse iş görüşmesi hangi sırayla ilerler?",
    "options": [
     {
      "id": "tr-exam-q13-b326915b",
-     "t": "Finansal okuryazarlık → sunum → son test → başlangıç koşulları."
+     "t": "Başarı hikâyesi → sunum → son test → başlangıç koşulları."
     },
     {
      "id": "tr-exam-q13-1b7e9b45",
-     "t": "Sunum → finansal okuryazarlık → son test → başlangıç koşulları."
+     "t": "Sunum → başarı hikâyesi → son test → başlangıç koşulları."
     },
     {
      "id": "tr-exam-q13-4c82044f",
-     "t": "Finansal okuryazarlık → sunum → başlangıç koşulları → son test."
+     "t": "Başarı hikâyesi → sunum → başlangıç koşulları → son test."
     },
     {
      "id": "tr-exam-q13-862ea66b",
-     "t": "Finansal okuryazarlık → son test → sunum → başlangıç koşulları."
+     "t": "Başarı hikâyesi → son test → sunum → başlangıç koşulları."
     }
    ],
    "correct": "tr-exam-q13-b326915b",
-   "why": "Finansal okuryazarlık ve sunumdan sonra aday formu kendi başına doldurur. Yeterli puan alırsa başlangıç koşulları gösterilir."
+   "why": "Başarı hikâyesi ve sunumdan sonra aday formu kendi başına doldurur. Yeterli puan alırsa başlangıç koşulları gösterilir."
   },
   {
    "id": "tr-exam-q14",

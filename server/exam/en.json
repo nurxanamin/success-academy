@@ -7,7 +7,7 @@
    "id": "en-exam-q01",
    "n": 1,
    "lesson": "Introductory lecture 1",
-   "lessonTitle": "Financial literacy",
+   "lessonTitle": "Success story",
    "q": "A craftsman opened a workshop. When did it become a business that runs without his personal involvement?",
    "options": [
     {
@@ -332,27 +332,27 @@
    "n": 13,
    "lesson": "Module 9",
    "lessonTitle": "Business interview",
-   "q": "In what order does the first day of the interview go if the candidate passes the final test?",
+   "q": "In what order does the interview go if the candidate passes the final test?",
    "options": [
     {
      "id": "en-exam-q13-b326915b",
-     "t": "Financial literacy → presentation → final test → starting conditions."
+     "t": "Success story → presentation → final test → starting conditions."
     },
     {
      "id": "en-exam-q13-1b7e9b45",
-     "t": "Presentation → financial literacy → final test → starting conditions."
+     "t": "Presentation → success story → final test → starting conditions."
     },
     {
      "id": "en-exam-q13-4c82044f",
-     "t": "Financial literacy → presentation → starting conditions → final test."
+     "t": "Success story → presentation → starting conditions → final test."
     },
     {
      "id": "en-exam-q13-862ea66b",
-     "t": "Financial literacy → final test → presentation → starting conditions."
+     "t": "Success story → final test → presentation → starting conditions."
     }
    ],
    "correct": "en-exam-q13-b326915b",
-   "why": "The candidate completes the test independently after financial literacy and the presentation. A passing score opens the starting conditions."
+   "why": "The candidate completes the test independently after the success story and the presentation. A passing score opens the starting conditions."
   },
   {
    "id": "en-exam-q14",
