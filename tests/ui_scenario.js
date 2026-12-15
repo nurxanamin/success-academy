@@ -97,8 +97,8 @@
       // Tests
       const r1 = await answerTest(1, [3, 3, 3, 3]);
       check('test 1: D,D,D,D -> 16/16', r1.score === 16 && r1.max === 16, `${r1.score}/${r1.max}`);
-      const r2 = await answerTest(2, [1, 2, 3, 0, 0, 0, 0, 3, 0]);
-      check('test 2: B,C,D,A,A,A,A,D,A -> 36/36', r2.score === 36 && r2.max === 36, `${r2.score}/${r2.max}`);
+      const r2 = await answerTest(2, [1, 2, 3, 0, 0, 0, 0, 0, 0]);
+      check('test 2: B,C,D,A,A,A,A,A,A -> 36/36', r2.score === 36 && r2.max === 36, `${r2.score}/${r2.max}`);
       setPage('results'); await wait(20);
       openReport(r1.id); check('report test 1 shows 4 answers', $$('.modal .reportrow').length === 4); closeModal();
       openReport(r2.id); check('report test 2 shows 9 answers', $$('.modal .reportrow').length === 9);
@@ -255,11 +255,11 @@
       $$('.side-lang button').find(b => b.textContent === 'AZ').click(); await wait(20);
       check('lang: sidebar button switches to AZ', state.lang === 'az' && $('.side-lang button[aria-pressed="true"]')?.textContent === 'AZ');
       $$('.side-lang button').find(b => b.textContent === 'GEO').click(); await wait(20);
-      check('lang: sidebar button switches to Georgian', state.lang === 'ka' && /მიმოხილვა/.test($('.side').textContent) && /წარმატების აკადემია/.test(document.title), document.title);
+      check('lang: sidebar button switches to Georgian', state.lang === 'ka' && /მთავარი გვერდი/.test($('.side').textContent) && /წარმატების აკადემია/.test(document.title), document.title);
       $$('.side-lang button').find(b => b.textContent === 'UK').click(); await wait(20);
       check('lang: the switch sets the language of the whole site', localStorage.getItem('academy-lang') === 'uk');
       window.dispatchEvent(new StorageEvent('storage', { key: 'academy-lang', newValue: 'ka' })); await wait(20);
-      check('lang: a change in the admin panel (other tab) switches the cabinet', state.lang === 'ka' && /მიმოხილვა/.test($('.side').textContent));
+      check('lang: a change in the admin panel (other tab) switches the cabinet', state.lang === 'ka' && /მთავარი გვერდი/.test($('.side').textContent));
       { const saved = web.lessons; web.lessons = { m1: { cover: '/r.png', covers: { ru: '/r.png', en: '/e.png', uk: '/u.png', tr: '/t.png' } } };
         const pick = l => { const k = state.lang; state.lang = l; const c = coverOf(web.lessons.m1); state.lang = k; return c; };
         check('covers: own language, then the owner\'s fallback', pick('uk') === '/u.png' && pick('ka') === '/r.png' && pick('az') === '/t.png' && pick('en') === '/e.png' && pick('ru') === '/r.png');
@@ -267,7 +267,7 @@
       { const k = 'Тестовая фраза без перевода'; FULL_I18N[k] = { en: 'Test phrase in English', az: 'AZ' }; const keep = state.lang; state.lang = 'ka';
         check('lang: a missing translation shows English', translatedText(k) === 'Test phrase in English'); state.lang = keep; FULL_I18N[k] = undefined; }
       $$('.side-lang button').find(b => b.textContent === 'UK').click(); await wait(20);
-      check('lang: sidebar button switches to Ukrainian', state.lang === 'uk' && /Огляд/.test($('.side').textContent) && /Академія успіху/.test(document.title), document.title);
+      check('lang: sidebar button switches to Ukrainian', state.lang === 'uk' && /Головна сторінка/.test($('.side').textContent) && /Академія успіху/.test(document.title), document.title);
       $$('.side-lang button').find(b => b.textContent === 'RU').click(); await wait(20);
       check('products: open-in-new-tab link kept', $('#app .products-embed-head a[target=_blank]')?.href === 'https://catalog.tts.international/tr/ru');
       const logo = $('.academy-sidebar-logo'); await until(() => logo.complete && logo.naturalWidth, 60000);
@@ -344,10 +344,13 @@
       setPage('profile'); await until(() => $('#au-pass'));
       check('profile: password change form with the current password', !!$('#au-pass [name=current]') && !!$('#au-pass [name=password2]'));
       // the first viewing goes in order: a lesson further down is turned away, the page goes to the next one
+      setPage('dashboard'); await wait(60);
+      check('top bar: the yellow note with three rules comes first', document.querySelector('.top-invites')?.firstElementChild?.classList.contains('top-invite-hint') && document.querySelectorAll('.top-invite-hint .td-rules li').length === 3 && /три факта|three facts|üç fakt|üç gerçe/.test($('.top-invite-hint')?.textContent || ''), $('.top-invite-hint')?.textContent);
+      check('top bar: two dialogues, closed until clicked', document.querySelectorAll('.top-invites .top-dialog').length === 2 && !$('.top-dialog.td-2').open && document.querySelectorAll('.td-2 .td-line').length === 11 && !$('.top-dialog.td-1').open && /1/.test($('.top-dialog.td-1 summary').textContent));
+      $('.top-dialog.td-1 summary').click(); await until(() => $('.top-dialog.td-1')?.open);
+      check('top bar: dialogue 1 opens with 11 lines', $('.top-dialog.td-1').open && document.querySelectorAll('.td-1 .td-line').length === 11 && /надёжный|etibarlı|reliable/.test($('.td-1').textContent));
       setPage('academy'); await wait(60);
-      check('top bar: the instruction stands above the three invitations', document.querySelector('.top-invites')?.firstElementChild?.classList.contains('top-invite-hint') && /три факта|three facts|üç fakt|üç gerçe/.test($('.top-invite-hint')?.textContent || ''), $('.top-invite-hint')?.textContent);
-      check('top bar: a second invitation line under the first', document.querySelectorAll('.top-invites > .top-invite').length === 3 && /^\(.+\) /.test($('.top-invite3')?.textContent || '') && /Academy|Академия|Akademiyas/.test($('.top-invite3')?.textContent || '') && /отбор новых партнёров|selected right now|tərəfdaşların seçimi/i.test($('.top-invite2')?.textContent || ''), $('.top-invite2')?.textContent);
-      check('top bar: the invitation line next to the section name', /надёжный бизнес|etibarlı biznes|reliable business/.test($('.top-invite')?.textContent || ''), $('.top-invite')?.textContent);
+      check('top bar: invitations only on the home page', !$('.top-invites') && /Главная страница|Home page|Ana səhifə/.test($('.side').textContent));
       check('academy: teal warning above the modules', !!$('.course-modules .exam-warn') && getComputedStyle($('.exam-warn')).color === 'rgb(11, 107, 102)' && getComputedStyle($('.exam-warn')).backgroundColor === 'rgb(226, 245, 243)');
       check('academy: exam card right after module 27, no module number', !!$('[data-lesson="m27"] + .exam-card') && !$('.exam-card .lesson-no') && /\/img\/exam\/\w\w\.jpg$/.test($('.exam-card img')?.src || ''));
       document.querySelector('.seq-notice')?.remove();
