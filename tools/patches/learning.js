@@ -155,7 +155,7 @@ function refLockedHtml(){
 }
 
 // ---- «Академия»: the intro lessons by meeting day (the tests are taken in the «Тесты» section only)
-const PREP_DAYS=[['p2','p3','p4'],['p5']];
+const PREP_DAYS=[['p2','p3'],['p4','p5']];
 const PREP_DAY_TX={ru:['Первый день встречи','Второй день встречи'],az:['Görüşün birinci günü','Görüşün ikinci günü'],
   en:['Meeting day 1','Meeting day 2'],tr:['Görüşmenin birinci günü','Görüşmenin ikinci günü'],
   uk:['Перший день зустрічі','Другий день зустрічі'],ka:['შეხვედრის პირველი დღე','შეხვედრის მეორე დღე'],

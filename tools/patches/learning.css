@@ -32,4 +32,6 @@
 .course-part .prep-day{margin:30px 0 14px;font-size:19px;font-weight:800;color:#0b6b6b;display:flex;align-items:center;gap:10px}
 .course-part .prep-day::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(#14b8a6,#0b6b6b)}
 .course-part h2+.prep-day{margin-top:10px}
+.course-part .lesson-grid.prep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:750px){.course-part .lesson-grid.prep-grid{grid-template-columns:1fr}}
 </style>
