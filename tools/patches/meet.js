@@ -382,7 +382,7 @@ function mtWaitNote(alone){const el=document.getElementById('mt-wait'); if(el) e
 
 // ---- «Показать материал»: a lesson video opens on every participant's own device, the presenter controls it
 function mtVideos(){
-  // every lesson video that can be shown, each marked with its block: intro lectures, final meeting, modules, technical
+  // every lesson video that can be shown, each marked with its block: meeting day 1, day 2 (as in the Academy), modules, technical
   const p=typeof currentProgress==='function'?currentProgress():{}, next=typeof seqNext==='function'?seqNext():null;
   const locked=k=>typeof seqRuleOn==='function'&&seqRuleOn()&&typeof SEQ_ORDER!=='undefined'&&SEQ_ORDER.includes(k)&&!p[k]&&k!==next;
   const tech=typeof TECH_KEYS!=='undefined'?TECH_KEYS.map((key,i)=>({key,tech:i+1})):[];
@@ -390,9 +390,10 @@ function mtVideos(){
     const url=state.videoLinks[item.key]||''; let src='';
     try{const u=new URL(url,location.href); if(u.origin===location.origin&&/^\/media\/[0-9a-f]{32}\.[a-z0-9]{2,5}$/.test(u.pathname)) src=u.pathname;}catch{}
     if(!src||item.testId||locked(item.key)) return null;
-    const group=item.tech?'tech':item.key==='p5'?'final':item.key[0]==='p'?'intro':'modules';
+    const group=item.tech?'tech':item.key[0]==='p'?(PREP_DAYS[1].includes(item.key)?'day2':'day1'):'modules';
     const title=item.tech?`${typeof techt==='function'?techt('item'):'🛠'} ${item.tech}`:lessonName(item);
-    return {key:item.key,src,title,group,cover:coverOf((web.lessons||{})[item.key]||{})};
+    const l=(web.lessons||{})[item.key]||{};
+    return {key:item.key,src,title,group,cover:coverOf(l),min:((l.minutes)||{})[src]||0};
   }).filter(Boolean);
 }
 // the next lesson of the same block (preparatory videos, then modules 1 … 27; tests skipped), as in the Academy
@@ -402,13 +403,13 @@ function mtNextVideo(src){
 }
 function mtPick(){
   document.getElementById('mt-pick')?.remove();
-  const list=mtVideos();
+  const list=mtVideos(), days=PREP_DAY_TX[state.lang]||PREP_DAY_TX.en;
   const el=document.createElement('div'); el.id='mt-pick'; el.className='mt-pick';
   el.innerHTML=`<div class="mt-pick-box card"><div class="mt-pick-head"><b>📺 ${esc(mtt('material'))}</b><button class="btn ghost sm" type="button" data-mt-pick-close>✕</button></div>
     <p class="small muted">${esc(mtt('pickLead'))}</p>
-    ${list.length?`<div class="mt-pick-list">${['intro','final','modules','tech'].map(g=>{ const items=list.filter(v=>v.group===g); if(!items.length) return '';
-      return `<div class="mt-pick-group">${g==='tech'&&typeof techt==='function'?`<h4>🛠 ${esc(techt('title'))}</h4>`:''}<div class="mt-pick-grid">${items.map(v=>`<button type="button" class="mt-pick-item" data-mt-pick-src="${esc(v.src)}" data-mt-pick-title="${esc(v.title)}">
-      ${v.cover?`<img src="${esc(v.cover)}" alt="" loading="lazy">`:'<span class="mt-pick-ph">▶</span>'}<span>${esc(v.title)}</span></button>`).join('')}</div></div>`; }).join('')}</div>`
+    ${list.length?`<div class="mt-pick-list">${['day1','day2','modules','tech'].map(g=>{ const items=list.filter(v=>v.group===g), day=g.startsWith('day'); if(!items.length) return '';
+      return `<div class="mt-pick-group">${day?`<h4>${esc(days[g==='day1'?0:1])}</h4>`:g==='tech'&&typeof techt==='function'?`<h4>🛠 ${esc(techt('title'))}</h4>`:''}<div class="mt-pick-grid${day?' mt-pick-days':''}">${items.map(v=>`<button type="button" class="mt-pick-item" data-mt-pick-src="${esc(v.src)}" data-mt-pick-title="${esc(v.title)}">
+      <span class="mt-pick-pic">${v.cover?`<img src="${esc(v.cover)}" alt="" loading="lazy">`:'<span class="mt-pick-ph">▶</span>'}${lessonMinHtml(v.min)}</span><span>${esc(v.title)}</span></button>`).join('')}</div></div>`; }).join('')}</div>`
       :`<p>${esc(mtt('noVideos'))}</p>`}</div>`;
   mtStage().append(el);
 }

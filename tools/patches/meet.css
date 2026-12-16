@@ -76,6 +76,9 @@ body.mt-on{overflow:hidden}
 .mt-pick-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;gap:22px;padding:2px 4px 6px 2px}
 .mt-pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media (max-width:640px){.mt-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mt-pick-grid.mt-pick-days{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mt-pick-pic{position:relative;display:block}.mt-pick-pic img{display:block}.mt-pick-item{align-content:start}
+.mt-pick-pic .lesson-min{right:6px;bottom:6px}@media (max-width:640px){.mt-pick-pic .lesson-min{font-size:10px;padding:3px 6px;right:4px;bottom:4px}}
 .mt-pick-group h4{margin:0 0 8px;font-size:14px;color:var(--teal-ink)}
 .mt-pick-group+.mt-pick-group{border-top:1px solid var(--line);padding-top:18px}
 .mt-pick-item{display:grid;gap:6px;text-align:left;background:var(--teal-wash);border:1px solid var(--line);border-radius:12px;padding:8px;color:var(--ink);font-weight:700;font-size:13px}

@@ -864,7 +864,8 @@ function lessonMaterials(key) {""",
     # 65. Lesson covers show how long the video is: «⏱ 5 мин» (seconds rounded to whole minutes, by the server).
     ('  const img=`<img src="${esc(new URL(cover,location.href).href)}" alt="" loading="lazy" decoding="async">`;',
      '  let lmin=0; try{ lmin=((l.minutes)||{})[new URL(url,location.href).pathname]||0; }catch{}\n'
-     '  const img=`<img src="${esc(new URL(cover,location.href).href)}" alt="" loading="lazy" decoding="async">`+(lmin?`<span class="lesson-min">⏱ ${lmin} ${({ru:\'мин\',az:\'dəq\',en:\'min\',tr:\'dk\',uk:\'хв\',ka:\'წთ\',uz:\'daq\',kk:\'мин\',mn:\'мин\',ky:\'мүн\'})[state.lang]||\'min\'}</span>`:\'\');', 1),
+     '  const img=`<img src="${esc(new URL(cover,location.href).href)}" alt="" loading="lazy" decoding="async">`+lessonMinHtml(lmin);', 1),
+    ('function renderPage(){', 'function lessonMinHtml(n){return n?`<span class="lesson-min">⏱ ${n} ${({ru:\'мин\',az:\'dəq\',en:\'min\',tr:\'dk\',uk:\'хв\',ka:\'წთ\',uz:\'daq\',kk:\'мин\',mn:\'мин\',ky:\'мүн\'})[state.lang]||\'min\'}</span>`:\'\';}\nfunction renderPage(){', 1),
     ('</style>', '.lesson-min{position:absolute;right:8px;bottom:8px;background:rgba(0,40,44,.78);color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;pointer-events:none;letter-spacing:.2px}</style>', 1),
     # 64. Stage 1 (p2) is called «История успеха» (the lesson is Alex's story), not «Финансовая грамотность».
     ("{key:'p2', names:['Финансовая грамотность','Maliyyə savadlılığı','Financial literacy','Finansal okuryazarlık']}",
