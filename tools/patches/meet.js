@@ -584,6 +584,7 @@ async function mtRetryMedia(){
   for(const c of Object.values(mt.pcs)) await mtAttach(c);
   mtFxRestore();
   mtDraw(); for(const id of Object.keys(mt.pcs)) mtTile(id); mtBroadcast();
+  mtMicSettle();                                               // a lesson may be playing: the iPad's microphone goes off again
 }
 
 // ---- a phone may block the others' sound until the person taps the page once
@@ -752,25 +753,39 @@ function mtVolSet(pct){ mtVolPref(pct); mtAudioCtx(); mtVolApply(); }
 // only the iPad: its own speaker is turned down hard while the microphone is on (to avoid echo); with headphones, and on the
 // iPhone, the sound is fine
 function mtIPad(){ const u=navigator.userAgent; return !/iPhone|iPod|Android/.test(u)&&(/iPad/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)); }
-async function mtIosShowMic(playing){
+// The wish (lesson playing or not) is kept apart from what the microphone is doing now: switching a microphone on takes a
+// second or two, and the next video may start meanwhile; the page may also switch it on itself (back from the background,
+// «allow the microphone»). Seen live: the first video was loud and the second one quiet, so every path ends in mtMicSettle().
+function mtIosShowMic(playing){
   if(!mt||mt.phase!=='in'||!mtIPad()) return;
-  if(playing&&mt.show&&!mt.show.mine){
-    if(mt.micHold||!mt.micTrack||mt.micTrack.readyState!=='live') return;
-    mt.micHold={on:mt.micTrack.enabled};
-    try{ mt.micTrack.stop(); mt.local.removeTrack(mt.micTrack); }catch{}
-    mt.micTrack=null; mtSwapVideo(); mtCtl(); mtBroadcast();
-    mtNotice('🎙 '+mtt('micShowOff'),6000);
-    return;
+  mt.micQuiet=!!(playing&&mt.show&&!mt.show.mine);
+  if(mt.micQuiet&&mt.micSeen!==mt.show.src){                   // one line per video in the server log: was the microphone really off
+    mt.micSeen=mt.show.src;
+    setTimeout(()=>{ if(mt&&mt.show&&mt.micQuiet) mtDiagSend('ipad-mic',{mic:(mt.micTrack&&mt.micTrack.readyState)||'off',hold:!!mt.micHold,title:String(mt.show.title).slice(0,40)}); },8000);
   }
-  if(!mt.micHold||mt.micBusy) return;
-  mt.micBusy=true;
-  try{
-    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-    const t=st.getAudioTracks()[0];
-    if(t&&mt&&mt.local){ t.enabled=mt.micHold.on; mt.micTrack=t; mt.local.addTrack(t); mt.micHold=null; mtSwapVideo(); mtCtl(); mtBroadcast(); }
-    else st.getTracks().forEach(x=>x.stop());
-  }catch{}
-  if(mt) mt.micBusy=false;
+  return mtMicSettle();
+}
+function mtMicOff(){                                            // really off, so that the iPad leaves the «phone call» sound
+  const live=((mt.local&&mt.local.getAudioTracks())||[]).filter(t=>t.readyState==='live');
+  if(mt.micTrack&&mt.micTrack.readyState==='live'&&!live.includes(mt.micTrack)) live.push(mt.micTrack);
+  if(!live.length) return false;
+  if(!mt.micHold) mt.micHold={on:!!(mt.micTrack&&mt.micTrack.enabled)};
+  for(const t of live){ try{ t.stop(); mt.local.removeTrack(t); }catch{} }
+  mt.micTrack=null; mtSwapVideo(); mtCtl(); mtBroadcast();
+  return true;
+}
+async function mtMicSettle(){
+  if(!mt||mt.phase!=='in'||!mtIPad()||mt.micBusy) return;       // the one that is busy checks the wish again when it is done
+  if(mt.micQuiet){ if(mtMicOff()) mtNotice('🎙 '+mtt('micShowOff'),6000); return; }
+  if(!mt.micHold) return;
+  if(mt.micTrack&&mt.micTrack.readyState==='live'){ mt.micHold=null; return; }    // switched on by another way already
+  const me=mt; me.micBusy=true;
+  let got=null;
+  try{ got=(await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})).getAudioTracks()[0]||null; }catch{}
+  me.micBusy=false;
+  if(mt!==me||!me.local||me.phase!=='in'){ got&&got.stop(); return; }
+  if(me.micQuiet){ got&&got.stop(); return mtMicSettle(); }      // the next video has started in the meantime
+  if(got){ got.enabled=me.micHold?me.micHold.on:true; me.micTrack=got; me.local.addTrack(got); me.micHold=null; mtSwapVideo(); mtCtl(); mtBroadcast(); }
 }
 function mtVolAttach(v){
   mt.vol=null;
@@ -850,6 +865,7 @@ async function mtTurnOn(kind){
   // no access yet (the browser never allowed it): ask the browser again — this tap counts as the person's consent
   if((wantMic&&!mt.micTrack)||(wantCam&&!mt.camTrack)) await mtRetryMedia();
   if(wantMic&&mt.micTrack) mt.micTrack.enabled=true;
+  else if(wantMic&&mt.micHold) mt.micHold.on=true;             // it comes on by itself when the lesson stops
   if(wantCam&&mt.camTrack) mt.camTrack.enabled=true;
   mtCtl(); mtTile('me'); mtBroadcast();
 }

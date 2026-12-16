@@ -1,42 +1,42 @@
 const MT_SCRIPT_INTRO={
 ru:{label:"Знакомство",body:[
-"Здравствуйте, «А»! Добро пожаловать на бизнес-собеседование. Вы здесь по приглашению «Б» — человека, которого я уважаю и ценю. Сегодня мы вместе посмотрим видеопрезентацию. Но сначала я хочу познакомить вас с одним из её главных героев — Алексом. За шесть минут вы узнаете его историю успеха. Затем мы решим, стоит ли переходить к презентации. Готовы послушать историю Алекса?",
+"Здравствуйте, «имя кандидата»! Добро пожаловать на бизнес-собеседование. Сегодня вы здесь по приглашению человека, которого мы очень ценим, — «имя пригласившего». Наша встреча займёт 1 час. Всю информацию вы получите из видеопрезентации. Но сначала я хочу познакомить вас с её главным героем — Алексом. За 6 минут вы посмотрите историю успеха Алекса. После этого 6-минутного видео мы подведём короткий итог и вместе решим, переходить ли к презентации. Готовы послушать историю успеха Алекса?",
 ["Кандидат", "Да, конечно."],
 ["Ведущий", "Тогда присаживайтесь поудобнее. Приятного просмотра!"]]},
 az:{label:"Tanışlıq",body:[
-"Salam, A! Biznes müsahibəsinə xoş gəlmisiniz. Sizi hörmət etdiyim və dəyər verdiyim B dəvət edib. Təqdimatdan əvvəl sizi Alekslə tanış etmək istəyirəm. Altı dəqiqə ərzində onun uğur hekayəsini izləyəcəksiniz. Sonra təqdimata keçib-keçməyəcəyimizə birlikdə qərar verəcəyik. Hazırsınız?",
+"Salam, «namizədin adı»! Biznes müsahibəsinə xoş gəlmisiniz. Bu gün burada çox dəyər verdiyimiz insanın — «dəvət edənin adı» — dəvəti ilə iştirak edirsiniz. Görüşümüz 1 saat çəkəcək. Bütün məlumatı video təqdimatdan alacaqsınız. Amma əvvəlcə sizi təqdimatın baş qəhrəmanı Alekslə tanış etmək istəyirəm. 6 dəqiqə ərzində Aleksin uğur hekayəsini izləyəcəksiniz. Bu 6 dəqiqəlik video əsasında mövzumuzu qısaca yekunlaşdırdıqdan sonra təqdimata keçib-keçməyəcəyimizə birlikdə qərar verəcəyik. Aleksin uğur hekayəsini dinləməyə hazırsınız?",
 ["Namizəd", "Bəli, əlbəttə."],
 ["Aparıcı", "Elə isə rahat əyləşin. Xoş seyirlər!"]]},
 en:{label:"Welcome",body:[
-"Hello, A! Welcome to your business interview. B, someone I respect and value, invited you. Before the presentation, let me introduce Alex. In six minutes you’ll see his success story. Then we’ll decide together whether to continue. Ready to watch?",
+"Hello, “candidate’s name”! Welcome to your business interview. You are here today at the invitation of someone we value very much, “inviter’s name”. Our meeting will take 1 hour. You will get all the information from a video presentation. But first, I’d like to introduce you to its main character, Alex. In 6 minutes you’ll watch Alex’s success story. After this 6-minute video we’ll briefly sum up the topic and decide together whether to move on to the presentation. Are you ready to hear Alex’s success story?",
 ["Candidate", "Yes, of course."],
 ["Host", "Make yourself comfortable. Enjoy the video!"]]},
 tr:{label:"Tanışma",body:[
-"Merhaba “A”! İş görüşmesine hoş geldiniz. Bugün burada saygı duyduğum ve değer verdiğim “B”nin daveti üzerine bulunuyorsunuz. Birlikte bir video sunumu izleyeceğiz. Önce sizi sunumun başkahramanlarından biri olan Aleks’le tanıştırmak istiyorum. Altı dakikada onun başarı hikâyesini öğreneceksiniz. Sonra sunuma geçip geçmeyeceğimize birlikte karar vereceğiz. Aleks’in hikâyesini dinlemeye hazır mısınız?",
+"Merhaba “adayın adı”! İş görüşmesine hoş geldiniz. Bugün burada çok değer verdiğimiz “davet edenin adı” daveti üzerine bulunuyorsunuz. Görüşme süremiz 1 saat. Bilgilenmeniz video sunumla gerçekleşecek. Ama önce sizi sunumun başkahramanı olan Aleks’le tanıştırmak istiyorum. 7 dakikada Aleks’in başarı hikâyesini izleyeceksiniz. 7 dakikalık bu video üzerinden konumuzu özetledikten sonra sunuma geçip geçmeyeceğimize birlikte karar vereceğiz. Aleks’in başarı hikâyesini dinlemeye hazır mısınız?",
 ["Aday", "Evet, elbette."],
 ["Sunucu", "O hâlde rahatınıza bakın. İyi seyirler!"]]},
 uk:{label:"Знайомство",body:[
-"Вітаю, «А»! Раді бачити вас на діловій співбесіді. Ви тут на запрошення «Б» — людини, яку я поважаю й ціную. Перед презентацією познайомимося з Алексом. За шість хвилин ви дізнаєтеся його історію успіху. Потім разом вирішимо, чи переходити до презентації. Готові?",
+"Вітаю, «ім’я кандидата»! Ласкаво просимо на бізнес-співбесіду. Сьогодні ви тут на запрошення людини, яку ми дуже цінуємо, — «ім’я того, хто запросив». Наша зустріч триватиме 1 годину. Усю інформацію ви отримаєте з відеопрезентації. Але спершу я хочу познайомити вас із її головним героєм — Алексом. За 6 хвилин ви переглянете історію успіху Алекса. Після цього 6-хвилинного відео ми коротко підсумуємо тему й разом вирішимо, чи переходити до презентації. Готові послухати історію успіху Алекса?",
 ["Кандидат", "Так, звісно."],
 ["Ведучий", "Влаштовуйтеся зручніше. Приємного перегляду!"]]},
 ka:{label:"გაცნობა",body:[
-"გამარჯობა, „ა“! კეთილი იყოს თქვენი მობრძანება საქმიან გასაუბრებაზე. თქვენ აქ „ბ“-მ მოგიწვიათ, ადამიანმა, რომელსაც პატივს ვცემ და ვაფასებ. პრეზენტაციამდე მინდა ალექსი გაგაცნოთ. ექვს წუთში მის წარმატების ისტორიას ნახავთ. შემდეგ ერთად გადავწყვეტთ, გადავიდეთ თუ არა პრეზენტაციაზე. მზად ხართ?",
+"გამარჯობა, „კანდიდატის სახელი“! კეთილი იყოს თქვენი მობრძანება საქმიან გასაუბრებაზე. დღეს აქ იმ ადამიანის მოწვევით ხართ, რომელსაც ძალიან ვაფასებთ: „მომწვევის სახელი“. ჩვენი შეხვედრა 1 საათს გაგრძელდება. მთელ ინფორმაციას ვიდეოპრეზენტაციიდან მიიღებთ. მაგრამ ჯერ მინდა მისი მთავარი გმირი, ალექსი, გაგაცნოთ. 6 წუთში ალექსის წარმატების ისტორიას ნახავთ. ამ 6-წუთიანი ვიდეოს შემდეგ თემას მოკლედ შევაჯამებთ და ერთად გადავწყვეტთ, გადავიდეთ თუ არა პრეზენტაციაზე. მზად ხართ, მოუსმინოთ ალექსის წარმატების ისტორიას?",
 ["კანდიდატი", "დიახ, რა თქმა უნდა."],
 ["წამყვანი", "მაშინ მოხერხებულად მოეწყვეთ. სასიამოვნო ნახვას გისურვებთ!"]]},
 uz:{label:"Tanishuv",body:[
-"Salom, A! Ish yuzasidan suhbatga xush kelibsiz. Sizni men hurmat qiladigan va qadrlaydigan B taklif qildi. Taqdimotdan oldin sizni Aleks bilan tanishtirmoqchiman. Olti daqiqada uning muvaffaqiyat hikoyasini ko‘rasiz. Keyin taqdimotga o‘tish yoki o‘tmaslikni birga hal qilamiz. Tayyormisiz?",
+"Salom, “nomzodning ismi”! Ish yuzasidan suhbatga xush kelibsiz. Bugun siz bu yerda biz juda qadrlaydigan inson — “taklif qilganning ismi” taklifi bilan qatnashyapsiz. Uchrashuvimiz 1 soat davom etadi. Barcha ma’lumotni video taqdimotdan olasiz. Lekin avval sizni taqdimotning bosh qahramoni Aleks bilan tanishtirmoqchiman. 6 daqiqada Aleksning muvaffaqiyat hikoyasini ko‘rasiz. Shu 6 daqiqalik video asosida mavzuni qisqacha yakunlab, taqdimotga o‘tish yoki o‘tmaslikni birga hal qilamiz. Aleksning muvaffaqiyat hikoyasini tinglashga tayyormisiz?",
 ["Nomzod", "Ha, albatta."],
 ["Boshlovchi", "Unda qulayroq o‘tiring. Marhamat, tomosha qiling!"]]},
 kk:{label:"Танысу",body:[
-"Сәлеметсіз бе, «А»! Іскерлік сұхбатқа қош келдіңіз. Сізді өзім құрметтейтін әрі бағалайтын «Б» шақырды. Таныстырылымға дейін сізді Алекспен таныстырғым келеді. Алты минутта оның табыс тарихын көресіз. Содан соң таныстырылымға өтетінімізді бірге шешеміз. Дайынсыз ба?",
+"Сәлеметсіз бе, «үміткердің аты»! Іскерлік сұхбатқа қош келдіңіз. Бүгін сіз мұнда біз өте жоғары бағалайтын адамның — «шақырған адамның аты» — шақыруымен отырсыз. Кездесуіміз 1 сағатқа созылады. Барлық ақпаратты бейнетаныстырылымнан аласыз. Бірақ алдымен сізді оның басты кейіпкері Алекспен таныстырғым келеді. 6 минутта Алекстің табыс тарихын көресіз. Осы 6 минуттық бейнежазбадан кейін тақырыпты қысқаша қорытындылап, таныстырылымға өту-өтпеуімізді бірге шешеміз. Алекстің табыс тарихын тыңдауға дайынсыз ба?",
 ["Үміткер", "Иә, әрине."],
 ["Жүргізуші", "Ыңғайланып отырыңыз. Тамашалаңыз!"]]},
 mn:{label:"Танилцах",body:[
-"Сайн байна уу, А? Бизнесийн ярилцлагад тавтай морил! Таныг миний хүндэлж явдаг Б урьсан. Танилцуулгын өмнө таныг Алекстай танилцуулъя. Зургаан минутын дотор түүний амжилтын түүхийг үзнэ. Дараа нь танилцуулга руу шилжих эсэхээ хамт шийдье. Бэлэн үү?",
+"Сайн байна уу, «нэр дэвшигчийн нэр»! Бизнесийн ярилцлагад тавтай морил! Та өнөөдөр бидний маш их хүндэлдэг «урьсан хүний нэр»-ийн урилгаар энд байна. Бидний уулзалт 1 цаг үргэлжилнэ. Та бүх мэдээллийг видео танилцуулгаас авна. Гэхдээ эхлээд таныг танилцуулгын гол баатар Алекстай танилцуулмаар байна. 6 минутад та Алексийн амжилтын түүхийг үзнэ. Энэ 6 минутын видеоны дараа сэдвээ товч дүгнээд, танилцуулга руу шилжих эсэхээ хамтдаа шийднэ. Алексийн амжилтын түүхийг сонсоход бэлэн үү?",
 ["Нэр дэвшигч", "Тийм ээ, мэдээж."],
 ["Хөтлөгч", "Тухтай суугаарай. Ингээд үзэцгээе!"]]},
 ky:{label:"Таанышуу",body:[
-"Саламатсызбы, «А»! Ишкердик маекке кош келиңиз. Сизди мен сыйлаган жана баалаган «Б» чакырды. Презентацияга чейин Алекс менен тааныштырайын. Алты мүнөттө анын ийгилик баянын көрөсүз. Андан соң презентацияга өтөрүбүздү чогуу чечебиз. Даярсызбы?",
+"Саламатсызбы, «талапкердин аты»! Ишкердик маекке кош келиңиз. Бүгүн сиз бул жерде биз абдан баалаган адамдын — «чакырган адамдын аты» — чакыруусу менен отурасыз. Жолугушуубуз 1 саатка созулат. Бардык маалыматты видео презентациядан аласыз. Бирок адегенде сизди анын башкы каарманы Алекс менен тааныштыргым келет. 6 мүнөттө Алекстин ийгилик баянын көрөсүз. Ушул 6 мүнөттүк видеодон кийин теманы кыскача жыйынтыктап, презентацияга өтөбүзбү же жокпу, чогуу чечебиз. Алекстин ийгилик баянын угууга даярсызбы?",
 ["Талапкер", "Ооба, албетте."],
 ["Алып баруучу", "Ыңгайлуу отуруңуз. Анда эмесе, көрөлү!"]]}
 };
