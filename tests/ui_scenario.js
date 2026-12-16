@@ -573,7 +573,7 @@
       check('tests page: local-only note hidden online', !/только для пользователей этого браузера/.test($('#app').textContent));
       $('button[onclick="createTestLink(1)"]').click();
       const url = await until(() => $('.modal .linktext')?.textContent);
-      check('send-test: personal test link created on the server', url && /#take=/.test(url), url);
+      check('send-test: personal test link created on the server', url && /&v=fit#take=/.test(url), url);
       results.push({ name: 'test-link', ok: true, detail: url || '' });
       closeModal(); await wait(100);
       check('send-test: link listed as waiting', await until(() => /Ожидает|Gözləyir|Pending|Bekliyor/.test($('#app').textContent)), ($('#app table')?.textContent || 'NO TABLE: ' + $('#app').textContent.slice(-200)));

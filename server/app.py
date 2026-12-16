@@ -120,12 +120,27 @@ PAGE_TITLES = {'ru': 'Академия успеха', 'az': 'Uğur Akademiyası'
 OG_LOCALES = {'ru': 'ru_RU', 'az': 'az_AZ', 'en': 'en_US', 'tr': 'tr_TR', 'uk': 'uk_UA', 'ka': 'ka_GE',
               'uz': 'uz_UZ', 'kk': 'kk_KZ', 'mn': 'mn_MN', 'ky': 'ky_KG'}
 
+# What a shared link is for (?v=...): the preview title names the test or the meeting before the Academy's name.
+LINK_TITLES = {
+    'fit': {'ru': 'Тест на соответствие', 'az': 'Uyğunluq testi', 'en': 'Suitability test', 'tr': 'Uygunluk testi',
+            'uk': 'Тест на відповідність', 'ka': 'შესაბამისობის ტესტი', 'uz': 'Moslik testi', 'kk': 'Сәйкестік тесті',
+            'mn': 'Тохирох эсэхийг үнэлэх тест', 'ky': 'Шайкештик тести'},
+    'final': {'ru': 'Итоговый тест', 'az': 'Yekun test', 'en': 'Final test', 'tr': 'Final testi',
+              'uk': 'Підсумковий тест', 'ka': 'საბოლოო ტესტი', 'uz': 'Yakuniy test', 'kk': 'Қорытынды тест',
+              'mn': 'Эцсийн тест', 'ky': 'Жыйынтыктоочу тест'},
+    'meet': {'ru': 'Онлайн-бизнес-собеседование', 'az': 'Onlayn biznes müsahibəsi', 'en': 'Online business interview',
+             'tr': 'Online iş görüşmesi', 'uk': 'Онлайн-бізнес-співбесіда', 'ka': 'ონლაინ ბიზნეს-გასაუბრება',
+             'uz': 'Onlayn ish yuzasidan suhbat', 'kk': 'Онлайн іскерлік сұхбат', 'mn': 'Онлайн бизнесийн ярилцлага',
+             'ky': 'Онлайн ишкердик маек'},
+}
 
-def page_head_lang(page: bytes, lang: str) -> bytes:
+
+def page_head_lang(page: bytes, lang: str, kind: str = '') -> bytes:
     lang = lang if lang in PAGE_TITLES else 'ru'
-    title = html.escape(PAGE_TITLES[lang])
+    site = html.escape(PAGE_TITLES[lang])
+    title = f'{html.escape(LINK_TITLES[kind][lang])} · {site}' if kind in LINK_TITLES else site
     head = (f'<title>{title}</title><meta property="og:title" content="{title}">'
-            f'<meta property="og:site_name" content="{title}"><meta property="og:type" content="website">'
+            f'<meta property="og:site_name" content="{site}"><meta property="og:type" content="website">'
             f'<meta property="og:locale" content="{OG_LOCALES[lang]}">')
     text = page.decode('utf-8')
     # the site has its own 10 languages: a browser's automatic translation would "translate" the text already in the chosen
@@ -300,7 +315,8 @@ class Handler(BaseHTTPRequestHandler):
         if path in ('/', ''):
             return self.redirect('/academy')
         if path in ('/academy', '/academy.html', '/academy/'):
-            page = page_head_lang(page_with_config(self.cfg), (parse_qs(url.query).get('l') or ['ru'])[0])
+            query = parse_qs(url.query)
+            page = page_head_lang(page_with_config(self.cfg), (query.get('l') or ['ru'])[0], (query.get('v') or [''])[0])
             if self.cfg.test_mode and 'uitest=' in url.query:
                 page = page.replace(b'</body>', b'<script src="/__test/scenario.js"></script></body>')
             return self.send_html(200, page)

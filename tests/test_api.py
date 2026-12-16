@@ -179,6 +179,14 @@ class ApiTest(unittest.TestCase):
         self.assertIn('og:title" content="Başarı Akademisi"', text)
         self.assertIn('<html lang="tr" translate="no">', text)
         self.assertIn('<meta name="google" content="notranslate">', text)
+        # ... and names what the link is for: a test or a meeting
+        for kind, name in (('fit', 'Uygunluk testi'), ('final', 'Final testi'), ('meet', 'Online iş görüşmesi')):
+            text = c.call(f'/academy?l=tr&v={kind}')[1]
+            self.assertIn(f'og:title" content="{name} · Başarı Akademisi"', text)
+        self.assertIn('og:title" content="Başarı Akademisi"', c.call('/academy?l=tr&v=zzz')[1])
+        from app import LINK_TITLES, PAGE_TITLES
+        for names in LINK_TITLES.values():
+            self.assertEqual(set(names), set(PAGE_TITLES))
         status, text = c.call('/academy?l=xx')
         self.assertIn('<title>Академия успеха</title>', text)
         for path in ('/academy', '/academy.html'):

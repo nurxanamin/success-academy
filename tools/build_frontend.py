@@ -815,7 +815,7 @@ function lessonMaterials(key) {""",
     # 56. (patch 56) The candidate test link carries the sender's cabinet language (like the referral links):
     #     a candidate opens the test in the language the partner works in, not in the browser's language.
     ("  const url=livePage('#take='+encodeURIComponent(token));",
-     "  const url=livePage('#'+new URLSearchParams({take:token,lang:state.lang}));", 1),
+     "  const url=livePage('#'+new URLSearchParams({take:token,lang:state.lang}),{1:'fit',2:'final'}[id]);", 1),
     # 57. (patch 57) «Объём»: the same colours and background with depth (layered shadows, raised cards, convex
     #     buttons) and the background circles brighter and larger. Styles: tools/patches/depth.css (last, so it wins).
     ('</style>', (ROOT / 'tools' / 'patches' / 'depth.css').read_text(encoding='utf-8') + '</style>', 1),
@@ -873,7 +873,7 @@ function lessonMaterials(key) {""",
     # 63. Everything sent from the site follows the language the cabinet is switched to: shared links carry ?l=<lang>
     #     (the server writes the link preview title in that language) and the result message is translated.
     ("const livePage = hash => (online ? new URL('/academy.html',location.href).href : academyOrigin+'/academy.html') + hash;",
-     "const livePage = hash => (online ? new URL('/academy.html',location.href).href : academyOrigin+'/academy.html') + '?l=' + encodeURIComponent((typeof state!=='undefined'&&state.lang)||'ru') + hash;", 1),
+     "const livePage = (hash, kind) => (online ? new URL('/academy.html',location.href).href : academyOrigin+'/academy.html') + '?l=' + encodeURIComponent((typeof state!=='undefined'&&state.lang)||'ru') + (kind?'&v='+kind:'') + hash;", 1),
     ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'share_msg.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
     ("let message=`${ui('academy')}\\n${r.testName}\\nКандидат: ${r.name}\\nИтог: ${r.score}/${r.max}\\n${r.answers.map((a,i)=>`${i+1}. ${a.score} балл. — ${a.option}`).join('\\n')}`;",
      "let message=shareMsg(r);", 1),

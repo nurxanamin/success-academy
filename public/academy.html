@@ -6106,7 +6106,7 @@ function mtNotice(text,ms){
   return d;
 }
 // the link carries the sender's cabinet language: a candidate without a cabinet sees the meeting in it
-function mtLink(code){return location.origin+'/academy?l='+encodeURIComponent(state.lang||'ru')+'#meet='+encodeURIComponent(code)+'&lang='+encodeURIComponent(state.lang||'ru');}
+function mtLink(code){return location.origin+'/academy?l='+encodeURIComponent(state.lang||'ru')+'&v=meet#meet='+encodeURIComponent(code)+'&lang='+encodeURIComponent(state.lang||'ru');}
 function mtCodeFrom(v){
   v=String(v||'').trim(); const m=v.match(/meet=([A-Za-z0-9_\-]{8,24})/); if(m) return m[1];
   return /^[A-Za-z0-9_\-]{8,24}$/.test(v)?v:'';
@@ -7966,7 +7966,7 @@ function renderLocked(title,desc){return `<h1>${esc(title)}</h1><p class="lead">
 const online = /^https?:$/.test(location.protocol);
 const academyConfig = Object.assign({origin:'http://localhost:8080',signin:'/signin',signout:'/signout'}, window.ACADEMY_CONFIG||{});
 const academyOrigin = online ? location.origin : String(academyConfig.origin).replace(/\/+$/,'');
-const livePage = hash => (online ? new URL('/academy.html',location.href).href : academyOrigin+'/academy.html') + '?l=' + encodeURIComponent((typeof state!=='undefined'&&state.lang)||'ru') + hash;
+const livePage = (hash, kind) => (online ? new URL('/academy.html',location.href).href : academyOrigin+'/academy.html') + '?l=' + encodeURIComponent((typeof state!=='undefined'&&state.lang)||'ru') + (kind?'&v='+kind:'') + hash;
 const registry={pages:new Map(),people:new Map(),expanded:new Set(),total:null};
 const web={admin:false,signedIn:false,signedMember:null,ready:false,sessionError:false,member:null,sponsors:new Map(),draft:null,issued:new Map(),deviceKeys:new Map()};
 const activeMember=()=>web.member||state.users.find(u=>u.id===state.currentUser&&u.code);
@@ -8037,7 +8037,7 @@ async function createServerTestLink(id,takeNow){
   catch(e){return toast(ui(e.message==='restricted'?'testSender':(Object.hasOwn(uiText,e.message)?e.message:'serviceError')));}
   web.testLinks=[...(web.testLinks||[]),{token,testId:id,owner:memberName(activeMember()||{})||'—',created:new Date().toISOString(),used:false}];
   if(takeNow){closeModal();location.hash='take='+token;return;}
-  const url=livePage('#'+new URLSearchParams({take:token,lang:state.lang}));
+  const url=livePage('#'+new URLSearchParams({take:token,lang:state.lang}),{1:'fit',2:'final'}[id]);
   if(state.active==='tests') render();
   showModal('Ссылка кандидату · '+t.name,`<p class="muted small">${esc(ui('testLinkHint'))}</p><div class="linktext">${esc(url)}</div>`,
     `<button class="btn ghost" onclick="copyText('${esc(url)}')">Копировать ссылку</button><button class="btn" onclick="closeModal();location.hash='take=${token}'">Протестировать →</button>`);
