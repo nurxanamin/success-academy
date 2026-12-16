@@ -1,112 +1,195 @@
-const MT_SCRIPT_P4={
-ru:{pill:'Приглашение',title:'Текст приглашения на второй день',sub:'На итоговую встречу · отправить после первого дня',copy:'Скопировать текст',copied:'Текст скопирован',body:[
-'Итак, в компании есть четыре опции для старта в бизнесе. Самый выгодный пакет — 1000 PV, поскольку он предусматривает максимальную скидку в размере 40% и открывает больше возможностей.',
-'Но, несмотря на это, каждый кандидат выбирает опцию в соответствии со своим бюджетом, а в дальнейшем может перейти на более высокую позицию, докупив разницу. Этот процесс называется «Upgrade».',
-'Мы понимаем, что на начальном этапе многие хотят попробовать свои силы. Кому-то не хватает финансовых средств, а кому-то — уверенности.',
-'Как раз об этом наш следующий видеоматериал — «Ответы на актуальные вопросы», который поможет вам обрести уверенность.',
-'Готовы послушать?']},
-az:{pill:'Dəvət',title:'İkinci gün üçün dəvət mətni',sub:'Qərar görüşünə · birinci gündən sonra göndərin',copy:'Mətni kopyala',copied:'Mətn kopyalandı',body:[
-'Beləliklə, şirkətdə biznesə başlamaq üçün dörd seçim var. Ən sərfəli paket 1000 PV-dir, çünki o, 40% həcmində maksimal endirim nəzərdə tutur və daha çox imkan açır.',
-'Buna baxmayaraq, hər namizəd öz büdcəsinə uyğun seçim edir, sonradan isə fərqi ödəyərək daha yüksək mövqeyə keçə bilər. Bu proses «Upgrade» adlanır.',
-'Başa düşürük ki, ilkin mərhələdə çoxları özünü sınamaq istəyir. Kiminsə maddi imkanı, kiminsə isə özünə inamı çatmır.',
-'Növbəti video materialımız — «Aktual suallara cavablar» məhz bu barədədir və sizə özünüzə inam qazanmağa kömək edəcək.',
-'Dinləməyə hazırsınız?']},
-en:{pill:'Invitation',title:'Invitation text for day 2',sub:'To the final meeting · send after day 1',copy:'Copy text',copied:'Text copied',body:[
-'So, the company has four options for starting the business. The most profitable package is 1000 PV, because it gives the maximum discount of 40% and opens up more opportunities.',
-'Even so, each candidate chooses an option that fits their budget, and later can move up to a higher position by paying the difference. This process is called an “Upgrade”.',
-'We understand that at the start many people want to try their hand. Some lack the money, and others lack confidence.',
-'That is exactly what our next video, “Answers to the most relevant questions”, is about, and it will help you gain confidence.',
-'Ready to listen?']},
-tr:{pill:'Davet',title:'İkinci gün için davet metni',sub:'Karar görüşmesi için · birinci günden sonra gönderin',copy:'Metni kopyala',copied:'Metin kopyalandı',body:[
-'Evet, şirkette işe başlamak için dört seçenek var. En avantajlı paket 1000 PV’dir, çünkü %40’lık en yüksek indirimi sağlar ve daha fazla olanak sunar.',
-'Buna rağmen her aday bütçesine uygun seçeneği seçer, daha sonra aradaki farkı ödeyerek daha üst bir konuma geçebilir. Bu sürece «Upgrade» denir.',
-'Başlangıçta birçok kişinin kendini denemek istediğini anlıyoruz. Kimi maddi olanaktan, kimi de özgüvenden yoksundur.',
-'Bir sonraki videomuz «Güncel sorulara yanıtlar» tam olarak bununla ilgili ve özgüven kazanmanıza yardımcı olacak.',
-'Dinlemeye hazır mısınız?']},
-uk:{pill:'Запрошення',title:'Текст запрошення на другий день',sub:'На підсумкову зустріч · надіслати після першого дня',copy:'Скопіювати текст',copied:'Текст скопійовано',body:[
-'Отже, у компанії є чотири опції для старту в бізнесі. Найвигідніший пакет — 1000 PV, оскільки він передбачає максимальну знижку в розмірі 40% і відкриває більше можливостей.',
-'Але, попри це, кожен кандидат обирає опцію відповідно до свого бюджету, а надалі може перейти на вищу позицію, докупивши різницю. Цей процес називається «Upgrade».',
-'Ми розуміємо, що на початковому етапі багато хто хоче спробувати свої сили. Комусь бракує фінансових коштів, а комусь — упевненості.',
-'Саме про це наш наступний відеоматеріал — «Відповіді на актуальні запитання», який допоможе вам набути впевненості.',
-'Готові послухати?']},
-ka:{pill:'მოწვევა',title:'მოწვევის ტექსტი მეორე დღისთვის',sub:'შემაჯამებელ შეხვედრაზე · გაგზავნეთ პირველი დღის შემდეგ',copy:'ტექსტის კოპირება',copied:'ტექსტი დაკოპირდა',body:[
-'მაშ ასე, კომპანიაში ბიზნესის დასაწყებად ოთხი ვარიანტია. ყველაზე ხელსაყრელი პაკეტია 1000 PV, რადგან ის ითვალისწინებს მაქსიმალურ, 40%-იან ფასდაკლებას და მეტ შესაძლებლობას ხსნის.',
-'მიუხედავად ამისა, თითოეული კანდიდატი თავისი ბიუჯეტის შესაბამის ვარიანტს ირჩევს, შემდგომში კი სხვაობის დამატებით შეუძლია უფრო მაღალ პოზიციაზე გადავიდეს. ამ პროცესს «Upgrade» ჰქვია.',
-'ჩვენ გვესმის, რომ საწყის ეტაპზე ბევრს სურს საკუთარი ძალების მოსინჯვა. ზოგს ფინანსური სახსრები აკლია, ზოგს კი — თავდაჯერებულობა.',
-'სწორედ ამაზეა ჩვენი შემდეგი ვიდეომასალა — «პასუხები აქტუალურ კითხვებზე», რომელიც თავდაჯერებულობის მოპოვებაში დაგეხმარებათ.',
-'მზად ხართ მოსასმენად?']},
-uz:{pill:'Taklif',title:'Ikkinchi kun uchun taklif matni',sub:'Yakuniy uchrashuvga · birinchi kundan keyin yuboring',copy:'Matnni nusxalash',copied:'Matn nusxalandi',body:[
-'Xullas, kompaniyada biznesni boshlash uchun toʻrtta variant bor. Eng foydali paket — 1000 PV, chunki u 40% miqdoridagi eng katta chegirmani nazarda tutadi va koʻproq imkoniyatlar ochadi.',
-'Shunga qaramay, har bir nomzod oʻz byudjetiga mos variantni tanlaydi, keyinchalik esa farqini toʻlab, yuqoriroq pozitsiyaga oʻtishi mumkin. Bu jarayon «Upgrade» deb ataladi.',
-'Boshlangʻich bosqichda koʻpchilik oʻz kuchini sinab koʻrishni xohlashini tushunamiz. Kimgadir moliyaviy mablagʻ, kimgadir esa ishonch yetishmaydi.',
-'Aynan shu haqda bizning keyingi video materialimiz — «Dolzarb savollarga javoblar», u sizga ishonch hosil qilishga yordam beradi.',
-'Tinglashga tayyormisiz?']},
-kk:{pill:'Шақыру',title:'Екінші күнге шақыру мәтіні',sub:'Қорытынды кездесуге · бірінші күннен кейін жіберіңіз',copy:'Мәтінді көшіру',copied:'Мәтін көшірілді',body:[
-'Сонымен, компанияда бизнесті бастаудың төрт нұсқасы бар. Ең тиімді пакет — 1000 PV, өйткені ол 40% мөлшеріндегі ең жоғары жеңілдікті қарастырады және көбірек мүмкіндік ашады.',
-'Соған қарамастан, әр үміткер өз бюджетіне сай нұсқаны таңдайды, ал кейін айырмасын төлеп, жоғарырақ позицияға өте алады. Бұл процесс «Upgrade» деп аталады.',
-'Бастапқы кезеңде көп адам өз күшін сынап көргісі келетінін түсінеміз. Біреуге қаржы, ал біреуге сенімділік жетпейді.',
-'Дәл осы туралы біздің келесі бейнематериалымыз — «Өзекті сұрақтарға жауаптар», ол сізге сенімділік табуға көмектеседі.',
-'Тыңдауға дайынсыз ба?']},
-mn:{pill:'Урилга',title:'Хоёр дахь өдрийн урилгын текст',sub:'Эцсийн уулзалтад · эхний өдрийн дараа илгээнэ',copy:'Текст хуулах',copied:'Текст хуулагдлаа',body:[
-'Ингээд, компанид бизнес эхлэх дөрвөн сонголт бий. Хамгийн ашигтай багц нь 1000 PV, учир нь энэ нь 40% хүртэлх хамгийн их хөнгөлөлт олгож, илүү олон боломж нээдэг.',
-'Гэсэн хэдий ч нэр дэвшигч бүр төсөвтөө тохирсон сонголтоо хийдэг бөгөөд дараа нь зөрүүг төлж илүү өндөр байр суурьт шилжиж болно. Энэ үйл явцыг «Upgrade» гэдэг.',
-'Эхний шатанд олон хүн хүчээ сорихыг хүсдэгийг бид ойлгож байна. Зарим нь санхүүгийн хөрөнгө, зарим нь өөртөө итгэх итгэлээр дутдаг.',
-'Яг энэ тухай манай дараагийн видео материал — «Чухал асуултуудын хариулт» бөгөөд энэ нь танд итгэл олоход тусална.',
-'Сонсоход бэлэн үү?']},
-ky:{pill:'Чакыруу',title:'Экинчи күнгө чакыруу тексти',sub:'Жыйынтыктоочу жолугушууга · биринчи күндөн кийин жөнөтүңүз',copy:'Текстти көчүрүү',copied:'Текст көчүрүлдү',body:[
-'Ошентип, компанияда бизнести баштоонун төрт варианты бар. Эң пайдалуу пакет — 1000 PV, анткени ал 40% өлчөмүндөгү эң чоң арзандатууну камтыйт жана көбүрөөк мүмкүнчүлүк ачат.',
-'Ага карабастан, ар бир талапкер өз бюджетине ылайык вариантты тандайт, ал эми кийин айырмасын төлөп, жогорураак позицияга өтө алат. Бул процесс «Upgrade» деп аталат.',
-'Баштапкы этапта көптөр өз күчүн сынап көргүсү келерин түшүнөбүз. Бирөөгө каржы, бирөөгө ишеним жетишпейт.',
-'Дал ушул тууралуу биздин кийинки видеоматериал — «Актуалдуу суроолорго жооптор», ал сизге ишеним табууга жардам берет.',
-'Угууга даярсызбы?']}
+const MT_SCRIPT_INTRO={
+ru:{label:"Знакомство",body:[
+"Здравствуйте, «А»! Добро пожаловать на бизнес-собеседование. Вы здесь по приглашению «Б» — человека, которого я уважаю и ценю. Сегодня мы вместе посмотрим видеопрезентацию. Но сначала я хочу познакомить вас с одним из её главных героев — Алексом. За шесть минут вы узнаете его историю успеха. Затем мы решим, стоит ли переходить к презентации. Готовы послушать историю Алекса?",
+["Кандидат", "Да, конечно."],
+["Ведущий", "Тогда присаживайтесь поудобнее. Приятного просмотра!"]]},
+az:{label:"Tanışlıq",body:[
+"Salam, A! Biznes müsahibəsinə xoş gəlmisiniz. Sizi hörmət etdiyim və dəyər verdiyim B dəvət edib. Təqdimatdan əvvəl sizi Alekslə tanış etmək istəyirəm. Altı dəqiqə ərzində onun uğur hekayəsini izləyəcəksiniz. Sonra təqdimata keçib-keçməyəcəyimizə birlikdə qərar verəcəyik. Hazırsınız?",
+["Namizəd", "Bəli, əlbəttə."],
+["Aparıcı", "Elə isə rahat əyləşin. Xoş seyirlər!"]]},
+en:{label:"Welcome",body:[
+"Hello, A! Welcome to your business interview. B, someone I respect and value, invited you. Before the presentation, let me introduce Alex. In six minutes you’ll see his success story. Then we’ll decide together whether to continue. Ready to watch?",
+["Candidate", "Yes, of course."],
+["Host", "Make yourself comfortable. Enjoy the video!"]]},
+tr:{label:"Tanışma",body:[
+"Merhaba “A”! İş görüşmesine hoş geldiniz. Bugün burada saygı duyduğum ve değer verdiğim “B”nin daveti üzerine bulunuyorsunuz. Birlikte bir video sunumu izleyeceğiz. Önce sizi sunumun başkahramanlarından biri olan Aleks’le tanıştırmak istiyorum. Altı dakikada onun başarı hikâyesini öğreneceksiniz. Sonra sunuma geçip geçmeyeceğimize birlikte karar vereceğiz. Aleks’in hikâyesini dinlemeye hazır mısınız?",
+["Aday", "Evet, elbette."],
+["Sunucu", "O hâlde rahatınıza bakın. İyi seyirler!"]]},
+uk:{label:"Знайомство",body:[
+"Вітаю, «А»! Раді бачити вас на діловій співбесіді. Ви тут на запрошення «Б» — людини, яку я поважаю й ціную. Перед презентацією познайомимося з Алексом. За шість хвилин ви дізнаєтеся його історію успіху. Потім разом вирішимо, чи переходити до презентації. Готові?",
+["Кандидат", "Так, звісно."],
+["Ведучий", "Влаштовуйтеся зручніше. Приємного перегляду!"]]},
+ka:{label:"გაცნობა",body:[
+"გამარჯობა, „ა“! კეთილი იყოს თქვენი მობრძანება საქმიან გასაუბრებაზე. თქვენ აქ „ბ“-მ მოგიწვიათ, ადამიანმა, რომელსაც პატივს ვცემ და ვაფასებ. პრეზენტაციამდე მინდა ალექსი გაგაცნოთ. ექვს წუთში მის წარმატების ისტორიას ნახავთ. შემდეგ ერთად გადავწყვეტთ, გადავიდეთ თუ არა პრეზენტაციაზე. მზად ხართ?",
+["კანდიდატი", "დიახ, რა თქმა უნდა."],
+["წამყვანი", "მაშინ მოხერხებულად მოეწყვეთ. სასიამოვნო ნახვას გისურვებთ!"]]},
+uz:{label:"Tanishuv",body:[
+"Salom, A! Ish yuzasidan suhbatga xush kelibsiz. Sizni men hurmat qiladigan va qadrlaydigan B taklif qildi. Taqdimotdan oldin sizni Aleks bilan tanishtirmoqchiman. Olti daqiqada uning muvaffaqiyat hikoyasini ko‘rasiz. Keyin taqdimotga o‘tish yoki o‘tmaslikni birga hal qilamiz. Tayyormisiz?",
+["Nomzod", "Ha, albatta."],
+["Boshlovchi", "Unda qulayroq o‘tiring. Marhamat, tomosha qiling!"]]},
+kk:{label:"Танысу",body:[
+"Сәлеметсіз бе, «А»! Іскерлік сұхбатқа қош келдіңіз. Сізді өзім құрметтейтін әрі бағалайтын «Б» шақырды. Таныстырылымға дейін сізді Алекспен таныстырғым келеді. Алты минутта оның табыс тарихын көресіз. Содан соң таныстырылымға өтетінімізді бірге шешеміз. Дайынсыз ба?",
+["Үміткер", "Иә, әрине."],
+["Жүргізуші", "Ыңғайланып отырыңыз. Тамашалаңыз!"]]},
+mn:{label:"Танилцах",body:[
+"Сайн байна уу, А? Бизнесийн ярилцлагад тавтай морил! Таныг миний хүндэлж явдаг Б урьсан. Танилцуулгын өмнө таныг Алекстай танилцуулъя. Зургаан минутын дотор түүний амжилтын түүхийг үзнэ. Дараа нь танилцуулга руу шилжих эсэхээ хамт шийдье. Бэлэн үү?",
+["Нэр дэвшигч", "Тийм ээ, мэдээж."],
+["Хөтлөгч", "Тухтай суугаарай. Ингээд үзэцгээе!"]]},
+ky:{label:"Таанышуу",body:[
+"Саламатсызбы, «А»! Ишкердик маекке кош келиңиз. Сизди мен сыйлаган жана баалаган «Б» чакырды. Презентацияга чейин Алекс менен тааныштырайын. Алты мүнөттө анын ийгилик баянын көрөсүз. Андан соң презентацияга өтөрүбүздү чогуу чечебиз. Даярсызбы?",
+["Талапкер", "Ооба, албетте."],
+["Алып баруучу", "Ыңгайлуу отуруңуз. Анда эмесе, көрөлү!"]]}
 };
-// ---- Online meeting, organiser only: «После: <lesson>» buttons in the top bar. Each opens a text that only the
-// organiser sees (nothing is sent to the others) — to read aloud after that lesson. Texts per lesson: MT_SCRIPTS.
-const MT_SCRIPT_P2={"ru": {"body": ["Готовы принять участие в бизнес-встрече Алекса?"]}, "az": {"body": ["Alexin biznes görüşündə iştirak etməyə hazırsınız?"]}, "en": {"body": ["Are you ready to join Alex’s business meeting?"]}, "tr": {"body": ["Alex’in iş görüşmesine katılmaya hazır mısınız?"]}, "uk": {"body": ["Готові взяти участь у бізнес-зустрічі Алекса?"]}, "ka": {"body": ["მზად ხართ, მონაწილეობა მიიღოთ ალექსის ბიზნეს-შეხვედრაში?"]}, "uz": {"body": ["Aleksning biznes uchrashuvida ishtirok etishga tayyormisiz?"]}, "kk": {"body": ["Алекстің бизнес-кездесуіне қатысуға дайынсыз ба?"]}, "mn": {"body": ["Алексийн бизнес уулзалтад оролцоход бэлэн үү?"]}, "ky": {"body": ["Алекстин бизнес-жолугушуусуна катышууга даярсызбы?"]}};
-const MT_SCRIPT_P3={"ru": {"body": ["Спасибо за уделённое время. Сегодня мы подошли к завершению первого этапа нашего бизнес-собеседования. Надеюсь, наша встреча была полезной для вас. Вы прослушали презентацию. Попрошу вас коротко прокомментировать: что именно для вас было интересным?", {"note": "Кандидат комментирует…"}, "Сейчас мы отправим вам итоговый тест. Ваша задача — пройти его в течение 10 минут. Как только вы завершите тест, мы увидим ваш результат. Если вы наберёте 19 баллов или больше, то пройдёте на второй, завершающий этап бизнес-собеседования. Время завтрашней встречи мы сообщим вам сразу после получения результата теста.",
- "До завтрашней встречи прошу вас записывать в телефоне все возникающие вопросы. Не старайтесь угадывать ответы, поскольку вы пока только знакомитесь с этим направлением.",
- "Завтра мы ответим на все ваши вопросы, обсудим каждый из них и разберём на примерах, как всё это работает.",
- "Вы сможете решить, подходит ли вам этот бизнес. А мы поближе познакомимся с вами и поймём, подойдёте ли вы нашей команде."]}, "az": {"body": ["Vaxt ayırdığınız üçün təşəkkür edirik. Bu gün biznes müsahibəmizin birinci mərhələsinin sonuna çatdıq. Ümid edirəm, görüşümüz sizin üçün faydalı oldu. Siz təqdimatı dinlədiniz. Qısaca şərh etməyinizi xahiş edirəm: sizin üçün məhz nə maraqlı oldu?", {"note": "Namizəd şərh edir…"}, "İndi sizə yekun testi göndərəcəyik. Sizin vəzifəniz onu 10 dəqiqə ərzində keçməkdir. Testi bitirən kimi nəticənizi görəcəyik. 19 və ya daha çox bal toplasanız, biznes müsahibəsinin ikinci, yekun mərhələsinə keçəcəksiniz. Sabahkı görüşün vaxtını test nəticəsini alan kimi sizə bildirəcəyik.",
- "Sabahkı görüşə qədər yaranan bütün sualları telefonunuza yazmağınızı xahiş edirəm. Cavabları təxmin etməyə çalışmayın, çünki siz hələ bu sahə ilə yenicə tanış olursunuz.",
- "Sabah bütün suallarınıza cavab verəcəyik, hər birini müzakirə edəcəyik və hər şeyin necə işlədiyini nümunələrlə izah edəcəyik.",
- "Siz bu biznesin sizə uyğun olub-olmadığına qərar verə biləcəksiniz. Biz isə sizinlə daha yaxından tanış olacaq və komandamıza uyğun olub-olmadığınızı anlayacağıq."]}, "en": {"body": ["Thank you for your time. Today we have come to the end of the first stage of our business interview. I hope our meeting was useful for you. You have listened to the presentation. Please comment briefly: what exactly did you find interesting?", {"note": "The candidate comments…"}, "We will now send you the final test. Your task is to complete it within 10 minutes. As soon as you finish the test, we will see your result. If you score 19 points or more, you will go through to the second, final stage of the business interview. We will tell you the time of tomorrow’s meeting as soon as we get your test result.",
- "Until tomorrow’s meeting, please write down on your phone all the questions that come up. Don’t try to guess the answers, as you are only just getting to know this field.",
- "Tomorrow we will answer all your questions, discuss each of them and show with examples how it all works.",
- "You will be able to decide whether this business suits you. And we will get to know you better and understand whether you are a good fit for our team."]}, "tr": {"body": ["Zaman ayırdığınız için teşekkür ederiz. Bugün iş görüşmemizin birinci aşamasının sonuna geldik. Umarım görüşmemiz sizin için faydalı olmuştur. Sunumu dinlediniz. Kısaca yorum yapmanızı rica ediyorum: sizin için tam olarak ne ilginçti?", {"note": "Aday yorum yapıyor…"}, "Şimdi size son testi göndereceğiz. Göreviniz onu 10 dakika içinde tamamlamak. Testi bitirir bitirmez sonucunuzu göreceğiz. 19 puan veya daha fazla alırsanız, iş görüşmesinin ikinci ve son aşamasına geçeceksiniz. Yarınki görüşmenin saatini test sonucunu alır almaz size bildireceğiz.",
- "Yarınki görüşmeye kadar aklınıza gelen tüm soruları telefonunuza not etmenizi rica ediyorum. Cevapları tahmin etmeye çalışmayın, çünkü bu alanla henüz yeni tanışıyorsunuz.",
- "Yarın tüm sorularınızı yanıtlayacak, her birini konuşacak ve tüm bunların nasıl işlediğini örneklerle açıklayacağız.",
- "Bu işin size uygun olup olmadığına karar verebileceksiniz. Biz de sizi daha yakından tanıyacak ve ekibimize uygun olup olmadığınızı anlayacağız."]}, "uk": {"body": ["Дякуємо за приділений час. Сьогодні ми підійшли до завершення першого етапу нашої бізнес-співбесіди. Сподіваюся, наша зустріч була корисною для вас. Ви прослухали презентацію. Попрошу вас коротко прокоментувати: що саме для вас було цікавим?", {"note": "Кандидат коментує…"}, "Зараз ми надішлемо вам підсумковий тест. Ваше завдання — пройти його протягом 10 хвилин. Щойно ви завершите тест, ми побачимо ваш результат. Якщо ви наберете 19 балів або більше, то пройдете на другий, завершальний етап бізнес-співбесіди. Час завтрашньої зустрічі ми повідомимо вам одразу після отримання результату тесту.",
- "До завтрашньої зустрічі прошу вас записувати в телефоні всі запитання, що виникають. Не намагайтеся вгадувати відповіді, адже ви поки що лише знайомитеся з цим напрямом.",
- "Завтра ми відповімо на всі ваші запитання, обговоримо кожне з них і розберемо на прикладах, як усе це працює.",
- "Ви зможете вирішити, чи підходить вам цей бізнес. А ми ближче познайомимося з вами й зрозуміємо, чи підійдете ви нашій команді."]}, "ka": {"body": ["გმადლობთ დათმობილი დროისთვის. დღეს ჩვენი ბიზნეს-გასაუბრების პირველი ეტაპის დასასრულს მივუახლოვდით. იმედი მაქვს, ჩვენი შეხვედრა თქვენთვის სასარგებლო იყო. თქვენ მოისმინეთ პრეზენტაცია. გთხოვთ, მოკლედ გააკეთოთ კომენტარი: კონკრეტულად რა იყო თქვენთვის საინტერესო?", {"note": "კანდიდატი აკეთებს კომენტარს…"}, "ახლა გამოგიგზავნით შემაჯამებელ ტესტს. თქვენი ამოცანაა, გაიაროთ ის 10 წუთში. როგორც კი ტესტს დაასრულებთ, თქვენს შედეგს დავინახავთ. თუ 19 ან მეტ ქულას დააგროვებთ, ბიზნეს-გასაუბრების მეორე, დასკვნით ეტაპზე გადახვალთ. ხვალინდელი შეხვედრის დროს ტესტის შედეგის მიღებისთანავე შეგატყობინებთ.",
- "ხვალინდელ შეხვედრამდე გთხოვთ, ტელეფონში ჩაიწეროთ ყველა კითხვა, რომელიც გაგიჩნდებათ. ნუ ეცდებით პასუხების გამოცნობას, რადგან ამ მიმართულებას ჯერ მხოლოდ ეცნობით.",
- "ხვალ ყველა თქვენს კითხვას ვუპასუხებთ, თითოეულს განვიხილავთ და მაგალითებზე გაჩვენებთ, როგორ მუშაობს ეს ყველაფერი.",
- "თქვენ შეძლებთ გადაწყვიტოთ, გიხდებათ თუ არა ეს ბიზნესი. ჩვენ კი უფრო ახლოს გაგიცნობთ და გავიგებთ, შეესაბამებით თუ არა ჩვენს გუნდს."]}, "uz": {"body": ["Ajratgan vaqtingiz uchun rahmat. Bugun biznes-suhbatimizning birinchi bosqichi yakuniga yetdik. Umid qilamanki, uchrashuvimiz siz uchun foydali boʻldi. Siz taqdimotni tingladingiz. Qisqacha fikr bildirishingizni soʻrayman: siz uchun aynan nima qiziq boʻldi?", {"note": "Nomzod fikr bildiradi…"}, "Hozir sizga yakuniy testni yuboramiz. Sizning vazifangiz — uni 10 daqiqa ichida topshirish. Testni tugatishingiz bilan natijangizni koʻramiz. Agar 19 ball yoki undan koʻp toʻplasangiz, biznes-suhbatning ikkinchi, yakuniy bosqichiga oʻtasiz. Ertangi uchrashuv vaqtini test natijasini olishimiz bilan sizga xabar qilamiz.",
- "Ertangi uchrashuvgacha paydo boʻladigan barcha savollarni telefoningizga yozib borishingizni soʻrayman. Javoblarni taxmin qilishga urinmang, chunki siz hozircha bu yoʻnalish bilan endigina tanishyapsiz.",
- "Ertaga barcha savollaringizga javob beramiz, har birini muhokama qilamiz va bularning barchasi qanday ishlashini misollar bilan tushuntiramiz.",
- "Siz bu biznes sizga mos keladimi yoki yoʻqligini hal qila olasiz. Biz esa siz bilan yaqinroq tanishamiz va jamoamizga mos kelasizmi, tushunib olamiz."]}, "kk": {"body": ["Уақыт бөлгеніңізге рахмет. Бүгін біз бизнес-сұхбатымыздың бірінші кезеңінің соңына жеттік. Кездесуіміз сізге пайдалы болды деп үміттенемін. Сіз презентацияны тыңдадыңыз. Қысқаша пікір білдіруіңізді сұраймын: сізге нақты не қызық болды?", {"note": "Үміткер пікір білдіреді…"}, "Қазір сізге қорытынды тестті жібереміз. Сіздің міндетіңіз — оны 10 минут ішінде тапсыру. Тестті аяқтаған бойда нәтижеңізді көреміз. Егер 19 балл немесе одан көп жинасаңыз, бизнес-сұхбаттың екінші, қорытынды кезеңіне өтесіз. Ертеңгі кездесудің уақытын тест нәтижесін алған бойда хабарлаймыз.",
- "Ертеңгі кездесуге дейін туындайтын барлық сұрақтарды телефоныңызға жазып отыруыңызды сұраймын. Жауаптарды болжауға тырыспаңыз, өйткені сіз бұл бағытпен енді ғана танысып жатырсыз.",
- "Ертең барлық сұрақтарыңызға жауап береміз, әрқайсысын талқылаймыз және мұның бәрі қалай жұмыс істейтінін мысалдармен түсіндіреміз.",
- "Сіз бұл бизнес сізге сай ма, жоқ па, шеше аласыз. Ал біз сізбен жақынырақ танысып, командамызға сай келетініңізді түсінеміз."]}, "mn": {"body": ["Цаг гаргасанд баярлалаа. Өнөөдөр бид бизнес ярилцлагынхаа эхний шатны төгсгөлд хүрлээ. Бидний уулзалт танд хэрэгтэй байсан гэж найдаж байна. Та танилцуулгыг сонслоо. Товчхон сэтгэгдлээ хэлнэ үү: танд яг юу сонирхолтой байсан бэ?", {"note": "Нэр дэвшигч сэтгэгдлээ хэлнэ…"}, "Одоо бид танд эцсийн тестийг илгээнэ. Таны даалгавар бол үүнийг 10 минутын дотор бөглөх. Тестээ дуусгамагц бид таны үр дүнг харна. Хэрэв та 19 ба түүнээс дээш оноо авбал бизнес ярилцлагын хоёр дахь, эцсийн шатанд шалгарна. Маргаашийн уулзалтын цагийг тестийн дүнг авмагц танд мэдэгдэнэ.",
- "Маргаашийн уулзалт хүртэл төрсөн бүх асуултаа утсандаа тэмдэглэж байхыг хүсье. Хариултыг таах гэж бүү оролдоорой, учир нь та энэ чиглэлтэй дөнгөж танилцаж байна.",
- "Маргааш бид таны бүх асуултад хариулж, тус бүрийг ярилцаж, энэ бүхэн хэрхэн ажилладгийг жишээгээр тайлбарлана.",
- "Та энэ бизнес танд тохирох эсэхийг шийдэх боломжтой болно. Харин бид тантай ойроос танилцаж, манай багт тохирох эсэхийг тань ойлгоно."]}, "ky": {"body": ["Убакыт бөлгөнүңүз үчүн рахмат. Бүгүн биз бизнес-маегибиздин биринчи этабынын аягына жеттик. Жолугушуубуз сиз үчүн пайдалуу болду деп үмүттөнөм. Сиз презентацияны уктуңуз. Кыскача пикир айтып бериңизчи: сиз үчүн так эмне кызык болду?", {"note": "Талапкер пикирин айтат…"}, "Азыр сизге жыйынтыктоочу тестти жөнөтөбүз. Сиздин милдетиңиз — аны 10 мүнөттүн ичинде тапшыруу. Тестти бүтүрөөрүңүз менен жыйынтыгыңызды көрөбүз. Эгер 19 же андан көп упай топтосоңуз, бизнес-маектин экинчи, акыркы этабына өтөсүз. Эртеңки жолугушуунун убактысын тесттин жыйынтыгын алаарыбыз менен билдиребиз.",
- "Эртеңки жолугушууга чейин пайда болгон бардык суроолорду телефонуңузга жазып турууңузду суранам. Жоопторду божомолдоого аракет кылбаңыз, анткени сиз азырынча бул багыт менен жаңыдан таанышып жатасыз.",
- "Эртең бардык суроолоруңузга жооп беребиз, ар бирин талкуулап, мунун баары кантип иштээрин мисалдар менен түшүндүрөбүз.",
- "Сиз бул бизнес сизге туура келээр-келбесин чече аласыз. Ал эми биз сиз менен жакыныраак таанышып, командабызга туура келээриңизди түшүнөбүз."]}};
-const MT_SCRIPT_P5={"ru": {"body": ["Да, настало время, когда мы уже говорим на одном и том же языке. Сейчас можем свободно обсудить любые вопросы, если они у вас остались.", "Будьте откровенны. Я внимательно слушаю вас."]}, "az": {"body": ["Bəli, artıq eyni dildə danışdığımız vaxt gəldi. İndi, əgər qalıbsa, istənilən sualı sərbəst müzakirə edə bilərik.", "Səmimi olun. Sizi diqqətlə dinləyirəm."]}, "en": {"body": ["Yes, the time has come when we are already speaking the same language. Now we can freely discuss any questions you may still have.", "Please be open with us. I am listening to you carefully."]}, "tr": {"body": ["Evet, artık aynı dili konuştuğumuz zaman geldi. Şimdi, kaldıysa, her türlü soruyu rahatça konuşabiliriz.", "Açık sözlü olun. Sizi dikkatle dinliyorum."]}, "uk": {"body": ["Так, настав час, коли ми вже говоримо однією мовою. Зараз можемо вільно обговорити будь-які запитання, якщо вони у вас залишилися.", "Будьте відверті. Я уважно вас слухаю."]}, "ka": {"body": ["დიახ, დადგა დრო, როცა უკვე ერთ ენაზე ვსაუბრობთ. ახლა თავისუფლად შეგვიძლია განვიხილოთ ნებისმიერი კითხვა, თუ კიდევ გაქვთ.", "იყავით გულწრფელი. ყურადღებით გისმენთ."]}, "uz": {"body": ["Ha, endi bir tilda gaplashadigan vaqt keldi. Agar savollaringiz qolgan bo‘lsa, hozir ularni bemalol muhokama qilishimiz mumkin.", "Ochiq gapiring. Sizni diqqat bilan tinglayapman."]}, "kk": {"body": ["Иә, енді бір тілде сөйлейтін уақыт келді. Егер сұрақтарыңыз қалса, қазір оларды еркін талқылай аламыз.", "Ашық болыңыз. Сізді мұқият тыңдап отырмын."]}, "mn": {"body": ["Тийм ээ, бид нэг хэлээр ярьдаг болсон цаг ирлээ. Хэрэв асуулт үлдсэн бол одоо чөлөөтэй ярилцаж болно.", "Илэн далангүй байгаарай. Би таныг анхааралтай сонсож байна."]}, "ky": {"body": ["Ооба, биз бир тилде сүйлөшө турган убакыт келди. Эгер суроолоруңуз калса, азыр аларды эркин талкуулай алабыз.", "Ачык болуңуз. Сизди кунт коюп угуп жатам."]}};
-// «Знакомство»: the greeting before the first lesson; a [who, line] entry is a line of the dialogue
-const MT_SCRIPT_INTRO={"ru": {"label": "Знакомство", "body": ["Здравствуйте, «А»! Добро пожаловать на бизнес-собеседование!", "Сегодня вы здесь по приглашению «Б» — человека, которого я уважаю и ценю.", "Сегодня мы вместе посмотрим видеопрезентацию. Но прежде я хотел бы познакомить вас с одним из главных персонажей нашей видеопрезентации — Алексом — и показать шестиминутный видеоролик об истории его успеха. Как раз за эти шесть минут вам многое станет ясно. Далее мы примем решение о переходе к презентации.", "Вы сможете сосредоточить своё внимание и послушать шестиминутную историю Алекса?", ["«А»", "Да, конечно."], ["Ведущий", "Тогда присаживайтесь поудобнее, и приятного вам просмотра!"]]}, "az": {"label": "Tanışlıq", "body": ["Salam, «A»! Biznes müsahibəsinə xoş gəlmisiniz!", "Bu gün siz buraya «B»-nin dəvəti ilə gəlmisiniz — hörmət etdiyim və dəyər verdiyim bir insanın.", "Bu gün birlikdə video təqdimata baxacağıq. Amma ondan əvvəl sizi video təqdimatımızın əsas personajlarından biri — Aleks ilə tanış etmək və onun uğur hekayəsi haqqında altı dəqiqəlik videonu göstərmək istərdim. Məhz bu altı dəqiqədə sizin üçün çox şey aydın olacaq. Sonra təqdimata keçmək barədə qərar verəcəyik.", "Diqqətinizi cəmləyib Aleksin altı dəqiqəlik hekayəsini dinləyə bilərsinizmi?", ["«A»", "Bəli, əlbəttə."], ["Aparıcı", "Onda rahat əyləşin, xoş seyrlər!"]]}, "en": {"label": "Introduction", "body": ["Hello, “A”! Welcome to the business interview!", "Today you are here at the invitation of “B”, a person I respect and value.", "Today we will watch a video presentation together. But first I would like to introduce you to one of the main characters of our video presentation, Alex, and show you a six-minute video about his success story. In just these six minutes a lot will become clear to you. After that we will decide whether to move on to the presentation.", "Can you give it your full attention and listen to Alex’s six-minute story?", ["“A”", "Yes, of course."], ["Host", "Then make yourself comfortable and enjoy the video!"]]}, "tr": {"label": "Tanışma", "body": ["Merhaba «A»! İş görüşmesine hoş geldiniz!", "Bugün burada, saygı duyduğum ve değer verdiğim biri olan «B»’nin davetiyle bulunuyorsunuz.", "Bugün birlikte bir video sunum izleyeceğiz. Ama önce sizi video sunumumuzun ana karakterlerinden biri olan Aleks’le tanıştırmak ve onun başarı hikâyesini anlatan altı dakikalık bir video göstermek istiyorum. Tam da bu altı dakikada birçok şey sizin için netleşecek. Ardından sunuma geçip geçmeyeceğimize karar vereceğiz.", "Dikkatinizi toplayıp Aleks’in altı dakikalık hikâyesini dinleyebilir misiniz?", ["«A»", "Evet, tabii ki."], ["Sunucu", "O zaman rahatınıza bakın, iyi seyirler!"]]}, "uk": {"label": "Знайомство", "body": ["Вітаю, «А»! Ласкаво просимо на бізнес-співбесіду!", "Сьогодні ви тут на запрошення «Б» — людини, яку я поважаю і ціную.", "Сьогодні ми разом переглянемо відеопрезентацію. Але спершу я хотів би познайомити вас з одним із головних персонажів нашої відеопрезентації — Алексом — і показати шестихвилинний відеоролик про історію його успіху. Саме за ці шість хвилин вам багато що стане зрозумілим. Далі ми ухвалимо рішення щодо переходу до презентації.", "Чи зможете ви зосередити свою увагу й послухати шестихвилинну історію Алекса?", ["«А»", "Так, звісно."], ["Ведучий", "Тоді влаштовуйтеся зручніше, і приємного вам перегляду!"]]}, "ka": {"label": "გაცნობა", "body": ["გამარჯობა, «ა»! კეთილი იყოს თქვენი მობრძანება ბიზნეს-გასაუბრებაზე!", "დღეს აქ «ბ»-ს მოწვევით ხართ — ადამიანისა, რომელსაც პატივს ვცემ და ვაფასებ.", "დღეს ერთად ვნახავთ ვიდეოპრეზენტაციას. მაგრამ მანამდე მინდა გაგაცნოთ ჩვენი ვიდეოპრეზენტაციის ერთ-ერთი მთავარი პერსონაჟი — ალექსი — და გაჩვენოთ ექვსწუთიანი ვიდეო მისი წარმატების ისტორიის შესახებ. სწორედ ამ ექვს წუთში ბევრი რამ გახდება თქვენთვის ნათელი. შემდეგ გადავწყვეტთ, გადავიდეთ თუ არა პრეზენტაციაზე.", "შეძლებთ, ყურადღება მოიკრიბოთ და მოუსმინოთ ალექსის ექვსწუთიან ისტორიას?", ["«ა»", "დიახ, რა თქმა უნდა."], ["წამყვანი", "მაშინ კომფორტულად მოეწყვეთ და სასიამოვნო ყურებას გისურვებთ!"]]}, "uz": {"label": "Tanishuv", "body": ["Assalomu alaykum, «A»! Biznes suhbatiga xush kelibsiz!", "Bugun siz bu yerga «B»ning taklifi bilan keldingiz — men hurmat qiladigan va qadrlaydigan insonning.", "Bugun birgalikda video taqdimotni ko‘ramiz. Ammo undan oldin sizni video taqdimotimizning asosiy qahramonlaridan biri — Aleks bilan tanishtirmoqchi va uning muvaffaqiyat tarixi haqidagi olti daqiqalik videoni ko‘rsatmoqchiman. Aynan shu olti daqiqada sizga ko‘p narsa oydinlashadi. Keyin taqdimotga o‘tish haqida qaror qabul qilamiz.", "Diqqatingizni jamlab, Aleksning olti daqiqalik hikoyasini tinglay olasizmi?", ["«A»", "Ha, albatta."], ["Boshlovchi", "Unda qulay joylashib oling, yoqimli tomosha!"]]}, "kk": {"label": "Танысу", "body": ["Сәлеметсіз бе, «А»! Бизнес-сұхбатқа қош келдіңіз!", "Бүгін сіз мұнда «Б»-ның шақыруымен келдіңіз — мен құрметтейтін және бағалайтын адамның.", "Бүгін бірге бейнетаныстырылым көреміз. Бірақ оған дейін сізді бейнетаныстырылымымыздың басты кейіпкерлерінің бірі — Алекспен таныстырып, оның табыс тарихы туралы алты минуттық бейнеролик көрсеткім келеді. Дәл осы алты минутта сізге көп нәрсе түсінікті болады. Содан кейін таныстырылымға көшу туралы шешім қабылдаймыз.", "Назарыңызды жинақтап, Алекстің алты минуттық тарихын тыңдай аласыз ба?", ["«А»", "Иә, әрине."], ["Жүргізуші", "Онда ыңғайлы жайғасыңыз, көруіңізге сәт!"]]}, "mn": {"label": "Танилцах", "body": ["Сайн байна уу, «А»! Бизнес ярилцлагад тавтай морилно уу!", "Өнөөдөр та миний хүндэлж, үнэлдэг хүн болох «Б»-гийн урилгаар энд ирлээ.", "Өнөөдөр бид хамтдаа видео танилцуулга үзнэ. Гэхдээ үүнээс өмнө би таныг манай видео танилцуулгын гол дүрүүдийн нэг болох Алекстай танилцуулж, түүний амжилтын түүхийн тухай зургаан минутын видео үзүүлмээр байна. Яг энэ зургаан минутад танд олон зүйл ойлгомжтой болно. Дараа нь танилцуулга руу шилжих эсэхээ шийднэ.", "Та анхаарлаа төвлөрүүлж, Алексийн зургаан минутын түүхийг сонсож чадах уу?", ["«А»", "Тийм ээ, мэдээж."], ["Хөтлөгч", "Тэгвэл тав тухтай суугаад, сайхан үзээрэй!"]]}, "ky": {"label": "Таанышуу", "body": ["Саламатсызбы, «А»! Бизнес-маекке кош келиңиз!", "Бүгүн сиз бул жерге «Б»нын чакыруусу менен келдиңиз — мен урматтаган жана баалаган адамдын.", "Бүгүн чогуу видеопрезентация көрөбүз. Бирок андан мурун сизди видеопрезентациябыздын башкы каармандарынын бири — Алекс менен тааныштырып, анын ийгилик тарыхы тууралуу алты мүнөттүк видеоролик көрсөткүм келет. Так ушул алты мүнөттө сизге көп нерсе түшүнүктүү болот. Андан кийин презентацияга өтүү боюнча чечим кабыл алабыз.", "Көңүлүңүздү топтоп, Алекстин алты мүнөттүк тарыхын уга аласызбы?", ["«А»", "Ооба, албетте."], ["Алып баруучу", "Анда ыңгайлуу отуруңуз, жагымдуу көрүү!"]]}};
-const MT_SCRIPT_B4={"ru": {"body": ["Здравствуйте, Алекс! Добро пожаловать на второй этап бизнес-собеседования!", "Сегодня я продемонстрирую вам два видеоматериала. Первый длится 10 минут, второй — 20 минут. Из первого вы узнаете об условиях старта бизнеса, а из второго — получите ответы на самые актуальные вопросы. Если после просмотра этих видеоматериалов у вас останутся вопросы, мы ответим на них индивидуально. Внимательно следите за информацией. Готовы?"]},
- "az": {"body": ["Salam, Aleks! Biznes müsahibəsinin ikinci mərhələsinə xoş gəlmisiniz!", "Bu gün sizə iki video material nümayiş etdirəcəyəm. Birincisi 10 dəqiqə, ikincisi 20 dəqiqə davam edir. Birincidən biznesə başlama şərtləri barədə öyrənəcək, ikincidən isə ən aktual suallara cavab alacaqsınız. Bu video materiallara baxdıqdan sonra suallarınız qalarsa, onlara fərdi qaydada cavab verəcəyik. Məlumatı diqqətlə izləyin. Hazırsınız?"]},
- "en": {"body": ["Hello, Alex! Welcome to the second stage of the business interview!", "Today I will show you two videos. The first one lasts 10 minutes, the second one 20 minutes. From the first you will learn about the conditions for starting the business, and the second will give you answers to the most relevant questions. If you still have questions after watching these videos, we will answer them individually. Follow the information closely. Ready?"]},
- "tr": {"body": ["Merhaba Alex! İş görüşmesinin ikinci aşamasına hoş geldiniz!", "Bugün size iki video göstereceğim. Birincisi 10 dakika, ikincisi 20 dakika sürüyor. Birincisinde işe başlama koşullarını öğrenecek, ikincisinde ise en güncel sorulara yanıt alacaksınız. Bu videoları izledikten sonra hâlâ sorularınız olursa, onları bireysel olarak yanıtlayacağız. Bilgileri dikkatle takip edin. Hazır mısınız?"]},
- "uk": {"body": ["Добрий день, Алексе! Ласкаво просимо на другий етап бізнес-співбесіди!", "Сьогодні я продемонструю вам два відеоматеріали. Перший триває 10 хвилин, другий — 20 хвилин. З першого ви дізнаєтеся про умови старту бізнесу, а з другого — отримаєте відповіді на найактуальніші запитання. Якщо після перегляду цих відеоматеріалів у вас залишаться запитання, ми відповімо на них індивідуально. Уважно стежте за інформацією. Готові?"]},
- "ka": {"body": ["გამარჯობა, ალექს! კეთილი იყოს თქვენი მობრძანება ბიზნეს-გასაუბრების მეორე ეტაპზე!", "დღეს ორ ვიდეომასალას გაჩვენებთ. პირველი 10 წუთს გრძელდება, მეორე — 20 წუთს. პირველიდან ბიზნესის დაწყების პირობებს გაიგებთ, მეორიდან კი ყველაზე აქტუალურ კითხვებზე მიიღებთ პასუხებს. თუ ამ ვიდეომასალების ნახვის შემდეგ კითხვები დაგრჩებათ, მათ ინდივიდუალურად ვუპასუხებთ. ყურადღებით მიადევნეთ თვალი ინფორმაციას. მზად ხართ?"]},
- "uz": {"body": ["Assalomu alaykum, Aleks! Biznes-suhbatning ikkinchi bosqichiga xush kelibsiz!", "Bugun sizga ikkita video material namoyish etaman. Birinchisi 10 daqiqa, ikkinchisi 20 daqiqa davom etadi. Birinchisidan biznesni boshlash shartlari haqida bilib olasiz, ikkinchisidan esa eng dolzarb savollarga javob olasiz. Agar bu video materiallarni koʻrgandan keyin savollaringiz qolsa, ularga alohida javob beramiz. Maʼlumotni diqqat bilan kuzatib boring. Tayyormisiz?"]},
- "kk": {"body": ["Сәлеметсіз бе, Алекс! Бизнес-сұхбаттың екінші кезеңіне қош келдіңіз!", "Бүгін сізге екі бейнематериал көрсетемін. Біріншісі 10 минут, екіншісі 20 минут. Біріншісінен бизнесті бастау шарттары туралы білесіз, ал екіншісінен ең өзекті сұрақтарға жауап аласыз. Осы бейнематериалдарды көргеннен кейін сұрақтарыңыз қалса, оларға жеке жауап береміз. Ақпаратты мұқият қадағалаңыз. Дайынсыз ба?"]},
- "mn": {"body": ["Сайн байна уу, Алекс! Бизнес ярилцлагын хоёр дахь шатанд тавтай морил!", "Өнөөдөр би танд хоёр видео материал үзүүлнэ. Эхнийх нь 10 минут, хоёр дахь нь 20 минут үргэлжилнэ. Эхнийхээс та бизнес эхлэх нөхцөлийн талаар мэдэж, хоёр дахиас хамгийн чухал асуултуудын хариултыг авна. Эдгээр видеог үзсэний дараа асуулт үлдвэл бид тус бүрд нь хариулна. Мэдээллийг анхааралтай ажиглаарай. Бэлэн үү?"]},
- "ky": {"body": ["Саламатсызбы, Алекс! Бизнес-маектин экинчи этабына кош келиңиз!", "Бүгүн сизге эки видеоматериал көрсөтөм. Биринчиси 10 мүнөт, экинчиси 20 мүнөт уланат. Биринчисинен бизнести баштоонун шарттары тууралуу билесиз, ал эми экинчисинен эң актуалдуу суроолорго жооп аласыз. Бул видеоматериалдарды көргөндөн кийин суроолоруңуз калса, аларга жеке жооп беребиз. Маалыматка көңүл буруп көз салыңыз. Даярсызбы?"]}};   // «До: Условия старта бизнеса»
+const MT_SCRIPT_P2={
+ru:{label:"После истории успеха",body:[
+"Готовы принять участие в бизнес-встрече Алекса?"]},
+az:{label:"Uğur hekayəsindən sonra",body:[
+"Aleksin biznes görüşündə iştirak etməyə hazırsınız?"]},
+en:{label:"After the success story",body:[
+"Are you ready to join Alex’s business meeting?"]},
+tr:{label:"Başarı Hikâyesi Sonrası",body:[
+"Aleks’in iş görüşmesine katılmaya hazır mısınız?"]},
+uk:{label:"Після історії успіху",body:[
+"Ви готові взяти участь у бізнес-зустрічі Алекса?"]},
+ka:{label:"წარმატების ისტორიის შემდეგ",body:[
+"მზად ხართ ალექსის საქმიან შეხვედრაში მონაწილეობის მისაღებად?"]},
+uz:{label:"Muvaffaqiyat hikoyasidan keyin",body:[
+"Aleksning biznes uchrashuvida qatnashishga tayyormisiz?"]},
+kk:{label:"Табыс тарихынан кейін",body:[
+"Алекстің іскерлік кездесуіне қатысуға дайынсыз ба?"]},
+mn:{label:"Амжилтын түүхийн дараа",body:[
+"Алексийн бизнес уулзалтад оролцоход бэлэн үү?"]},
+ky:{label:"Ийгилик баянынан кийин",body:[
+"Алекстин ишкердик жолугушуусуна катышууга даярсызбы?"]}
+};
+const MT_SCRIPT_P3={
+ru:{label:"После презентации",body:[
+"Спасибо за уделённое время. Мы подошли к завершению первого этапа бизнес-собеседования. Надеюсь, встреча была для вас полезной. Что именно вас заинтересовало в презентации?",
+{"note": "Выслушайте ответ кандидата."},
+"Сейчас мы отправим вам итоговый тест. После выхода со встречи ответьте на вопросы в течение десяти минут. Возвращаться сегодня не нужно. Мы увидим результат сразу после отправки ответов. Если вы наберёте девятнадцать баллов или больше, мы сообщим вам время завтрашней встречи.",
+"Запишите в телефоне все вопросы, которые у вас появятся. Завтра мы обсудим их и разберём на примерах, как всё работает. Вы сможете решить, подходит ли вам этот бизнес. А мы поближе познакомимся с вами и поймём, подойдёте ли вы нашей команде."]},
+az:{label:"Təqdimatdan sonra",body:[
+"Birinci mərhələni başa vurduq. Ümid edirəm ki, görüş faydalı oldu. Vaxt ayırdığınız üçün təşəkkür edirəm. Təqdimatda sizi ən çox nə maraqlandırdı?",
+{"note": "Namizədin cavabını dinləyin."},
+"İndi yekun testi göndərəcəyik. Görüşdən çıxıb 10 dəqiqə ərzində suallara sərbəst cavab verin. Bu gün yenidən qoşulmağa ehtiyac yoxdur. 19 və daha çox bal toplasanız, sabahkı görüşün vaxtını dərhal bildirəcəyik. Suallarınızı telefonunuzda qeyd edin.",
+"Cavablarınızı göndərən kimi nəticənizi görəcəyik. Sabah suallarınızı nümunələrlə izah edəcəyik. Siz biznesin sizə uyğun olub-olmadığına, biz də komandamıza uyğun olub-olmadığınıza qərar verəcəyik."]},
+en:{label:"After the presentation",body:[
+"That concludes the first stage. I hope you found it useful. Thank you for your time. What interested you most about the presentation?",
+{"note": "Listen to the candidate’s answer."},
+"I’ll send you the final test now. Leave the meeting and answer independently within 10 minutes. You won’t need to rejoin today. If you score 19 or more, we’ll message you straight away with tomorrow’s meeting time. Please note any questions on your phone.",
+"We’ll see your result as soon as you submit your answers. Tomorrow we’ll take your questions one by one and look at examples. You can decide whether the business suits you, and we can decide whether you’re a good fit for our team."]},
+tr:{label:"Sunum Sonrası",body:[
+"Zaman ayırdığınız için teşekkür ederim. İş görüşmemizin ilk aşamasının sonuna geldik. Umarım görüşmemiz sizin için yararlı olmuştur. Sunumda özellikle ilginizi çeken ne oldu?",
+{"note": "Adayın yanıtını dinleyin."},
+"Şimdi size final testini göndereceğiz. Görüşmeden ayrıldıktan sonra soruları on dakika içinde yanıtlayın. Bugün tekrar bağlanmanıza gerek yok. Yanıtlarınızı gönderdiğiniz anda sonucu göreceğiz. En az on dokuz puan alırsanız yarınki görüşmenin saatini size hemen bildireceğiz.",
+"Aklınıza gelen soruları telefonunuza not edin. Yarın sorularınızı ele alacak ve işin nasıl yürüdüğünü örneklerle açıklayacağız. Siz bu işin size uygun olup olmadığına karar vereceksiniz. Biz de sizi daha yakından tanıyıp ekibimize uygun olup olmadığınızı değerlendireceğiz."]},
+uk:{label:"Після презентації",body:[
+"Перший етап завершено. Сподіваюся, зустріч була корисною. Дякую за ваш час. Що найбільше зацікавило вас у презентації?",
+{"note": "Вислухайте відповідь кандидата."},
+"Зараз надішлемо підсумковий тест. Вийдіть із зустрічі й самостійно дайте відповіді протягом 10 хвилин. Сьогодні повертатися не потрібно. Якщо наберете 19 балів або більше, ми одразу повідомимо час завтрашньої зустрічі. Запишіть свої запитання в телефоні.",
+"Щойно ви надішлете відповіді, ми побачимо результат. Завтра розглянемо ваші запитання на прикладах. Ви вирішите, чи підходить вам цей бізнес, а ми зможемо зрозуміти, чи підходите ви нашій команді."]},
+ka:{label:"პრეზენტაციის შემდეგ",body:[
+"მადლობა დათმობილი დროისთვის. პირველი ეტაპი დავასრულეთ. იმედი მაქვს, შეხვედრა სასარგებლო იყო. რა იყო თქვენთვის საინტერესო?",
+{"note": "მოუსმინეთ კანდიდატის პასუხს."},
+"ახლა ტესტის ბმულს გამოგიგზავნით. შეხვედრიდან გასვლის შემდეგ დამოუკიდებლად უპასუხეთ. დღეს დაბრუნება საჭირო აღარ არის. შეავსეთ შემაჯამებელი ტესტი 10 წუთში. თუ 19 ან მეტ ქულას მიიღებთ, ხვალინდელი შეხვედრის დროს შეგატყობინებთ. კითხვები ტელეფონში ჩაინიშნეთ.",
+"როგორც კი პასუხებს გამოგზავნით, შედეგს დავინახავთ. ხვალ თქვენს კითხვებს მაგალითებით განვიხილავთ. თქვენ გადაწყვეტთ, რამდენად შეგეფერებათ ეს ბიზნესი, ჩვენ კი გავიგებთ, რამდენად შეეფერებით ჩვენს გუნდს."]},
+uz:{label:"Taqdimotdan keyin",body:[
+"Birinchi bosqich yakunlandi. Uchrashuv foydali bo‘ldi deb umid qilaman. Vaqtingiz uchun rahmat. Taqdimotda sizni nima ko‘proq qiziqtirdi?",
+{"note": "Nomzodning javobini tinglang."},
+"Hozir yakuniy testni yuboramiz. Uchrashuvdan chiqib, 10 daqiqa ichida mustaqil javob bering. Bugun qayta ulanishingiz shart emas. 19 yoki undan ko‘p ball olsangiz, ertangi uchrashuv vaqtini darhol xabar qilamiz. Savollaringizni telefoningizga yozib boring.",
+"Javoblarni yuborishingiz bilan natijani ko‘ramiz. Ertaga savollaringizni misollar orqali tushuntiramiz. Siz biznes sizga mosligini, biz esa jamoamizga mos kelishingizni aniqlaymiz."]},
+kk:{label:"Таныстырылымнан кейін",body:[
+"Бірінші кезең аяқталды. Кездесу пайдалы болды деп үміттенемін. Уақыт бөлгеніңізге рақмет. Таныстырылымда сізді не қызықтырды?",
+{"note": "Үміткердің жауабын тыңдаңыз."},
+"Қазір қорытынды тестті жібереміз. Кездесуден шығып, 10 минут ішінде өз бетіңізше жауап беріңіз. Бүгін қайта қосылудың қажеті жоқ. Кемінде 19 ұпай жинасаңыз, ертеңгі кездесу уақытын бірден хабарлаймыз. Сұрақтарыңызды телефонға жазып қойыңыз.",
+"Жауапты жіберген бойда нәтижеңізді көреміз. Ертең сұрақтарыңызды мысалдармен талқылаймыз. Сіз бизнестің өзіңізге сай келетінін, ал біз сіздің командамызға сай келетініңізді анықтаймыз."]},
+mn:{label:"Танилцуулгын дараа",body:[
+"Цаг гаргасанд баярлалаа. Эхний шат дууслаа. Уулзалт танд хэрэгтэй байсан гэж найдаж байна. Танд юу сонирхолтой санагдав?",
+{"note": "Хариултыг нь сонсоорой."},
+"Одоо сорилын холбоос явуулна. Уулзалтаас гараад өөрөө бөглөнө үү. Өнөөдөр дахин холбогдох шаардлагагүй. Эцсийн сорилыг 10 минутын дотор бөглөөрэй. 19 ба түүнээс дээш оноо авбал маргаашийн уулзалтын цагийг мэдэгдэнэ. Асуултаа утсандаа тэмдэглээрэй.",
+"Хариултаа илгээмэгц бид дүнг нь харна. Маргааш асуулт бүрийг жишээгээр тайлбарлана. Та энэ бизнес өөрт тань тохирох эсэхийг, бид таныг багтаа тохирох эсэхийг шийднэ."]},
+ky:{label:"Презентациядан кийин",body:[
+"Убактыңыз үчүн рахмат. Биринчи этап аяктады. Жолугушуу пайдалуу болду деп үмүттөнөм. Сиз үчүн эмнеси кызыктуу болду?",
+{"note": "Талапкердин жообун угуңуз."},
+"Азыр тесттин шилтемесин жөнөтөбүз. Жолугушуудан чыгып, өз алдынча жооп бериңиз. Бүгүн кайра кошулуунун кереги жок. Жыйынтыктоочу тестти 10 мүнөттө бүтүрүңүз. 19 же андан көп упай алсаңыз, эртеңки жолугушуунун убактысын билдиребиз. Суроолоруңузду телефонуңузга жазып коюңуз.",
+"Жоопторуңузду жөнөткөндө жыйынтыгын дароо көрөбүз. Эртең суроолоруңузду мисалдар менен талкуулайбыз. Сиз бул бизнес өзүңүзгө туура келерин, биз командабызга ылайыктуу экениңизди аныктайбыз."]}
+};
+const MT_SCRIPT_B4={
+ru:{label:"До условий старта бизнеса",body:[
+"Здравствуйте, «А»! Добро пожаловать на второй этап бизнес-собеседования! Сегодня я покажу вам два видео. Первое длится десять минут, второе — двадцать. Из первого вы узнаете об условиях старта бизнеса, а во втором услышите ответы на самые актуальные вопросы. Оставшиеся вопросы обсудим индивидуально. Готовы?"]},
+az:{label:"Başlanğıc şərtlərindən əvvəl",body:[
+"Salam, A! İkinci mərhələyə xoş gəlmisiniz. Əvvəlcə biznesə başlama şərtləri haqqında 10 dəqiqəlik video göstərəcəyik. Sonra Aleksin 20 dəqiqəlik yekun görüşündə aktual sualların cavablarını eşidəcəksiniz. Sonda qalan suallarınızı ayrıca müzakirə edəcəyik. Hazırsınız?"]},
+en:{label:"Before the starting conditions",body:[
+"Hello, A! Welcome to the second stage. We’ll start with a 10-minute video about the requirements for starting the business. In the next 20 minutes, you’ll hear answers to common questions during Alex’s final meeting. We’ll then discuss any questions you still have. Ready?"]},
+tr:{label:"İşe Başlama Koşulları Öncesi",body:[
+"Merhaba “A”! İş görüşmemizin ikinci aşamasına hoş geldiniz! Bugün size iki video göstereceğim. İlki on dakika, ikincisi yirmi dakika sürüyor. İlkinde işe başlama koşullarını öğrenecek, ikincisinde en çok merak edilen soruların yanıtlarını dinleyeceksiniz. Kalan sorularınızı sizinle ayrıca ele alacağız. Hazır mısınız?"]},
+uk:{label:"Перед умовами старту",body:[
+"Вітаю, «А»! Розпочинаємо другий етап. Спочатку подивимося десятихвилинне відео про умови старту бізнесу. Далі під час двадцятихвилинної підсумкової зустрічі Алекса ви почуєте відповіді на поширені запитання. Решту запитань обговоримо індивідуально. Готові?"]},
+ka:{label:"დაწყების პირობების ჩვენებამდე",body:[
+"გამარჯობა, „ა“! კეთილი იყოს თქვენი მობრძანება მეორე ეტაპზე. ჯერ ბიზნესის დაწყების პირობების შესახებ 10-წუთიან ვიდეოს ვნახავთ. შემდეგ ალექსის 20-წუთიან შემაჯამებელ შეხვედრაზე აქტუალურ კითხვებზე პასუხებს მოისმენთ. დარჩენილ კითხვებს ინდივიდუალურად განვიხილავთ. მზად ხართ?"]},
+uz:{label:"Boshlash shartlaridan oldin",body:[
+"Salom, A! Ikkinchi bosqichga xush kelibsiz. Avval biznesni boshlash shartlari haqidagi 10 daqiqalik videoni ko‘ramiz. Keyin Aleksning 20 daqiqalik yakuniy uchrashuvida dolzarb savollarga javob olasiz. Qolgan savollaringizni alohida muhokama qilamiz. Tayyormisiz?"]},
+kk:{label:"Бастау шарттарына дейін",body:[
+"Сәлеметсіз бе, «А»! Екінші кезеңге қош келдіңіз. Алдымен бизнес бастау шарттары туралы 10 минуттық бейнежазбаны көреміз. Кейін Алекстің 20 минуттық қорытынды кездесуінде өзекті сұрақтарға жауап аласыз. Қалған сұрақтарыңызды жеке талқылаймыз. Дайынсыз ба?"]},
+mn:{label:"Эхлэх нөхцөлийг үзүүлэхийн өмнө",body:[
+"Сайн байна уу, А? Хоёр дахь шатанд тавтай морил! Эхлээд бизнес эхлүүлэх нөхцөлийн тухай 10 минутын бичлэг үзнэ. Дараа нь Алексийн 20 минутын эцсийн уулзалтаас түгээмэл асуултын хариуг сонсоно. Үлдсэн асуултыг тань тусад нь ярилцана. Бэлэн үү?"]},
+ky:{label:"Баштоо шарттарына чейин",body:[
+"Саламатсызбы, «А»! Экинчи этапка кош келиңиз. Алгач бизнести баштоонун шарттары тууралуу 10 мүнөттүк видеону көрөбүз. Андан кийин Алекстин 20 мүнөттүк жыйынтыктоочу жолугушуусунда маанилүү суроолорго жооп аласыз. Калган суроолоруңузду өзүнчө талкуулайбыз. Даярсызбы?"]}
+};
+const MT_SCRIPT_P4={
+ru:{label:"После условий старта бизнеса",body:[
+"В компании четыре опции для старта. Пакет 1000 PV предусматривает максимальную скидку среди этих опций — 40%. Каждый выбирает вариант по своему бюджету. В дальнейшем можно повысить позицию по правилам программы. Этот процесс называется «апгрейд».",
+"На старте кому-то не хватает средств, кому-то — уверенности. Сейчас вы увидите, как Алекс обсуждает эти вопросы на итоговой встрече. Готовы послушать?"]},
+az:{label:"Başlanğıc şərtlərindən sonra",body:[
+"Dörd başlanğıc variantı var. Ən yüksək endirim 1000 PV paketindədir — 40%. Büdcənizə uyğun variantı seçirsiniz. Sonradan qaydalara əsasən paketinizi yüksəldə bilərsiniz (Upgrade).",
+"Kiminsə vəsaiti, kiminsə özünə inamı çatmır. Aleksin bu sualları necə müzakirə etdiyini izləməyə hazırsınız?"]},
+en:{label:"After the starting conditions",body:[
+"There are four starting options. The 1000 PV package has the highest discount at 40%. Choose according to your budget. You can upgrade later under the plan rules.",
+"Some people are short of money, others of confidence. Ready to see how Alex discusses his concerns?"]},
+tr:{label:"İşe Başlama Koşulları Sonrası",body:[
+"Şirkette işe başlamak için dört seçenek var. Bu seçenekler arasında en yüksek indirim, 1000 PV’lik pakette %40’tır. Herkes bütçesine uygun seçeneği belirler. Daha sonra programın koşulları çerçevesinde paketinizi yükseltebilirsiniz. Bu işleme “upgrade” denir.",
+"Başlangıçta bazı kişilerin bütçesi, bazılarının ise kendine güveni yetersiz olabilir. Şimdi Aleks’in karar görüşmesinde bu konuları nasıl ele aldığını göreceksiniz. Dinlemeye hazır mısınız?"]},
+uk:{label:"Після умов старту",body:[
+"Є чотири стартові варіанти. Найбільша знижка, 40%, діє на пакет 1000 PV. Оберіть варіант за своїм бюджетом. Згодом можна підвищити позицію за правилами програми (Upgrade).",
+"Комусь бракує коштів, комусь — упевненості. Готові послухати, як Алекс обговорює ці питання?"]},
+ka:{label:"დაწყების პირობების ჩვენების შემდეგ",body:[
+"დაწყების ოთხი ვარიანტი არსებობს. ყველაზე მაღალი ფასდაკლება, 40%, აქვს 1000 PV პაკეტს. აირჩიეთ თქვენი ბიუჯეტის მიხედვით. მოგვიანებით პაკეტის გაზრდა გეგმის პირობების შესაბამისად შეგიძლიათ (Upgrade).",
+"ზოგს თანხა აკლია, ზოგს თავდაჯერება. მზად ხართ ნახოთ, როგორ საუბრობს ალექსი თავის ეჭვებზე?"]},
+uz:{label:"Boshlash shartlaridan keyin",body:[
+"To‘rtta boshlang‘ich variant bor. Eng katta chegirma 1000 PV paketida — 40%. Byudjetingizga mosini tanlang. Keyin qoidalarga muvofiq paketni oshirish mumkin (Upgrade).",
+"Kimdadir mablag‘, kimdadir ishonch yetishmaydi. Aleks bu masalalarni qanday muhokama qilishini ko‘rishga tayyormisiz?"]},
+kk:{label:"Бастау шарттарынан кейін",body:[
+"Бастауға төрт нұсқа бар. Ең үлкен жеңілдік 1000 PV пакетінде — 40%. Қаражатыңызға сай нұсқаны таңдаңыз. Кейін ережеге сәйкес деңгейіңізді көтере аласыз (Upgrade).",
+"Біреуге қаражат, біреуге сенім жетіспейді. Алекстің осы мәселелерді қалай талқылайтынын көруге дайынсыз ба?"]},
+mn:{label:"Эхлэх нөхцөлийг үзүүлсний дараа",body:[
+"Эхлэх дөрвөн сонголт бий. 1000 PV багцын хөнгөлөлт хамгийн өндөр буюу 40%. Төсөвтөө тааруулж сонгоорой. Дараа нь төлөвлөгөөний дагуу багцаа ахиулж болно (Upgrade).",
+"Зарим хүнд мөнгө, заримд нь итгэл дутагддаг. Алекс эргэлзээгээ хэрхэн ярилцсаныг үзэх үү?"]},
+ky:{label:"Баштоо шарттарынан кийин",body:[
+"Баштоонун төрт варианты бар. 1000 PV топтомунда эң жогорку арзандатуу 40%. Бюджетиңизге жараша тандаңыз. Кийин пландын шарттары боюнча деңгээлиңизди көтөрсөңүз болот (Upgrade).",
+"Бирине каражат, бирине ишеним жетпейт. Алекс күмөн санаган нерселерин кантип талкуулаганын көрүүгө даярсызбы?"]}
+};
+const MT_SCRIPT_P5={
+ru:{label:"После итоговой встречи",body:[
+"Теперь мы с вами говорим на одном языке и можем свободно обсудить все оставшиеся вопросы. Будьте откровенны. Я внимательно вас слушаю."]},
+az:{label:"Yekun görüşdən sonra",body:[
+"Artıq eyni dildə danışırıq. Qalan suallarınızı açıq müzakirə edə bilərik. Sizi diqqətlə dinləyirəm."]},
+en:{label:"After the final meeting",body:[
+"Now that we’re speaking the same language, let’s discuss any outstanding questions. Feel free to speak openly. I’m listening."]},
+tr:{label:"Karar Görüşmesi Sonrası",body:[
+"Artık aynı dili konuşuyoruz. Aklınızda kalan soruları rahatça ele alabiliriz. Lütfen düşüncelerinizi açıkça paylaşın. Sizi dikkatle dinliyorum."]},
+uk:{label:"Після підсумкової зустрічі",body:[
+"Тепер ми говоримо однією мовою й можемо відверто обговорити всі запитання, які у вас залишилися. Я уважно вас слухаю."]},
+ka:{label:"შემაჯამებელი შეხვედრის შემდეგ",body:[
+"ახლა უკვე ერთ ენაზე ვსაუბრობთ. განვიხილოთ დარჩენილი კითხვები. გულახდილად მითხარით, ყურადღებით გისმენთ."]},
+uz:{label:"Yakuniy uchrashuvdan keyin",body:[
+"Endi bir-birimizni tushunamiz. Qolgan savollaringizni ochiq muhokama qilaylik. Sizni diqqat bilan tinglayman."]},
+kk:{label:"Қорытынды кездесуден кейін",body:[
+"Енді бір-бірімізді жақсы түсінеміз. Қалған сұрақтарды ашық талқылайық. Сізді мұқият тыңдап отырмын."]},
+mn:{label:"Эцсийн уулзалтын дараа",body:[
+"Одоо бид нэг нэгнээ ойлгодог боллоо. Үлдсэн асуултуудаа ярилцъя. Илэн далангүй хэлээрэй, би сонсож байна."]},
+ky:{label:"Жыйынтыктоочу жолугушуудан кийин",body:[
+"Эми бири-бирибизди жакшы түшүнөбүз. Калган суроолоруңузду талкуулайлы. Ачык айтыңыз, угуп жатам."]}
+};
 const MT_SCRIPTS={intro:MT_SCRIPT_INTRO,p2:MT_SCRIPT_P2,p3:MT_SCRIPT_P3,b4:MT_SCRIPT_B4,p4:MT_SCRIPT_P4,p5:MT_SCRIPT_P5};
 const MT_SCRIPT_UI={
   ru:{before:'До: {n}',after:'После: {n}',only:'🔒 Видите только вы',empty:'Текст для этого этапа пока не добавлен.',close:'Закрыть',copy:'Скопировать',copied:'Скопировано',bar:'Тексты для организатора'},

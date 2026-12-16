@@ -66,7 +66,7 @@
    "options": [
     {
      "id": "uz-exam-q03-3fb58cc6",
-     "t": "Beshinchi pozitsiya, 40% chegirma."
+     "t": "To‘rtinchi pozitsiya, 40% chegirma."
     },
     {
      "id": "uz-exam-q03-177a2172",
@@ -74,15 +74,15 @@
     },
     {
      "id": "uz-exam-q03-722a231b",
-     "t": "Uchinchi pozitsiya, 30% chegirma."
+     "t": "Birinchi pozitsiya, 10% chegirma."
     },
     {
      "id": "uz-exam-q03-e1a2fe2e",
-     "t": "To‘rtinchi pozitsiya, 35% chegirma."
+     "t": "Uchinchi pozitsiya, 35% chegirma."
     }
    ],
    "correct": "uz-exam-q03-e1a2fe2e",
-   "why": "Beshta pozitsiya hajmi mos ravishda 10, 100, 250, 600 va 1 000 PV, chegirmalar esa 10%, 20%, 30%, 35% va 40%."
+   "why": "To‘rtta boshlang‘ich pozitsiya hajmi mos ravishda 100, 250, 600 va 1 000 PV, chegirmalar esa 10%, 20%, 35% va 40%."
   },
   {
    "id": "uz-exam-q04",

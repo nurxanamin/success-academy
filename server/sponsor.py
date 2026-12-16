@@ -317,6 +317,17 @@ NORMALIZE += [(re.compile(rx), out) for rx, out in [
     (r'(?:flash|флеш|флэш|fleş|ფლეშ)\s*-?\s*(?:out|аут|aut|აუტ)[a-zა-ჿа-я]*', ' flashout '),
     (r'(?:world|ворлд|в[оо]рлд|v[öo]rld)\s+star', ' worldstar '),
     # words that change their form a lot
+    (r'how long (?:does|do|will)(?: the| a)? (.{2,60}?) (?:work|last)(?![a-z])', r' \1 '),
+    (r'(?<![a-z])(?:turnover|sales volume)(?![a-z])', ' volume '),
+    (r'(?<![a-z])(?:rewards?|awards?)(?![a-z])', ' award '),
+    (r'star\s*moon|стармун|starmun|სტარმუნ[ა-ჿ]*', ' starmoon '),
+    (r'(?<![a-z])s[ıi]?trong|стронг|სტრონგ', ' strong '),
+    (rf'(?<![{_CY}a-z])(?:кофе|кави|кава|каву|coffee|kofi|კოფე)(?![{_CY}a-z])', ' coffee '),
+    (rf'(?<![a-z])(?:ishlatil|foydalan|qollan)[a-z]*|(?<![{_CY}әғқңөұүһ])(?:қолдан(?!у\s+аясы)|колдон|хэрэглэ)[{_CY}әғқңөұүһ]*', ' применение '),
+    (rf'(?<![{_CY}әғқңөұүһ])(?:байланыс|байланыш|харилцагч|холбоо\s+барих)[{_CY}әғқңөұүһ]*', ' contact '),
+    (rf'(?<![a-z])yozi[a-z]*|(?<![{_CY}әғқңөұүһ])(?:жазу|жазыңыз|бичих|бичээрэй)[{_CY}әғқңөұүһ]*', ' addto '),
+    (rf'(?<![a-z])royxat(?!dan)[a-z]*|(?<![{_CY}әғқңөұүһ])(?:тізім|тизме|жагсаалт)[{_CY}әғқңөұүһ]*', ' list '),
+    (rf'(?<![{_CY}])(?:пакетик|саше|стик)[{_CY}]*', ' sachet '),
     (r'%', ' percent '),
     (rf'(?<![{_CY}әғқңөұүһ])(?:пайыз|хувь)[{_CY}әғқңөұүһ]*|(?<![a-z])foiz[a-z]*', ' percent '),
     (rf'(?<![a-z])(?:yüzde|y[uü]zde)(?![a-z])', ' percent '),
@@ -366,13 +377,14 @@ NORMALIZE += [(re.compile(rx), out) for rx, out in [
 ]]
 
 # "what is X": the paragraph that defines X ("X — ...") answers it
+LONG_RE = re.compile(r'как долго|скільки часу|how long|ne kadar süre|nə qədər müddət|რამდენ ხანს')
 DEF_RE = re.compile(r'что такое|що таке|what (?:is|are|does)|nedir|n[əe]dir|nə deməkdir|деген не|дегеніміз|деген эмне|эмне деген|'
                     r'гэж юу|гэдэг нь юу|(?<![a-z])nima(?![a-z])|nimani anglatadi|რა არის|რას ნიშნავს')
 # a question about an amount ("how many", "what percentage") needs an answer that names a number
 # "how do I use ...": the instruction (how many, how often, how long) is the answer
 USE_RE = re.compile(r'как (?:пользоваться|использовать|применять|наносить|клеить)|як (?:користуватися|використовувати|застосовувати)|'
                     r'nasıl kullan|nasil kullan|necə istifadə|nece istifade|how (?:do i |to )?use|how (?:do i |to )?apply|როგორ გამოვიყენო|'
-                    r'როგორ გამოიყენება|როგორ ვიყენებ')
+                    r'როგორ გამოიყენება|როგორ ვიყენებ|qanday (?:ishlat|foydalan|qo.?llan)|қалай қолдан|кантип колдон|хэрхэн хэрэгл|яаж хэрэгл')
 # "how do I ...": an answer is often introduced by a line ending with a colon, followed by the script or the steps
 HOW_RE = re.compile(r'^\W*(?:как|як|როგორ|necə|nece|nasıl|nasil|how)(?![a-zа-яіїє\u10d0-\u10ff])')
 QTY_RE = re.compile(r'қанша|неше|канча|хэдэн|(?<![а-яөү])хэд(?![а-яөү])|necha|nechta|qancha|как долго|скільки часу|how long|ne kadar süre|nə qədər müddət|რამდენ ხანს|сколько|скільки|რამდენ|neçə|nə qədər|ne kadar|\bkaç|how many|how much|what percentage|какой процент|'
@@ -417,6 +429,20 @@ def number_near_term(text: str, lang: str, terms) -> int:
     return dist if dist <= 3 else 0
 
 
+def number_after(text: str, lang: str, terms) -> bool:
+    """The amount is named after its subject: "you receive the referral bonus. ... Its rate is eighteen percent"."""
+    toks = WORD_RE.findall(normalize(text))
+    last = {}
+    for i, t in enumerate(toks):
+        w = fold(t) if fold(t) in CONCEPTS else stem(fold(t), lang)
+        if w in terms:
+            last[w] = i
+        elif len(last) == len(terms) and (NUM_RE.fullmatch(t) or t.isdigit() or (lang in ('az', 'tr') and t == 'on')):
+            if i - min(last.values()) <= 16:
+                return True
+    return False
+
+
 def paragraphs(text: str, heading: str = '') -> list:
     """Answer-bearing paragraphs: header lines ("Модуль пятый", the module title) and bare speaker labels are dropped."""
     paras = [x.strip() for x in re.split(r'\n\s*\n|\n', text) if x.strip()]
@@ -436,6 +462,7 @@ olunur edilir olur edir olunurmu моїм моєму моєї мого моя м
 def normalize(text: str) -> str:
     t = fold(text or '').replace('ё', 'е')
     t = re.sub(r"(?<=[og])[‘’ʻʼ'`]", '', t)          # Uzbek oʻ / gʻ are single letters
+    t = re.sub(r'(?<=\d)[ \u00a0\u202f,](?=\d{3}(?!\d))', '', t)      # 1 000 and 1,000 are one number
     for rx, rpl in NORMALIZE:
         t = rx.sub(rpl, t)
     return t
@@ -502,10 +529,77 @@ necha nechta qancha kerak nima qanday qanaqa bor mi deganda degan boladi uchun v
 haqida gacha menga sizga biz siz men u kim""".split())
 # Turkish: «birini» (someone) and «ederim» (I do) say nothing about the topic and pulled in passages that merely contain them
 STOP |= set("""biri birini birine birisi birisini ederim edebilirim edeyim ederiz edebiliriz""".split())
+STOP |= {'საჭირო', 'long', 'goes', 'go', 'into'}
 STOP_STEMS = {stem(w) for w in STOP if len(w) > 3}
 
 
 # ------------------------------------------------------------------ the knowledge base
+SECTION_MAX = 1300
+
+
+def _introduces(line: str) -> bool:
+    """"Now let's move on to Power Patch." — a short line that names one product opens its section."""
+    if len(line) > 90 or line.rstrip()[-1:] in '?:' or NUM_RE.search(line):
+        return False
+    return len(set(normalize(line).split()) & PRODUCTS) == 1
+
+
+def _subheading(line: str, labels) -> bool:
+    """A section title inside a lesson: a short line of its own without a full stop. Speaker names ("Alex") are not titles."""
+    s = line.strip()
+    return bool(s) and len(s) <= 130 and s[-1] not in '.!?…:;,' and s not in labels \
+        and not re.match(r'^[^:«“"]{1,24}: |^\d{1,2}[.)] ', s)
+
+
+def sections(rows: list) -> list:
+    """Fragments cut by length (every fragment of a lesson carries the lesson's title) are regrouped by the section titles
+    found in the text, so that an answer is looked up in "Power Patch", not in "Products". Lessons that were
+    loaded with their own section titles are left as they are. 'ids' maps a paragraph to the fragment it came from."""
+    out, by_doc = [], {}
+    for r in rows:
+        by_doc.setdefault(r['doc_id'], []).append(r)
+    for items in by_doc.values():
+        if len({r['heading'] for r in items}) > 1 or not items[0]['heading']:
+            out += items
+            continue
+        lines = [(x.strip(), r) for r in items for x in r['text'].split('\n') if x.strip()]
+        seen = Counter(x for x, _ in lines)
+        labels = {x for x, n in seen.items() if n > 2}
+        head, cur, size, fresh = [], [], 0, False
+        away = None                                           # text since a product was last named in its own section
+
+        def flush():
+            nonlocal cur, size
+            if cur:
+                first = cur[0][1]
+                out.append({**first, 'heading': ' · '.join(head) or first['heading'], 'text': '\n'.join(x for x, _ in cur),
+                            'ids': {x: (r['id'], r['citation'] or r['title']) for x, r in cur}})
+            cur, size = [], 0
+
+        for x, r in lines:
+            if _subheading(x, labels) or (len(x) <= 90 and _introduces(x)):
+                flush()
+                head = (head[-1:] if fresh else []) + [x]          # "Power Patch" followed at once by its subtitle
+                fresh = True
+                away = 0 if _introduces(x) else None
+                if _introduces(x):                            # "let's see how to use Smart Patch" also leads to the answer
+                    cur.append((x, r))
+                    size += len(x)
+                continue
+            fresh = False
+            if away is not None:
+                away = 0 if set(normalize(x).split()) & PRODUCTS else away + len(x)
+                if away > 2500:                               # the talk has moved on to another topic
+                    flush()
+                    head, away = [], None
+            if size and size + len(x) > SECTION_MAX:
+                flush()
+            cur.append((x, r))
+            size += len(x)
+        flush()
+    return out
+
+
 class Sponsor:
     def __init__(self, db: Path):
         self.db = db
@@ -535,13 +629,22 @@ class Sponsor:
         with self._lock:
             self._index = None
 
+    @staticmethod
+    def _has_placement(conn) -> bool:
+        return 'placement' in {r[1] for r in conn.execute('PRAGMA table_info(kb_chunks)')}
+
     def _build(self):
         conn = connect(self.db)
         try:
             rows = conn.execute("""SELECT c.id, c.doc_id, c.heading, c.text, c.lang, c.citation, c.terms, d.title
-                                   FROM kb_chunks c JOIN kb_docs d ON d.id = c.doc_id ORDER BY c.doc_id, c.ord""").fetchall()
+                                   FROM kb_chunks c JOIN kb_docs d ON d.id = c.doc_id
+                                   ORDER BY c.doc_id, c.ord""").fetchall()
+            # the host's meeting texts stay in the lesson (admin panel) but are never an answer to a member
+            hidden = {r[0] for r in conn.execute("SELECT id FROM kb_chunks WHERE placement = 'online_meetings'")} \
+                if self._has_placement(conn) else set()
         finally:
             conn.close()
+        rows = sections([dict(r) for r in rows if r['id'] not in hidden])
         docs, df = [], Counter()
         for r in rows:
             tf = Counter(words(r['text'], r['lang']))
@@ -550,7 +653,7 @@ class Sponsor:
             paras = [{'text': x, 'w': set(words(x, r['lang'])), 'num': has_number(x, r['lang'])}
                      for x in paragraphs(r['text'], r['heading'])]
             docs.append({'id': r['id'], 'doc': r['doc_id'], 'title': r['citation'] or r['title'], 'heading': r['heading'],
-                         'text': r['text'], 'lang': r['lang'], 'tf': tf, 'len': sum(tf.values()) or 1, 'paras': paras,
+                         'text': r['text'], 'ids': r.get('ids'), 'lang': r['lang'], 'tf': tf, 'len': sum(tf.values()) or 1, 'paras': paras,
                          'ctx': set(words(r['heading'] + ' ' + r['title'] + ' ' + r['terms'], r['lang'])),
                          'head': set(words(r['heading'], r['lang']))})
             df.update(tf.keys())
@@ -622,6 +725,8 @@ class Sponsor:
                                 t in CONCEPTS or t in PRODUCTS for t in terms) else None
         tset = set(terms)
         units = tset & UNITS if qty else set()
+        if qty and must and not units and LONG_RE.search(fold(question)):
+            units = {'hour'}                                 # "how long does the patch work" is answered in hours
         near_terms = units or tset
         best_ok = None
         top = cands[0]['score'] or 1
@@ -654,9 +759,14 @@ class Sponsor:
                 strong = sum(idf[t] for t in inside) / total
                 own = sum(idf[t] for t in terms if t in own_w) / total      # the paragraph itself, not only its neighbour
                 titled = sum(idf[t] for t in terms if t in d['ctx']) / total   # the section is about what was asked
+                other = d.get('head', set()) & PRODUCTS
+                if must and other and not must & other:
+                    sc_other = 1.0                           # a section about another product that only mentions this one
+                else:
+                    sc_other = 0.0
                 if must and must <= d['ctx']:
                     titled += .5                             # the section is about the product that was asked about
-                sc = cov + .6 * strong + .3 * own + .25 * r['score'] / top + .4 * titled
+                sc = cov + .6 * strong + .5 * own + .25 * r['score'] / top + .4 * titled - sc_other
                 if qty or use:                               # the number belongs to what was asked about
                     near = [x for x in (number_near_term(p['text'], d['lang'], near_terms),
                                         nxt and number_near_term(nxt['text'], d['lang'], near_terms)) if x]
@@ -664,10 +774,16 @@ class Sponsor:
                         sc += (1.0 - .2 * min(near)) * (1 if qty else .6)
                     elif use and not p['w'].isdisjoint(tset) and len(p['text']) < 140 and nxt and nxt['num']:
                         sc += .7                             # "let's see how to use it", then the instruction
+                if units and tset - units - soft and number_after(p['text'], d['lang'], tset - units - soft):
+                    sc += .4
+                if soft and soft & p['w']:
+                    sc += .4                                 # the very number that was asked about ("1000 PV")
                 if def_rx and def_rx.search(normalize(p['text'])):
                     sc += 1.0                                # "PV — the points the company counts volume in"
                 if how and nxt and p['text'].rstrip().endswith(':') and not p['w'].isdisjoint(tset):
                     sc += .6                                 # "invite them the way David invited you:" + the script
+                if use and p['num'] and 'применение' in d.get('head', ()):
+                    sc += 1.2                                 # the section "how to use Smart Patch"
                 if use and not (p['num'] or (nxt and nxt['num'])):
                     sc -= 1.0                                # an instruction names amounts, hours or how often
                 hcov = sum(full[t] for t in terms if t in d.get('head', ())) / ftotal
@@ -687,6 +803,12 @@ class Sponsor:
         # "Вопрос?" as the heading and the answer below it: the heading itself may carry the question's words
         return bool(b and b['coverage'] >= .6 and (b['inside'] >= 1 or b.get('head', 0) >= .6)
                     and (b['hits'] >= 2 or b['terms'] == 1))
+
+    @staticmethod
+    def _source(b) -> tuple:
+        """The stored fragment (id, citation) the answering paragraph came from."""
+        c = b['chunk']
+        return (c.get('ids') or {}).get(c['paras'][b['para']]['text'], (c['id'], c['title']))
 
     @staticmethod
     def excerpt_at(chunk: dict, i: int, limit: int = 750) -> str:
@@ -726,16 +848,17 @@ class Sponsor:
         ok = self._ok(best)
         with transaction(self.db) as conn:
             qid = conn.execute('INSERT INTO sponsor_questions (at, asker, member_id, question, answered, chunk_id, score, lang) VALUES (?,?,?,?,?,?,?,?)',
-                               (now_iso(), asker, member_id, q, int(ok), best['chunk']['id'] if ok else None,
+                               (now_iso(), asker, member_id, q, int(ok), self._source(best)[0] if ok else None,
                                 best['score'] if best else 0, lang)).lastrowid
         if not ok:
             return {'id': qid, 'answered': False, 'question': q}
 
         # only the answer text goes to the member: where it comes from is never shown on the site
         c = best['chunk']
+        src_title = self._source(best)[1]
         answer = {'text': self.excerpt_at(c, best['para']), 'lang': c['lang']}
         if with_source:                                    # the admin's test box shows where the answer was found
-            answer['source'] = c['title']
+            answer['source'] = src_title
         return {'id': qid, 'answered': True, 'question': q, 'answer': answer}
 
     # ---------------------------------------------------------- admin
@@ -758,6 +881,9 @@ class Sponsor:
             raise ApiError(400, 'emptyDoc')
         now, total, replaced = now_iso(), 0, 0
         with transaction(self.db) as conn:
+            if not self._has_placement(conn):                  # where a script is used: home page / online meetings
+                for col in ('placement', 'script'):
+                    conn.execute(f"ALTER TABLE kb_chunks ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
             for key, items in docs.items():
                 items.sort(key=lambda d: (d.get('fragment') or 0))
                 first = items[0]
@@ -776,9 +902,10 @@ class Sponsor:
                 else:
                     doc_id = conn.execute('INSERT INTO kb_docs (title, source_name, chars, lang, created_at, updated_at) VALUES (?,?,?,?,?,?)',
                                           (title, src, chars, lang, now, now)).lastrowid
-                conn.executemany('INSERT INTO kb_chunks (doc_id, ord, heading, text, lang, citation, terms) VALUES (?,?,?,?,?,?,?)',
+                conn.executemany('INSERT INTO kb_chunks (doc_id, ord, heading, text, lang, citation, terms, placement, script) VALUES (?,?,?,?,?,?,?,?,?)',
                                  [(doc_id, i, str(d.get('section') or '')[:200], d['text'].strip(), str(d.get('language') or lang)[:5],
-                                   str(d.get('citation') or '')[:300], ' '.join(map(str, d.get('search_terms') or []))[:500])
+                                   str(d.get('citation') or '')[:300], ' '.join(map(str, d.get('search_terms') or []))[:500],
+                                   str(d.get('placement') or '')[:40], str(d.get('script_id') or '')[:40])
                                   for i, d in enumerate(items)])
                 total += len(items)
             conn.execute('INSERT INTO audit (at, account, action, member_id, detail) VALUES (?,?,?,?,?)',
