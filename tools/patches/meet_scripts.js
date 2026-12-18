@@ -115,80 +115,80 @@ ky:{label:"Презентациядан кийин",body:[
 "Жоопторуңузду жөнөткөндө жыйынтыгын дароо көрөбүз. Эртең суроолоруңузду мисалдар менен талкуулайбыз. Сиз бул бизнес өзүңүзгө туура келерин, биз командабызга ылайыктуу экениңизди аныктайбыз."]}
 };
 const MT_SCRIPT_B4={
-ru:{label:"До условий старта бизнеса",body:[
-"Здравствуйте, «А»! Добро пожаловать на второй этап бизнес-собеседования! Сегодня я покажу вам два видео. Первое длится десять минут, второе — двадцать. Из первого вы узнаете об условиях старта бизнеса, а во втором услышите ответы на самые актуальные вопросы. Оставшиеся вопросы обсудим индивидуально. Готовы?"]},
-az:{label:"Başlanğıc şərtlərindən əvvəl",body:[
-"Salam, A! İkinci mərhələyə xoş gəlmisiniz. Əvvəlcə biznesə başlama şərtləri haqqında 10 dəqiqəlik video göstərəcəyik. Sonra Aleksin 20 dəqiqəlik yekun görüşündə aktual sualların cavablarını eşidəcəksiniz. Sonda qalan suallarınızı ayrıca müzakirə edəcəyik. Hazırsınız?"]},
-en:{label:"Before the starting conditions",body:[
-"Hello, A! Welcome to the second stage. We’ll start with a 10-minute video about the requirements for starting the business. In the next 20 minutes, you’ll hear answers to common questions during Alex’s final meeting. We’ll then discuss any questions you still have. Ready?"]},
-tr:{label:"İşe Başlama Koşulları Öncesi",body:[
-"Merhaba “A”! İş görüşmemizin ikinci aşamasına hoş geldiniz! Bugün size iki video göstereceğim. İlki on dakika, ikincisi yirmi dakika sürüyor. İlkinde işe başlama koşullarını öğrenecek, ikincisinde en çok merak edilen soruların yanıtlarını dinleyeceksiniz. Kalan sorularınızı sizinle ayrıca ele alacağız. Hazır mısınız?"]},
-uk:{label:"Перед умовами старту",body:[
-"Вітаю, «А»! Розпочинаємо другий етап. Спочатку подивимося десятихвилинне відео про умови старту бізнесу. Далі під час двадцятихвилинної підсумкової зустрічі Алекса ви почуєте відповіді на поширені запитання. Решту запитань обговоримо індивідуально. Готові?"]},
-ka:{label:"დაწყების პირობების ჩვენებამდე",body:[
-"გამარჯობა, „ა“! კეთილი იყოს თქვენი მობრძანება მეორე ეტაპზე. ჯერ ბიზნესის დაწყების პირობების შესახებ 10-წუთიან ვიდეოს ვნახავთ. შემდეგ ალექსის 20-წუთიან შემაჯამებელ შეხვედრაზე აქტუალურ კითხვებზე პასუხებს მოისმენთ. დარჩენილ კითხვებს ინდივიდუალურად განვიხილავთ. მზად ხართ?"]},
-uz:{label:"Boshlash shartlaridan oldin",body:[
-"Salom, A! Ikkinchi bosqichga xush kelibsiz. Avval biznesni boshlash shartlari haqidagi 10 daqiqalik videoni ko‘ramiz. Keyin Aleksning 20 daqiqalik yakuniy uchrashuvida dolzarb savollarga javob olasiz. Qolgan savollaringizni alohida muhokama qilamiz. Tayyormisiz?"]},
-kk:{label:"Бастау шарттарына дейін",body:[
-"Сәлеметсіз бе, «А»! Екінші кезеңге қош келдіңіз. Алдымен бизнес бастау шарттары туралы 10 минуттық бейнежазбаны көреміз. Кейін Алекстің 20 минуттық қорытынды кездесуінде өзекті сұрақтарға жауап аласыз. Қалған сұрақтарыңызды жеке талқылаймыз. Дайынсыз ба?"]},
-mn:{label:"Эхлэх нөхцөлийг үзүүлэхийн өмнө",body:[
-"Сайн байна уу, А? Хоёр дахь шатанд тавтай морил! Эхлээд бизнес эхлүүлэх нөхцөлийн тухай 10 минутын бичлэг үзнэ. Дараа нь Алексийн 20 минутын эцсийн уулзалтаас түгээмэл асуултын хариуг сонсоно. Үлдсэн асуултыг тань тусад нь ярилцана. Бэлэн үү?"]},
-ky:{label:"Баштоо шарттарына чейин",body:[
-"Саламатсызбы, «А»! Экинчи этапка кош келиңиз. Алгач бизнести баштоонун шарттары тууралуу 10 мүнөттүк видеону көрөбүз. Андан кийин Алекстин 20 мүнөттүк жыйынтыктоочу жолугушуусунда маанилүү суроолорго жооп аласыз. Калган суроолоруңузду өзүнчө талкуулайбыз. Даярсызбы?"]}
+ru:{label:"До итоговой встречи",body:[
+"Здравствуйте, «А»! Добро пожаловать на второй этап бизнес-собеседования! Сегодня я покажу вам два видео. Первое длится двадцать минут, второе — десять. В первом вы услышите ответы на самые актуальные вопросы, а из второго узнаете об условиях старта бизнеса. Оставшиеся вопросы обсудим индивидуально. Готовы?"]},
+az:{label:"Yekun görüşdən əvvəl",body:[
+"Salam, A! İkinci mərhələyə xoş gəlmisiniz. Əvvəlcə Aleksin 20 dəqiqəlik yekun görüşündə aktual sualların cavablarını eşidəcəksiniz. Sonra biznesə başlama şərtləri haqqında 10 dəqiqəlik video göstərəcəyik. Sonda qalan suallarınızı ayrıca müzakirə edəcəyik. Hazırsınız?"]},
+en:{label:"Before the final meeting",body:[
+"Hello, A! Welcome to the second stage. We’ll start with Alex’s 20-minute final meeting, where you’ll hear answers to common questions. Then we’ll watch a 10-minute video about the requirements for starting the business. We’ll then discuss any questions you still have. Ready?"]},
+tr:{label:"Karar Görüşmesi Öncesi",body:[
+"Merhaba “A”! İş görüşmemizin ikinci aşamasına hoş geldiniz! Bugün size iki video göstereceğim. İlki yirmi dakika, ikincisi on dakika sürüyor. İlkinde en çok merak edilen soruların yanıtlarını dinleyecek, ikincisinde işe başlama koşullarını öğreneceksiniz. Kalan sorularınızı sizinle ayrıca ele alacağız. Hazır mısınız?"]},
+uk:{label:"Перед підсумковою зустріччю",body:[
+"Вітаю, «А»! Розпочинаємо другий етап. Спочатку під час двадцятихвилинної підсумкової зустрічі Алекса ви почуєте відповіді на поширені запитання. Далі подивимося десятихвилинне відео про умови старту бізнесу. Решту запитань обговоримо індивідуально. Готові?"]},
+ka:{label:"შემაჯამებელ შეხვედრამდე",body:[
+"გამარჯობა, „ა“! კეთილი იყოს თქვენი მობრძანება მეორე ეტაპზე. ჯერ ალექსის 20-წუთიან შემაჯამებელ შეხვედრაზე აქტუალურ კითხვებზე პასუხებს მოისმენთ. შემდეგ ბიზნესის დაწყების პირობების შესახებ 10-წუთიან ვიდეოს ვნახავთ. დარჩენილ კითხვებს ინდივიდუალურად განვიხილავთ. მზად ხართ?"]},
+uz:{label:"Yakuniy uchrashuvdan oldin",body:[
+"Salom, A! Ikkinchi bosqichga xush kelibsiz. Avval Aleksning 20 daqiqalik yakuniy uchrashuvida dolzarb savollarga javob olasiz. Keyin biznesni boshlash shartlari haqidagi 10 daqiqalik videoni ko‘ramiz. Qolgan savollaringizni alohida muhokama qilamiz. Tayyormisiz?"]},
+kk:{label:"Қорытынды кездесуге дейін",body:[
+"Сәлеметсіз бе, «А»! Екінші кезеңге қош келдіңіз. Алдымен Алекстің 20 минуттық қорытынды кездесуінде өзекті сұрақтарға жауап аласыз. Кейін бизнес бастау шарттары туралы 10 минуттық бейнежазбаны көреміз. Қалған сұрақтарыңызды жеке талқылаймыз. Дайынсыз ба?"]},
+mn:{label:"Эцсийн уулзалтын өмнө",body:[
+"Сайн байна уу, А? Хоёр дахь шатанд тавтай морил! Эхлээд Алексийн 20 минутын эцсийн уулзалтаас түгээмэл асуултын хариуг сонсоно. Дараа нь бизнес эхлүүлэх нөхцөлийн тухай 10 минутын бичлэг үзнэ. Үлдсэн асуултыг тань тусад нь ярилцана. Бэлэн үү?"]},
+ky:{label:"Жыйынтыктоочу жолугушууга чейин",body:[
+"Саламатсызбы, «А»! Экинчи этапка кош келиңиз. Алгач Алекстин 20 мүнөттүк жыйынтыктоочу жолугушуусунда маанилүү суроолорго жооп аласыз. Андан кийин бизнести баштоонун шарттары тууралуу 10 мүнөттүк видеону көрөбүз. Калган суроолоруңузду өзүнчө талкуулайбыз. Даярсызбы?"]}
 };
 const MT_SCRIPT_P4={
-ru:{label:"После условий старта бизнеса",body:[
-"В компании четыре опции для старта. Пакет 1000 PV предусматривает максимальную скидку среди этих опций — 40%. Каждый выбирает вариант по своему бюджету. В дальнейшем можно повысить позицию по правилам программы. Этот процесс называется «апгрейд».",
-"На старте кому-то не хватает средств, кому-то — уверенности. Сейчас вы увидите, как Алекс обсуждает эти вопросы на итоговой встрече. Готовы послушать?"]},
-az:{label:"Başlanğıc şərtlərindən sonra",body:[
-"Dörd başlanğıc variantı var. Ən yüksək endirim 1000 PV paketindədir — 40%. Büdcənizə uyğun variantı seçirsiniz. Sonradan qaydalara əsasən paketinizi yüksəldə bilərsiniz (Upgrade).",
-"Kiminsə vəsaiti, kiminsə özünə inamı çatmır. Aleksin bu sualları necə müzakirə etdiyini izləməyə hazırsınız?"]},
-en:{label:"After the starting conditions",body:[
-"There are four starting options. The 1000 PV package has the highest discount at 40%. Choose according to your budget. You can upgrade later under the plan rules.",
-"Some people are short of money, others of confidence. Ready to see how Alex discusses his concerns?"]},
-tr:{label:"İşe Başlama Koşulları Sonrası",body:[
-"Şirkette işe başlamak için dört seçenek var. Bu seçenekler arasında en yüksek indirim, 1000 PV’lik pakette %40’tır. Herkes bütçesine uygun seçeneği belirler. Daha sonra programın koşulları çerçevesinde paketinizi yükseltebilirsiniz. Bu işleme “upgrade” denir.",
-"Başlangıçta bazı kişilerin bütçesi, bazılarının ise kendine güveni yetersiz olabilir. Şimdi Aleks’in karar görüşmesinde bu konuları nasıl ele aldığını göreceksiniz. Dinlemeye hazır mısınız?"]},
-uk:{label:"Після умов старту",body:[
-"Є чотири стартові варіанти. Найбільша знижка, 40%, діє на пакет 1000 PV. Оберіть варіант за своїм бюджетом. Згодом можна підвищити позицію за правилами програми (Upgrade).",
-"Комусь бракує коштів, комусь — упевненості. Готові послухати, як Алекс обговорює ці питання?"]},
-ka:{label:"დაწყების პირობების ჩვენების შემდეგ",body:[
-"დაწყების ოთხი ვარიანტი არსებობს. ყველაზე მაღალი ფასდაკლება, 40%, აქვს 1000 PV პაკეტს. აირჩიეთ თქვენი ბიუჯეტის მიხედვით. მოგვიანებით პაკეტის გაზრდა გეგმის პირობების შესაბამისად შეგიძლიათ (Upgrade).",
-"ზოგს თანხა აკლია, ზოგს თავდაჯერება. მზად ხართ ნახოთ, როგორ საუბრობს ალექსი თავის ეჭვებზე?"]},
-uz:{label:"Boshlash shartlaridan keyin",body:[
-"To‘rtta boshlang‘ich variant bor. Eng katta chegirma 1000 PV paketida — 40%. Byudjetingizga mosini tanlang. Keyin qoidalarga muvofiq paketni oshirish mumkin (Upgrade).",
-"Kimdadir mablag‘, kimdadir ishonch yetishmaydi. Aleks bu masalalarni qanday muhokama qilishini ko‘rishga tayyormisiz?"]},
-kk:{label:"Бастау шарттарынан кейін",body:[
-"Бастауға төрт нұсқа бар. Ең үлкен жеңілдік 1000 PV пакетінде — 40%. Қаражатыңызға сай нұсқаны таңдаңыз. Кейін ережеге сәйкес деңгейіңізді көтере аласыз (Upgrade).",
-"Біреуге қаражат, біреуге сенім жетіспейді. Алекстің осы мәселелерді қалай талқылайтынын көруге дайынсыз ба?"]},
-mn:{label:"Эхлэх нөхцөлийг үзүүлсний дараа",body:[
-"Эхлэх дөрвөн сонголт бий. 1000 PV багцын хөнгөлөлт хамгийн өндөр буюу 40%. Төсөвтөө тааруулж сонгоорой. Дараа нь төлөвлөгөөний дагуу багцаа ахиулж болно (Upgrade).",
-"Зарим хүнд мөнгө, заримд нь итгэл дутагддаг. Алекс эргэлзээгээ хэрхэн ярилцсаныг үзэх үү?"]},
-ky:{label:"Баштоо шарттарынан кийин",body:[
-"Баштоонун төрт варианты бар. 1000 PV топтомунда эң жогорку арзандатуу 40%. Бюджетиңизге жараша тандаңыз. Кийин пландын шарттары боюнча деңгээлиңизди көтөрсөңүз болот (Upgrade).",
-"Бирине каражат, бирине ишеним жетпейт. Алекс күмөн санаган нерселерин кантип талкуулаганын көрүүгө даярсызбы?"]}
+ru:{label:"После итоговой встречи",body:[
+"На этой встрече вы получили полный разбор вчерашней презентации, и, думаю, вам стало яснее. Сейчас настало время в течение десяти минут послушать, какие четыре опции есть для старта."]},
+az:{label:"Yekun görüşdən sonra",body:[
+"Bu görüşdə dünənki təqdimatın tam təhlilini aldınız və düşünürəm ki, hər şey daha aydın oldu. İndi 10 dəqiqə ərzində başlanğıc üçün hansı dörd variantın olduğunu dinləmək vaxtıdır."]},
+en:{label:"After the final meeting",body:[
+"In this meeting you got a full breakdown of yesterday’s presentation, and I think things are clearer now. Now it’s time to spend ten minutes hearing about the four options for getting started."]},
+tr:{label:"Karar Görüşmesi Sonrası",body:[
+"Bu görüşmede dünkü sunumun tam bir değerlendirmesini dinlediniz; sanırım her şey artık daha net. Şimdi on dakika boyunca işe başlamak için hangi dört seçeneğin olduğunu dinleme zamanı."]},
+uk:{label:"Після підсумкової зустрічі",body:[
+"На цій зустрічі ви отримали повний розбір учорашньої презентації, і, думаю, вам стало зрозуміліше. Тепер настав час протягом десяти хвилин послухати, які чотири варіанти є для старту."]},
+ka:{label:"შემაჯამებელი შეხვედრის შემდეგ",body:[
+"ამ შეხვედრაზე გუშინდელი პრეზენტაციის სრული განხილვა მოისმინეთ და, ვფიქრობ, ყველაფერი უფრო ნათელი გახდა. ახლა დროა, 10 წუთის განმავლობაში მოისმინოთ, დაწყების რა ოთხი ვარიანტი არსებობს."]},
+uz:{label:"Yakuniy uchrashuvdan keyin",body:[
+"Bu uchrashuvda kechagi taqdimotning to‘liq tahlilini oldingiz va menimcha, endi hammasi aniqroq bo‘ldi. Endi 10 daqiqa davomida boshlash uchun qanday to‘rtta variant borligini tinglash vaqti keldi."]},
+kk:{label:"Қорытынды кездесуден кейін",body:[
+"Бұл кездесуде кешегі таныстырылымның толық талдауын алдыңыз, енді бәрі түсініктірек болды деп ойлаймын. Енді 10 минут ішінде бастауға арналған төрт нұсқаны тыңдайтын уақыт келді."]},
+mn:{label:"Эцсийн уулзалтын дараа",body:[
+"Энэ уулзалтаар өчигдрийн танилцуулгын бүрэн задаргааг сонслоо, одоо илүү ойлгомжтой болсон байх. Одоо 10 минутын турш эхлэх дөрвөн сонголтын талаар сонсох цаг боллоо."]},
+ky:{label:"Жыйынтыктоочу жолугушуудан кийин",body:[
+"Бул жолугушууда кечээки презентациянын толук талдоосун алдыңыз, эми баары түшүнүктүүрөөк болду деп ойлойм. Эми 10 мүнөт ичинде баштоо үчүн кандай төрт вариант бар экенин угууга убакыт келди."]}
 };
 const MT_SCRIPT_P5={
-ru:{label:"После итоговой встречи",body:[
-"Теперь мы с вами говорим на одном языке и можем свободно обсудить все оставшиеся вопросы. Будьте откровенны. Я внимательно вас слушаю."]},
-az:{label:"Yekun görüşdən sonra",body:[
-"Artıq eyni dildə danışırıq. Qalan suallarınızı açıq müzakirə edə bilərik. Sizi diqqətlə dinləyirəm."]},
-en:{label:"After the final meeting",body:[
-"Now that we’re speaking the same language, let’s discuss any outstanding questions. Feel free to speak openly. I’m listening."]},
-tr:{label:"Karar Görüşmesi Sonrası",body:[
-"Artık aynı dili konuşuyoruz. Aklınızda kalan soruları rahatça ele alabiliriz. Lütfen düşüncelerinizi açıkça paylaşın. Sizi dikkatle dinliyorum."]},
-uk:{label:"Після підсумкової зустрічі",body:[
-"Тепер ми говоримо однією мовою й можемо відверто обговорити всі запитання, які у вас залишилися. Я уважно вас слухаю."]},
-ka:{label:"შემაჯამებელი შეხვედრის შემდეგ",body:[
-"ახლა უკვე ერთ ენაზე ვსაუბრობთ. განვიხილოთ დარჩენილი კითხვები. გულახდილად მითხარით, ყურადღებით გისმენთ."]},
-uz:{label:"Yakuniy uchrashuvdan keyin",body:[
-"Endi bir-birimizni tushunamiz. Qolgan savollaringizni ochiq muhokama qilaylik. Sizni diqqat bilan tinglayman."]},
-kk:{label:"Қорытынды кездесуден кейін",body:[
-"Енді бір-бірімізді жақсы түсінеміз. Қалған сұрақтарды ашық талқылайық. Сізді мұқият тыңдап отырмын."]},
-mn:{label:"Эцсийн уулзалтын дараа",body:[
-"Одоо бид нэг нэгнээ ойлгодог боллоо. Үлдсэн асуултуудаа ярилцъя. Илэн далангүй хэлээрэй, би сонсож байна."]},
-ky:{label:"Жыйынтыктоочу жолугушуудан кийин",body:[
-"Эми бири-бирибизди жакшы түшүнөбүз. Калган суроолоруңузду талкуулайлы. Ачык айтыңыз, угуп жатам."]}
+ru:{label:"После условий старта бизнеса",body:[
+"Как вы видите, в компании четыре опции для старта. Пакет 1000 PV предусматривает максимальную скидку среди этих опций — 40%. Каждый выбирает вариант по своему бюджету. В дальнейшем можно повысить позицию по правилам программы. Этот процесс называется «апгрейд».",
+"Сейчас настало время обсудить все ваши вопросы. Если они у вас остались, можете задать. Я вас внимательно слушаю."]},
+az:{label:"Başlanğıc şərtlərindən sonra",body:[
+"Gördüyünüz kimi, şirkətdə başlanğıc üçün dörd variant var. Bu variantlar arasında ən yüksək endirim 1000 PV paketindədir — 40%. Hər kəs büdcəsinə uyğun variantı seçir. Sonradan proqramın qaydalarına əsasən mövqeyinizi yüksəldə bilərsiniz. Bu proses «upgrade» adlanır.",
+"İndi bütün suallarınızı müzakirə etmək vaxtıdır. Sualınız qalıbsa, verə bilərsiniz. Sizi diqqətlə dinləyirəm."]},
+en:{label:"After the starting conditions",body:[
+"As you can see, the company has four starting options. The 1000 PV package has the highest discount among them, 40%. Everyone chooses according to their budget. Later you can move up under the plan rules. This is called an “upgrade”.",
+"Now it’s time to discuss all your questions. If you still have any, go ahead and ask. I’m listening carefully."]},
+tr:{label:"İşe Başlama Koşulları Sonrası",body:[
+"Gördüğünüz gibi şirkette işe başlamak için dört seçenek var. Bu seçenekler arasında en yüksek indirim, 1000 PV’lik pakette %40’tır. Herkes bütçesine uygun seçeneği belirler. Daha sonra programın koşulları çerçevesinde paketinizi yükseltebilirsiniz. Bu işleme “upgrade” denir.",
+"Şimdi tüm sorularınızı konuşma zamanı. Kalan sorularınız varsa sorabilirsiniz. Sizi dikkatle dinliyorum."]},
+uk:{label:"Після умов старту",body:[
+"Як бачите, у компанії чотири стартові варіанти. Найбільша знижка серед них, 40%, діє на пакет 1000 PV. Кожен обирає варіант за своїм бюджетом. Згодом можна підвищити позицію за правилами програми. Цей процес називається «апгрейд».",
+"Тепер настав час обговорити всі ваші запитання. Якщо вони залишилися, можете поставити. Я уважно вас слухаю."]},
+ka:{label:"დაწყების პირობების ჩვენების შემდეგ",body:[
+"როგორც ხედავთ, კომპანიაში დაწყების ოთხი ვარიანტია. მათ შორის ყველაზე მაღალი ფასდაკლება, 40%, აქვს 1000 PV პაკეტს. თითოეული თავისი ბიუჯეტის მიხედვით ირჩევს. მოგვიანებით პროგრამის წესებით პოზიციის გაზრდა შეიძლება. ამ პროცესს „აფგრეიდი“ ჰქვია.",
+"ახლა დროა, ყველა თქვენი კითხვა განვიხილოთ. თუ კითხვები დაგრჩათ, დასვით. ყურადღებით გისმენთ."]},
+uz:{label:"Boshlash shartlaridan keyin",body:[
+"Ko‘rganingizdek, kompaniyada boshlash uchun to‘rtta variant bor. Ular orasida eng katta chegirma 1000 PV paketida — 40%. Har kim byudjetiga mos variantni tanlaydi. Keyinchalik dastur qoidalariga ko‘ra pozitsiyani oshirish mumkin. Bu jarayon «apgreyd» deb ataladi.",
+"Endi barcha savollaringizni muhokama qilish vaqti keldi. Savollaringiz qolgan bo‘lsa, berishingiz mumkin. Sizni diqqat bilan tinglayman."]},
+kk:{label:"Бастау шарттарынан кейін",body:[
+"Көріп отырғаныңыздай, компанияда бастауға төрт нұсқа бар. Олардың ішінде ең үлкен жеңілдік 1000 PV пакетінде — 40%. Әркім өз бюджетіне сай нұсқаны таңдайды. Кейін бағдарлама ережесі бойынша деңгейді көтеруге болады. Бұл үдеріс «апгрейд» деп аталады.",
+"Енді барлық сұрақтарыңызды талқылайтын уақыт келді. Сұрақтарыңыз қалса, қоя аласыз. Сізді мұқият тыңдап отырмын."]},
+mn:{label:"Эхлэх нөхцөлийг үзүүлсний дараа",body:[
+"Таны харсанчлан компанид эхлэх дөрвөн сонголт бий. Эдгээрээс хамгийн өндөр хөнгөлөлт буюу 40% нь 1000 PV багцад байдаг. Хүн бүр төсөвтөө тааруулж сонгоно. Дараа нь хөтөлбөрийн дүрмийн дагуу байр сууриа ахиулж болно. Үүнийг «апгрейд» гэдэг.",
+"Одоо таны бүх асуултыг ярилцах цаг боллоо. Асуулт үлдсэн бол асуугаарай. Би анхааралтай сонсож байна."]},
+ky:{label:"Баштоо шарттарынан кийин",body:[
+"Көрүп тургандай, компанияда баштоонун төрт варианты бар. Алардын ичинен эң жогорку арзандатуу 40% — 1000 PV топтомунда. Ар ким бюджетине жараша тандайт. Кийин программанын эрежеси боюнча позицияны көтөрсө болот. Бул процесс «апгрейд» деп аталат.",
+"Эми бардык суроолоруңузду талкуулай турган убакыт келди. Суроолоруңуз калса, бериңиз. Сизди кунт коюп угуп жатам."]}
 };
 const MT_SCRIPTS={intro:MT_SCRIPT_INTRO,p2:MT_SCRIPT_P2,p3:MT_SCRIPT_P3,b4:MT_SCRIPT_B4,p4:MT_SCRIPT_P4,p5:MT_SCRIPT_P5};
 const MT_SCRIPT_UI={
@@ -209,7 +209,7 @@ function mtScName(key){
   const n=item?lessonName(item):key;
   return typeof translatedText==='function'?translatedText(n):n;
 }
-function mtScLabel(k){ if(k==='b4') return mtScUi().before.replace('{n}',mtScName('p4')); const src=MT_SCRIPTS[k], own=src&&(src[state.lang]||src.en); return own&&own.label?own.label:mtScUi().after.replace('{n}',mtScName(k)); }
+function mtScLabel(k){ if(k==='b4'&&!(MT_SCRIPT_B4[state.lang]||{}).label) return mtScUi().before.replace('{n}',mtScName('p5')); const src=MT_SCRIPTS[k], own=src&&(src[state.lang]||src.en); return own&&own.label?own.label:mtScUi().after.replace('{n}',mtScName(k)); }
 function mtScLine(p){ if(p&&p.note) return `<p class="mt-script-note"><i>${esc(p.note)}</i></p>`; return Array.isArray(p)?`<p class="mt-script-say"><b>${esc(p[0])}:</b> ${esc(p[1])}</p>`:`<p>${esc(p)}</p>`; }
 function mtScriptsHtml(){
   if(!mt||mt.guest) return '';
