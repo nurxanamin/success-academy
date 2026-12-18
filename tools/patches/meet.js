@@ -582,6 +582,7 @@ async function mtRetryMedia(){
   mtFxStop();
   mt.local=st; mt.micTrack=st.getAudioTracks()[0]||null; mt.camTrack=st.getVideoTracks()[0]||null;
   for(const c of Object.values(mt.pcs)) await mtAttach(c);
+  if(mt.screenAudio) mtSwapVideo();                           // a tab shown with its sound: mix it with the new microphone
   mtFxRestore();
   mtDraw(); for(const id of Object.keys(mt.pcs)) mtTile(id); mtBroadcast();
   mtMicSettle();                                               // a lesson may be playing: the iPad's microphone goes off again
@@ -880,10 +881,11 @@ async function mtScreen(){
   if(mt.screenTrack){ mt.screenTrack.onended=null; mt.screenTrack.stop(); mt.screenTrack=null; }
   else{
     mtNotice(mtt('screenTip'));
-    let st; try{st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15}},audio:true});}catch{return;}
+    let st; try{st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30,max:30}},audio:true});}catch{return;}
     if(!mt) {st.getTracks().forEach(t=>t.stop()); return;}
     mt.screenTrack=st.getVideoTracks()[0]; mt.screenAudio=st.getAudioTracks()[0]||null;
-    try{mt.screenTrack.contentHint='detail';}catch{}
+    // a tab shared with its sound is almost always a video: smooth motion first; a silent screen (slides, the site): sharp text
+    try{mt.screenTrack.contentHint=mt.screenAudio?'motion':'detail';}catch{}
     mt.screenTrack.onended=()=>{ if(mt&&mt.screenTrack){mt.screenTrack=null; mtSwapVideo();} };
   }
   mtSwapVideo();

@@ -784,6 +784,7 @@ body.mt-site #app{isolation:isolate}
 
 /* weak connection: light video / sound only */
 .mt-show-q{position:absolute;left:10px;right:10px;bottom:58px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;pointer-events:none}
+.mt-show-q[hidden]{display:none}   /* shown only after a step down to the light copy / sound only */
 .mt-show-q span{background:#000b;color:#fff;border-radius:10px;padding:6px 10px;font-size:13px}
 .mt-show-q button{pointer-events:auto;font-size:13px}
 .mt-showpanel.mt-audio-only video{opacity:0}
@@ -6660,6 +6661,7 @@ async function mtRetryMedia(){
   mtFxStop();
   mt.local=st; mt.micTrack=st.getAudioTracks()[0]||null; mt.camTrack=st.getVideoTracks()[0]||null;
   for(const c of Object.values(mt.pcs)) await mtAttach(c);
+  if(mt.screenAudio) mtSwapVideo();                           // a tab shown with its sound: mix it with the new microphone
   mtFxRestore();
   mtDraw(); for(const id of Object.keys(mt.pcs)) mtTile(id); mtBroadcast();
   mtMicSettle();                                               // a lesson may be playing: the iPad's microphone goes off again
@@ -6958,10 +6960,11 @@ async function mtScreen(){
   if(mt.screenTrack){ mt.screenTrack.onended=null; mt.screenTrack.stop(); mt.screenTrack=null; }
   else{
     mtNotice(mtt('screenTip'));
-    let st; try{st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15}},audio:true});}catch{return;}
+    let st; try{st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30,max:30}},audio:true});}catch{return;}
     if(!mt) {st.getTracks().forEach(t=>t.stop()); return;}
     mt.screenTrack=st.getVideoTracks()[0]; mt.screenAudio=st.getAudioTracks()[0]||null;
-    try{mt.screenTrack.contentHint='detail';}catch{}
+    // a tab shared with its sound is almost always a video: smooth motion first; a silent screen (slides, the site): sharp text
+    try{mt.screenTrack.contentHint=mt.screenAudio?'motion':'detail';}catch{}
     mt.screenTrack.onended=()=>{ if(mt&&mt.screenTrack){mt.screenTrack=null; mtSwapVideo();} };
   }
   mtSwapVideo();
