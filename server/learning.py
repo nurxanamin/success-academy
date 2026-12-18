@@ -45,7 +45,7 @@ def course_keys() -> list[str]:
 
 def course_order() -> list[str]:
     """The order in which a new partner watches the course the first time: the 27 modules first, then the four
-    intro lessons again (financial literacy, presentation, starting conditions, final meeting)."""
+    intro lessons again (success story, presentation, final meeting, starting conditions)."""
     keys = course_keys()
     return [k for k in keys if k.startswith('m')] + [k for k in keys if not k.startswith('m')]
 

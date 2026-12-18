@@ -78,7 +78,7 @@
       setPage('academy'); await wait(20);
       check('academy: 4 intro lessons by meeting day, no tests', $$('.prep-grid .lesson').length === 4 && $$('.prep-day').length === 2 && !$('.prep-grid').closest('section').innerHTML.includes('createTestLink'), $$('.prep-grid .lesson').length);
       check('academy: 27 modules', $$('.lesson-grid:not(.prep-grid) .lesson:not(.tech-lesson)').length === 27);
-      check('academy: day 1 success story, presentation; day 2 conditions, then the final meeting', $$('.prep-grid')[0].querySelectorAll('.lesson').length === 2 && [...$$('.prep-grid')[1].querySelectorAll('.lesson')].map(e => e.dataset.lesson).join() === 'p4,p5');
+      check('academy: day 1 success story, presentation; day 2 the final meeting, then conditions', $$('.prep-grid')[0].querySelectorAll('.lesson').length === 2 && [...$$('.prep-grid')[1].querySelectorAll('.lesson')].map(e => e.dataset.lesson).join() === 'p5,p4');
       check('academy: two wide cards per row on a desktop', innerWidth <= 750 || getComputedStyle($('.prep-grid')).gridTemplateColumns.split(' ').length === 2);
       check('academy: starts at 0 / 31', $('.course-progress strong').textContent.trim() === '0 / 31');
       $('input[onchange*="\'m26\'"]').click(); await wait(20);

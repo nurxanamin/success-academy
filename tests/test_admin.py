@@ -781,7 +781,7 @@ class AdminTest(unittest.TestCase):
         self.assertEqual(d.api('progress/watch', {'key': 'p2', 'watched': 5, 'duration': 60}, bearer=d.issuer)[0], 409)
         st, r = d.api('progress/watch', {'key': 'm1', 'watched': 59, 'duration': 60}, bearer=d.issuer)
         self.assertEqual((st, 'm1' in r['done']), (200, False))       # too fast: the video started just now
-        self.assertEqual(r['order'][:2] + r['order'][-4:], ['m1', 'm2', 'p2', 'p3', 'p4', 'p5'])
+        self.assertEqual(r['order'][:2] + r['order'][-4:], ['m1', 'm2', 'p2', 'p3', 'p5', 'p4'])
         conn = sqlite3.connect(TMP / 'a.sqlite3')
         conn.execute("UPDATE lesson_watch SET first_at = '2026-01-01T00:00:00.000Z' WHERE key = 'm1'")
         conn.commit(); conn.close()

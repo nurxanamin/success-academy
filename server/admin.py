@@ -70,7 +70,7 @@ def video_seconds(path: Path) -> float | None:
     return _DURATION_CACHE[key]
 
 
-LESSON_KEYS = ['p1', 'p2', 'p3', 'p-final', 'p4', 'p5'] + [f'm{i}' for i in range(1, 28)]
+LESSON_KEYS = ['p1', 'p2', 'p3', 'p-final', 'p5', 'p4'] + [f'm{i}' for i in range(1, 28)]
 TEST_LESSONS = {'p1', 'p-final'}           # these open a test; no video
 TECH_KEYS = [f't{i}' for i in range(1, 7)]   # "Technical knowledge": extra video slots, not part of the course progress
 EXAM_KEY = 'exam'                            # the final exam card after module 27: its cover per language

@@ -856,8 +856,9 @@ function lessonMaterials(key) {""",
     # 66. «Итоговая встреча» (p5): the cover says the name (TR «Karar görüşmesi», AZ «Qərar görüşü»); the line under
     #     the cover says its character (RU «Этап принятия решения», TR «Son görüşme», AZ «Yekun görüş»); the video
     #     window shows both: «Итоговая встреча — Этап принятия решения».
-    ("{key:'p5', names:['Итоговая встреча','Yekun görüş','Final meeting','Son görüşme']}",
-     "{key:'p5', names:['Итоговая встреча','Qərar görüşü','Final meeting','Karar görüşmesi']}", 1),
+    #     Day 2 order (2026-12-18): «Итоговая встреча» (p5) is stage 5, «Условия старта бизнеса» (p4) is stage 6.
+    ("{key:'p4', names:['Условия старта бизнеса','Biznesə başlama şərtləri','Conditions for starting the business','İşe başlama koşulları']},\n  {key:'p5', names:['Итоговая встреча','Yekun görüş','Final meeting','Son görüşme']}",
+     "{key:'p5', names:['Итоговая встреча','Qərar görüşü','Final meeting','Karar görüşmesi']},\n  {key:'p4', names:['Условия старта бизнеса','Biznesə başlama şərtləri','Conditions for starting the business','İşe başlama koşulları']}", 1),
     ('function renderPage(){', "const LESSON_SUB={p5:{ru:'Этап принятия решения',az:'Yekun görüş',en:'Decision-making stage',tr:'Son görüşme',uk:'Етап прийняття рішення',ka:'გადაწყვეტილების მიღების ეტაპი',uz:'Qaror qabul qilish bosqichi',kk:'Шешім қабылдау кезеңі',mn:'Шийдвэр гаргах үе шат',ky:'Чечим кабыл алуу баскычы'}};\nfunction lessonSub(key){const m=LESSON_SUB[key];return m?(m[state.lang]||m.en):'';}\nfunction renderPage(){", 1),
     ('<h3>${esc(lessonName(item))}</h3>', '<h3>${esc(lessonSub(item.key)||lessonName(item))}</h3>', 1),
     ("showModal(item?lessonName(item):ui('video'),", "showModal(item?lessonName(item)+(lessonSub(key)?' — '+lessonSub(key):''):ui('video'),", 1),
