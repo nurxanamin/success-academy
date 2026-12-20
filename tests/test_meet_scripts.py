@@ -97,6 +97,9 @@ class MeetScripts(unittest.TestCase):
             self.assertIn('{C}', whole('p5'), lang)
             self.assertNotIn('TTS International', whole('intro'), lang)
             self.assertIn('19', whole('p3'), lang)
+            # only the products: a separate one-hour meeting, the host is reminded of module 4 (a note, never copied)
+            note = steps['p5']['branches'][1]['body'][-1]
+            self.assertTrue(note.startswith('*') and '4' in note, lang)
         tr = self.r['data']['tr']
         self.assertIn('Başarı Akademisi', tr['intro']['body'][0])
         self.assertIn('son değerlendirme testi', ' '.join(tr['p3']['body']))
@@ -126,6 +129,8 @@ class MeetScripts(unittest.TestCase):
         self.assertNotIn('*', r['copyCommon'])
         self.assertTrue(r['copyBranch'].startswith('Замечательно!'))
         self.assertNotIn('Помогите определиться', r['copyBranch'])
+        self.assertIn('отдельную встречу на один час', r['copyBranch'])
+        self.assertNotIn('модуль 4', r['copyBranch'])
         self.assertNotIn('Итак,', r['copyBranch'])
         self.assertFalse(r['noteCopy'])
 
