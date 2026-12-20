@@ -1715,8 +1715,8 @@ async function uploadChunked(k, kind, file){
         });
         break;
       }catch(err){
-        if(attempt >= 4 || (err.status && err.status < 500 && err.status !== 408 && err.status !== 429)) throw err;
-        await new Promise(r => setTimeout(r, 2000 * attempt));          // the connection dropped: send this piece again
+        if(attempt >= 12 || (err.status && err.status < 500 && err.status !== 408 && err.status !== 429)) throw err;
+        await new Promise(r => setTimeout(r, Math.min(20000, 2000 * attempt)));   // the connection dropped: send this piece again (about 3 minutes in all)
       }
     }
   }

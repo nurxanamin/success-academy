@@ -668,15 +668,21 @@ class Admin:
         if offset + length <= have:                      # this piece is already here (its answer was lost)
             for _ in range(0, length, 1 << 20):
                 rfile.read(min(1 << 20, length))
-        elif offset != have:
+        elif offset > have:
             raise ApiError(409, 'badFile')
         else:
-            left = length
+            # offset < have: a piece cut off half-way (by an older server) is sent again, from its start
             with open(part, 'ab') as fh:
+                if offset < have:
+                    fh.truncate(offset)
+                    have = offset
+                left = length
                 while left:
                     chunk = rfile.read(min(1 << 20, left))
-                    if not chunk:
-                        raise ApiError(400, 'badFile')
+                    if not chunk:                        # the connection dropped in the middle of the piece:
+                        fh.flush()                       # forget its half, the browser sends it again
+                        fh.truncate(have)
+                        raise ApiError(408, 'serviceError')
                     fh.write(chunk)
                     left -= len(chunk)
             have += length
