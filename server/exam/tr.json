@@ -601,7 +601,7 @@
    "id": "tr-exam-q23",
    "n": 23,
    "lesson": "Modül 19",
-   "lessonTitle": "Duplikasyon",
+   "lessonTitle": "Kopyalama",
    "q": "Tüm yeni ortaklar aynı dersleri izledi. Ekipte çoğaltmanın işlediğini ne gösterir?",
    "options": [
     {
@@ -622,7 +622,7 @@
     }
    ],
    "correct": "tr-exam-q23-da6bbc18",
-   "why": "Duplikasyon, işin anlamı ve sırası korunarak bağımsız çalışma becerisinin bir sonraki kuşağa aktarılmasıdır."
+   "why": "Kopyalama, işin anlamı ve sırası korunarak bağımsız çalışma becerisinin bir sonraki kuşağa aktarılmasıdır."
   },
   {
    "id": "tr-exam-q24",

@@ -887,6 +887,8 @@ function lessonMaterials(key) {""",
     # 69. Home page header: rules in the yellow note, example dialogues open on a click (green)
     ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'top_dialog.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
     ('</style>', (ROOT / 'tools' / 'patches' / 'top_dialog.css').read_text(encoding='utf-8') + '</style>', 1),
+    # 70. Module 19 in Turkish: «Duplikasyon» renamed to «Kopyalama» (matches the new cover).
+    ("['Дубликация','Duplikasiya','Duplication','Duplikasyon']", "['Дубликация','Duplikasiya','Duplication','Kopyalama']", 1),
 ]
 
 
