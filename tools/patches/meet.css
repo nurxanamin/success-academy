@@ -165,3 +165,8 @@ body.mt-site #app{isolation:isolate}
 .mt-showpanel.mt-audio-only .mt-show-q{top:50%;bottom:auto;transform:translateY(-50%)}
 
 .mt-vol-hint{font-size:12px;color:#ffffffb3;white-space:nowrap}
+/* profile photo on the cover (camera off) and the gallery button on one's own tile */
+.mt-ava span.mt-ava-img{background:#0006;overflow:hidden}
+.mt-ava span.mt-ava-img img{width:100%;height:100%;object-fit:cover;display:block}
+.mt-grant.mt-photo-btn{top:10px;bottom:auto;right:10px;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:6px 10px;min-height:32px}
+@media (max-width:560px){.mt-photo-t{display:none}.mt-grant.mt-photo-btn{padding:4px 8px;font-size:16px}}

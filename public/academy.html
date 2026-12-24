@@ -791,6 +791,11 @@ body.mt-site #app{isolation:isolate}
 .mt-showpanel.mt-audio-only .mt-show-q{top:50%;bottom:auto;transform:translateY(-50%)}
 
 .mt-vol-hint{font-size:12px;color:#ffffffb3;white-space:nowrap}
+/* profile photo on the cover (camera off) and the gallery button on one's own tile */
+.mt-ava span.mt-ava-img{background:#0006;overflow:hidden}
+.mt-ava span.mt-ava-img img{width:100%;height:100%;object-fit:cover;display:block}
+.mt-grant.mt-photo-btn{top:10px;bottom:auto;right:10px;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:6px 10px;min-height:32px}
+@media (max-width:560px){.mt-photo-t{display:none}.mt-grant.mt-photo-btn{padding:4px 8px;font-size:16px}}
 .rs-btns{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.rs-del{color:#a23b2a}.nx-next{margin-left:auto;display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--teal-action);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}.nx-next:hover{background:var(--teal-deep)}.nx-next b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}.nx-label{opacity:.85}@media (max-width:640px){.nx-next{margin-left:0;flex-basis:100%;justify-content:center}}/* «Объём» — the current design, same colours and background, with depth (3D) and brighter, larger decoration */
 :root{
   --shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(0,60,62,.06),0 10px 22px rgba(0,60,62,.09),0 24px 48px rgba(0,60,62,.08);
@@ -6111,6 +6116,20 @@ const MEET_TX={
   mn:{kickBtn:'Уулзалтаас хасах',kickAsk:'«{n}»-г уулзалтаас хасах уу? Холбоосоор дахин нэвтэрч болно.',kickedYou:'Зохион байгуулагч таныг уулзалтаас хаслаа.',kickedOk:'Оролцогчийг уулзалтаас хаслаа',renameBtn:'Нэр',renameTitle:'Энэ уулзалт дахь нэр',renameLead:'Оролцогчид таныг уулзалт дуустал энэ нэрээр харна. Дараагийн уулзалтад дахин профайлын нэр гарна.',renamed:'Нэр солигдлоо',langTitle:'Интерфейс ба материалын хэл',langNote:'Дараагийн материал шинэ хэлээр нээгдэнэ',micShowOff:'Видео явах үед микрофон унтарсан — хичээлийн дуу илүү чанга. Түр зогсооход өөрөө асна.',volHint:'дуу — утасны товчоор',camsPaused:'камерууд түр зогссон — интернетийг хичээлд өглөө',rate0:'Энгийн',rate1:'Хурдан',awayTag:'аппыг нуусан',qLoading:'ачаалж байна',qLite:'хөнгөн видео',qAudio:'зөвхөн дуу',qAudioNote:'Интернет сул — зөвхөн дуу',qLiteNote:'Интернет сул — хөнгөн видео асаалаа',qBest:'Шилдэг чанар',title:'Онлайн уулзалт',lead:'Оролцогчдод өөрийн холбоосоо илгээгээд шууд кабинет дотор видеогоор ярилцаарай — Zoom болон бусад программгүйгээр. Нэг дор {n} хүртэлх хүн.',ph:'Уулзалтын нэр (заавал биш)',create:'Уулзалт үүсгэх',mine:'Миний өрөөнүүд',empty:'Танд одоогоор өрөө алга. Эхний уулзалтаа үүсгээрэй.',enter:'Нэвтрэх',copy:'Холбоос хуулах',copied:'Холбоос хуулагдлаа',end:'Дуусгах',reopen:'Дахин нээх',del:'Устгах',delAsk:'Энэ өрөөг устгах уу? Түүний холбоос ажиллахаа болино.',endAsk:'Уулзалтыг дуусгах уу? Бүх оролцогч гарах бөгөөд өрөөг дахин нээх хүртэл холбоос ажиллахгүй.',live:'Одоо өрөөнд: {n}',ended:'Дууссан',untitled:'Уулзалт',byLink:'Уулзалтын холбоос байна уу? Энд буулгана уу',linkPh:'Уулзалтын холбоос эсвэл код',how:'Хэрхэн ажилладаг вэ',how1:'Өөрийн холбоосоо хуулж оролцогчдод илгээнэ — WhatsApp, Telegram эсвэл тохиромжтой аргаар.',how2:'Оролцогчид холбоосыг нээнэ. Нэр дэвшигч бүртгүүлэх шаардлагагүй — нэрээ оруулахад хангалттай. Өрөөнд нэг дор {n} хүртэлх хүн.',how3:'Компьютер болон утасны хөтөч дээр ажиллана. Хөтөч камер, микрофоны зөвшөөрөл асууна — «Зөвшөөрөх»-ийг дарна уу.',host:'Зохион байгуулагч',joinBtn:'Нэгдэх',joinLead:'Нэвтрэхээсээ өмнө камер, микрофон холбогдсон эсэхийг шалгана уу.',cancel:'Болих',you:'Та',mic:'Микрофон',cam:'Камер',screen:'Дэлгэц',stopScreen:'Хуваалцахыг зогсоох',leave:'Гарах',link:'Холбоос',waiting:'Одоогоор өрөөнд зөвхөн та байна. Холбоосыг оролцогчдод илгээнэ үү.',connecting:'Холбогдож байна…',reconnecting:'Холболт тасарлаа, дахин холбогдож байна…',noMedia:'Камер, микрофонд хандах эрх алга. Хөтчийн тохиргоонд зөвшөөрнө үү — одоогоор та уулзалтад дүрс, дуугүй оролцож байна.',noCam:'Камер ашиглах боломжгүй — та уулзалтад зөвхөн дуугаар оролцож байна.',notFound:'Уулзалт олдсонгүй. Холбоосоо шалгана уу.',meetEnded:'Энэ уулзалт дууссан.',meetFull:'Өрөөнд аль хэдийн {n} хүн байна — энэ дээд хязгаар.',restricted:'Уулзалтад нэгдэхийн тулд кабинетдаа нэвтэрнэ үү.',error:'Холбогдож чадсангүй. Дахин оролдоно уу.',noRtc:'Энэ хөтөч видео уулзалтыг дэмждэггүй. Холбоосыг Chrome, Safari, Edge эсвэл Firefox-оор нээнэ үү.',guestName:'Таны нэр',guestLead:'Таныг Амжилтын академийн онлайн уулзалтад урьжээ. Нэрээ оруулаад «Нэгдэх»-ийг дарна уу.',screenTip:'Видеог дуутай нь үзүүлэхийн тулд хөтчийн табыг сонгоод «Табын дууг хуваалцах»-ыг асаана уу.',material:'Материал',pickLead:'Видео сонгоно уу — бүх оролцогчид нээгдэх бөгөөд үзүүлэхийг та удирдана.',noVideos:'Одоогоор байршуулсан видео хичээл алга.',closeShow:'Материалыг хаах',soundOn:'Дууг асаах',showingBy:'Үзүүлж байна: {n}',allowMedia:'Камер, микрофоныг зөвшөөрөх',appHint:'Холбоос Telegram эсвэл WhatsApp дотор нээгдсэн бол Safari эсвэл Chrome-оор нээнэ үү.',noCamTag:'камергүй',noMicTag:'микрофонгүй',myLink:'Уулзалтын таны холбоос',myLinkLead:'Холбоос үргэлж ижил — үүнийгээ тухай бүр илгээнэ, шинээр үүсгэх шаардлагагүй.',share:'Хуваалцах',shareText:'Амжилтын академи дахь миний онлайн уулзалтад нэгдээрэй:',renew:'Шинэ холбоос',renewAsk:'Шинэ холбоос үүсгэх үү? Хуучин нь ажиллахаа болино — оролцогчдод шинийг илгээнэ үү.',renewed:'Шинэ холбоос бэлэн',iosHint:'iPhone дээр: «Тохиргоо» → «{b}» → «Камер», «Микрофон»-ыг асаагаад холбоосыг хааж дахин нээнэ үү.',tapSound:'Оролцогчдыг сонсохын тулд дарна уу',noMic:'Микрофон ашиглах боломжгүй — таныг харж байгаа ч сонсохгүй.',bg:'Дэвсгэр',bgNone:'Эффектгүй',bgBlur:'Дэвсгэрийг бүдгэрүүлэх',bgLoading:'Дэвсгэрийн эффектийг асааж байна…',bgFail:'Энэ төхөөрөмж дээр дэвсгэрийн эффект ажиллахгүй.',topic:'Уулзалтын сэдэв',topicPh:'Жишээ нь: Бизнестэй танилцах',save:'Хадгалах',saved:'Сэдэв хадгалагдлаа',volume:'Видеоны дуу',organizer:'Зохион байгуулагч',guestTag:'Зочин',grant:'Үзүүлэхийг зөвшөөрөх',revoke:'Зөвшөөрлийг цуцлах',granted:'Зохион байгуулагч танд дэлгэц, материал үзүүлэхийг зөвшөөрлөө',revoked:'Зохион байгуулагч үзүүлэх эрхийг цуцаллаа',canPresent:'Дэлгэц, материал үзүүлж чадна',manage:'Удирдлага',muteMic:'Микрофон унтраах',askMic:'Микрофон асаахыг хүсэх',camOff:'Камер унтраах',askCam:'Камер асаахыг хүсэх',askBoth:'Камер, микрофон асаахыг хүсэх',muteAll:'Бүгдийн микрофон унтраах',camAll:'Бүгдийн камер унтраах',askAll:'Бүгдээс камер, микрофон асаахыг хүсэх',makeHost:'Зохион байгуулагч болгох',unHost:'Зохион байгуулагчийн эрх цуцлах',reqMic:'Зохион байгуулагч микрофоноо асаахыг хүсэж байна',reqCam:'Зохион байгуулагч камераа асаахыг хүсэж байна',reqBoth:'Зохион байгуулагч камер, микрофоноо асаахыг хүсэж байна',turnOn:'Асаах',notNow:'Одоо биш',mutedBy:'Зохион байгуулагч таны микрофоныг унтраалаа',camOffBy:'Зохион байгуулагч таны камерыг унтраалаа',nowHost:'Танд зохион байгуулагчийн эрх өглөө',notHost:'Зохион байгуулагчийн эрх цуцлагдлаа',sent:'Илгээгдлээ',partnerTag:'Түнш',site:'Сайт',stopSite:'Сайт үзүүлэхийг зогсоох',siteOn:'Оролцогчид сайтыг харж байна. Хэсгүүдээр шилжээрэй — тэд таны харж буйг харна.',siteTip:'Хөтчийн цонхонд энэ табыг сонгоод «Хуваалцах» дарна уу.',expand:'Уулзалтыг томруулах',collapse:'Уулзалтыг жижигрүүлэх',speed:'Хурд',timeLeft:'Үлдсэн',endedYou:'Зохион байгуулагч уулзалтыг дуусгалаа.'},
   ky:{kickBtn:'Жолугушуудан чыгаруу',kickAsk:'«{n}» жолугушуудан чыгарылсынбы? Ал шилтеме аркылуу кайра кире алат.',kickedYou:'Уюштуруучу сизди жолугушуудан чыгарды.',kickedOk:'Катышуучу жолугушуудан чыгарылды',renameBtn:'Аты',renameTitle:'Бул жолугушуудагы атыңыз',renameLead:'Катышуучулар сизди жолугушуу аягына чейин ушул ат менен көрүшөт. Кийинки жолугушууда кайра профилдеги ат болот.',renamed:'Аты өзгөртүлдү',langTitle:'Интерфейс жана материалдардын тили',langNote:'Кийинки материал жаңы тилде ачылат',micShowOff:'Видео учурунда микрофон өчүрүлгөн — сабактын үнү катуураак. Тыныгууда өзү күйөт.',volHint:'үн — телефондун баскычтары менен',camsPaused:'камералар тыныгууда — интернет сабакка берилди',rate0:'Стандарттык',rate1:'Тез',awayTag:'колдонмону кичирейтти',qLoading:'жүктөлүүдө',qLite:'жеңил видео',qAudio:'үн гана',qAudioNote:'Интернет начар — үн гана',qLiteNote:'Интернет начар — жеңил видео күйдү',qBest:'Эң жакшы сапат',title:'Онлайн жолугушуулар',lead:'Катышуучуларга өз шилтемеңизди жөнөтүп, түз эле кабинетте видео аркылуу сүйлөшүңүз — Zoom жана башка программаларсыз. Бир убакта — {n} кишиге чейин.',ph:'Жолугушуунун аталышы (милдеттүү эмес)',create:'Жолугушуу түзүү',mine:'Менин бөлмөлөрүм',empty:'Азырынча бөлмөңүз жок. Биринчи жолугушууну түзүңүз.',enter:'Кирүү',copy:'Шилтемени көчүрүү',copied:'Шилтеме көчүрүлдү',end:'Аяктоо',reopen:'Кайра ачуу',del:'Өчүрүү',delAsk:'Бул бөлмө өчүрүлсүнбү? Анын шилтемеси иштебей калат.',endAsk:'Жолугушуу аяктасынбы? Бардык катышуучулар чыгат, бөлмөнү кайра ачмайынча шилтеме иштебейт.',live:'Азыр бөлмөдө: {n}',ended:'Аяктады',untitled:'Жолугушуу',byLink:'Жолугушуунун шилтемеси барбы? Аны бул жерге коюңуз',linkPh:'Жолугушуунун шилтемеси же коду',how:'Кантип иштейт',how1:'Өз шилтемеңизди көчүрүп, катышуучуларга жөнөтүңүз — WhatsApp, Telegram же ыңгайлуу жол менен.',how2:'Катышуучулар шилтемени ачышат. Талапкерге катталуунун кереги жок — атын жазуу жетиштүү. Бөлмөдө бир убакта — {n} кишиге чейин.',how3:'Компьютерде жана телефондо браузерде иштейт. Браузер камера менен микрофонго уруксат сурайт — «Уруксат берүү» баскычын басыңыз.',host:'Уюштуруучу',joinBtn:'Кошулуу',joinLead:'Кирээрден мурун камера менен микрофон туташканын текшериңиз.',cancel:'Жокко чыгаруу',you:'Сиз',mic:'Микрофон',cam:'Камера',screen:'Экран',stopScreen:'Көрсөтүүнү токтотуу',leave:'Чыгуу',link:'Шилтеме',waiting:'Азырынча бөлмөдө сиз гана барсыз. Шилтемени катышуучуларга жөнөтүңүз.',connecting:'Туташууда…',reconnecting:'Байланыш үзүлдү, кайра туташып жатабыз…',noMedia:'Камера менен микрофонго уруксат жок. Браузердин жөндөөлөрүнөн уруксат бериңиз — азырынча жолугушууда видео жана үнсүз катышып жатасыз.',noCam:'Камера жеткиликсиз — жолугушууда үн менен гана катышып жатасыз.',notFound:'Жолугушуу табылган жок. Шилтемени текшериңиз.',meetEnded:'Бул жолугушуу аяктады.',meetFull:'Бөлмөдө буга чейин {n} киши бар — бул эң көп саны.',restricted:'Жолугушууга кошулуу үчүн кабинетиңизге кириңиз.',error:'Туташуу мүмкүн болгон жок. Кайра аракет кылыңыз.',noRtc:'Бул браузер видеожолугушууларды колдобойт. Шилтемени Chrome, Safari, Edge же Firefox’то ачыңыз.',guestName:'Атыңыз',guestLead:'Сизди Ийгилик академиясынын онлайн жолугушуусуна чакырышты. Атыңызды жазып, «Кошулуу» баскычын басыңыз.',screenTip:'Видеону үнү менен көрсөтүү үчүн браузердин өтмөгүн тандап, «Өтмөктүн үнүн бөлүшүү» дегенди күйгүзүңүз.',material:'Материал',pickLead:'Видео тандаңыз — ал бардык катышуучуларда ачылат, ал эми көрсөтүүнү сиз башкарасыз.',noVideos:'Азырынча жүктөлгөн видеосабактар жок.',closeShow:'Материалды жабуу',soundOn:'Үндү күйгүзүү',showingBy:'Көрсөтүүдө: {n}',allowMedia:'Камера менен микрофонго уруксат берүү',appHint:'Шилтеме Telegram же WhatsApp ичинде ачылса, аны Safari же Chrome’до ачыңыз.',noCamTag:'камерасыз',noMicTag:'микрофонсуз',myLink:'Жолугушуулар үчүн шилтемеңиз',myLinkLead:'Шилтеме дайыма бирдей — аны ар жолу жөнөтүңүз, жаңысын түзүүнүн кереги жок.',share:'Бөлүшүү',shareText:'Ийгилик академиясындагы онлайн жолугушууга кошулуңуз:',renew:'Жаңы шилтеме',renewAsk:'Жаңы шилтеме түзүлсүнбү? Эскиси иштебей калат — катышуучуларга жаңысын жөнөтүңүз.',renewed:'Жаңы шилтеме даяр',iosHint:'iPhone’до: «Жөндөөлөр» → «{b}» → «Камера» менен «Микрофонду» күйгүзүп, шилтемени жаап, кайра ачыңыз.',tapSound:'Катышуучуларды угуу үчүн басыңыз',noMic:'Микрофон жеткиликсиз — сизди көрүшөт, бирок угушпайт.',bg:'Фон',bgNone:'Эффектсиз',bgBlur:'Фонду бүдөмүктөтүү',bgLoading:'Фон эффекти күйгүзүлүүдө…',bgFail:'Бул түзмөктө фон эффекти жеткиликсиз.',topic:'Жолугушуунун темасы',topicPh:'Мисалы: Бизнес менен таанышуу',save:'Сактоо',saved:'Тема сакталды',volume:'Видеонун үнү',organizer:'Уюштуруучу',guestTag:'Конок',grant:'Көрсөтүүгө уруксат берүү',revoke:'Уруксатты алуу',granted:'Уюштуруучу сизге экранды жана материалдарды көрсөтүүгө уруксат берди',revoked:'Уюштуруучу көрсөтүү укугун алып салды',canPresent:'Экранды жана материалдарды көрсөтө алат',manage:'Башкаруу',muteMic:'Микрофонду өчүрүү',askMic:'Микрофонду күйгүзүүнү суроо',camOff:'Камераны өчүрүү',askCam:'Камераны күйгүзүүнү суроо',askBoth:'Камера менен микрофонду күйгүзүүнү суроо',muteAll:'Баарынын микрофонун өчүрүү',camAll:'Баарынын камерасын өчүрүү',askAll:'Баарынан камера менен микрофонду күйгүзүүнү суроо',makeHost:'Уюштуруучу кылуу',unHost:'Уюштуруучу ролун алуу',reqMic:'Уюштуруучу микрофонду күйгүзүүнү суранып жатат',reqCam:'Уюштуруучу камераны күйгүзүүнү суранып жатат',reqBoth:'Уюштуруучу камера менен микрофонду күйгүзүүнү суранып жатат',turnOn:'Күйгүзүү',notNow:'Азыр эмес',mutedBy:'Уюштуруучу микрофонуңузду өчүрдү',camOffBy:'Уюштуруучу камераңызды өчүрдү',nowHost:'Сизге уюштуруучу ролу берилди',notHost:'Уюштуруучу ролу алынды',sent:'Жөнөтүлдү',partnerTag:'Өнөктөш',site:'Сайт',stopSite:'Сайтты көрсөтүүнү токтотуу',siteOn:'Катышуучулар сайтты көрүп жатышат. Бөлүмдөргө өтүңүз — алар сиз көргөндү көрүшөт.',siteTip:'Браузер терезесинде ушул өтмөктү тандап, «Бөлүшүү» баскычын басыңыз.',expand:'Жолугушууну чоңойтуу',collapse:'Жолугушууну кичирейтүү',speed:'Ылдамдык',timeLeft:'Калды',endedYou:'Уюштуруучу жолугушууну аяктады.'},
 };
+// profile photo on the meeting cover (shown while the camera is off); members pick it from the gallery
+const MT_PHOTO_TX={
+  ru:{photoBtn:'Фото',photoTitle:'Загрузить фото профиля из галереи — его увидят, когда камера выключена',photoSaved:'Фото профиля обновлено'},
+  az:{photoBtn:'Şəkil',photoTitle:'Qalereyadan profil şəkli yükləyin — kamera sönülü olanda onu görəcəklər',photoSaved:'Profil şəkli yeniləndi'},
+  en:{photoBtn:'Photo',photoTitle:'Upload a profile photo from your gallery — others see it while your camera is off',photoSaved:'Profile photo updated'},
+  tr:{photoBtn:'Fotoğraf',photoTitle:'Galeriden profil fotoğrafı yükleyin — kameranız kapalıyken görünür',photoSaved:'Profil fotoğrafı güncellendi'},
+  uk:{photoBtn:'Фото',photoTitle:'Завантажте фото профілю з галереї — його побачать, коли камеру вимкнено',photoSaved:'Фото профілю оновлено'},
+  ka:{photoBtn:'ფოტო',photoTitle:'ატვირთეთ პროფილის ფოტო გალერეიდან — მას დაინახავენ, როცა კამერა გამორთულია',photoSaved:'პროფილის ფოტო განახლდა'},
+  uz:{photoBtn:'Surat',photoTitle:'Galereyadan profil suratini yuklang — kamera o‘chiq bo‘lganda uni ko‘rishadi',photoSaved:'Profil surati yangilandi'},
+  kk:{photoBtn:'Сурет',photoTitle:'Галереядан профиль суретін жүктеңіз — камера өшірулі кезде оны көреді',photoSaved:'Профиль суреті жаңартылды'},
+  mn:{photoBtn:'Зураг',photoTitle:'Галерейгаас профайл зураг оруулна уу — камер унтарсан үед түүнийг харна',photoSaved:'Профайл зураг шинэчлэгдлээ'},
+  ky:{photoBtn:'Сүрөт',photoTitle:'Галереядан профиль сүрөтүн жүктөңүз — камера өчүк кезде аны көрүшөт',photoSaved:'Профиль сүрөтү жаңыланды'}
+};
+for(const [l,t] of Object.entries(MT_PHOTO_TX)) MEET_TX[l]=Object.assign(MEET_TX[l]||{},t);
 const mtt=(k,n)=>String((MEET_TX[state.lang]||MEET_TX.en)[k]??MEET_TX.en[k]).replace('{n}',n??mtData?.max??4);
 let mtData=null, mtBusy=false, mtErr='';
 let mt=null;              // the meeting this tab is in (or is about to join)
@@ -6234,6 +6253,7 @@ async function mtEnter(){
   if(!mt.myName) mt.myName=d.name||'';
   for(const p of d.peers) mt.roles[p.peer]=p;
   mtDraw();
+  mtPhotoLoad();
   mtFxRestore();          // not awaited: the connections start at once, the background effect follows when loaded
   for(const p of d.peers){mt.names[p.peer]=p.name; await mtCall(p.peer);}
   clearInterval(mt.rtcTimer); mt.rtcTimer=setInterval(mtRtcWatch,5000);
@@ -6365,7 +6385,7 @@ async function mtRtcWatch(){
     else if(!c.reported&&st==='connected'&&frames>0){ c.reported=1; if(path.startsWith('relay')){ info.ev='relay'; mtDiagSend('rtc',info); } }
   }
 }
-function mtMyState(){return {hasMic:!!mt.micTrack,hasCam:!!mt.camTrack,mic:!!(mt.micTrack&&mt.micTrack.enabled),cam:!!(mt.screenTrack||(mt.camTrack&&mt.camTrack.enabled)),screen:!!mt.screenTrack,showq:mt.showNote||'',away:!!mt.away,lowNet:mtLowNet()};}
+function mtMyState(){return {hasMic:!!mt.micTrack,hasCam:!!mt.camTrack,mic:!!(mt.micTrack&&mt.micTrack.enabled),cam:!!(mt.screenTrack||(mt.camTrack&&mt.camTrack.enabled)),screen:!!mt.screenTrack,showq:mt.showNote||'',away:!!mt.away,lowNet:mtLowNet(),photo:mt.photo||''};}
 function mtBroadcast(){ for(const id of Object.keys(mt.pcs)) mtSend(id,'state',mtMyState()); }
 
 // ---- drawing
@@ -6452,7 +6472,14 @@ function mtTile(id){
   el.classList.toggle('mt-mirror',me&&!mt.screenTrack);
   el.classList.toggle('mt-fx',me&&!!mt.fxTrack&&!mt.screenTrack&&mt.fx&&mt.fx.kind.startsWith('img:'));
   const name=me?mtt('you')+(mt.shownName?' · '+mt.shownName:''):(mt.names[id]||'…');
-  el.querySelector('.mt-ava span').textContent=mtInitials(me?(mt.room&&'')||mtt('you'):name);
+  const ava=el.querySelector('.mt-ava span'), ph=mtPhotoOk(st.photo);
+  if(ava._ph!==ph){ ava._ph=ph; ava.textContent=''; ava.classList.toggle('mt-ava-img',!!ph); if(ph){ const im=document.createElement('img'); im.alt=''; im.src=ph; im.onerror=()=>{ im.remove(); ava.classList.remove('mt-ava-img'); ava.textContent=mtInitials(me?mtt('you'):name); }; ava.append(im); } }
+  if(!ph) ava.textContent=mtInitials(me?(mt.room&&'')||mtt('you'):name);
+  let pb=el.querySelector('[data-mt-photo]');
+  if(me&&!mt.guest){
+    if(!pb){ pb=document.createElement('label'); pb.className='mt-grant mt-photo-btn'; pb.dataset.mtPhoto=''; pb.innerHTML='<input type="file" accept="image/*" hidden><span aria-hidden="true">🖼</span> <span class="mt-photo-t"></span>'; el.append(pb); }
+    pb.title=mtt('photoTitle'); pb.querySelector('.mt-photo-t').textContent=mtt('photoBtn'); pb.setAttribute('aria-label',mtt('photoTitle'));
+  } else if(pb) pb.remove();
   el.querySelector('.mt-name b').textContent=name;
   const role=me?{owner:!!(mt.room&&mt.room.mine),host:mtIsHost(),member:!mt.guest,present:mtCanPresent()}:(mt.roles[id]||{});
   let badge=el.querySelector('.mt-role'); if(!badge){ badge=document.createElement('span'); badge.className='mt-role'; el.querySelector('.mt-name').prepend(badge); }
@@ -7234,6 +7261,26 @@ document.addEventListener('click',async e=>{
   if(t.hasAttribute('data-mt-vol-mute')){ const r=document.querySelector('[data-mt-vol]'); const now=mtVolPref(); mtVolSet(now>0?0:(mt.volBack||80)); if(now>0) mt.volBack=now; if(r) r.value=mtVolPref(); return; }
 });
 Object.assign(T.ru,{meet:'Онлайн-встречи'});Object.assign(T.az,{meet:'Onlayn görüşlər'});Object.assign(T.en,{meet:'Online meetings'});Object.assign(T.tr,{meet:'Çevrimiçi görüşmeler'});
+
+// ---- profile photo on the cover
+function mtPhotoOk(p){ return typeof p==='string'&&/^\/media\/[A-Za-z0-9._-]{1,120}$/.test(p)?p:''; }
+async function mtPhotoLoad(){
+  if(!mt||mt.guest) return;
+  try{ if(!pfData) pfData=await apiRaw('profile'); }catch{}
+  if(!mt) return;
+  const p=mtPhotoOk(pfData&&pfData.photo); if(p!==(mt.photo||'')){ mt.photo=p; mtTile('me'); mtBroadcast(); }
+}
+document.addEventListener('change',async e=>{
+  const inp=e.target; if(!mt||!inp.closest||!inp.closest('[data-mt-photo]')||!inp.files||!inp.files[0]) return;
+  const f=inp.files[0]; inp.value='';
+  if(!/^image\//.test(f.type)){ siteDialog({text:pft('badFile')}); return; }
+  const {blob,name}=await pfShrink(f);          // any gallery picture (HEIC too, where the browser can read it) becomes a JPEG up to 800 px
+  try{
+    pfData=await apiRaw('profile/photo',null,blob,{'X-File-Name':encodeURIComponent(name)});
+    if(!mt) return;
+    mt.photo=mtPhotoOk(pfData&&pfData.photo); mtTile('me'); mtBroadcast(); mtNotice('✓ '+mtt('photoSaved'));
+  }catch(err){ siteDialog({text:pfError(err)}); }
+});
 
 // ---- «Результаты тестирования»: the sender can delete a result from their list (the admin panel keeps it) ----
 const RSD_ASK={ru:'Удалить этот результат из списка?',az:'Bu nəticə siyahıdan silinsin?',en:'Delete this result from the list?',tr:'Bu sonuç listeden silinsin mi?',uk:'Видалити цей результат зі списку?',ka:'წაიშალოს ეს შედეგი სიიდან?',uz:'Bu natija roʻyxatdan oʻchirilsinmi?',kk:'Бұл нәтиже тізімнен жойылсын ба?',mn:'Энэ үр дүнг жагсаалтаас устгах уу?',ky:'Бул жыйынтык тизмеден өчүрүлсүнбү?'};
@@ -8285,11 +8332,9 @@ const TD_TX={
     "Да, а что?",
     "Я начал заниматься продуктовым сетевым бизнесом. Бизнес надёжный, система работы очень удобная, и доход достойный. Особенно меня впечатлила наша система «Академия успеха». С ней даже новичок может с первых дней работать профессионально и полностью онлайн.",
     "Интересно. А как она работает?",
-    "Вот как раз хочу показать тебе, как всё устроено. Мне интересно услышать твоё мнение как человека с опытом в сетевом бизнесе.",
-    "Хорошо, давай посмотрим.",
-    "Отлично! Когда у тебя будет час свободного времени?",
-    "Обычно я свободен после шести вечера.",
-    "Хорошо, я согласую время встречи со своим руководителем и вернусь к тебе."],
+    "Вот как раз по этому поводу хочу отправить тебе семиминутный видеоматериал, чтобы ты познакомился с системой «Академия успеха». А дальше мы с тобой свяжемся и назначим время встречи, на которой ты узнаешь о ней подробнее. У тебя найдётся семь минут на просмотр? Тебе выслать видеоматериал сейчас или позже?",
+    "Можешь выслать сейчас. Я уделю время, посмотрю и сразу вернусь к тебе.",
+    "Хорошо. Посмотри, и в течение дня мы с тобой свяжемся. Удачи! Отправляю."],
     lines3:["Алекс, я знаю, как много времени ты уделяешь своему делу. Ты когда-нибудь задумывался о втором направлении бизнеса, чтобы меньше зависеть от изменений на одном рынке?",
     "Думал, но на ещё один бизнес у меня сейчас мало времени.",
     "Поэтому мне и интересно твоё мнение. Я начал работать с Академией успеха. Система помогает создавать клиентскую сеть и обучать партнёров онлайн. Ты знаешь много активных людей, которые ценят твои рекомендации. Возможно, среди них найдутся два будущих руководителя. Ты поможешь им освоить систему, а со временем они смогут развивать свои команды самостоятельно.",
@@ -8315,11 +8360,9 @@ const TD_TX={
     "Bəli, nə olub?",
     "Məhsul satışına əsaslanan şəbəkə biznesinə başlamışam. Biznes etibarlıdır, iş sistemi rahatdır, yaxşı gəlir imkanı var. Ən çox Uğur Akademiyası xoşuma gəldi. Hətta yeni başlayan şəxs ilk gündən peşəkar şəkildə tam onlayn işləyə bilər.",
     "Maraqlıdır. Necə işləyir?",
-    "Sənə göstərmək istəyirəm. Təcrübəli şəbəkəçi kimi fikrin mənə maraqlıdır.",
-    "Yaxşı, baxaq.",
-    "Nə vaxt bir saat boş vaxtın olar?",
-    "Adətən axşam altıdan sonra.",
-    "Vaxtı rəhbərimlə razılaşdırıb sənə xəbər verəcəyəm."],
+    "Elə bu barədə sənə yeddi dəqiqəlik videomaterial göndərmək istəyirəm ki, Uğur Akademiyası sistemi ilə tanış olasan. Sonra səninlə əlaqə saxlayıb görüş vaxtı təyin edəcəyik ki, sistemlə ətraflı tanış olasan. Baxmaq üçün yeddi dəqiqə vaxt ayıra bilərsən? Videomaterialı indi göndərim, yoxsa sonra?",
+    "İndi göndərə bilərsən. Vaxt ayırıb baxaram və dərhal sənə qayıdaram.",
+    "Yaxşı. Bax, gün ərzində səninlə əlaqə saxlayacağıq. Uğurlar! Göndərirəm."],
     lines3:["Aleks, işinə çox vaxt ayırdığını bilirəm. Bir bazardakı dəyişikliklərdən asılılığı azaltmaq üçün ikinci istiqamət barədə düşünmüsən?",
     "Düşünmüşəm, amma başqa işə vaxtım azdır.",
     "Elə ona görə fikrin mənə maraqlıdır. Uğur Akademiyası müştəri şəbəkəsi qurmağa və tərəfdaşları onlayn öyrətməyə kömək edir. Çevrəndə tövsiyələrinə etibar edən insanlar var. Bəlkə də aralarında iki gələcək rəhbər tapılar. Onlara sistemi öyrədərsən, zamanla öz komandalarını müstəqil inkişaf etdirərlər.",
@@ -8345,11 +8388,9 @@ const TD_TX={
     "Yes, why?",
     "I’ve started a product-based network business. It’s reliable, with a convenient system and good earning potential. What impressed me most was Success Academy. Even beginners can work professionally online from day one.",
     "Interesting. How does it work?",
-    "Let me show you. I’d like your opinion as an experienced network marketer.",
-    "Sure, let’s have a look.",
-    "When can you spare an hour?",
-    "Usually after six in the evening.",
-    "I’ll agree a time with my team leader and get back to you."],
+    "That’s exactly why I’d like to send you a seven-minute video, so you can get to know the Success Academy system. After that, we’ll get in touch and set a time to meet so you can learn about it in detail. Can you spare seven minutes to watch it? Shall I send the video now or later?",
+    "You can send it now. I’ll take the time to watch it and get right back to you.",
+    "Great. Watch it, and we’ll get in touch with you during the day. Good luck! Sending it now."],
     lines3:["Alex, I know how busy you are with your business. Have you considered a second line of work to reduce your dependence on one market?",
     "I have, but I don’t have much time for another business.",
     "That’s why I’d like your opinion. Success Academy helps us build a customer network and train partners online. People trust your recommendations. Perhaps you know two potential leaders. You could teach them the system so they can run their own teams in time.",
@@ -8375,11 +8416,9 @@ const TD_TX={
     "Evet, neden sordun?",
     "Ürün odaklı bir ağ pazarlaması işine başladım. İş güvenilir, çalışma sistemi çok pratik, gelir imkânı da iyi. Özellikle Başarı Akademisi beni çok etkiledi. Bu sistemle işe yeni başlayan biri bile ilk günden itibaren profesyonelce ve tamamen çevrim içi çalışabiliyor.",
     "İlginç. Peki, nasıl işliyor?",
-    "İşte tam da bunu sana göstermek istiyorum. Ağ pazarlamasında deneyimli biri olarak senin fikrini merak ediyorum.",
-    "Tamam, bakalım.",
-    "Harika! Ne zaman bir saatini ayırabilirsin?",
-    "Genellikle akşam altıdan sonra müsaitim.",
-    "Tamam, yöneticimle görüşme saatini belirleyip sana dönerim."],
+    "İşte tam da bu konuda, Başarı Akademisi sistemini tanıman için sana yedi dakikalık bir video göndermek istiyorum. Ardından seninle iletişime geçip sistemi ayrıntılı tanıman için bir görüşme saati belirleriz. İzlemek için yedi dakika ayırabilir misin? Videoyu şimdi mi göndereyim, yoksa sonra mı?",
+    "Şimdi gönderebilirsin. Vakit ayırıp izlerim ve hemen sana dönerim.",
+    "Tamam. İzle, gün içinde seninle iletişime geçeriz. Bol şans! Gönderiyorum."],
     lines3:["Aleks, kendi işine ne kadar zaman ayırdığını biliyorum. Tek bir pazardaki değişikliklerden daha az etkilenmek için ikinci bir iş alanına yönelmeyi hiç düşündün mü?",
     "Düşündüm ama şu anda başka bir işe ayıracak pek zamanım yok.",
     "Tam da bu yüzden fikrini merak ediyorum. Başarı Akademisi ile çalışmaya başladım. Sistem, çevrim içi bir müşteri ağı kurmaya ve iş ortaklarını eğitmeye yardımcı oluyor. Çevrende tavsiyelerine değer veren birçok girişken insan var. Belki aralarında geleceğin iki ekip lideri de vardır. Sistemi öğrenmelerine yardımcı olursun. Zamanla kendi ekiplerini bağımsız olarak geliştirebilirler.",
@@ -8405,11 +8444,9 @@ const TD_TX={
     "Так, а що?",
     "Я почав розвивати мережевий бізнес із продажу продукції. Бізнес надійний, система роботи зручна, є можливість гідно заробляти. Найбільше мене вразила Академія успіху. Навіть новачок може з перших днів працювати професійно й повністю онлайн.",
     "Цікаво. А як це працює?",
-    "Хочу показати тобі. Мені цікава твоя думка як досвідченого партнера.",
-    "Добре, подивімось.",
-    "Коли матимеш вільну годину?",
-    "Зазвичай після шостої вечора.",
-    "Погоджу час із керівником і повідомлю тобі."],
+    "Якраз із цього приводу хочу надіслати тобі семихвилинний відеоматеріал, щоб ти познайомився із системою «Академія успіху». А далі ми з тобою зв’яжемося й призначимо час зустрічі, щоб ти познайомився з нею детально. Знайдеш сім хвилин на перегляд? Надіслати тобі відеоматеріал зараз чи пізніше?",
+    "Можеш надіслати зараз. Я приділю час, перегляну й одразу повернуся до тебе.",
+    "Добре. Переглянь, і протягом дня ми з тобою зв’яжемося. Успіхів! Надсилаю."],
     lines3:["Алексе, знаю, скільки часу ти приділяєш своїй справі. Думав про другий напрям, щоб менше залежати від змін на одному ринку?",
     "Думав, але часу на іншу справу мало.",
     "Тому й цікавлюся твоєю думкою. Академія успіху допомагає створювати мережу клієнтів і навчати партнерів онлайн. Серед людей, які довіряють твоїм рекомендаціям, можуть знайтися двоє майбутніх керівників. Допоможеш їм опанувати систему, і з часом вони зможуть самостійно розвивати свої команди.",
@@ -8435,11 +8472,9 @@ const TD_TX={
     "კი, რა იყო?",
     "პროდუქციის გაყიდვაზე დაფუძნებული ქსელური ბიზნესი დავიწყე. საქმე საიმედოა, მუშაობის სისტემა მოსახერხებელია და კარგი შემოსავლის შესაძლებლობაც არის. განსაკუთრებით წარმატების აკადემიამ მომხიბლა. დამწყებსაც კი პირველივე დღიდან შეუძლია პროფესიონალურად, მთლიანად ონლაინ მუშაობა.",
     "საინტერესოა. როგორ მუშაობს?",
-    "მინდა გაჩვენო. მაინტერესებს შენი, როგორც გამოცდილი პარტნიორის, აზრი.",
-    "კარგი, ვნახოთ.",
-    "როდის გექნება ერთი საათი თავისუფალი?",
-    "ჩვეულებრივ, საღამოს ექვსის შემდეგ.",
-    "დროს ხელმძღვანელთან შევათანხმებ და შეგატყობინებ."],
+    "სწორედ ამასთან დაკავშირებით მინდა გამოგიგზავნო შვიდწუთიანი ვიდეომასალა, რომ წარმატების აკადემიის სისტემას გაეცნო. შემდეგ დაგიკავშირდებით და შეხვედრის დროს დავნიშნავთ, რომ სისტემას დეტალურად გაეცნო. გექნება შვიდი წუთი სანახავად? ვიდეომასალა ახლა გამოგიგზავნო თუ მოგვიანებით?",
+    "შეგიძლია ახლავე გამომიგზავნო. დროს გამოვნახავ, ვნახავ და მაშინვე დაგიკავშირდები.",
+    "კარგი. ნახე და დღის განმავლობაში დაგიკავშირდებით. წარმატებები! ვგზავნი."],
     lines3:["ალექს, ვიცი, რამდენ დროს უთმობ შენს საქმეს. მეორე მიმართულებაზე გიფიქრია, რომ ერთი ბაზრის ცვლილებებზე ნაკლებად იყო დამოკიდებული?",
     "მიფიქრია, მაგრამ სხვა საქმისთვის ცოტა დრო მაქვს.",
     "სწორედ ამიტომ მაინტერესებს შენი აზრი. წარმატების აკადემია გვეხმარება კლიენტების ქსელის შექმნასა და პარტნიორების ონლაინ სწავლებაში. მათ შორის, ვინც შენს რჩევებს ენდობა, შეიძლება ორი მომავალი ხელმძღვანელი იპოვო. სისტემას ასწავლი და დროთა განმავლობაში თავიანთ გუნდებს დამოუკიდებლად განავითარებენ.",
@@ -8465,11 +8500,9 @@ const TD_TX={
     "Ha, nima edi?",
     "Men mahsulot savdosiga asoslangan tarmoq biznesini boshladim. Biznes ishonchli, ishlash tizimi qulay, yaxshi daromad olish mumkin. Menga ayniqsa Muvaffaqiyat akademiyasi yoqdi. Yangi hamkor ham ilk kundan professional tarzda to‘liq onlayn ishlay oladi.",
     "Qiziq, qanday ishlaydi?",
-    "Senga ko‘rsatmoqchiman. Tajribali hamkor sifatida fikring men uchun qiziq.",
-    "Mayli, ko‘raylik.",
-    "Qachon bir soat vaqt ajrata olasan?",
-    "Odatda kechki oltidan keyin.",
-    "Rahbarim bilan vaqtni kelishib, senga xabar beraman."],
+    "Aynan shu haqda Muvaffaqiyat akademiyasi tizimi bilan tanishishing uchun senga yetti daqiqalik videomaterial yubormoqchiman. Keyin sen bilan bog‘lanib, tizim bilan batafsil tanishishing uchun uchrashuv vaqtini belgilaymiz. Ko‘rish uchun yetti daqiqa vaqt ajrata olasanmi? Videomaterialni hozir yuboraymi yoki keyinroqmi?",
+    "Hozir yuboraver. Vaqt ajratib ko‘raman va darhol senga qaytaman.",
+    "Yaxshi. Ko‘rib chiq, kun davomida sen bilan bog‘lanamiz. Omad! Yuboryapman."],
     lines3:["Aleks, ishingga ko‘p vaqt ajratishingni bilaman. Bitta bozordagi o‘zgarishlarga kamroq bog‘liq bo‘lish uchun ikkinchi yo‘nalish haqida o‘ylaganmisan?",
     "O‘ylaganman, lekin boshqa ishga vaqtim kam.",
     "Shuning uchun fikringni bilmoqchiman. Muvaffaqiyat akademiyasi mijozlar tarmog‘ini tuzish va hamkorlarni onlayn o‘qitishga yordam beradi. Tavsiyalaringga ishonadiganlar orasida ikkita bo‘lajak rahbar topilishi mumkin. Ularga tizimni o‘rgatsang, keyinchalik jamoalarini mustaqil rivojlantira olishadi.",
@@ -8495,11 +8528,9 @@ const TD_TX={
     "Иә, не болды?",
     "Мен өнім сатуға негізделген желілік бизнес бастадым. Бизнес сенімді, жұмыс жүйесі ыңғайлы, жақсы табыс табуға мүмкіндік бар. Әсіресе Табыс академиясы ұнады. Жаңадан келген адам да алғашқы күннен кәсіби деңгейде толық онлайн жұмыс істей алады.",
     "Қызық екен. Қалай жұмыс істейді?",
-    "Саған көрсеткім келеді. Тәжірибелі серіктес ретінде пікіріңді білгім келеді.",
-    "Жақсы, көрейік.",
-    "Қашан бір сағат уақытың болады?",
-    "Әдетте кешкі алтыдан кейін.",
-    "Уақытын жетекшіммен келісіп, хабарлаймын."],
+    "Дәл осы жөнінде Табыс академиясы жүйесімен танысуың үшін саған жеті минуттық бейнематериал жібергім келеді. Содан кейін сенімен хабарласып, жүйемен толық танысуың үшін кездесу уақытын белгілейміз. Көруге жеті минут уақыт бөле аласың ба? Бейнематериалды қазір жіберейін бе, әлде кейінірек пе?",
+    "Қазір жібере бер. Уақыт бөліп қараймын да, бірден саған хабарласамын.",
+    "Жақсы. Қарап шық, күн ішінде сенімен хабарласамыз. Сәттілік! Жіберіп жатырмын."],
     lines3:["Алекс, өз ісіңе көп уақыт бөлетініңді білемін. Бір нарықтағы өзгерістерге тәуелділікті азайту үшін екінші бағытты ойлап көрдің бе?",
     "Ойладым, бірақ басқа іске уақытым аз.",
     "Сондықтан пікіріңді білгім келеді. Табыс академиясы клиенттер желісін құрып, серіктестерді онлайн оқытуға көмектеседі. Ұсынысыңа сенетін таныстарыңның арасынан екі болашақ жетекші табылуы мүмкін. Оларға жүйені үйретсең, уақыт өте өз командаларын дербес дамыта алады.",
@@ -8525,11 +8556,9 @@ const TD_TX={
     "Тийм ээ, яасан бэ?",
     "Би бүтээгдэхүүн борлуулдаг сүлжээний бизнес эхлүүлсэн. Найдвартай, ажиллахад хялбар, боломжийн орлоготой болох нөхцөлтэй. Амжилтын академи надад их таалагдсан. Шинэ хүн ч эхний өдрөөс мэргэжлийн түвшинд бүрэн цахимаар ажиллаж болно.",
     "Сонирхолтой юм. Яаж ажилладаг вэ?",
-    "Чамд үзүүлмээр байна. Туршлагатай түншийн хувьд саналыг чинь сонсъё.",
-    "За, үзье.",
-    "Хэзээ нэг цаг завтай вэ?",
-    "Ихэвчлэн оройн зургаагаас хойш.",
-    "Удирдагчтайгаа цаг тохироод чамд хэлье."],
+    "Яг үүнтэй холбогдуулан Амжилтын академийн системтэй танилцуулах долоон минутын видео материал чамд илгээмээр байна. Дараа нь бид чамтай холбогдож, системтэй дэлгэрэнгүй танилцах уулзалтын цаг товлоно. Үзэхэд долоон минут гаргаж чадах уу? Видео материалыг одоо илгээх үү, эсвэл дараа нь уу?",
+    "Одоо илгээж болно. Цаг гаргаж үзээд, шууд чамтай эргэж холбогдоно.",
+    "За. Үзээрэй, өдөртөө бид чамтай холбогдоно. Амжилт хүсье! Илгээж байна."],
     lines3:["Алекс, чи бизнестээ их цаг зарцуулдгийг мэднэ. Нэг зах зээлийн өөрчлөлтөөс бага хамаарахын тулд өөр чиглэлээр бас ажиллах талаар бодож үзсэн үү?",
     "Бодсон, гэхдээ өөр ажилд цаг бага байна.",
     "Тиймээс л чиний саналыг сонсмоор байна. Амжилтын академи үйлчлүүлэгчдийн сүлжээ үүсгэж, түншүүдээ цахимаар сургахад тусалдаг. Чиний зөвлөгөөнд итгэдэг хүмүүсээс ирээдүйн хоёр удирдагч олдож магадгүй. Чи системийг зааж өгвөл яваандаа тэд багаа бие даан хөгжүүлж чадна.",
@@ -8555,11 +8584,9 @@ const TD_TX={
     "Ооба, эмне болду?",
     "Мен өнүм сатууга негизделген тармактык бизнес баштадым. Бизнес ишенимдүү, иштөө системасы ыңгайлуу, жакшы киреше табууга болот. Айрыкча Ийгилик академиясы жакты. Жаңы баштаган киши да биринчи күндөн тартып кесипкөй деңгээлде толугу менен онлайн иштей алат.",
     "Кызык экен. Кантип иштейт?",
-    "Сага көрсөтөйүн. Тажрыйбалуу өнөктөш катары оюңду уккум келет.",
-    "Макул, көрөлү.",
-    "Качан бир саат бош болосуң?",
-    "Көбүнчө кечки алтыдан кийин.",
-    "Жетекчим менен убакытты тактап, сага кабарлайм."],
+    "Дал ушул боюнча Ийгилик академиясынын системасы менен таанышышың үчүн сага жети мүнөттүк видеоматериал жөнөткүм келет. Андан кийин сени менен байланышып, система менен толук таанышуу үчүн жолугушуу убактысын белгилейбиз. Көрүүгө жети мүнөт убакыт бөлө аласыңбы? Видеоматериалды азыр жөнөтөйүнбү же кийинчерээкпи?",
+    "Азыр эле жөнөтө бер. Убакыт бөлүп көрөм да, дароо сага кайрылам.",
+    "Жакшы. Көрүп чык, күн ичинде сени менен байланышабыз. Ийгилик! Жөнөтүп жатам."],
     lines3:["Алекс, өз ишиңе көп убакыт бөлөрүңдү билем. Бир базардагы өзгөрүүлөргө азыраак көз каранды болуш үчүн экинчи багытты ойлонуп көрдүң беле?",
     "Ойлондум, бирок башка ишке убактым аз.",
     "Ошондуктан оюңду уккум келет. Ийгилик академиясы кардарлар тармагын түзүүгө, өнөктөштөрдү онлайн окутууга жардам берет. Сунушуңа ишенген тааныштарыңдын арасынан эки болочок жетекчи табылышы мүмкүн. Аларга системаны үйрөтсөң, кийин өз командаларын өз алдынча өнүктүрүшөт.",
