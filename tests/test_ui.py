@@ -109,6 +109,7 @@ class UiTest(unittest.TestCase):
         fragment = test_link.split('#', 1)[1]
         self.assert_scenario(scenario_results(chrome(f'{self.base}/academy?uitest=take-online#{fragment}', TMP / 'profile-candidate')))
         self.assert_scenario(scenario_results(chrome(f'{self.base}/academy?uitest=see-results', TMP / 'profile-b')))
+        self.assert_scenario(scenario_results(chrome(f'{self.base}/academy?uitest=meet-material', TMP / 'profile-b')))
         from urllib.parse import quote
         admin_url = f'{self.base}/__test/login?account=owner&admin=1&next=' + quote('/admin?uitest=tests')
         self.assert_scenario(scenario_results(chrome(admin_url, TMP / 'profile-admin-tests')))

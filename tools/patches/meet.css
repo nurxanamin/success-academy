@@ -170,3 +170,8 @@ body.mt-site #app{isolation:isolate}
 .mt-ava span.mt-ava-img img{width:100%;height:100%;object-fit:cover;display:block}
 .mt-grant.mt-photo-btn{top:10px;bottom:auto;right:10px;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:6px 10px;min-height:32px}
 @media (max-width:560px){.mt-photo-t{display:none}.mt-grant.mt-photo-btn{padding:4px 8px;font-size:16px}}
+/* «Material»: closed lessons with a lock; the big «Next» button on the last picture */
+.mt-pick-item.mt-pick-lock{opacity:.55;cursor:not-allowed;filter:grayscale(.6)}
+.mt-pick-item.mt-pick-lock:hover{border-color:var(--line)}
+.mt-pick-lk{position:absolute;top:6px;right:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:14px}
+.mt-next-end{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;max-width:90%;background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:clamp(15px,2.2vw,20px);box-shadow:0 10px 30px #0008;cursor:pointer}

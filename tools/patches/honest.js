@@ -42,9 +42,10 @@ const PL_TX={
 const plt=k=>(PL_TX[state.lang]||PL_TX.en)[k];
 function plTime(t){ t=Math.max(0,Math.floor(t||0)); const h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0'); }
 function hpMapKey(key){ const m=activeMember(); return 'academy:watch:'+(m?m.code:'')+':'+key; }
-function lnTrackVideo(key){
-  { const v0=document.querySelector('#overlay video.lesson-video'); if(v0&&typeof nxNext==='function') v0.addEventListener('playing',()=>{ const nx=nxNext(key); if(nx) vpPreload(state.videoLinks[nx.key],180); }); }
-  const v=document.querySelector('#overlay video.lesson-video');
+// el: a video outside the lesson window (the meeting's «Material»): counted the same way, without the locked player UI
+function lnTrackVideo(key,el){
+  if(!el){ const v0=document.querySelector('#overlay video.lesson-video'); if(v0&&typeof nxNext==='function') v0.addEventListener('playing',()=>{ const nx=nxNext(key); if(nx) vpPreload(state.videoLinks[nx.key],180); }); }
+  const v=el||document.querySelector('#overlay video.lesson-video');
   if(!v||!online||typeof authHasCabinet!=='function'||!authHasCabinet()||!course.some(c=>c.key===key)) return;   // technical videos are not counted
   let seen=''; try{ seen=localStorage.getItem(hpMapKey(key))||''; }catch{}
   let bits=null, last=null, sentCount=0, busy=false, maxOk=0, warned=false;
@@ -87,7 +88,7 @@ function lnTrackVideo(key){
     const wrap=v.closest('.pl-wrap'); if(wrap){ wrap.parentNode.insertBefore(v,wrap); wrap.remove(); }
     document.querySelector('#overlay .pl-note')?.remove(); bar=null;
   }
-  if(!unlocked) lock();
+  if(!unlocked&&!el) lock();
   v.addEventListener('loadedmetadata',()=>{
     ensure();
     if(!unlocked&&maxOk>5&&maxOk<v.duration-5){ v.currentTime=maxOk-2; toast(plt('resume')); }   // continue where they stopped
@@ -109,7 +110,7 @@ function lnTrackVideo(key){
       sentCount=c; web.watch=r.watch||web.watch; web.lnFree=!!r.free; web.cert=r.certificate; web.linkOpen=r.linkOpen!==false;
       state.courseProgress[activeMember().code]=Object.fromEntries(Object.keys(r.done).map(k=>[k,true])); save();
       if(!was&&r.done[key]){ toast(hpt('counted')); unlock(); }
-      if(r.newCertificate){ hpAfterClose(()=>lnCelebrate()); } else hpAfterClose(()=>{ if(['academy','dashboard'].includes(state.active)) render(); });
+      if(r.newCertificate){ hpAfterClose(()=>lnCelebrate()); } else if(!el) hpAfterClose(()=>{ if(['academy','dashboard'].includes(state.active)) render(); });
     }catch{} finally{ busy=false; }
   }
   v.addEventListener('timeupdate',()=>{

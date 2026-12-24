@@ -25,6 +25,20 @@ const MT_PHOTO_TX={
   ky:{photoBtn:'Сүрөт',photoTitle:'Галереядан профиль сүрөтүн жүктөңүз — камера өчүк кезде аны көрүшөт',photoSaved:'Профиль сүрөтү жаңыланды'}
 };
 for(const [l,t] of Object.entries(MT_PHOTO_TX)) MEET_TX[l]=Object.assign(MEET_TX[l]||{},t);
+// «Material»: lessons still closed by the order rule are shown with a lock, as in the Academy
+const MT_SEQ_TX={
+  ru:{seqLocked:'Откроется по порядку. Сейчас: «{0}»'},
+  az:{seqLocked:'Ardıcıllıqla açılacaq. İndi: «{0}»'},
+  en:{seqLocked:'Opens in order. Now: “{0}”'},
+  tr:{seqLocked:'Sırayla açılır. Şimdi: «{0}»'},
+  uk:{seqLocked:'Відкриється по черзі. Зараз: «{0}»'},
+  ka:{seqLocked:'გაიხსნება რიგითობით. ახლა: «{0}»'},
+  uz:{seqLocked:'Navbat bilan ochiladi. Hozir: «{0}»'},
+  kk:{seqLocked:'Ретімен ашылады. Қазір: «{0}»'},
+  mn:{seqLocked:'Дарааллаар нээгдэнэ. Одоо: «{0}»'},
+  ky:{seqLocked:'Кезеги менен ачылат. Азыр: «{0}»'}
+};
+for(const [l,t] of Object.entries(MT_SEQ_TX)) MEET_TX[l]=Object.assign(MEET_TX[l]||{},t);
 const mtt=(k,n)=>String((MEET_TX[state.lang]||MEET_TX.en)[k]??MEET_TX.en[k]).replace('{n}',n??mtData?.max??4);
 let mtData=null, mtBusy=false, mtErr='';
 let mt=null;              // the meeting this tab is in (or is about to join)
@@ -411,17 +425,17 @@ function mtVideos(){
   return [...preparatory,...modules,...tech].map(item=>{
     const url=state.videoLinks[item.key]||''; let src='';
     try{const u=new URL(url,location.href); if(u.origin===location.origin&&/^\/media\/[0-9a-f]{32}\.[a-z0-9]{2,5}$/.test(u.pathname)) src=u.pathname;}catch{}
-    if(!src||item.testId||locked(item.key)) return null;
+    if(!src||item.testId) return null;
     const group=item.tech?'tech':item.key[0]==='p'?(PREP_DAYS[1].includes(item.key)?'day2':'day1'):'modules';
     const title=item.tech?`${typeof techt==='function'?techt('item'):'🛠'} ${item.tech}`:lessonName(item);
     const l=(web.lessons||{})[item.key]||{};
-    return {key:item.key,src,title,group,cover:coverOf(l),min:((l.minutes)||{})[src]||0};
+    return {key:item.key,src,title,group,cover:coverOf(l),min:((l.minutes)||{})[src]||0,locked:locked(item.key)};
   }).filter(Boolean);
 }
 // the next lesson of the same block (preparatory videos, then modules 1 … 27; tests skipped), as in the Academy
 function mtNextVideo(src){
   const list=mtVideos(), cur=list.find(v=>v.src===src); if(!cur||typeof nxNext!=='function') return null;
-  const next=nxNext(cur.key); return next?list.find(v=>v.key===next.key)||null:null;
+  const next=nxNext(cur.key), nx=next?list.find(v=>v.key===next.key):null; return nx&&!nx.locked?nx:null;
 }
 function mtPick(){
   document.getElementById('mt-pick')?.remove();
@@ -430,8 +444,8 @@ function mtPick(){
   el.innerHTML=`<div class="mt-pick-box card"><div class="mt-pick-head"><b>📺 ${esc(mtt('material'))}</b><button class="btn ghost sm" type="button" data-mt-pick-close>✕</button></div>
     <p class="small muted">${esc(mtt('pickLead'))}</p>
     ${list.length?`<div class="mt-pick-list">${['day1','day2','modules','tech'].map(g=>{ const items=list.filter(v=>v.group===g), day=g.startsWith('day'); if(!items.length) return '';
-      return `<div class="mt-pick-group">${day?`<h4>${esc(days[g==='day1'?0:1])}</h4>`:g==='tech'&&typeof techt==='function'?`<h4>🛠 ${esc(techt('title'))}</h4>`:''}<div class="mt-pick-grid${day?' mt-pick-days':''}">${items.map(v=>`<button type="button" class="mt-pick-item" data-mt-pick-src="${esc(v.src)}" data-mt-pick-title="${esc(v.title)}">
-      <span class="mt-pick-pic">${v.cover?`<img src="${esc(v.cover)}" alt="" loading="lazy">`:'<span class="mt-pick-ph">▶</span>'}${lessonMinHtml(v.min)}</span><span>${esc(v.title)}</span></button>`).join('')}</div></div>`; }).join('')}</div>`
+      return `<div class="mt-pick-group">${day?`<h4>${esc(days[g==='day1'?0:1])}</h4>`:g==='tech'&&typeof techt==='function'?`<h4>🛠 ${esc(techt('title'))}</h4>`:''}<div class="mt-pick-grid${day?' mt-pick-days':''}">${items.map(v=>v.locked?`<button type="button" class="mt-pick-item mt-pick-lock" disabled title="${esc(mtt('seqLocked').replace('{0}',mtSeqNextTitle()))}">`:`<button type="button" class="mt-pick-item" data-mt-pick-src="${esc(v.src)}" data-mt-pick-title="${esc(v.title)}">
+      <span class="mt-pick-pic">${v.cover?`<img src="${esc(v.cover)}" alt="" loading="lazy">`:'<span class="mt-pick-ph">▶</span>'}${lessonMinHtml(v.min)}${v.locked?'<span class="mt-pick-lk" aria-hidden="true">🔒</span>':''}</span><span>${esc(v.title)}</span></button>`).join('')}</div></div>`; }).join('')}</div>`
       :`<p>${esc(mtt('noVideos'))}</p>`}</div>`;
   mtStage().append(el);
 }
@@ -558,6 +572,11 @@ function mtShowApply(show,now){
       v.addEventListener('pause',()=>{ clearTimeout(v._stallT); v._stalled=false; });
       const beat=setInterval(()=>{ if(!v.isConnected||!mt||!mt.show||mt.show.src!==mySrc){ clearInterval(beat); return; } if(!v.paused&&v.readyState>=3) push(); },15000);
       mtShowTools(panel,v);
+      // the presenter's own lesson counts in the Academy as if watched there; when it counts, the next lesson opens
+      const cur=mtVideos().find(x=>x.src===show.src);
+      if(cur&&typeof lnTrackVideo==='function') lnTrackVideo(cur.key,v);
+      const upd=()=>{ if(mt&&mt.show&&mt.show.src===mySrc) mtNextBtn(panel,mySrc,v.ended); };
+      v.addEventListener('pl-unlocked',upd); v.addEventListener('ended',upd); v.addEventListener('play',()=>panel.querySelector('.mt-next-end')?.remove());
     } else mtShowLeft(panel,v);
   }
   const v=panel.querySelector('video');
@@ -1176,3 +1195,19 @@ document.addEventListener('change',async e=>{
     mt.photo=mtPhotoOk(pfData&&pfData.photo); mtTile('me'); mtBroadcast(); mtNotice('✓ '+mtt('photoSaved'));
   }catch(err){ siteDialog({text:pfError(err)}); }
 });
+
+// ---- «Material»: the next lesson button (in the header, and big on the last picture once the lesson has ended)
+function mtSeqNextTitle(){ const k=typeof seqNext==='function'?seqNext():null, it=k&&[...preparatory,...modules].find(x=>x.key===k); return it?lessonName(it):''; }
+function mtNextBtn(panel,src,ended){
+  if(!panel||!panel.isConnected) return;
+  const nx=mtNextVideo(src), head=panel.querySelector('.mt-show-head'), label=NX_TX[state.lang]||NX_TX.en;
+  panel.querySelector('.mt-next')?.remove(); panel.querySelector('.mt-next-end')?.remove();
+  if(!nx||!head) return;
+  const b=document.createElement('button'); b.type='button'; b.className='mt-ghost mt-next'; b.dataset.mtPickSrc=nx.src; b.dataset.mtPickTitle=nx.title;
+  b.append(label+': '); const bb=document.createElement('b'); bb.textContent=nx.title; b.append(bb,' →');
+  head.querySelector('b')?.after(b);
+  if(ended){
+    const e=document.createElement('button'); e.type='button'; e.className='mt-next-end'; e.dataset.mtPickSrc=nx.src; e.dataset.mtPickTitle=nx.title;
+    e.textContent='▶ '+label+': '+nx.title+' →'; panel.append(e);
+  }
+}

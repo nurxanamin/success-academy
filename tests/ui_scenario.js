@@ -613,6 +613,58 @@
       setPage('tests'); await wait(100);
       check('sender: link now marked as completed', await until(() => /Пройден|Tamamlanıb|Completed|Tamamlandı/.test($('#app').textContent)));
     }
+    if (phase === 'meet-material') {
+      // a new partner (lessons in order) opens «Material» in a meeting: every lesson is listed, the closed ones locked;
+      // the lesson counts as in the Academy and the next one opens with one button
+      await until(() => web.ready && activeMember());
+      const code = activeMember().code, oldLinks = Object.assign({}, state.videoLinks), oldProg = state.courseProgress[code];
+      const oldFree = web.lnFree, oldCert = web.cert; web.lnFree = false; web.cert = null;   // a real partner: lessons in order
+      check('meet material: the order rule is on for a new partner', seqRuleOn());
+      const keys = [...preparatory, ...modules].filter(x => !x.testId).map(x => x.key);
+      keys.forEach((k, i) => { state.videoLinks[k] = location.origin + '/media/' + i.toString(16).padStart(32, 'a') + '.mp4'; });
+      state.courseProgress[code] = {};
+      let list = mtVideos();
+      const by = k => list.find(v => v.key === k);
+      check('meet material: all 27 modules and the intro lessons are listed', modules.every(m => by(m.key)) && ['p2', 'p3', 'p5', 'p4'].every(k => by(k)), list.map(v => v.key).join(','));
+      check('meet material: only module 1 is open, the rest locked', by('m1') && !by('m1').locked && by('m2').locked && by('m27').locked && by('p2').locked);
+      mtPick();
+      const box = $('#mt-pick');
+      check('meet material: locked lessons shown with a lock and cannot be picked', box && box.querySelectorAll('.mt-pick-lock[disabled]').length === list.filter(v => v.locked).length && !box.querySelector('.mt-pick-lock[data-mt-pick-src]') && !!box.querySelector(`[data-mt-pick-src="${by('m1').src}"]`));
+      box?.remove(); mtStage().hidden = true;
+      check('meet material: no next button while module 2 is closed', mtNextVideo(by('m1').src) === null);
+      state.courseProgress[code] = { m1: true };
+      list = mtVideos();
+      check('meet material: module 1 counted -> module 2 is next', mtNextVideo(by('m1').src)?.key === 'm2');
+      const panel = document.createElement('div'); panel.className = 'mt-showpanel'; panel.innerHTML = '<div class="mt-show-head"><b>m1</b></div>'; document.body.append(panel);
+      mtNextBtn(panel, by('m1').src, true);
+      check('meet material: «Next» in the header and big on the last picture', panel.querySelector('.mt-next')?.dataset.mtPickSrc === by('m2').src && panel.querySelector('.mt-next-end')?.dataset.mtPickSrc === by('m2').src && /→/.test(panel.querySelector('.mt-next-end').textContent));
+      panel.remove();
+      const v = document.createElement('video'); document.body.append(v);
+      lnTrackVideo('m2', v);
+      check('meet material: the meeting video is tracked without the lesson window player', !v.closest('.pl-wrap') && !document.querySelector('.pl-note'));
+      v.remove();
+      // the same in every site language: lessons by key, the texts translated
+      const bad = [];
+      for (const lang of ['ru', 'tr', 'az', 'en', 'uk', 'ka', 'uz', 'kk', 'mn', 'ky']) {
+        setLanguage(lang); await wait(30);
+        keys.forEach((k, i) => { state.videoLinks[k] = location.origin + '/media/' + i.toString(16).padStart(32, 'a') + '.mp4'; });
+        state.courseProgress[code] = {};
+        let l2 = mtVideos(); const b2 = k => l2.find(v => v.key === k);
+        const okList = modules.every(m => b2(m.key)) && !b2('m1').locked && b2('m2').locked && b2('p2').locked;
+        state.courseProgress[code] = { m1: true }; l2 = mtVideos();
+        const p = document.createElement('div'); p.innerHTML = '<div class="mt-show-head"><b>m1</b></div>'; document.body.append(p);
+        mtNextBtn(p, b2('m1').src, true);
+        const end = p.querySelector('.mt-next-end'), label = NX_TX[lang];
+        const okNext = end?.dataset.mtPickSrc === b2('m2').src && label && end.textContent.includes(label) && end.textContent.includes(lessonName(modules[1]));
+        p.remove();
+        const okTx = ['seqLocked', 'photoBtn', 'photoTitle', 'photoSaved'].every(k => MEET_TX[lang] && MEET_TX[lang][k]) && (lang === 'ru' || lang === 'uk' || lang === 'kk' || lang === 'mn' || lang === 'ky' || !/[А-Яа-я]/.test(mtt('seqLocked') + mtt('photoTitle')));
+        if (!(okList && okNext && okTx)) bad.push(lang + ':' + [okList, okNext, okTx].join('/'));
+      }
+      check('meet material: works the same in all 10 site languages', !bad.length, bad.join(' '));
+      setLanguage('az'); await wait(30);
+      state.videoLinks = oldLinks; state.courseProgress[code] = oldProg;
+      web.lnFree = oldFree; web.cert = oldCert;
+    }
     if (phase === 'scan-i18n') {
       window.confirm = () => true; window.prompt = () => null; window.open = () => ({});
       const found = {};
