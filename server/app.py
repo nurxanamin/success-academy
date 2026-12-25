@@ -42,6 +42,19 @@ import re  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 APP_FILE = ROOT / 'public' / 'academy.html'
+_BUILD = {}
+
+
+def app_build() -> str:
+    """Version of the cabinet page: a tab left open across a site update sees that it is old and reloads."""
+    try:
+        st = APP_FILE.stat()
+    except OSError:
+        return ''
+    key = (st.st_mtime_ns, st.st_size)
+    if _BUILD.get('key') != key:
+        _BUILD['key'], _BUILD['v'] = key, hashlib.sha256(APP_FILE.read_bytes()).hexdigest()[:16]
+    return _BUILD['v']
 ADMIN_FILE = ROOT / 'public' / 'admin.html'
 PLAN_IMG_DIR = ROOT / 'public' / 'img' / 'plan'
 # Background blur in meetings: MediaPipe files served from the site itself (no outside service).
@@ -317,6 +330,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ('/academy', '/academy.html', '/academy/'):
             query = parse_qs(url.query)
             page = page_head_lang(page_with_config(self.cfg), (query.get('l') or ['ru'])[0], (query.get('v') or [''])[0])
+            page = page.replace(b'</head>', b'<meta name="academy-build" content="' + app_build().encode() + b'"></head>', 1)
             if self.cfg.test_mode and 'uitest=' in url.query:
                 page = page.replace(b'</body>', b'<script src="/__test/scenario.js"></script></body>')
             return self.send_html(200, page)
@@ -397,6 +411,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect('/signin?' + urlencode({'return_to': target}), [self.session_cookie('', 0)])
         if path == '/healthz':
             return self.send_json(200, {'ok': True})
+        if path == '/version':
+            return self.send_json(200, {'v': app_build()})
         bt = re.match(r'^/billing/test-pay/([A-Za-z0-9_\-]{20,64})$', path)
         if bt:
             page = self.billing.test_page(bt.group(1))

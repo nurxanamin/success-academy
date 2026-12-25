@@ -1,0 +1,2 @@
+.vc-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;max-width:min(560px,calc(100vw - 24px));background:#123c3f;color:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px #0006;font-weight:600;font-size:14px}
+.vc-bar .btn{background:var(--teal);border-color:var(--teal);color:#fff}

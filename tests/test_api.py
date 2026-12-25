@@ -4,6 +4,7 @@ Run: python3 -I -m unittest discover -s tests -v   (from the project root)
 All profiles are fictitious.
 """
 import json
+import re
 import os
 import secrets
 import shutil
@@ -170,6 +171,18 @@ class ApiTest(unittest.TestCase):
             after = page['next']
 
     # tests -----------------------------------------------------------
+    def test_page_carries_its_build_and_the_server_tells_the_current_one(self):
+        """A tab left open across a site update compares its build with /version and reloads."""
+        c = Client(self.base)
+        text = c.call('/academy')[1]
+        build = re.search(r'<meta name="academy-build" content="([0-9a-f]{16})">', text)
+        self.assertIsNotNone(build)
+        status, data = c.call('/version')
+        self.assertEqual(status, 200)
+        self.assertEqual(data['v'], build.group(1))
+        self.assertIn('async function vcCheck(back)', text)
+        self.assertIn("if(back&&!vcBusy()){ location.reload(); return; }", text)
+
     def test_01_pages_served(self):
         c = Client(self.base)
         # a shared link carries ?l=<lang>: the link preview title follows the cabinet language

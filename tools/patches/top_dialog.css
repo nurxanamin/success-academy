@@ -12,3 +12,5 @@
 .top-dialog .td-line b{color:#0b6b66}
 .top-dialog .td-b b{color:#7a5a0a}
 .top-dialog .td-sub{margin:0 0 2px;font-weight:800;color:#0b6b66}
+/* the note under every dialogue */
+.td-note{margin:12px 0 2px;padding:10px 12px;border-radius:10px;background:#fff7d6;border:1px solid #f0d77a;color:#5b4a00;font-size:13.5px;line-height:1.45;font-style:italic}

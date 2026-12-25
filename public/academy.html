@@ -950,6 +950,10 @@ h1{text-shadow:0 2px 0 rgba(255,255,255,.8),0 6px 14px rgba(0,60,62,.10)}
 .top-dialog .td-line b{color:#0b6b66}
 .top-dialog .td-b b{color:#7a5a0a}
 .top-dialog .td-sub{margin:0 0 2px;font-weight:800;color:#0b6b66}
+/* the note under every dialogue */
+.td-note{margin:12px 0 2px;padding:10px 12px;border-radius:10px;background:#fff7d6;border:1px solid #f0d77a;color:#5b4a00;font-size:13.5px;line-height:1.45;font-style:italic}
+.vc-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;max-width:min(560px,calc(100vw - 24px));background:#123c3f;color:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px #0006;font-weight:600;font-size:14px}
+.vc-bar .btn{background:var(--teal);border-color:var(--teal);color:#fff}
 </style>
 
 
@@ -8637,6 +8641,19 @@ const TD_TX={
     "Жетекчим менен убакытты тактап, сага кабарлайм."]}
 };
 const tdt=k=>(TD_TX[state.lang]||TD_TX.en)[k]??TD_TX.ru[k];
+// the note under every dialogue: congratulate on the test result when calling back to set the meeting time
+const TD_NOTE={
+  ru:'Когда вы снова свяжетесь с кандидатом, чтобы назначить время встречи, сначала поздравьте его с успешным прохождением теста, например: «Поздравляю! Ты набрал больше 8 баллов — 12 из 16 возможных. Это хороший результат, и ты получил право участвовать в бизнес-собеседовании».',
+  az:'Görüş vaxtını təyin etmək üçün namizədlə yenidən əlaqə saxlayanda əvvəlcə onu testdən uğurla keçməsi münasibətilə təbrik edin, məsələn: «Təbrik edirəm! 8 baldan çox — 16 mümkün baldan 12 bal topladın. Bu, yaxşı nəticədir və sən biznes müsahibəsində iştirak etmək hüququ qazandın».',
+  en:'When you get back to the candidate to set the meeting time, first congratulate them on passing the test, for example: “Congratulations! You scored more than 8 points — 12 out of a possible 16. That’s a good result, and you’ve earned the right to take part in the business interview.”',
+  tr:'Görüşme saatini belirlemek için adayla tekrar iletişime geçtiğinizde önce onu testi başarıyla geçtiği için tebrik edin, örneğin: «Tebrikler! 8 puanın üzerinde, alınabilecek 16 puandan 12 puan aldın. Bu iyi bir sonuç ve iş görüşmesine katılma hakkı kazandın».',
+  uk:'Коли ви знову зв’яжетеся з кандидатом, щоб призначити час зустрічі, спершу привітайте його з успішним проходженням тесту, наприклад: «Вітаю! Ти набрав більше 8 балів — 12 із 16 можливих. Це хороший результат, і ти отримав право взяти участь у бізнес-співбесіді».',
+  ka:'როცა კანდიდატს შეხვედრის დროის დასანიშნად ხელახლა დაუკავშირდებით, ჯერ მიულოცეთ ტესტის წარმატებით გავლა, მაგალითად: «გილოცავ! 8 ქულაზე მეტი დააგროვე — 16 შესაძლოდან 12. ეს კარგი შედეგია და ბიზნეს-გასაუბრებაში მონაწილეობის უფლება მოიპოვე».',
+  uz:'Uchrashuv vaqtini belgilash uchun nomzod bilan qayta bog‘langaningizda, avval uni testdan muvaffaqiyatli o‘tgani bilan tabriklang, masalan: «Tabriklayman! 8 balldan ko‘p — mumkin bo‘lgan 16 balldan 12 ball to‘plading. Bu yaxshi natija, va sen biznes-suhbatda qatnashish huquqini qo‘lga kiritding».',
+  kk:'Кездесу уақытын белгілеу үшін үміткермен қайта хабарласқанда, алдымен оны тесттен сәтті өтуімен құттықтаңыз, мысалы: «Құттықтаймын! 8 ұпайдан көп — мүмкін 16 ұпайдан 12 ұпай жинадың. Бұл жақсы нәтиже, сен бизнес-сұхбатқа қатысу құқығына ие болдың».',
+  mn:'Уулзалтын цагийг тохирохоор нэр дэвшигчтэй дахин холбогдохдоо эхлээд тестийг амжилттай өгсөнд нь баяр хүргээрэй, жишээ нь: «Баяр хүргэе! Чи 8-аас дээш оноо авлаа — боломжит 16-аас 12. Энэ сайн үр дүн бөгөөд чи бизнес ярилцлагад оролцох эрх авлаа».',
+  ky:'Жолугушуунун убактысын белгилөө үчүн талапкер менен кайра байланышканда, адегенде аны тесттен ийгиликтүү өткөнү менен куттуктаңыз, мисалы: «Куттуктайм! 8 упайдан көп — мүмкүн болгон 16 упайдан 12 упай топтодуң. Бул жакшы жыйынтык, жана сен бизнес-маекке катышуу укугуна ээ болдуң».'
+};
 function tdDialog(cls,title,lines,sub){
   if(!lines||!lines.length) return '';
   const who=[tdt('a'),tdt('b')]; let s=-1;
@@ -8644,11 +8661,46 @@ function tdDialog(cls,title,lines,sub){
     if(x&&x.c) return `<p class="td-line td-cont td-${s%2?'b':'a'}">${esc(x.c)}</p>`;
     s++; return `<p class="td-line td-${s%2?'b':'a'}"><b>${esc(who[s%2])}:</b> ${esc(x)}</p>`;
   }).join('');
-  return `<details class="top-invite top-dialog ${cls}"><summary>💬 ${esc(title)}</summary><div class="td-lines">${sub?`<p class="td-sub">${esc(sub)}</p>`:''}${html}</div></details>`;
+  return `<details class="top-invite top-dialog ${cls}"><summary>💬 ${esc(title)}</summary><div class="td-lines">${sub?`<p class="td-sub">${esc(sub)}</p>`:''}${html}<p class="td-note" role="note">📝 ${esc(TD_NOTE[state.lang]||TD_NOTE.en)}</p></div></details>`;
 }
 function topDialogsHtml(){
   return `<div class="top-invites" data-preserve><div class="top-invite-hint" role="note"><p class="td-hint">💡 ${esc(tdt('hint'))}</p><ol class="td-rules">${tdt('rules').map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>${tdDialog('td-1',tdt('d1'),tdt('lines'))}${tdDialog('td-2',tdt('d2'),tdt('lines2'))}${tdDialog('td-3',tdt('d3'),tdt('lines3'))}</div>`;
 }
+
+// ---- A tab left open across a site update: it reloads itself when nothing is in progress, otherwise it asks to ----
+const VC_TX={
+  ru:{t:'Сайт обновился. Обновите страницу, чтобы всё работало правильно.',b:'Обновить'},
+  az:{t:'Sayt yeniləndi. Hər şeyin düzgün işləməsi üçün səhifəni yeniləyin.',b:'Yenilə'},
+  en:{t:'The site has been updated. Reload the page so that everything works correctly.',b:'Reload'},
+  tr:{t:'Site güncellendi. Her şeyin doğru çalışması için sayfayı yenileyin.',b:'Yenile'},
+  uk:{t:'Сайт оновився. Оновіть сторінку, щоб усе працювало правильно.',b:'Оновити'},
+  ka:{t:'საიტი განახლდა. განაახლეთ გვერდი, რომ ყველაფერი სწორად იმუშაოს.',b:'განახლება'},
+  uz:{t:'Sayt yangilandi. Hammasi to‘g‘ri ishlashi uchun sahifani yangilang.',b:'Yangilash'},
+  kk:{t:'Сайт жаңартылды. Бәрі дұрыс жұмыс істеуі үшін бетті жаңартыңыз.',b:'Жаңарту'},
+  mn:{t:'Сайт шинэчлэгдлээ. Бүх зүйл зөв ажиллахын тулд хуудсаа шинэчилнэ үү.',b:'Шинэчлэх'},
+  ky:{t:'Сайт жаңырды. Баары туура иштеши үчүн баракты жаңыртыңыз.',b:'Жаңыртуу'}
+};
+const VC_MINE=(document.querySelector('meta[name="academy-build"]')||{}).content||'';
+let vcTyped=false, vcShown=false;
+document.addEventListener('input',e=>{ if(e.target&&e.target.closest&&e.target.closest('form,textarea,[contenteditable]')) vcTyped=true; },true);
+// busy: a meeting, an open window (a lesson video, a form) or something typed and not yet sent
+function vcBusy(){ return !!((typeof mt!=='undefined'&&mt)||(document.getElementById('overlay')||{}).innerHTML||vcTyped); }
+async function vcCheck(back){
+  if(!VC_MINE||vcShown||!/^https?:$/.test(location.protocol)) return;
+  let v=''; try{ const r=await fetch('/version',{cache:'no-store',credentials:'same-origin'}); if(r.ok) v=(await r.json()).v||''; }catch{ return; }
+  if(!v||v===VC_MINE) return;
+  if(back&&!vcBusy()){ location.reload(); return; }
+  vcBanner();
+}
+function vcBanner(){
+  if(vcShown) return; vcShown=true;
+  const t=VC_TX[state.lang]||VC_TX.en, d=document.createElement('div'); d.className='vc-bar'; d.setAttribute('role','status');
+  const p=document.createElement('span'); p.textContent='🔄 '+t.t;
+  const b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=t.b; b.addEventListener('click',()=>location.reload());
+  d.append(p,b); document.body.append(d);
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) vcCheck(true); });
+setInterval(()=>vcCheck(false),5*60*1000);
 
 function ruFixPairs(){return [["пока не делает четкого шага", "пока не делает чёткого шага"], ["Я принимаю быстрые, четкие и взвешенные решения", "Я принимаю быстрые, чёткие и взвешенные решения"], ["Его все устраивает в жизни", "Его всё устраивает в жизни"], ["взвешиваю все за и против", "взвешиваю всё за и против"], ["сделаю все возможное", "сделаю всё возможное"], ["Если бы я нашел клад", "Если бы я нашёл клад"], ["попадет в серьезную аварию", "попадёт в серьёзную аварию"], ["что-то действительно серьезное", "что-то действительно серьёзное"], ["чтобы быстрее продвинуться вперед", "чтобы быстрее продвинуться вперёд"], ["Я двигаюсь вперед, если меня направляют", "Я двигаюсь вперёд, если меня направляют"], ["Я уделяю 4+ часа в день, я серьезен", "Я уделяю 4+ часа в день, я серьёзен"], ["Я бы позвал его только если бы был вынужден", "Я бы позвал его, только если бы был вынужден"], ["В модели бинарного маркетинга, что является", "В модели бинарного маркетинга что является"], ["данная бизнес возможность", "данная бизнес-возможность"], ["получить доступ к всем трём рычагам на стоимость более чем 3 миллиона долларов", "получить доступ ко всем трём рычагам общей стоимостью более 3 миллионов долларов"], ["требуется более чем 1 миллион долларов", "требуется более 1 миллиона долларов"], ["Вариант на 2 балл.", "Вариант на 2 балла."], ["Вариант на 4 балл.", "Вариант на 4 балла."], ["Administrator может внести URL видео в разделе «Administrator».", "Администратор может добавить ссылку на видео в разделе «Администратор»."], ["Возможно, но сложно верится.", "Возможно, но в это сложно поверить."], ["Заманчиво, у меня сейчас нет таких денег, но я могу организовать в короткие сроки.", "Заманчиво. Сейчас у меня нет таких денег, но я смогу найти их в короткие сроки."], ["желание есть, но собрать такую сумму может занять некоторое время.", "желание есть, но на то, чтобы собрать такую сумму, может уйти некоторое время."], ["Calendar: встречи и действия. AI и Virtual Sponsor: платные модули позднего этапа.", "Календарь: встречи и действия. ИИ и виртуальный спонсор: платные модули следующего этапа."], ["только в свободное мне время", "только в своё свободное время"], ["Я попробую, и если получится, продолжу", "Я попробую и, если получится, продолжу"], ["подключение в следующем этапе", "подключение на следующем этапе"]];}
 function ruFixText(s){if(typeof s!=='string'||!s)return s;for(const [o,n] of ruFixPairs())if(s.includes(o))s=s.split(o).join(n);return s;}

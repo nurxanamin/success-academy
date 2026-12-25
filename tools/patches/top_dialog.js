@@ -282,6 +282,19 @@ const TD_TX={
     "Жетекчим менен убакытты тактап, сага кабарлайм."]}
 };
 const tdt=k=>(TD_TX[state.lang]||TD_TX.en)[k]??TD_TX.ru[k];
+// the note under every dialogue: congratulate on the test result when calling back to set the meeting time
+const TD_NOTE={
+  ru:'Когда вы снова свяжетесь с кандидатом, чтобы назначить время встречи, сначала поздравьте его с успешным прохождением теста, например: «Поздравляю! Ты набрал больше 8 баллов — 12 из 16 возможных. Это хороший результат, и ты получил право участвовать в бизнес-собеседовании».',
+  az:'Görüş vaxtını təyin etmək üçün namizədlə yenidən əlaqə saxlayanda əvvəlcə onu testdən uğurla keçməsi münasibətilə təbrik edin, məsələn: «Təbrik edirəm! 8 baldan çox — 16 mümkün baldan 12 bal topladın. Bu, yaxşı nəticədir və sən biznes müsahibəsində iştirak etmək hüququ qazandın».',
+  en:'When you get back to the candidate to set the meeting time, first congratulate them on passing the test, for example: “Congratulations! You scored more than 8 points — 12 out of a possible 16. That’s a good result, and you’ve earned the right to take part in the business interview.”',
+  tr:'Görüşme saatini belirlemek için adayla tekrar iletişime geçtiğinizde önce onu testi başarıyla geçtiği için tebrik edin, örneğin: «Tebrikler! 8 puanın üzerinde, alınabilecek 16 puandan 12 puan aldın. Bu iyi bir sonuç ve iş görüşmesine katılma hakkı kazandın».',
+  uk:'Коли ви знову зв’яжетеся з кандидатом, щоб призначити час зустрічі, спершу привітайте його з успішним проходженням тесту, наприклад: «Вітаю! Ти набрав більше 8 балів — 12 із 16 можливих. Це хороший результат, і ти отримав право взяти участь у бізнес-співбесіді».',
+  ka:'როცა კანდიდატს შეხვედრის დროის დასანიშნად ხელახლა დაუკავშირდებით, ჯერ მიულოცეთ ტესტის წარმატებით გავლა, მაგალითად: «გილოცავ! 8 ქულაზე მეტი დააგროვე — 16 შესაძლოდან 12. ეს კარგი შედეგია და ბიზნეს-გასაუბრებაში მონაწილეობის უფლება მოიპოვე».',
+  uz:'Uchrashuv vaqtini belgilash uchun nomzod bilan qayta bog‘langaningizda, avval uni testdan muvaffaqiyatli o‘tgani bilan tabriklang, masalan: «Tabriklayman! 8 balldan ko‘p — mumkin bo‘lgan 16 balldan 12 ball to‘plading. Bu yaxshi natija, va sen biznes-suhbatda qatnashish huquqini qo‘lga kiritding».',
+  kk:'Кездесу уақытын белгілеу үшін үміткермен қайта хабарласқанда, алдымен оны тесттен сәтті өтуімен құттықтаңыз, мысалы: «Құттықтаймын! 8 ұпайдан көп — мүмкін 16 ұпайдан 12 ұпай жинадың. Бұл жақсы нәтиже, сен бизнес-сұхбатқа қатысу құқығына ие болдың».',
+  mn:'Уулзалтын цагийг тохирохоор нэр дэвшигчтэй дахин холбогдохдоо эхлээд тестийг амжилттай өгсөнд нь баяр хүргээрэй, жишээ нь: «Баяр хүргэе! Чи 8-аас дээш оноо авлаа — боломжит 16-аас 12. Энэ сайн үр дүн бөгөөд чи бизнес ярилцлагад оролцох эрх авлаа».',
+  ky:'Жолугушуунун убактысын белгилөө үчүн талапкер менен кайра байланышканда, адегенде аны тесттен ийгиликтүү өткөнү менен куттуктаңыз, мисалы: «Куттуктайм! 8 упайдан көп — мүмкүн болгон 16 упайдан 12 упай топтодуң. Бул жакшы жыйынтык, жана сен бизнес-маекке катышуу укугуна ээ болдуң».'
+};
 function tdDialog(cls,title,lines,sub){
   if(!lines||!lines.length) return '';
   const who=[tdt('a'),tdt('b')]; let s=-1;
@@ -289,7 +302,7 @@ function tdDialog(cls,title,lines,sub){
     if(x&&x.c) return `<p class="td-line td-cont td-${s%2?'b':'a'}">${esc(x.c)}</p>`;
     s++; return `<p class="td-line td-${s%2?'b':'a'}"><b>${esc(who[s%2])}:</b> ${esc(x)}</p>`;
   }).join('');
-  return `<details class="top-invite top-dialog ${cls}"><summary>💬 ${esc(title)}</summary><div class="td-lines">${sub?`<p class="td-sub">${esc(sub)}</p>`:''}${html}</div></details>`;
+  return `<details class="top-invite top-dialog ${cls}"><summary>💬 ${esc(title)}</summary><div class="td-lines">${sub?`<p class="td-sub">${esc(sub)}</p>`:''}${html}<p class="td-note" role="note">📝 ${esc(TD_NOTE[state.lang]||TD_NOTE.en)}</p></div></details>`;
 }
 function topDialogsHtml(){
   return `<div class="top-invites" data-preserve><div class="top-invite-hint" role="note"><p class="td-hint">💡 ${esc(tdt('hint'))}</p><ol class="td-rules">${tdt('rules').map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>${tdDialog('td-1',tdt('d1'),tdt('lines'))}${tdDialog('td-2',tdt('d2'),tdt('lines2'))}${tdDialog('td-3',tdt('d3'),tdt('lines3'))}</div>`;
