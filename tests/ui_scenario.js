@@ -631,6 +631,7 @@
       mtPick();
       const box = $('#mt-pick');
       check('meet material: locked lessons shown with a lock and cannot be picked', box && box.querySelectorAll('.mt-pick-lock[disabled]').length === list.filter(v => v.locked).length && !box.querySelector('.mt-pick-lock[data-mt-pick-src]') && !!box.querySelector(`[data-mt-pick-src="${by('m1').src}"]`));
+      check('meet material: every tile, locked ones too, shows its picture and title', [...box.querySelectorAll('.mt-pick-item')].every(b => b.querySelector('.mt-pick-pic') && b.textContent.trim().length > 2 && b.getBoundingClientRect().height > 60) && [...box.querySelectorAll('.mt-pick-lock')].every(b => b.querySelector('.mt-pick-lk')), [...box.querySelectorAll('.mt-pick-item')].map(b => Math.round(b.getBoundingClientRect().height)).join(','));
       box?.remove(); mtStage().hidden = true;
       check('meet material: no next button while module 2 is closed', mtNextVideo(by('m1').src) === null);
       state.courseProgress[code] = { m1: true };
