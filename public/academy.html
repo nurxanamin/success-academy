@@ -6140,6 +6140,19 @@ const MT_PHOTO_TX={
   ky:{photoBtn:'Сүрөт',photoTitle:'Галереядан профиль сүрөтүн жүктөңүз — камера өчүк кезде аны көрүшөт',photoSaved:'Профиль сүрөтү жаңыланды'}
 };
 for(const [l,t] of Object.entries(MT_PHOTO_TX)) MEET_TX[l]=Object.assign(MEET_TX[l]||{},t);
+const MT_MIC_TX={
+  ru:{micShowOff:'Микрофон выключен на время видео — так звук урока громче. Чтобы говорить, нажмите «Микрофон».',micDenied:'Браузер запретил микрофон. Нажмите значок слева от адреса сайта (на iPhone/iPad: «Настройки» → браузер) и разрешите «Микрофон», затем нажмите «Микрофон» снова.',micInUse:'Микрофон занят другой программой (Zoom, WhatsApp, звонок). Закройте её и нажмите «Микрофон» снова.',micMissing:'Микрофон не найден. Подключите наушники с микрофоном и нажмите «Микрофон» снова.'},
+  az:{micShowOff:'Video zamanı mikrofon sönülüdür — belə dərsin səsi daha ucadır. Danışmaq üçün «Mikrofon» düyməsinə basın.',micDenied:'Brauzer mikrofona icazə vermədi. Sayt ünvanının solundakı nişana basın (iPhone/iPad-də: «Ayarlar» → brauzer) və «Mikrofon»a icazə verin, sonra yenidən «Mikrofon»a basın.',micInUse:'Mikrofonu başqa proqram istifadə edir (Zoom, WhatsApp, zəng). Onu bağlayın və yenidən «Mikrofon»a basın.',micMissing:'Mikrofon tapılmadı. Mikrofonlu qulaqlıq qoşun və yenidən «Mikrofon»a basın.'},
+  en:{micShowOff:'Your microphone is off during the video so the lesson sounds louder. To speak, tap «Microphone».',micDenied:'The browser blocked the microphone. Tap the icon left of the site address (on iPhone/iPad: Settings → your browser), allow «Microphone», then tap «Microphone» again.',micInUse:'Another app is using the microphone (Zoom, WhatsApp, a call). Close it and tap «Microphone» again.',micMissing:'No microphone found. Connect a headset with a microphone and tap «Microphone» again.'},
+  tr:{micShowOff:'Video sırasında mikrofon kapalıdır — böylece dersin sesi daha yüksek olur. Konuşmak için «Mikrofon»a dokunun.',micDenied:'Tarayıcı mikrofonu engelledi. Site adresinin solundaki simgeye dokunun (iPhone/iPad’de: Ayarlar → tarayıcı), «Mikrofon»a izin verin ve tekrar «Mikrofon»a dokunun.',micInUse:'Mikrofonu başka bir uygulama kullanıyor (Zoom, WhatsApp, arama). Onu kapatın ve tekrar «Mikrofon»a dokunun.',micMissing:'Mikrofon bulunamadı. Mikrofonlu kulaklık bağlayın ve tekrar «Mikrofon»a dokunun.'},
+  uk:{micShowOff:'Мікрофон вимкнено на час відео — так звук уроку гучніший. Щоб говорити, натисніть «Мікрофон».',micDenied:'Браузер заборонив мікрофон. Натисніть значок ліворуч від адреси сайту (на iPhone/iPad: «Параметри» → браузер), дозвольте «Мікрофон» і знову натисніть «Мікрофон».',micInUse:'Мікрофон зайнятий іншою програмою (Zoom, WhatsApp, дзвінок). Закрийте її і знову натисніть «Мікрофон».',micMissing:'Мікрофон не знайдено. Підключіть навушники з мікрофоном і знову натисніть «Мікрофон».'},
+  ka:{micShowOff:'ვიდეოს დროს მიკროფონი გამორთულია — ასე გაკვეთილის ხმა უფრო ხმამაღალია. სალაპარაკოდ დააჭირეთ «მიკროფონს».',micDenied:'ბრაუზერმა მიკროფონი დაბლოკა. დააჭირეთ ხატულას საიტის მისამართის მარცხნივ (iPhone/iPad-ზე: «პარამეტრები» → ბრაუზერი), დაუშვით «მიკროფონი» და კვლავ დააჭირეთ «მიკროფონს».',micInUse:'მიკროფონს სხვა პროგრამა იყენებს (Zoom, WhatsApp, ზარი). დახურეთ ის და კვლავ დააჭირეთ «მიკროფონს».',micMissing:'მიკროფონი ვერ მოიძებნა. შეაერთეთ ყურსასმენი მიკროფონით და კვლავ დააჭირეთ «მიკროფონს».'},
+  uz:{micShowOff:'Video vaqtida mikrofon o‘chiq — shunda dars ovozi balandroq. Gapirish uchun «Mikrofon»ni bosing.',micDenied:'Brauzer mikrofonni taqiqladi. Sayt manzilining chap tomonidagi belgini bosing (iPhone/iPad’da: «Sozlamalar» → brauzer), «Mikrofon»ga ruxsat bering va yana «Mikrofon»ni bosing.',micInUse:'Mikrofonni boshqa dastur ishlatmoqda (Zoom, WhatsApp, qo‘ng‘iroq). Uni yoping va yana «Mikrofon»ni bosing.',micMissing:'Mikrofon topilmadi. Mikrofonli quloqchin ulang va yana «Mikrofon»ni bosing.'},
+  kk:{micShowOff:'Бейне кезінде микрофон өшірулі — сонда сабақтың дыбысы қаттырақ. Сөйлеу үшін «Микрофонды» басыңыз.',micDenied:'Браузер микрофонға тыйым салды. Сайт мекенжайының сол жағындағы белгіні басыңыз (iPhone/iPad-та: «Параметрлер» → браузер), «Микрофонға» рұқсат беріп, «Микрофонды» қайта басыңыз.',micInUse:'Микрофонды басқа бағдарлама пайдаланып тұр (Zoom, WhatsApp, қоңырау). Оны жауып, «Микрофонды» қайта басыңыз.',micMissing:'Микрофон табылмады. Микрофоны бар құлаққапты қосып, «Микрофонды» қайта басыңыз.'},
+  mn:{micShowOff:'Видео үзэх үед микрофон унтарсан — ингэснээр хичээлийн дуу илүү чанга. Ярихын тулд «Микрофон»-ыг дарна уу.',micDenied:'Хөтөч микрофоныг хориглосон. Сайтын хаягийн зүүн талын тэмдгийг дарж (iPhone/iPad дээр: «Тохиргоо» → хөтөч) «Микрофон»-ыг зөвшөөрөөд «Микрофон»-ыг дахин дарна уу.',micInUse:'Микрофоныг өөр програм ашиглаж байна (Zoom, WhatsApp, дуудлага). Түүнийг хаагаад «Микрофон»-ыг дахин дарна уу.',micMissing:'Микрофон олдсонгүй. Микрофонтой чихэвч холбоод «Микрофон»-ыг дахин дарна уу.'},
+  ky:{micShowOff:'Видео учурунда микрофон өчүк — ошондо сабактын үнү катуураак. Сүйлөө үчүн «Микрофонду» басыңыз.',micDenied:'Браузер микрофонго тыюу салды. Сайттын дарегинин сол жагындагы белгини басыңыз (iPhone/iPad’те: «Жөндөөлөр» → браузер), «Микрофонго» уруксат берип, «Микрофонду» кайра басыңыз.',micInUse:'Микрофонду башка программа колдонуп жатат (Zoom, WhatsApp, чалуу). Аны жаап, «Микрофонду» кайра басыңыз.',micMissing:'Микрофон табылган жок. Микрофону бар кулакчын туташтырып, «Микрофонду» кайра басыңыз.'},
+};
+for(const [l,t] of Object.entries(MT_MIC_TX)) MEET_TX[l]=Object.assign(MEET_TX[l]||{},t);
 // «Material»: lessons still closed by the order rule are shown with a lock, as in the Academy
 const MT_SEQ_TX={
   ru:{seqLocked:'Откроется по порядку. Сейчас: «{0}»'},
@@ -6459,7 +6472,7 @@ function mtHtml(){
 }
 function mtCtl(){
   const s=mtStage(), set=(sel,on,ic,offIc,label,dis)=>{const b=s.querySelector(sel); if(!b) return; b.innerHTML=`${on?ic:offIc} <span>${esc(label)}</span>`; b.classList.toggle('off',!on); b.disabled=!!dis; b.setAttribute('aria-pressed',String(!on));};
-  set('[data-mt-mic]',mt.micTrack&&mt.micTrack.enabled,'🎙','🔇',mtt('mic'),!mt.micTrack);
+  set('[data-mt-mic]',mt.micTrack&&mt.micTrack.enabled,'🎙','🔇',mtt('mic'),false);
   set('[data-mt-cam]',mt.camTrack&&mt.camTrack.enabled,'📷','🚫',mtt('cam'),!mt.camTrack);
   const can=mtCanPresent();
   s.querySelectorAll('[data-mt-screen],[data-mt-material],[data-mt-site]').forEach(b=>{ b.hidden=!can; });
@@ -6915,7 +6928,7 @@ function mtIPad(){ const u=navigator.userAgent; return !/iPhone|iPod|Android/.te
 // «allow the microphone»). Seen live: the first video was loud and the second one quiet, so every path ends in mtMicSettle().
 function mtIosShowMic(playing){
   if(!mt||mt.phase!=='in'||!mtIPad()) return;
-  mt.micQuiet=!!(playing&&mt.show&&!mt.show.mine);
+  mt.micQuiet=!!(playing&&mt.show&&!mt.show.mine&&mt.micForce!==mt.show.src);
   if(mt.micQuiet&&mt.micSeen!==mt.show.src){                   // one line per video in the server log: was the microphone really off
     mt.micSeen=mt.show.src;
     setTimeout(()=>{ if(mt&&mt.show&&mt.micQuiet) mtDiagSend('ipad-mic',{mic:(mt.micTrack&&mt.micTrack.readyState)||'off',hold:!!mt.micHold,title:String(mt.show.title).slice(0,40)}); },8000);
@@ -7028,7 +7041,26 @@ async function mtTurnOn(kind){
 }
 
 // ---- controls
+// The microphone button always works: the iPad's lesson pause gives way to the person, a missing microphone is asked for again
+async function mtMicWake(){
+  if(!mt||mt.phase!=='in'||mt.micBusy) return;
+  if(mt.micHold||mt.micQuiet){                                  // iPad, lesson playing: this video plays on with the microphone on
+    mt.micForce=(mt.show&&mt.show.src)||''; mt.micQuiet=false;
+    if(!mt.micHold) mt.micHold={on:true}; mt.micHold.on=true;
+    return mtMicSettle();
+  }
+  const me=mt; me.micBusy=true; let got=null, err='';
+  try{ got=(await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})).getAudioTracks()[0]||null; }catch(e){ err=(e&&e.name)||'Error'; }
+  me.micBusy=false;
+  if(mt!==me||!me.local||me.phase!=='in'){ got&&got.stop(); return; }
+  if(!got){ mtNotice('🎙 '+mtt(err==='NotAllowedError'||err==='SecurityError'?'micDenied':err==='NotReadableError'||err==='AbortError'?'micInUse':'micMissing'),10000); mtCtl(); return; }
+  if(me.micTrack&&me.micTrack.readyState==='live'){ got.stop(); me.micTrack.enabled=true; }
+  else { got.enabled=true; me.micTrack=got; me.local.addTrack(got); me.mic=true; }
+  if(me.show&&!me.show.mine) me.micForce=me.show.src;          // a lesson now: keep it on till the video changes
+  mtSwapVideo(); mtCtl(); mtTile('me'); mtBroadcast();
+}
 function mtToggle(kind){
+  if(kind==='mic'&&!(mt.micTrack&&mt.micTrack.readyState==='live')) return mtMicWake();
   const t=kind==='mic'?mt.micTrack:mt.camTrack; if(!t) return;
   t.enabled=!t.enabled; mtCtl(); mtTile('me'); mtBroadcast();
 }
