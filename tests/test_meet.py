@@ -109,6 +109,28 @@ class MeetTest(unittest.TestCase):
         status, d = owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})
         self.assertEqual([p['away'] for p in d['peers']], [False])
 
+    def test_02c_long_gone_participant_leaves_every_room(self):
+        """Seen live: a guest whose room nobody polled any more stayed listed for hours. Any meeting activity removes her."""
+        import sqlite3
+        import time
+        import meet as meet_mod
+        db = sqlite3.connect(str(self.db))
+        old = time.time() - meet_mod.STALE_PEER - 60
+        db.execute('INSERT INTO meet_peers (room, peer, who, name, joined_at, seen_at) VALUES (?,?,?,?,?,?)',
+                   ('ghostroom', 'ghostpeer', 'guest:x', 'Гость', old, old))
+        db.execute('INSERT INTO meet_peers (room, peer, who, name, joined_at, seen_at) VALUES (?,?,?,?,?,?)',
+                   ('ghostroom', 'awaypeer', 'guest:y', 'Свернул', old, time.time() + 100))
+        db.commit(); db.close()
+        owner = self.owner()
+        code = self.room(owner)
+        status, host = owner.api('meet/join', {'code': code})
+        self.assertEqual(status, 200, host)
+        owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})
+        db = sqlite3.connect(str(self.db))
+        left = [r[0] for r in db.execute("SELECT peer FROM meet_peers WHERE room = 'ghostroom'")]
+        db.execute("DELETE FROM meet_peers WHERE room = 'ghostroom'"); db.commit(); db.close()
+        self.assertEqual(left, ['awaypeer'])
+
     def test_02d_a_name_changed_for_this_meeting(self):
         """Host and guest change the name the others see; only their own row changes; a rejoin keeps the chosen name."""
         owner = self.owner()

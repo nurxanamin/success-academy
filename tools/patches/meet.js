@@ -260,7 +260,7 @@ async function mtPoll(){
   let n=0, size=0; while(n<mt.out.length&&n<40){ const l=JSON.stringify(mt.out[n]).length; if(n&&size+l>24000) break; size+=l; n++; }
   const out=mt.out.splice(0, n);
   let d=null;
-  try{ d=await apiRaw('meet/poll',{code:mt.code,peer:mt.peer,signals:out,guestKey:mt.guestKey||undefined,away:mt.away||undefined}); mt.fails=0; mtBanner(''); }
+  try{ d=await apiRaw('meet/poll',{code:mt.code,peer:mt.peer,signals:out,guestKey:mt.guestKey||undefined,away:mt.away||undefined},null,null,10000); mt.fails=0; mtBanner(''); }
   catch(e){
     if(!mt) return;
     mt.busy=false;

@@ -15,13 +15,15 @@ const PF_TX={
 const pft=k=>(PF_TX[state.lang]||PF_TX.en)[k]??PF_TX.en[k];
 let pfData=null, pfBusy=false, pfMsg='';
 // fetch that keeps the server's error code (callApi folds unknown codes into serviceError)
-async function apiRaw(path,body,raw,headers){
+async function apiRaw(path,body,raw,headers,ms){
   const h=Object.assign({Accept:'application/json'},headers||{});
   const key=deviceKey(activeMember()); if(key) h.Authorization='Bearer '+key;
   const opt={cache:'no-store',credentials:'same-origin',headers:h};
   if(raw){opt.method='POST';opt.body=raw;h['Content-Type']='application/octet-stream';}
   else if(body){opt.method='POST';opt.body=JSON.stringify(body);h['Content-Type']='application/json';}
-  const res=await fetch('/api/academy/'+path,opt);
+  // ms: a request that hangs on a weak network is given up after ms, so the caller can simply try again
+  let tm=0; if(ms&&typeof AbortController==='function'){ const ac=new AbortController(); opt.signal=ac.signal; tm=setTimeout(()=>ac.abort(),ms); }
+  let res; try{ res=await fetch('/api/academy/'+path,opt); } finally{ clearTimeout(tm); }
   let data={}; try{data=await res.json();}catch{}
   if(!res.ok){if(data.error==='accountBlocked'&&typeof blkMark==='function') blkMark();const e=new Error(data.error||'serviceError');e.status=res.status;throw e;}
   return data;

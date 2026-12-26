@@ -28,8 +28,12 @@ from pathlib import Path
 from store import ApiError, connect, now_iso, transaction
 
 MAX_PEERS = 4                 # mesh video: every browser sends its video to every other one
-PEER_TIMEOUT = 15.0           # seconds without a poll: the participant has left (closed the tab, lost network)
+PEER_TIMEOUT = 40.0           # seconds without a poll: the participant has left (closed the tab, lost network).
+                              # Was 15: seen live, an iPad loading a lesson video went quiet for longer, was dropped and
+                              # joined again, and everyone's picture broke off for a second; the video itself goes
+                              # browser to browser and does not need the server, so a longer wait costs nothing
 AWAY_GRACE = 180.0            # a phone that minimized the browser (WhatsApp, Telegram …) stays in the meeting this long
+STALE_PEER = 600.0            # seconds: a participant not seen this long is removed from every room
 SIGNAL_TTL = 120.0            # undelivered connection messages are dropped after this
 MAX_SIGNAL = 64 * 1024        # one offer / answer / candidate (Safari's descriptions are long)
 MAX_BATCH = 40
@@ -137,6 +141,11 @@ class Meet:
             for p in gone:
                 conn.execute('DELETE FROM meet_peers WHERE room = ? AND peer = ?', (room, p))
                 conn.execute('DELETE FROM meet_signals WHERE room = ? AND (to_peer = ? OR from_peer = ?)', (room, p, p))
+        # people who left a room nobody polls any more (the last one closed the tab) stayed listed for ever: gone everywhere
+        # after STALE_PEER; their room shows them as away already after PEER_TIMEOUT
+        for r in conn.execute('SELECT room, peer FROM meet_peers WHERE seen_at < ?', (now - STALE_PEER,)).fetchall():
+            conn.execute('DELETE FROM meet_peers WHERE room = ? AND peer = ?', (r['room'], r['peer']))
+            conn.execute('DELETE FROM meet_signals WHERE room = ? AND (to_peer = ? OR from_peer = ?)', (r['room'], r['peer'], r['peer']))
         conn.execute('DELETE FROM meet_signals WHERE at < ?', (now - SIGNAL_TTL,))
 
     @staticmethod

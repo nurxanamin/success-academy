@@ -15,7 +15,7 @@ from store import ApiError, Store, connect, fold, now_iso, request_key, transact
 TESTS = {
     1: {'name': 'Uyğunluq testi', 'scores': [[1, 2, 3, 4]] * 4},
     2: {'name': 'Yekun test', 'scores': [[0, 4, 0, 0], [0, 0, 4, 0], [0, 0, 0, 4], [4, 3, 2, 1], [4, 3, 2, 1],
-                                         [4, 3, 2, 1], [4, 3, 2, 1], [1, 2, 3, 4], [4, 3, 2, 1]]},
+                                         [4, 3, 2, 1], [4, 3, 2, 1], [4, 3, 2, 1], [4, 3, 2, 1]]},   # q8: 2 000 / 1 000 / 500 / 200 $ since 2026-12-15
 }
 
 SCHEMA = """

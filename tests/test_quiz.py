@@ -14,7 +14,7 @@ from test_api import Client, profile  # noqa: E402
 
 TMP = ROOT / '.test-tmp-quiz'
 D4 = [3, 3, 3, 3]
-FULL2 = [1, 2, 3, 0, 0, 0, 0, 3, 0]
+FULL2 = [1, 2, 3, 0, 0, 0, 0, 0, 0]   # question 8: the first answer (2 000 $) is the best since 2026-12-15
 
 
 class QuizTest(unittest.TestCase):
@@ -82,7 +82,7 @@ class QuizTest(unittest.TestCase):
         self.assertEqual((r['score'], r['max'], len(r['answers'])), (16, 16, 4))
 
     def test_03_final_test_scores(self):
-        expected = {tuple(FULL2): 36, tuple([0] * 9): 0 + 0 + 0 + 4 + 4 + 4 + 4 + 1 + 4, tuple([3] * 9): 0 + 0 + 4 + 1 + 1 + 1 + 1 + 4 + 1}
+        expected = {tuple(FULL2): 36, tuple([0] * 9): 0 + 0 + 0 + 4 + 4 + 4 + 4 + 4 + 4, tuple([3] * 9): 0 + 0 + 4 + 1 + 1 + 1 + 1 + 1 + 1}
         for picks, want in expected.items():
             token = self.link(self.c, 2, 'f-' + ''.join(map(str, picks)))
             self.assertEqual(self.submit(token, list(picks))[0], 200)
@@ -152,6 +152,23 @@ class QuizTest(unittest.TestCase):
         self.assertEqual(st, 200, adm)
         self.assertIn(rid, [r['id'] for r in adm['rows']])
 
+
+
+class ScoreTablesMatchPage(unittest.TestCase):
+    def test_final_test_scores_are_the_same_on_the_server_and_the_page(self):
+        """Seen live: question 8 got new answers (2 000 -> 200 $) and new points on the page, the server kept the old ones."""
+        import re
+        from pathlib import Path
+        import quiz
+        page = (Path(__file__).resolve().parent.parent / 'public/academy.html').read_text('utf-8')
+        on_page = [[int(x) for x in m.split(',')] for m in re.findall(r'\[(\d, \d, \d, \d)\], \{section: finalTestSections', page)]
+        self.assertEqual(len(on_page), 6)
+        self.assertEqual(quiz.TESTS[2]['scores'][3:], on_page)
+        self.assertEqual(quiz.TESTS[2]['scores'][7], [4, 3, 2, 1])
+        first = [[int(x) for x in m.split(',')] for m in re.findall(r"^Q\('[^\n]*\],\[(\d,\d,\d,\d)\]\)", page, re.M)]
+        self.assertEqual(quiz.TESTS[1]['scores'], first[:4])
+        knowledge = [[int(x) for x in m.split(',')] for m in re.findall(r'^    \[(\d, \d, \d, \d)\]$', page, re.M)][:3]
+        self.assertEqual(quiz.TESTS[2]['scores'][:3], knowledge)
 
 if __name__ == '__main__':
     unittest.main()
