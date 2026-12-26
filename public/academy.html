@@ -6294,6 +6294,7 @@ async function mtEnter(){
   mtFxRestore();          // not awaited: the connections start at once, the background effect follows when loaded
   for(const p of d.peers){mt.names[p.peer]=p.name; await mtCall(p.peer);}
   clearInterval(mt.rtcTimer); mt.rtcTimer=setInterval(mtRtcWatch,5000);
+  clearInterval(mt.camTimer); mt.camTimer=setInterval(mtCamKeep,1000);
   // the lessons a meeting starts with are loaded ahead while people greet each other
   setTimeout(()=>{ if(mt&&typeof vpPreload==='function'&&!mt.show) for(const k of ['p2','m1']){ const x=mtVideos().find(v=>v.key===k); if(x) vpPreload(x.src,180,true); } },8000);
   mtPoll();
@@ -6337,6 +6338,11 @@ async function mtRestart(c){
        mtSend(c.id,'offer',{type:c.pc.localDescription.type,sdp:c.pc.localDescription.sdp}); }catch{}
 }
 async function mtSignal(s){
+  try{ return await mtSignal1(s); }
+  catch(e){ mtDiagSend('sig-err',{kind:s&&s.kind,why:String((e&&(e.name+' '+(e.message||'')))||e).slice(0,160)});
+    const c=mt&&s&&mt.pcs[s.from]; if(c&&(s.kind==='offer'||s.kind==='answer')) setTimeout(()=>{ if(mt&&mt.pcs[c.id]===c) mtRestart(c); },1500); }
+}
+async function mtSignal1(s){
   const id=s.from;
   if(s.kind==='state'){mt.states[id]=s.data||{}; mtTile(id); mtCamLight(); return;}
   if(s.kind==='cmd'){ mtCommand((s.data||{}).action); return; }
@@ -6398,6 +6404,30 @@ async function mtPoll(){
   const settling=Date.now()-mt.lastSig<6000||Object.values(mt.pcs).some(c=>c.pc.connectionState!=='connected');
   mt.timer=setTimeout(mtPoll, mt.out.length?40:settling?600:mt.show?1000:2000);
 }
+// Seen live (iPad and iPhone, with a background): the picture stood still until the person switched the camera off and on.
+// Either the camera itself stopped giving frames (muted), or the hidden copy that the background is drawn from was paused by
+// the phone; the others then got the same still frame over and over. Every second: the copy is played again, a copy that
+// does not move is attached anew, and a silent camera is switched off and on, as the person did by hand.
+function mtCamKeep(){
+  if(!mt||mt.phase!=='in') return;
+  const cam=mt.camTrack, now=Date.now();
+  if(!cam||cam.readyState!=='live'||!cam.enabled||mt.away||document.hidden){ mt.camMutedAt=0; return; }
+  if(cam.muted){
+    mt.camMutedAt=mt.camMutedAt||now;
+    if(now-mt.camMutedAt>2000){ mt.camMutedAt=now; cam.enabled=false; setTimeout(()=>{ if(mt&&mt.camTrack===cam) cam.enabled=true; },200); mtCamKick('muted'); }
+  } else mt.camMutedAt=0;
+  const vids=[mt.fx&&!mt.fx.stopped&&mt.fx.src, document.querySelector('#mt-grid .mt-me video')].filter(v=>v&&v.srcObject);
+  for(const v of vids){
+    if(v.paused) v.play().catch(()=>{});
+    const t=v.currentTime;
+    if(v._kt!==t||v._km===undefined){ v._kt=t; v._km=now; continue; }
+    if(now-v._km>2500){ v._km=now; const so=v.srcObject; v.srcObject=null; v.srcObject=so; v.play().catch(()=>{}); mtCamKick(mt.fx&&v===mt.fx.src?'bg':'self'); }
+  }
+}
+function mtCamKick(why){
+  if(mt.camKickAt&&Date.now()-mt.camKickAt<60000) return;      // one line a minute in the server log is enough
+  mt.camKickAt=Date.now(); mtDiagSend('cam-kick',{why,fx:mt.fx?mt.fx.kind:''});
+}
 async function mtRtcWatch(){
   if(!mt||mt.phase!=='in') return;
   mtCamLight();
@@ -6415,10 +6445,14 @@ async function mtRtcWatch(){
     c.frozen=st==='connected'&&theirCam&&c.lastFrames!==undefined&&frames===c.lastFrames?(c.frozen||0)+1:0;
     c.lastFrames=frames;
     c.bad=st==='failed'?(c.bad||0)+1:0;
+    // seen live: a guest in the room, her tile only «connecting…»: an offer or answer got lost or the network path never
+    // came up, and nothing tried again (only «failed» and a frozen picture were handled)
+    c.stuck=(st==='new'||st==='connecting'||st==='disconnected'||c.pc.signalingState!=='stable')?(c.stuck||0)+1:0;
     const info={ev:'',st,ice:c.pc.iceConnectionState,path,frames,kb:Math.round(bytes/1024),peers:Object.keys(mt.pcs).length,turn:(mt.ice||[]).length>1,offerer:c.offerer};
     // the side that called restarts first; the other side only if nothing happened for a while
     if(c.frozen===(c.offerer?3:5)||c.frozen===12){ info.ev='frozen'; mtDiagSend('rtc',info); mtRestart(c); }
     else if(c.bad===(c.offerer?2:4)||c.bad===10){ info.ev='failed'; mtDiagSend('rtc',info); mtRestart(c); }
+    else if(c.stuck&&(c.stuck===(c.offerer?3:5)||c.stuck%8===0)){ info.ev='stuck'; info.sig=c.pc.signalingState; mtDiagSend('rtc',info); mtRestart(c); }
     else if(!c.reported&&st==='connected'&&frames>0){ c.reported=1; if(path.startsWith('relay')){ info.ev='relay'; mtDiagSend('rtc',info); } }
   }
 }
@@ -7165,7 +7199,7 @@ function mtSwapVideo(){
 }
 function mtStop(){
   if(!mt) return;
-  clearTimeout(mt.timer); clearInterval(mt.rtcTimer);
+  clearTimeout(mt.timer); clearInterval(mt.rtcTimer); clearInterval(mt.camTimer);
   for(const c of Object.values(mt.pcs)) try{c.pc.close();}catch{}
   mt.pcs={};
   if(mt.local) mt.local.getTracks().forEach(t=>t.stop());
