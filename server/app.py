@@ -361,6 +361,12 @@ class Handler(BaseHTTPRequestHandler):
             if self.command != 'HEAD':
                 self.wfile.write(data)
             return
+        if path in ('/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'):   # iPhone asks here when a link is shared
+            data = (APP_FILE.parent / 'img' / 'app' / 'icon-180.png').read_bytes()
+            self._headers(HTTPStatus.OK, 'image/png', len(data), [('Cache-Control', 'public, max-age=86400')])
+            if self.command != 'HEAD':
+                self.wfile.write(data)
+            return
         if path in ('/manifest.webmanifest', '/sw.js', '/favicon.ico'):   # installable on a phone (PWA) + tab icon
             data = (APP_FILE.parent / path.lstrip('/')).read_bytes()
             mime = {'webmanifest': 'application/manifest+json', 'js': 'text/javascript; charset=utf-8',

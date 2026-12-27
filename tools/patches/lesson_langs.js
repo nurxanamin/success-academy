@@ -1,8 +1,8 @@
 
 // ---- Lesson videos, covers and materials in the member's language ----
 // Without its own content a language shows the one set by the owner:
-// UK, KA, UZ, KK, MN, KY -> Russian; AZ -> Turkish; EN stays empty until English is uploaded.
-const LESSON_FALLBACK={ru:[],en:[],tr:[],az:['tr'],uk:['ru'],ka:['ru'],uz:['ru'],kk:['ru'],mn:['ru'],ky:['ru']};
+// EN, UK, KA, UZ, KK, MN, KY -> Russian; AZ -> Turkish. An uploaded English video always wins over the Russian one.
+const LESSON_FALLBACK={ru:[],en:['ru'],tr:[],az:['tr'],uk:['ru'],ka:['ru'],uz:['ru'],kk:['ru'],mn:['ru'],ky:['ru']};
 function lessonChain(lang){
   lang=lang||state.lang;
   return [lang,...(LESSON_FALLBACK[lang]||['en'])];

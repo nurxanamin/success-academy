@@ -217,6 +217,15 @@ class ApiTest(unittest.TestCase):
                 urllib.request.urlopen(req, timeout=10)
             self.assertEqual(cm.exception.code, 304, sent)
             self.assertEqual(cm.exception.read(), b'')
+        # an iPhone asks for the home-screen icon at the old fixed address when a link is shared
+        for path in ('/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'):
+            with urllib.request.urlopen(self.base + path, timeout=10) as res:
+                self.assertEqual(res.headers['Content-Type'], 'image/png')
+                self.assertEqual(res.read()[:8], b'\x89PNG\r\n\x1a\n')
+        # English lessons without their own video show the Russian one (not an empty lesson)
+        page = c.call('/academy')[1]
+        self.assertIn("en:['ru']", page)
+        self.assertIn("az:['tr']", page)
         req = urllib.request.Request(self.base + '/academy', headers={'If-None-Match': '"old"'})
         with urllib.request.urlopen(req, timeout=10) as res:
             self.assertEqual(res.status, 200); res.read()
