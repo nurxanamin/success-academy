@@ -295,6 +295,7 @@ async function mtPoll(){
 // does not move is attached anew, and a silent camera is switched off and on, as the person did by hand.
 function mtCamKeep(){
   if(!mt||mt.phase!=='in') return;
+  mtPeerKeep();
   const cam=mt.camTrack, now=Date.now();
   if(!cam||cam.readyState!=='live'||!cam.enabled||mt.away||document.hidden){ mt.camMutedAt=0; return; }
   if(cam.muted){
@@ -308,6 +309,21 @@ function mtCamKeep(){
     if(v._kt!==t||v._km===undefined){ v._kt=t; v._km=now; continue; }
     if(now-v._km>2500){ v._km=now; const so=v.srcObject; v.srcObject=null; v.srcObject=so; v.play().catch(()=>{}); mtCamKick(mt.fx&&v===mt.fx.src?'bg':'self'); }
   }
+}
+// seen live (iPad): the app went to the background and back, the others' pictures stayed frozen though the connection
+// kept bringing frames: the phone paused their <video>s and nothing played them again. Play them; a picture whose
+// time stands still while it plays gets its stream attached again.
+function mtPeerKeep(){
+  if(mt.away||document.hidden) return;
+  const now=Date.now();
+  document.querySelectorAll('#mt-grid .mt-tile:not(.mt-me):not(.mt-novideo) video').forEach(v=>{
+    if(!v.srcObject) return;
+    if(v.paused){ v.play().catch(()=>{}); if(!v._pp){ v._pp=1; mtCamKick('peer-paused'); } return; }
+    v._pp=0;
+    const t=v.currentTime;
+    if(v._kt!==t||v._km===undefined){ v._kt=t; v._km=now; return; }
+    if(now-v._km>3000){ v._km=now; const so=v.srcObject; v.srcObject=null; v.srcObject=so; v.play().catch(()=>{}); mtCamKick('peer-still'); }
+  });
 }
 function mtCamKick(why){
   if(mt.camKickAt&&Date.now()-mt.camKickAt<60000) return;      // one line a minute in the server log is enough

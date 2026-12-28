@@ -43,5 +43,42 @@ class CamKeep(unittest.TestCase):
                       ' | and on true | camera off by the person untouched true | logged 1', dom)
 
 
+PEERS = """<!doctype html><meta charset="utf-8"><div id="mt-grid">
+<div class="mt-tile mt-me"><video id="me"></video></div><div class="mt-tile"><video id="a"></video></div>
+<div class="mt-tile mt-novideo"><video id="off"></video></div></div><pre id="out">wait</pre><script>
+%s
+let mt, sent=[];
+const mtDiagSend=(w,i)=>sent.push(i.why);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)), out=[];
+function fake(v){ let so={}, t=0, paused=true; v.reattached=0; v.plays=0;
+  Object.defineProperty(v,'srcObject',{get(){return so;},set(x){ if(x) v.reattached++; so=x; }});
+  Object.defineProperty(v,'paused',{get(){return paused;},set(x){paused=x;}});
+  Object.defineProperty(v,'currentTime',{get(){return t;},set(x){t=x;}});
+  v.play=()=>{ paused=false; v.plays++; return Promise.resolve(); }; return v; }
+(async()=>{
+  const me=fake(document.getElementById('me')), a=fake(document.getElementById('a')), off=fake(document.getElementById('off'));
+  mt={phase:'in',camTrack:null};
+  mtCamKeep(); out.push('paused peer plays '+(!a.paused)+' own and camera-off tiles untouched '+(me.plays+off.plays));
+  mtCamKeep(); await sleep(3200); mtCamKeep(); out.push('still peer reattached '+a.reattached);
+  a.currentTime=4; mtCamKeep(); await sleep(1000); a.currentTime=5; mtCamKeep(); out.push('moving peer left alone '+a.reattached);
+  a.paused=true; mt.away=true; mtCamKeep(); out.push('away: nothing played '+a.paused);
+  out.push('logged '+sent.join(','));
+  document.getElementById('out').textContent=out.join(' | ');
+})();
+</script>"""
+
+
+class PeerKeep(unittest.TestCase):
+    def test_others_pictures_play_again_after_the_app_comes_back(self):
+        src = (ROOT / 'tools/patches/meet.js').read_text('utf-8')
+        code = src[src.index('function mtCamKeep('):src.index('async function mtRtcWatch(')]
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / 'p.html'
+            page.write_text(PEERS % code, 'utf-8')
+            dom = chrome(page.as_uri(), Path(tmp) / 'profile')
+        self.assertIn('paused peer plays true own and camera-off tiles untouched 0 | still peer reattached 1'
+                      ' | moving peer left alone 1 | away: nothing played true | logged peer-paused', dom)
+
+
 if __name__ == '__main__':
     unittest.main()
