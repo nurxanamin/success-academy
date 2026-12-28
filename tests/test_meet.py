@@ -294,6 +294,37 @@ class MeetTest(unittest.TestCase):
         owner.api('meet/leave', {'code': code, 'peer': host['peer']})
         self.assertIsNone(poll())
 
+    def test_05c_site_and_lesson_video_one_at_a_time_and_shared_between_processes(self):
+        """Seen live: the other side saw nothing (a paused lesson video was still «shown»; the viewer was on the preview,
+        a second server process). One show at a time, kept in the database."""
+        owner = self.owner()
+        code = self.room(owner)
+        host = owner.api('meet/join', {'code': code})[1]
+        guest = Client(self.base)
+        g = guest.api('meet/join', {'code': code, 'name': 'Кандидат'})[1]
+        gk = {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey']}
+        hk = {'code': code, 'peer': host['peer']}
+        poll = lambda: guest.api('meet/poll', dict(gk, signals=[]))[1]            # noqa: E731
+        video = {'src': '/media/' + 'cd' * 16 + '.mp4', 'title': 'Sunum', 't': 40, 'playing': False}
+        page = {'html': '<div id="app">Sayt</div>', 'w': 390, 'h': 844, 'y': 0}
+        owner.api('meet/show', dict(hk, show=video))                             # a lesson video left paused
+        self.assertIsNotNone(poll()['show'])
+        owner.api('meet/site', dict(hk, site=page))                              # «Сайт» replaces it
+        d = poll()
+        self.assertIsNone(d['show'])
+        self.assertEqual(d['site']['hv'], 1)
+        self.assertIn('build', d)                                                # an old tab learns the site was updated
+        # the page lives in the database: another server process (the preview) gives it out the same way
+        import meet as meet_mod
+        other = meet_mod.Meet(self.db)
+        self.assertEqual(other.sitepage(None, None, dict(gk))['html'], page['html'])
+        owner.api('meet/show', dict(hk, show=video))                             # a lesson video replaces «Сайт»
+        d = poll()
+        self.assertIsNone(d['site'])
+        self.assertEqual(d['show']['title'], 'Sunum')
+        # only the position, but the page is gone: the presenter is told to send it whole
+        self.assertEqual(owner.api('meet/site', dict(hk, site={'w': 390, 'h': 844, 'y': 10}))[0], 409)
+
     def test_06_one_permanent_room_per_partner(self):
         c = Client(self.base)
         c.login('perm-owner', True)

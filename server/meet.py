@@ -22,7 +22,6 @@ import hmac
 import json
 import re
 import secrets
-import threading
 import time
 from pathlib import Path
 
@@ -48,10 +47,6 @@ STUN = 'stun:stun.l.google.com:19302'
 SHOW_SRC_RE = re.compile(r'^/media/[0-9a-f]{32}\.[a-z0-9]{2,5}$')   # only the Academy's own lesson videos
 SITE_HTML_LIMIT = 1_500_000   # «Сайт» from a phone / tablet: one picture of the presenter's cabinet page (HTML)
 SITE_CLASS_RE = re.compile(r'^[A-Za-z0-9_\- ]{0,300}$')
-# the page a phone / tablet presenter shows, per room: kept in memory (one server process); it is gone when they stop,
-# leave, time out or the room ends
-SITES: dict = {}
-SITES_LOCK = threading.Lock()
 SHOW_RATES = (1.0, 1.12, 1.2)                   # «Стандартный», «Быстрый», «Очень быстрый»        # the lesson video speed the presenter sets for everyone
 
 
@@ -87,6 +82,20 @@ class Meet:
             if 'co_host' not in {r[1] for r in conn.execute('PRAGMA table_info(meet_peers)')}:
                 # an organiser made this registered participant an organiser too (same rights, except over the owner)
                 conn.execute('ALTER TABLE meet_peers ADD COLUMN co_host INTEGER NOT NULL DEFAULT 0')
+            # «Сайт» from a phone / tablet: the page the presenter shows, one per room. In the database (not in the
+            # server's memory): the live site and the preview are two processes on one database, and a person on the
+            # preview must see the page sent through the live site (seen live: the other side saw nothing)
+            conn.execute('''CREATE TABLE IF NOT EXISTS meet_sites (
+                room  TEXT PRIMARY KEY,
+                peer  TEXT NOT NULL,
+                v     INTEGER NOT NULL DEFAULT 0,
+                hv    INTEGER NOT NULL DEFAULT 0,
+                html  TEXT NOT NULL DEFAULT '',
+                bc    TEXT NOT NULL DEFAULT '',
+                w     INTEGER NOT NULL DEFAULT 0,
+                h     INTEGER NOT NULL DEFAULT 0,
+                y     INTEGER NOT NULL DEFAULT 0,
+                at    REAL NOT NULL DEFAULT 0)''')
             conn.execute('''CREATE TABLE IF NOT EXISTS meet_signals (
                 id        INTEGER PRIMARY KEY AUTOINCREMENT,
                 room      TEXT NOT NULL,
@@ -154,6 +163,7 @@ class Meet:
             conn.execute('DELETE FROM meet_peers WHERE room = ? AND peer = ?', (r['room'], r['peer']))
             conn.execute('DELETE FROM meet_signals WHERE room = ? AND (to_peer = ? OR from_peer = ?)', (r['room'], r['peer'], r['peer']))
         conn.execute('DELETE FROM meet_signals WHERE at < ?', (now - SIGNAL_TTL,))
+        conn.execute('DELETE FROM meet_sites WHERE NOT EXISTS (SELECT 1 FROM meet_peers p WHERE p.room = meet_sites.room AND p.peer = meet_sites.peer)')
 
     @staticmethod
     def _role(who, can_present, owner, co_host=0) -> dict:
@@ -282,8 +292,7 @@ class Meet:
             if row['owner'] != who:
                 raise ApiError(403, 'restricted')
             conn.execute('UPDATE meet_rooms SET ended_at = ?, showing = NULL WHERE code = ?', (now_iso(), row['code']))
-            with SITES_LOCK:
-                SITES.pop(row['code'], None)
+            conn.execute('DELETE FROM meet_sites WHERE room = ?', (row['code'],))
             conn.execute('DELETE FROM meet_peers WHERE room = ?', (row['code'],))
             conn.execute('DELETE FROM meet_signals WHERE room = ?', (row['code'],))
         return self.mine(member, issuer)
@@ -375,7 +384,7 @@ class Meet:
             peers = [p for p in self._peers(conn, row['code'], row['owner']) if p['peer'] != peer]
             mine = self._role(who, me['can_present'], row['owner'], me['co_host'])
             show = self._show_public(row['showing'], who, conn)
-        site = self._site_public(row['code'], present, peer)
+            site = self._site_public(conn, row['code'], present, peer)
         return {'now': time.time(), 'title': row['title'], 'me': mine, 'show': show, 'site': site, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
 
     # ------------------------------------------------------------ «Показать материал»
@@ -421,6 +430,8 @@ class Meet:
                                     'playing': bool(new.get('playing')), 'rate': rate, 'at': time.time(), 'by': who,
                                     'v': int(old.get('v') or 0) + 1}, ensure_ascii=False)
             conn.execute('UPDATE meet_rooms SET showing = ? WHERE code = ?', (value, row['code']))
+            if value is not None and not row['showing']:
+                conn.execute('DELETE FROM meet_sites WHERE room = ?', (row['code'],))   # a lesson video started: it replaces «Сайт»
             out = self._show_public(value, who, conn)
         return {'now': time.time(), 'show': out}
 
@@ -428,15 +439,14 @@ class Meet:
     # A phone cannot send its screen from the browser: it sends what its cabinet page shows (the HTML of the page
     # and where it is scrolled); the others draw the same page with the same styles, read-only.
     @staticmethod
-    def _site_public(code, present, peer):
-        with SITES_LOCK:
-            cur = SITES.get(code)
-            if cur and cur['peer'] not in present:
-                SITES.pop(code, None)              # the presenter left or timed out
-                cur = None
-            if not cur:
-                return None
-            return {k: cur[k] for k in ('v', 'hv', 'w', 'h', 'y')} | {'mine': cur['peer'] == peer}
+    def _site_public(conn, code, present, peer):
+        cur = conn.execute('SELECT peer, v, hv, w, h, y FROM meet_sites WHERE room = ?', (code,)).fetchone()
+        if cur and cur['peer'] not in present:
+            conn.execute('DELETE FROM meet_sites WHERE room = ?', (code,))     # the presenter left or timed out
+            cur = None
+        if not cur:
+            return None
+        return {'v': cur['v'], 'hv': cur['hv'], 'w': cur['w'], 'h': cur['h'], 'y': cur['y'], 'mine': cur['peer'] == peer}
 
     def site(self, member, issuer, body: dict) -> dict:
         who = self._who(member, issuer)
@@ -449,11 +459,10 @@ class Meet:
                 raise ApiError(410, 'meetGone')
             if not self._role(who, me['can_present'], row['owner'], me['co_host'])['present']:
                 raise ApiError(403, 'restricted')
-        code = row['code']
-        with SITES_LOCK:
+            code = row['code']
+            cur = conn.execute('SELECT * FROM meet_sites WHERE room = ?', (code,)).fetchone()
             if new is None:
-                if (SITES.get(code) or {}).get('peer') == peer:
-                    SITES.pop(code, None)
+                conn.execute('DELETE FROM meet_sites WHERE room = ? AND peer = ?', (code, peer))
                 return {'ok': True}
             if not isinstance(new, dict):
                 raise ApiError(400, 'badForm')
@@ -463,20 +472,25 @@ class Meet:
                 raise ApiError(400, 'badForm')
             if not (200 <= w <= 4000 and 200 <= h <= 4000):
                 raise ApiError(400, 'badForm')
-            cur = SITES.get(code)
-            if not cur or cur['peer'] != peer:
-                cur = {'peer': peer, 'v': int((cur or {}).get('v') or 0), 'hv': int((cur or {}).get('hv') or 0), 'html': '', 'bc': ''}
             html = new.get('html')
+            v = (cur['v'] if cur else 0) + 1
+            hv = cur['hv'] if cur else 0
             if html is not None:
                 if not isinstance(html, str) or len(html) > SITE_HTML_LIMIT:
                     raise ApiError(400, 'badForm')
                 bc = new.get('bc') if isinstance(new.get('bc'), str) and SITE_CLASS_RE.match(new.get('bc')) else ''
-                cur.update(html=html, bc=bc, hv=cur['hv'] + 1)
-            elif not cur['html']:
-                raise ApiError(400, 'badForm')
-            cur.update(w=w, h=h, y=y, v=cur['v'] + 1, at=time.time())
-            SITES[code] = cur
-            return {'ok': True, 'v': cur['v'], 'hv': cur['hv']}
+                if not cur or cur['peer'] != peer:
+                    # a new show of the site: it takes over from a lesson video or from another presenter's page
+                    conn.execute('UPDATE meet_rooms SET showing = NULL WHERE code = ?', (code,))
+                conn.execute('''INSERT INTO meet_sites (room, peer, v, hv, html, bc, w, h, y, at) VALUES (?,?,?,?,?,?,?,?,?,?)
+                                ON CONFLICT(room) DO UPDATE SET peer = excluded.peer, v = excluded.v, hv = excluded.hv, html = excluded.html,
+                                bc = excluded.bc, w = excluded.w, h = excluded.h, y = excluded.y, at = excluded.at''',
+                             (code, peer, v, hv + 1, html, bc, w, h, y, time.time()))
+                return {'ok': True, 'v': v, 'hv': hv + 1}
+            if not cur or cur['peer'] != peer:
+                raise ApiError(409, 'siteGone')            # the page is not (or no longer) this browser's: send it whole
+            conn.execute('UPDATE meet_sites SET v = ?, w = ?, h = ?, y = ?, at = ? WHERE room = ?', (v, w, h, y, time.time(), code))
+            return {'ok': True, 'v': v, 'hv': hv}
 
     def sitepage(self, member, issuer, body: dict) -> dict:
         """Any participant (guests too) fetches the page the presenter shows."""
@@ -487,11 +501,10 @@ class Meet:
             me = conn.execute('SELECT who FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], peer)).fetchone()
             if row['ended_at'] or not me or me['who'] != who:
                 raise ApiError(410, 'meetGone')
-        with SITES_LOCK:
-            cur = SITES.get(row['code'])
-            if not cur:
-                return {'hv': 0, 'html': '', 'bc': ''}
-            return {'hv': cur['hv'], 'html': cur['html'], 'bc': cur['bc']}
+            cur = conn.execute('SELECT hv, html, bc FROM meet_sites WHERE room = ?', (row['code'],)).fetchone()
+        if not cur:
+            return {'hv': 0, 'html': '', 'bc': ''}
+        return {'hv': cur['hv'], 'html': cur['html'], 'bc': cur['bc']}
 
     def grant(self, member, issuer, body: dict) -> dict:
         """The organiser lets a registered participant show the screen and lesson videos, or takes it back."""

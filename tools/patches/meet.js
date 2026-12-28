@@ -287,6 +287,7 @@ async function mtPoll(){
   mtWaitNote(d.peers.length===0);
   mtShowApply(d.show, d.now);
   mtSiteApply(d.site);
+  if(d.build&&typeof VC_MINE!=='undefined'&&VC_MINE&&d.build!==VC_MINE&&typeof vcBanner==='function') vcBanner();
   const settling=Date.now()-mt.lastSig<6000||Object.values(mt.pcs).some(c=>c.pc.connectionState!=='connected');
   mt.timer=setTimeout(mtPoll, mt.out.length?40:settling||mt.siteView?600:mt.show?1000:2000);
 }
@@ -515,6 +516,7 @@ function mtPick(){
   mtStage().append(el);
 }
 function mtShowStart(src,title){ document.getElementById('mt-pick')?.remove(); const old=document.getElementById('mt-show'); if(old) clearTimeout(old._tm);
+  if(mt.siteDom) mtSiteStop();                         // one show at a time: the lesson video replaces «Сайт»
   mt.showNext=src; mtShowSend({src,title,t:0,playing:true}); }
 async function mtShowSend(show){
   if(!mt||!mt.peer) return;
@@ -1105,11 +1107,19 @@ async function mtSiteTick(){
   mt.siteBusy=true;
   if(html) mt.siteHtmlAt=Date.now();
   try{ await apiRaw('meet/site',body,null,null,15000); if(mt&&mt.siteDom) mt.siteSent={...pos,html:html!=null?html:(last&&last.html)}; }
-  catch(e){ if(mt&&html) mt.siteDirty=true; if(mt&&mt.siteDom&&e.message==='restricted') mtSiteStop(); }
+  catch(e){
+    if(!mt||!mt.siteDom) return;
+    if(e.message==='restricted') return mtSiteStop();
+    if(e.message==='siteGone'){ if(mt.siteOther||mt.show) return mtSiteStop(); mt.siteSent=null; mt.siteDirty=true; return; }
+    if(html) mt.siteDirty=true;
+    if(!mt.siteErrAt||Date.now()-mt.siteErrAt>60000){ mt.siteErrAt=Date.now(); mtDiagSend('site-err',{m:e.message,kb:html?Math.round(html.length/1024):0}); if(e.message==='badForm') mtNotice(mtt('error')); }
+  }
   finally{ if(mt) mt.siteBusy=false; }
 }
 function mtSiteApply(site){
-  if(!site||site.mine||mt.show){ if(mt.siteView) mtSiteViewEnd(); return; }   // a lesson video shown meanwhile comes first
+  mt.siteOther=!!(site&&!site.mine);
+  if(mt.siteDom&&mt.siteOther) mtSiteStop();             // another presenter started «Сайт» or a lesson video: theirs now
+  if(!site||site.mine){ if(mt.siteView) mtSiteViewEnd(); return; }
   let v=mt.siteView;
   if(!v){
     const o=document.createElement('div'); o.id='mt-siteview';
@@ -1134,6 +1144,7 @@ function mtSitePaint(v,d){
   const doc=v.f.contentDocument; if(!doc||!doc.body) return;
   doc.body.className=d.bc||''; doc.body.innerHTML=d.html||'';
   mtSiteScroll(v); setTimeout(()=>mtSiteScroll(v),400);
+  if(!v.logged){ v.logged=true; try{ mtDiagSend('site-view',{kb:Math.round((d.html||'').length/1024),w:v.w,h:v.h}); }catch{} }
 }
 function mtSiteScroll(v){ try{ v.f.contentWindow.scrollTo({top:v.y||0,left:0,behavior:'instant'}); }catch{} }   // the page's smooth scrolling would lag behind
 function mtSiteFit(){

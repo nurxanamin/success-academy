@@ -14,7 +14,7 @@ PAGE = """<!doctype html><meta charset="utf-8"><style>.big{height:3000px}</style
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const state={lang:'ru'};
 %s
-let mt;
+let mt; const sent=[]; const mtDiagSend=(w)=>sent.push(w);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)), out=[];
 (async()=>{
   const app=document.getElementById('app');
@@ -37,6 +37,9 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms)), out=[];
   out.push('scrolled '+f.contentWindow.scrollY);
   out.push('fits the screen '+(f.style.width==='400px'&&/scale/.test(f.style.transform)));
   mtSiteApply({w:400,h:300,y:900,hv:1,mine:false}); out.push('follows the scroll '+f.contentWindow.scrollY);
+  out.push('logged '+sent.join(','));
+  mtSiteApply({w:400,h:300,y:900,hv:1,mine:true}); out.push('own page not drawn '+!document.getElementById('mt-siteview'));
+  mtSiteApply({w:400,h:300,y:0,hv:2,mine:false}); await sleep(800);
   mtSiteApply(null); out.push('closed '+!document.getElementById('mt-siteview'));
   document.getElementById('out').textContent=out.join(' | ');
 })();
@@ -54,7 +57,8 @@ class MeetSite(unittest.TestCase):
             page.write_text(PAGE % code, 'utf-8')
             dom = chrome(page.as_uri(), Path(tmp) / 'profile')
         self.assertIn('no script true | no password true | values kept true | canvas as picture true | video silent true'
-                      ' | drawn true | read-only true | scrolled 500 | fits the screen true | follows the scroll 900 | closed true', dom)
+                      ' | drawn true | read-only true | scrolled 500 | fits the screen true | follows the scroll 900 | logged site-view'
+                      ' | own page not drawn true | closed true', dom)
 
 
 if __name__ == '__main__':
