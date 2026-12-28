@@ -39,5 +39,5 @@ if(typeof setLanguage==='function'){
 // ---- AI section: the course card in the site's language ----
 function renderAi(){
   const lang=['ru','az','en','tr','uk','ka','uz','kk','mn','ky'].includes(state.lang)?state.lang:'en';
-  return `<div class="ai-hero"><img src="/img/ai/${lang}.jpg" alt="AI" decoding="async" onerror="this.onerror=null;this.src='/img/ai/en.jpg'"></div>`;
+  return `<div class="ai-hero"><img src="/img/ai/${lang}.jpg?v=2" alt="AI" decoding="async" onerror="this.onerror=null;this.src='/img/ai/en.jpg?v=2'"></div>`;
 }
