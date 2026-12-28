@@ -257,6 +257,43 @@ class MeetTest(unittest.TestCase):
         owner.api('meet/show', {'code': code, 'peer': host['peer'], 'show': None})
         self.assertIsNone(guest.api('meet/poll', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'signals': []})[1]['show'])
 
+    def test_05b_site_from_a_phone(self):
+        """«Сайт» from a phone / tablet: the presenter's page goes out as HTML, everyone in the room (guests too) gets it."""
+        owner = self.owner()
+        code = self.room(owner)
+        host = owner.api('meet/join', {'code': code})[1]
+        guest = Client(self.base)
+        g = guest.api('meet/join', {'code': code, 'name': 'Кандидат'})[1]
+        gk = {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey']}
+        poll = lambda: guest.api('meet/poll', dict(gk, signals=[]))[1]['site']      # noqa: E731
+        self.assertIsNone(poll())
+        page = '<div id="app"><h1>План</h1>' + 'x' * 300_000 + '</div>'           # a long page is fine
+        site = {'html': page, 'bc': 'lang-ru plan', 'w': 390, 'h': 844, 'y': 120}
+        # a guest only watches
+        self.assertEqual(guest.api('meet/site', dict(gk, site=site))[0], 401)
+        for bad in (dict(site, w=50), dict(site, h='x'), dict(site, html=5), dict(site, html='y' * 1_600_000)):
+            self.assertIn(owner.api('meet/site', {'code': code, 'peer': host['peer'], 'site': bad})[0], (400, 413))
+        status, d = owner.api('meet/site', {'code': code, 'peer': host['peer'], 'site': site})
+        self.assertEqual(status, 200, d)
+        s = poll()
+        self.assertEqual((s['w'], s['h'], s['y'], s['hv'], s['mine']), (390, 844, 120, 1, False))
+        self.assertNotIn('html', s)                                               # the poll stays small
+        self.assertTrue(owner.api('meet/poll', {'code': code, 'peer': host['peer'], 'signals': []})[1]['site']['mine'])
+        d = guest.api('meet/sitepage', gk)[1]
+        self.assertEqual((d['html'], d['bc'], d['hv']), (page, 'lang-ru plan', 1))
+        # scrolling sends no page again
+        owner.api('meet/site', {'code': code, 'peer': host['peer'], 'site': {'w': 390, 'h': 844, 'y': 900}})
+        s = poll()
+        self.assertEqual((s['y'], s['hv']), (900, 1))
+        self.assertEqual(guest.api('meet/sitepage', {'code': code, 'peer': 'nobody-here-1', 'guestKey': g['guestKey']})[0], 410)
+        # stopped: gone for everyone; the presenter leaving ends it too
+        owner.api('meet/site', {'code': code, 'peer': host['peer'], 'site': None})
+        self.assertIsNone(poll())
+        owner.api('meet/site', {'code': code, 'peer': host['peer'], 'site': site})
+        self.assertIsNotNone(poll())
+        owner.api('meet/leave', {'code': code, 'peer': host['peer']})
+        self.assertIsNone(poll())
+
     def test_06_one_permanent_room_per_partner(self):
         c = Client(self.base)
         c.login('perm-owner', True)

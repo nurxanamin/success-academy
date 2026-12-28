@@ -175,3 +175,7 @@ body.mt-site #app{isolation:isolate}
 .mt-pick-item.mt-pick-lock:hover{border-color:var(--line)}
 .mt-pick-lk{position:absolute;top:6px;right:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:14px}
 .mt-next-end{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;max-width:90%;background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:clamp(15px,2.2vw,20px);box-shadow:0 10px 30px #0008;cursor:pointer}
+
+/* «Сайт» from a phone / tablet: the presenter's page, read-only, under the small meeting window */
+#mt-siteview{position:fixed;inset:0;z-index:1999;background:#0c1d1e;overflow:hidden}
+#mt-siteview iframe{position:absolute;left:0;top:0;border:0;background:#fff;transform-origin:0 0;pointer-events:none}

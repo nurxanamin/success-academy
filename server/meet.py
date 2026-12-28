@@ -22,6 +22,7 @@ import hmac
 import json
 import re
 import secrets
+import threading
 import time
 from pathlib import Path
 
@@ -45,6 +46,12 @@ CODE_RE = re.compile(r'^[A-Za-z0-9_\-]{8,24}$')
 PEER_RE = re.compile(r'^[A-Za-z0-9_\-]{8,32}$')
 STUN = 'stun:stun.l.google.com:19302'
 SHOW_SRC_RE = re.compile(r'^/media/[0-9a-f]{32}\.[a-z0-9]{2,5}$')   # only the Academy's own lesson videos
+SITE_HTML_LIMIT = 1_500_000   # «Сайт» from a phone / tablet: one picture of the presenter's cabinet page (HTML)
+SITE_CLASS_RE = re.compile(r'^[A-Za-z0-9_\- ]{0,300}$')
+# the page a phone / tablet presenter shows, per room: kept in memory (one server process); it is gone when they stop,
+# leave, time out or the room ends
+SITES: dict = {}
+SITES_LOCK = threading.Lock()
 SHOW_RATES = (1.0, 1.12, 1.2)                   # «Стандартный», «Быстрый», «Очень быстрый»        # the lesson video speed the presenter sets for everyone
 
 
@@ -275,6 +282,8 @@ class Meet:
             if row['owner'] != who:
                 raise ApiError(403, 'restricted')
             conn.execute('UPDATE meet_rooms SET ended_at = ?, showing = NULL WHERE code = ?', (now_iso(), row['code']))
+            with SITES_LOCK:
+                SITES.pop(row['code'], None)
             conn.execute('DELETE FROM meet_peers WHERE room = ?', (row['code'],))
             conn.execute('DELETE FROM meet_signals WHERE room = ?', (row['code'],))
         return self.mine(member, issuer)
@@ -366,7 +375,8 @@ class Meet:
             peers = [p for p in self._peers(conn, row['code'], row['owner']) if p['peer'] != peer]
             mine = self._role(who, me['can_present'], row['owner'], me['co_host'])
             show = self._show_public(row['showing'], who, conn)
-        return {'now': time.time(), 'title': row['title'], 'me': mine, 'show': show, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
+        site = self._site_public(row['code'], present, peer)
+        return {'now': time.time(), 'title': row['title'], 'me': mine, 'show': show, 'site': site, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
 
     # ------------------------------------------------------------ «Показать материал»
     @staticmethod
@@ -413,6 +423,75 @@ class Meet:
             conn.execute('UPDATE meet_rooms SET showing = ? WHERE code = ?', (value, row['code']))
             out = self._show_public(value, who, conn)
         return {'now': time.time(), 'show': out}
+
+    # ------------------------------------------------------------ «Сайт» from a phone / tablet
+    # A phone cannot send its screen from the browser: it sends what its cabinet page shows (the HTML of the page
+    # and where it is scrolled); the others draw the same page with the same styles, read-only.
+    @staticmethod
+    def _site_public(code, present, peer):
+        with SITES_LOCK:
+            cur = SITES.get(code)
+            if cur and cur['peer'] not in present:
+                SITES.pop(code, None)              # the presenter left or timed out
+                cur = None
+            if not cur:
+                return None
+            return {k: cur[k] for k in ('v', 'hv', 'w', 'h', 'y')} | {'mine': cur['peer'] == peer}
+
+    def site(self, member, issuer, body: dict) -> dict:
+        who = self._who(member, issuer)
+        peer = self._peer_id(body)
+        new = body.get('site')
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            me = conn.execute('SELECT who, can_present, co_host FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], peer)).fetchone()
+            if row['ended_at'] or not me or me['who'] != who:
+                raise ApiError(410, 'meetGone')
+            if not self._role(who, me['can_present'], row['owner'], me['co_host'])['present']:
+                raise ApiError(403, 'restricted')
+        code = row['code']
+        with SITES_LOCK:
+            if new is None:
+                if (SITES.get(code) or {}).get('peer') == peer:
+                    SITES.pop(code, None)
+                return {'ok': True}
+            if not isinstance(new, dict):
+                raise ApiError(400, 'badForm')
+            try:
+                w, h, y = int(new.get('w')), int(new.get('h')), max(0, int(new.get('y') or 0))
+            except (TypeError, ValueError):
+                raise ApiError(400, 'badForm')
+            if not (200 <= w <= 4000 and 200 <= h <= 4000):
+                raise ApiError(400, 'badForm')
+            cur = SITES.get(code)
+            if not cur or cur['peer'] != peer:
+                cur = {'peer': peer, 'v': int((cur or {}).get('v') or 0), 'hv': int((cur or {}).get('hv') or 0), 'html': '', 'bc': ''}
+            html = new.get('html')
+            if html is not None:
+                if not isinstance(html, str) or len(html) > SITE_HTML_LIMIT:
+                    raise ApiError(400, 'badForm')
+                bc = new.get('bc') if isinstance(new.get('bc'), str) and SITE_CLASS_RE.match(new.get('bc')) else ''
+                cur.update(html=html, bc=bc, hv=cur['hv'] + 1)
+            elif not cur['html']:
+                raise ApiError(400, 'badForm')
+            cur.update(w=w, h=h, y=y, v=cur['v'] + 1, at=time.time())
+            SITES[code] = cur
+            return {'ok': True, 'v': cur['v'], 'hv': cur['hv']}
+
+    def sitepage(self, member, issuer, body: dict) -> dict:
+        """Any participant (guests too) fetches the page the presenter shows."""
+        who = self._caller(member, issuer, body)
+        peer = self._peer_id(body)
+        with transaction(self.db) as conn:
+            row = self._room(conn, body.get('code'))
+            me = conn.execute('SELECT who FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], peer)).fetchone()
+            if row['ended_at'] or not me or me['who'] != who:
+                raise ApiError(410, 'meetGone')
+        with SITES_LOCK:
+            cur = SITES.get(row['code'])
+            if not cur:
+                return {'hv': 0, 'html': '', 'bc': ''}
+            return {'hv': cur['hv'], 'html': cur['html'], 'bc': cur['bc']}
 
     def grant(self, member, issuer, body: dict) -> dict:
         """The organiser lets a registered participant show the screen and lesson videos, or takes it back."""

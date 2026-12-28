@@ -66,6 +66,7 @@ PLAN_IMG_RE = re.compile(r'^[a-z]{1,30}\.jpg$')
 COOKIE = 'academy_session'
 MAX_BODY = 32 * 1024
 MEET_POLL_BODY = 256 * 1024
+MEET_SITE_BODY = 1600 * 1024   # «Сайт» from a phone: the presenter's cabinet page as HTML
 DIAG_SEEN: dict = {}   # (address, hour) -> count of meeting diagnostic lines
 MAX_KB_FILE = 25 * 1024 * 1024
 
@@ -313,7 +314,8 @@ class Handler(BaseHTTPRequestHandler):
     def read_body(self):
         length = int(self.headers.get('Content-Length') or 0)
         # a meeting poll carries connection descriptions (Safari's are long; several after a reconnect)
-        limit = MEET_POLL_BODY if self.path.split('?')[0] == '/api/academy/meet/poll' else MAX_BODY
+        route = self.path.split('?')[0]
+        limit = MEET_POLL_BODY if route == '/api/academy/meet/poll' else MEET_SITE_BODY if route == '/api/academy/meet/site' else MAX_BODY
         if length > limit:
             raise ApiError(413, 'badForm')
         return self.rfile.read(length) if length else b''
@@ -565,7 +567,7 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     member, issuer = self.quiz._sender_conn(sess, self.bearer())
                 except ApiError as err:            # a candidate without a cabinet joins a room by its link as a guest
-                    if err.code != 'restricted' or act not in ('info', 'join', 'poll', 'leave', 'away', 'diag', 'rename'):
+                    if err.code != 'restricted' or act not in ('info', 'join', 'poll', 'leave', 'away', 'diag', 'rename', 'sitepage'):
                         raise
                     member, issuer = None, None
                 if method == 'GET' and act == 'room':
@@ -589,7 +591,7 @@ class Handler(BaseHTTPRequestHandler):
                     sys.stderr.write('meet diag: ' + json.dumps({k: str(data.get(k, ''))[:300] for k in ('what', 'why', 'ua')},
                                                               ensure_ascii=False) + '\n')
                     return self.send_json(200, {'ok': True})
-                if method == 'POST' and act in ('create', 'join', 'poll', 'leave', 'away', 'end', 'remove', 'reopen', 'show', 'grant', 'cohost', 'cmd', 'rename', 'kick'):
+                if method == 'POST' and act in ('create', 'join', 'poll', 'leave', 'away', 'end', 'remove', 'reopen', 'show', 'grant', 'cohost', 'cmd', 'rename', 'kick', 'site', 'sitepage'):
                     return self.send_json(200, getattr(self.meet, act)(member, issuer, data))
             if method == 'GET' and name == 'billing':
                 member, _ = self.quiz._sender_conn(sess, self.bearer())

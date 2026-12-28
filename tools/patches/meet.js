@@ -275,7 +275,7 @@ async function mtPoll(){
   const here=new Set(d.peers.map(p=>p.peer));
   for(const p of d.peers){ const old=mt.roles[p.peer]; mt.roles[p.peer]=p; if(mt.names[p.peer]!==p.name||!old||old.present!==p.present||old.away!==p.away){mt.names[p.peer]=p.name; mtTile(p.peer);} }
   if(d.me){ const was=mtCanPresent(), wasHost=mtIsHost(); mt.me=d.me; const now=mtCanPresent(), nowHost=mtIsHost();
-    if(was!==now&&!now){ if(mt.screenTrack) mtScreen(); document.getElementById('mt-pick')?.remove(); }
+    if(was!==now&&!now){ if(mt.siteDom) mtSiteStop(); else if(mt.screenTrack) mtScreen(); document.getElementById('mt-pick')?.remove(); }
     if(wasHost!==nowHost) mtNotice((nowHost?'👑 ':'')+mtt(nowHost?'nowHost':'notHost'),3500);
     else if(was!==now) mtNotice((now?'✓ ':'')+mtt(now?'granted':'revoked'),3500);
     if(was!==now||wasHost!==nowHost){ mtCtl(); mtTile('me'); for(const id of Object.keys(mt.pcs)) mtTile(id); if(!nowHost) document.getElementById('mt-pmenu')?.remove(); } }
@@ -286,8 +286,9 @@ async function mtPoll(){
   mt.busy=false;
   mtWaitNote(d.peers.length===0);
   mtShowApply(d.show, d.now);
+  mtSiteApply(d.site);
   const settling=Date.now()-mt.lastSig<6000||Object.values(mt.pcs).some(c=>c.pc.connectionState!=='connected');
-  mt.timer=setTimeout(mtPoll, mt.out.length?40:settling?600:mt.show?1000:2000);
+  mt.timer=setTimeout(mtPoll, mt.out.length?40:settling||mt.siteView?600:mt.show?1000:2000);
 }
 // Seen live (iPad and iPhone, with a background): the picture stood still until the person switched the camera off and on.
 // Either the camera itself stopped giving frames (muted), or the hidden copy that the background is drawn from was paused by
@@ -386,8 +387,9 @@ function mtRename(){
   mtStage().append(el);
   const f=el.querySelector('input'); f.focus(); f.select();
 }
+function mtShareOk(){ return !!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent); }
 function mtHtml(){
-  const shareOk=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const shareOk=mtShareOk();
   return `<div class="mt-bar-top">${mt.room.mine?`<form class="mt-title-form" id="mt-title-form"><span aria-hidden="true">🎥</span><input name="title" maxlength="80" value="${esc(mt.room.title||'')}" placeholder="${esc(mtt('topicPh'))}" aria-label="${esc(mtt('topic'))}"><button type="submit" class="mt-ghost">✓</button></form>`:`<b id="mt-title">🎥 ${esc(mt.room.title||mtt('untitled'))}</b>`}${typeof mtScriptsHtml==='function'?mtScriptsHtml():''}<span class="mt-status" id="mt-status" role="status"></span>
       <button class="mt-ghost" type="button" data-mt-copy="${esc(mt.code)}">🔗 ${esc(mtt('link'))}</button>
       <button class="mt-ghost" type="button" data-mt-rename title="${esc(mtt('renameTitle'))}">✏️ ${esc(mtt('renameBtn'))}</button>
@@ -399,7 +401,7 @@ function mtHtml(){
       <button type="button" class="mt-ctl" data-mt-mic aria-pressed="false"></button>
       <button type="button" class="mt-ctl" data-mt-cam aria-pressed="false"></button>
       ${shareOk?`<button type="button" class="mt-ctl" data-mt-screen${mtCanPresent()?'':' hidden'}></button>`:''}
-      ${shareOk&&MT_SITE_OK&&!mt.guest?`<button type="button" class="mt-ctl" data-mt-site${mtCanPresent()?'':' hidden'}></button><button type="button" class="mt-ctl" data-mt-mini hidden></button>`:''}
+      ${!mt.guest&&(!shareOk||MT_SITE_OK)?`<button type="button" class="mt-ctl" data-mt-site${mtCanPresent()?'':' hidden'}></button>`:''}<button type="button" class="mt-ctl" data-mt-mini hidden></button>
       <button type="button" class="mt-ctl" data-mt-bg${mt.camTrack?'':' disabled'}>✨ <span>${esc(mtt('bg'))}</span></button>
       ${mt.guest?'':`<button type="button" class="mt-ctl" data-mt-material${mtCanPresent()?'':' hidden'}>📺 <span>${esc(mtt('material'))}</span></button>`}
       <button type="button" class="mt-ctl" data-mt-manage${mtIsHost()?'':' hidden'}>👑 <span>${esc(mtt('manage'))}</span></button>
@@ -412,7 +414,7 @@ function mtCtl(){
   const can=mtCanPresent();
   s.querySelectorAll('[data-mt-screen],[data-mt-material],[data-mt-site]').forEach(b=>{ b.hidden=!can; });
   const si=s.querySelector('[data-mt-site]'); if(si){ si.innerHTML=`🌐 <span>${esc(mtt(mt.siteMode?'stopSite':'site'))}</span>`; si.title=mtt(mt.siteMode?'stopSite':'site'); si.classList.toggle('on',!!mt.siteMode); }
-  const mi=s.querySelector('[data-mt-mini]'); if(mi){ const small=s.classList.contains('mt-mini'); mi.hidden=!mt.siteMode; mi.innerHTML=`${small?'⤢':'⤡'} <span>${esc(mtt(small?'expand':'collapse'))}</span>`; mi.title=mtt(small?'expand':'collapse'); }
+  const mi=s.querySelector('[data-mt-mini]'); if(mi){ const small=s.classList.contains('mt-mini'); mi.hidden=!(mt.siteMode||mt.siteView); mi.innerHTML=`${small?'⤢':'⤡'} <span>${esc(mtt(small?'expand':'collapse'))}</span>`; mi.title=mtt(small?'expand':'collapse'); }
   const mg=s.querySelector('[data-mt-manage]'); if(mg) mg.hidden=!mtIsHost();
   const lg=s.querySelector('.mt-lang'); if(lg) lg.hidden=!mtIsHost();
   const sc2=s.querySelector('.mt-scripts'); if(sc2) sc2.hidden=!mtIsHost(); if(!mtIsHost()&&mt.scriptOpen&&typeof mtScriptOpen==='function') mtScriptOpen(null);
@@ -1018,6 +1020,7 @@ async function mtScreen(){
 const MT_SITE_OK=/Chrome\/|Edg\//.test(navigator.userAgent)&&!/OPR\/|Firefox/.test(navigator.userAgent);
 async function mtSite(){
   if(mt.siteMode) return mtSiteStop();
+  if(!(mtShareOk()&&MT_SITE_OK)) return mtSiteDomStart();   // phone / tablet: the page goes out as HTML, not as video
   if(mt.screenTrack) await mtScreen();                      // an ordinary screen share stops first
   mtNotice(mtt('siteTip'),5000);
   let st;
@@ -1035,6 +1038,7 @@ async function mtSite(){
   mtNotice('✓ '+mtt('siteOn'),4000);
 }
 function mtSiteStop(){
+  if(mt.siteDom) mtSiteDomStop();
   if(mt.screenTrack){ mt.screenTrack.onended=null; mt.screenTrack.stop(); mt.screenTrack=null; }
   mtSiteEnd(); mtSwapVideo();
 }
@@ -1043,6 +1047,105 @@ function mtSiteMini(on){
   const s=mtStage(); s.classList.toggle('mt-mini',!!on); s.setAttribute('aria-modal',on?'false':'true');
   document.body.classList.toggle('mt-on',!on);
   mtCtl();
+}
+
+// ---- «Сайт» from a phone / tablet. Their browsers cannot send the screen: the presenter's cabinet page goes out as
+// HTML (what #app shows, the typed values, charts as pictures) with the window size and scroll position; the others
+// draw it read-only in a frame with the same styles, scaled to their screen. A phone presenter sees their own
+// cabinet and the small meeting window, the same as «Сайт» on a computer.
+function mtSiteDomStart(){
+  mt.siteMode=true; mt.siteDom=true; mt.siteSent=null; mt.siteDirty=true;
+  document.body.classList.add('mt-site');
+  const app=document.getElementById('app');
+  try{ mt.siteObs=new MutationObserver(()=>{ mt.siteDirty=true; }); if(app) mt.siteObs.observe(app,{subtree:true,childList:true,attributes:true,characterData:true}); }catch{}
+  mt.siteOnInput=()=>{ mt.siteDirty=true; };
+  mt.siteOnScroll=()=>{ if(!mt||!mt.siteDom) return; clearTimeout(mt.siteScrollT); mt.siteScrollT=setTimeout(mtSiteTick,200); };
+  document.addEventListener('input',mt.siteOnInput,true); document.addEventListener('change',mt.siteOnInput,true);
+  window.addEventListener('scroll',mt.siteOnScroll,{passive:true}); window.addEventListener('resize',mt.siteOnInput);
+  mt.siteTimer=setInterval(mtSiteTick,700);
+  mtSiteMini(true); mtSiteTick();
+  mtNotice('✓ '+mtt('siteOn'),4000);
+}
+function mtSiteDomStop(quiet){
+  clearInterval(mt.siteTimer); clearTimeout(mt.siteScrollT);
+  try{ mt.siteObs&&mt.siteObs.disconnect(); }catch{}
+  document.removeEventListener('input',mt.siteOnInput,true); document.removeEventListener('change',mt.siteOnInput,true);
+  window.removeEventListener('scroll',mt.siteOnScroll); window.removeEventListener('resize',mt.siteOnInput);
+  mt.siteDom=false; mt.siteObs=null;
+  if(mt.peer) apiRaw('meet/site',{code:mt.code,peer:mt.peer,site:null}).catch(()=>{});
+}
+function mtSiteSnap(){
+  const app=document.getElementById('app'); if(!app) return '';
+  const c=app.cloneNode(true);
+  const src=app.querySelectorAll('input,textarea,select'), dst=c.querySelectorAll('input,textarea,select');
+  src.forEach((e,i)=>{ const d=dst[i]; if(!d) return;
+    if(e.type==='password'||e.type==='file'){ d.removeAttribute('value'); return; }
+    if(e.tagName==='TEXTAREA') d.textContent=e.value;
+    else if(e.tagName==='SELECT') [...d.options].forEach((o,j)=>{ if(j===e.selectedIndex) o.setAttribute('selected',''); else o.removeAttribute('selected'); });
+    else if(e.type==='checkbox'||e.type==='radio'){ if(e.checked) d.setAttribute('checked',''); else d.removeAttribute('checked'); }
+    else d.setAttribute('value',e.value); });
+  const cs=app.querySelectorAll('canvas'), cd=c.querySelectorAll('canvas');
+  cs.forEach((e,i)=>{ const d=cd[i]; if(!d) return; const im=document.createElement('img');
+    try{ im.src=e.toDataURL('image/png'); }catch{}
+    im.className=e.className; im.setAttribute('style',(e.getAttribute('style')||'')+';width:'+e.clientWidth+'px;height:'+e.clientHeight+'px'); d.replaceWith(im); });
+  c.querySelectorAll('script,iframe,object,embed,audio,template').forEach(e=>e.remove());
+  c.querySelectorAll('video').forEach(v=>{ v.removeAttribute('src'); v.removeAttribute('autoplay'); v.querySelectorAll('source').forEach(x=>x.remove()); });
+  c.querySelectorAll('*').forEach(e=>{ for(const a of [...e.attributes]) if(/^on/i.test(a.name)||/^\s*(javascript|data:text\/html)/i.test(a.value)&&/^(href|src|action|formaction|xlink:href)$/i.test(a.name)) e.removeAttribute(a.name); });
+  return c.outerHTML;
+}
+async function mtSiteTick(){
+  if(!mt||!mt.siteDom||mt.siteBusy||document.hidden||mt.away) return;
+  const pos={w:Math.round(innerWidth),h:Math.round(innerHeight),y:Math.round(scrollY)};
+  const body={code:mt.code,peer:mt.peer,site:pos};
+  let html=null;
+  // the whole page at most every 1.5 s (a phone on mobile data); the scroll position goes at once
+  if((mt.siteDirty&&Date.now()-(mt.siteHtmlAt||0)>1500)||!mt.siteSent){ mt.siteDirty=false; html=mtSiteSnap(); if(!mt.siteSent||html!==mt.siteSent.html){ body.site.html=html; body.site.bc=(document.body.className||'').split(/\s+/).filter(x=>x&&!/^mt-/.test(x)&&/^[A-Za-z0-9_-]+$/.test(x)).join(' ').slice(0,300); } else html=null; }
+  const last=mt.siteSent;
+  if(!html&&last&&last.w===pos.w&&last.h===pos.h&&last.y===pos.y) return;
+  mt.siteBusy=true;
+  if(html) mt.siteHtmlAt=Date.now();
+  try{ await apiRaw('meet/site',body,null,null,15000); if(mt&&mt.siteDom) mt.siteSent={...pos,html:html!=null?html:(last&&last.html)}; }
+  catch(e){ if(mt&&html) mt.siteDirty=true; if(mt&&mt.siteDom&&e.message==='restricted') mtSiteStop(); }
+  finally{ if(mt) mt.siteBusy=false; }
+}
+function mtSiteApply(site){
+  if(!site||site.mine||mt.show){ if(mt.siteView) mtSiteViewEnd(); return; }   // a lesson video shown meanwhile comes first
+  let v=mt.siteView;
+  if(!v){
+    const o=document.createElement('div'); o.id='mt-siteview';
+    const f=document.createElement('iframe'); f.setAttribute('sandbox','allow-same-origin'); f.setAttribute('tabindex','-1'); f.setAttribute('aria-hidden','true'); f.title='site'; f.style.pointerEvents='none';
+    const css=[...document.querySelectorAll('head style,head link[rel="stylesheet"]')].map(e=>e.outerHTML).join('');
+    v=mt.siteView={o,f,hv:0,ready:false,pending:null};
+    f.onload=()=>{ v.ready=true; if(v.pending){ mtSitePaint(v,v.pending); v.pending=null; } };
+    f.srcdoc=`<!doctype html><html lang="${esc(state.lang||'ru')}"><head><meta charset="utf-8"><base href="${esc(location.origin)}/">${css}<style>html,body{overflow:hidden!important;scrollbar-width:none}html::-webkit-scrollbar{display:none}<\/style><\/head><body><\/body><\/html>`;
+    o.append(f); document.body.append(o);
+    v.onResize=()=>mtSiteFit(); window.addEventListener('resize',v.onResize);
+    mtSiteMini(true);
+  }
+  v.w=site.w; v.h=site.h; v.y=site.y; mtSiteFit();
+  if(site.hv!==v.hv&&!v.loading){
+    v.loading=true;
+    apiRaw('meet/sitepage',{code:mt.code,peer:mt.peer,guestKey:mt.guestKey||undefined},null,null,20000)
+      .then(d=>{ v.loading=false; if(!mt||mt.siteView!==v) return; v.hv=d.hv; if(v.ready) mtSitePaint(v,d); else v.pending=d; })
+      .catch(()=>{ v.loading=false; });
+  } else mtSiteScroll(v);
+}
+function mtSitePaint(v,d){
+  const doc=v.f.contentDocument; if(!doc||!doc.body) return;
+  doc.body.className=d.bc||''; doc.body.innerHTML=d.html||'';
+  mtSiteScroll(v); setTimeout(()=>mtSiteScroll(v),400);
+}
+function mtSiteScroll(v){ try{ v.f.contentWindow.scrollTo({top:v.y||0,left:0,behavior:'instant'}); }catch{} }   // the page's smooth scrolling would lag behind
+function mtSiteFit(){
+  const v=mt&&mt.siteView; if(!v||!v.w) return;
+  const W=innerWidth, H=innerHeight, k=Math.min(W/v.w,H/v.h);
+  v.f.style.width=v.w+'px'; v.f.style.height=v.h+'px';
+  v.f.style.transform=`translate(${Math.round((W-v.w*k)/2)}px,${Math.round((H-v.h*k)/2)}px) scale(${k})`;
+}
+function mtSiteViewEnd(quiet){
+  const v=mt&&mt.siteView; if(!v) return;
+  window.removeEventListener('resize',v.onResize); v.o.remove(); mt.siteView=null;
+  if(!quiet&&!mt.siteMode) mtSiteMini(false);
 }
 
 function mtMixAudio(){
@@ -1101,6 +1204,7 @@ function mtSwapVideo(){
 function mtStop(){
   if(!mt) return;
   clearTimeout(mt.timer); clearInterval(mt.rtcTimer); clearInterval(mt.camTimer);
+  if(mt.siteDom) mtSiteDomStop(true); mtSiteViewEnd(true);
   for(const c of Object.values(mt.pcs)) try{c.pc.close();}catch{}
   mt.pcs={};
   if(mt.local) mt.local.getTracks().forEach(t=>t.stop());
@@ -1238,7 +1342,7 @@ document.addEventListener('click',async e=>{
   if(t.hasAttribute('data-mt-cam')) return mtToggle('cam');
   if(t.hasAttribute('data-mt-screen')) return (mtCanPresent()||mt.screenTrack)?mtScreen():null;
   if(t.hasAttribute('data-mt-site')) return (mtCanPresent()||mt.siteMode)?mtSite():null;
-  if(t.hasAttribute('data-mt-mini')) return mt.siteMode?mtSiteMini(!mtStage().classList.contains('mt-mini')):null;
+  if(t.hasAttribute('data-mt-mini')) return (mt.siteMode||mt.siteView)?mtSiteMini(!mtStage().classList.contains('mt-mini')):null;
   if(t.hasAttribute('data-mt-material')) return mtCanPresent()?mtPick():null;
   if(d.mtMenu) return mtPeerMenu(d.mtMenu,t);
   if(t.hasAttribute('data-mt-manage')) return mtManageMenu(t);
