@@ -839,7 +839,8 @@ class Sponsor:
         lang = detect_lang(q, body.get('lang') if isinstance(body.get('lang'), str) else '')
         best = self.find(q, lang) if lang else None
         if not self._ok(best):
-            for other in ({'uk': ['ru'], 'kk': ['ru'], 'ky': ['ru'], 'mn': ['ru'], 'uz': ['tr', 'en', 'ru'],
+            # nothing in the question's language (a translation not there yet): the Russian Word documents
+            for other in ({'uk': ['ru'], 'kk': ['ru'], 'ky': ['ru'], 'mn': ['ru'], 'uz': ['tr', 'ru'], 'ka': ['ru'], 'en': ['ru'],
                           '': ['az', 'tr', 'en', 'uz', 'ru', 'uk', 'ka', 'kk', 'ky', 'mn']}.get(lang, [])):
                 alt = self.find(q, other)
                 if self._ok(alt):
