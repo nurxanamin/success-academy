@@ -660,9 +660,24 @@ class Sponsor:
         avg = sum(d['len'] for d in docs) / len(docs) if docs else 1
         return {'docs': docs, 'df': df, 'n': len(docs), 'avg': avg}
 
+    def _kb_stamp(self):
+        conn = connect(self.db)
+        try:
+            return tuple(conn.execute('SELECT COUNT(*), COALESCE(MAX(updated_at), \'\') FROM kb_docs').fetchone())
+        finally:
+            conn.close()
+
     def index(self):
         with self._lock:
+            # the knowledge base can be changed by another process (an import script, the preview): look at most
+            # every 30 s whether the documents changed and rebuild then
+            now = time.time()
+            if self._index is not None and now - getattr(self, '_checked', 0) > 30:
+                self._checked = now
+                if self._kb_stamp() != getattr(self, '_stamp', None):
+                    self._index = None
             if self._index is None:
+                self._stamp, self._checked = self._kb_stamp(), now
                 self._index = self._build()
             return self._index
 
