@@ -20,3 +20,5 @@
 .reel-pct{font-size:13px;font-weight:700;color:#4d6b68}.reel-pct.full{color:#169874}
 
 .reel-watch{margin-bottom:18px}.reel-table td{vertical-align:middle}.reel-when{white-space:nowrap}.reel-time{display:block;font-size:12px;color:var(--muted)}.reel-rep{margin-left:6px;padding:4px 9px}.reel-more{margin-top:10px}
+.filter-btn.active{background:linear-gradient(180deg,#0aa3ad 0%,var(--teal-action) 55%,#00838c 100%)!important;border-color:var(--teal-action);color:#fff}
+.reel-filter{margin:4px 0 12px}.reel-pl{margin:0}.reel-take .reel-pl video{max-height:70vh}

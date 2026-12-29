@@ -602,6 +602,7 @@
       const video = await until(() => $('.reel-take video.reel-video'));
       check('reel link language: the video of the link language', video && /r3az\.mp4$/.test(video.src), video?.src);
       const cta = $('.reel-take .reel-cta');
+      check('reel link: first viewing in the locked player (no skipping forward)', !!$('.reel-take .reel-pl .pl-bar [data-pl=back]') && !$('.reel-take video').controls && !!$('.reel-take .pl-note'));
       check('reel link: bold teal «take a short test» call under the video', cta && cta.textContent === REEL_TX.az.takeLead && getComputedStyle(cta).fontWeight >= 700 && getComputedStyle(cta).color === 'rgb(0, 116, 124)' && /0, 116, 124/.test(getComputedStyle($('.reel-go')).backgroundImage), cta && cta.textContent + ' ' + getComputedStyle(cta).color);
       check('reel link language: the cabinet language is not changed', localStorage.getItem('academy-lang') === cabinetLang, localStorage.getItem('academy-lang'));
       check('reel link language: the page too', state.lang === 'az' && $('.reel-go').textContent.includes(REEL_TX.az.take), state.lang + ' ' + $('.reel-go')?.textContent);
@@ -629,7 +630,18 @@
       check('reel result: no phone column', !$$('#app thead th').some(th => /Телефон/.test(th.textContent)) && !$('.rs-phone'));
       const w = await until(() => $$('.reel-watch tbody tr').find(tr => tr.textContent.includes('Видео Кандидат')));
       check('reel watch: in «Результаты» above the tests, link opened, test taken', w && !!w.querySelector('.reel-bar') && /16\/16/.test(w.textContent) && w.textContent.includes(reelt('r3')) && !!($('.reel-watch').compareDocumentPosition($('#app table:not(.reel-table)')) & Node.DOCUMENT_POSITION_FOLLOWING), w?.textContent || $('.reel-watch')?.textContent);
-      check('reel watch: date with time', /\d\d:\d\d/.test(w?.querySelector('.reel-time')?.textContent || ''));
+      const fb = $$('.reel-filter .filter-btn');
+      check('reel watch: filters «All videos» + 3 videos', fb.length === 4 && fb[0].textContent.includes(reelt('wAll')) && fb[3].textContent.includes(reelt('r3')), fb.map(b => b.textContent).join('|'));
+      fb[1].click(); await wait(50);
+      check('reel watch: filter by another video hides this person', !$$('.reel-watch tbody tr').some(tr => tr.textContent.includes('Видео Кандидат')));
+      $$('.reel-filter .filter-btn')[3].click(); await wait(50);
+      const on = $('.reel-filter .filter-btn.active');
+      check('reel watch: filter by its video shows the person; the chosen button is teal with white text', $$('.reel-watch tbody tr').some(tr => tr.textContent.includes('Видео Кандидат')) && on && /0, 116, 124|10, 163, 173/.test(getComputedStyle(on).backgroundImage) && getComputedStyle(on).color === 'rgb(255, 255, 255)', on && getComputedStyle(on).backgroundImage);
+      const tf = $('.results-filter:not(.reel-filter) .filter-btn.active');
+      check('results filter: the chosen button is readable (teal, white text)', !!tf && /0, 116, 124|10, 163, 173/.test(getComputedStyle(tf).backgroundImage) && getComputedStyle(tf).color === 'rgb(255, 255, 255)', tf && getComputedStyle(tf).backgroundImage);
+      reelSetFilter('all'); await wait(30);
+      check('reel watch: date day/month/year with time', /^\d\d\/\d\d\/\d{4}\d\d:\d\d$/.test(w?.querySelector('.reel-when')?.textContent || ''), w?.querySelector('.reel-when')?.textContent);
+      check('results: date day/month/year', /\d\d\/\d\d\/\d{4}/.test(row?.textContent || ''), row?.textContent);
       w.querySelector('.reel-rep')?.click(); await wait(100);
       check('reel watch: «Отчёт →» opens the person\'s report', /Видео Кандидат/.test($('#overlay')?.textContent || ''), ($('#overlay')?.textContent || '').slice(0, 120));
       closeModal(); setPage('dashboard'); await wait(100);
