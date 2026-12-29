@@ -611,6 +611,8 @@
       const video = await until(() => $('.reel-take video.reel-video'));
       check('reel candidate: sees the video first', !!video);
       check('reel candidate: no test questions yet, no cabinet menu', !$('input[name=quiz]') && !$('.sidebar, nav.menu, #nav'));
+      check('reel candidate: «Пройти тест» waits until 90% of the video is watched', $('.reel-go').disabled && /90/.test($('.reel-take .pl-note')?.textContent || ''), $('.reel-take .pl-note')?.textContent);
+      $('.reel-go').disabled = false;   // as after watching 90% (the test video cannot play here)
       $('.reel-go').click();
       const first = await until(() => $('input[name=quiz]'));
       check('reel candidate: the button opens the test', !!first);
