@@ -604,12 +604,28 @@ function mtShowSwitch(panel,v,show){
   mtShowState2(MT_Q[mt.showQ||0]==='full'?'':MT_Q[mt.showQ]);
 }
 function mtDiagSend(what,info){ try{ apiRaw('meet/diag',{what,why:JSON.stringify(info).slice(0,290),ua:navigator.userAgent.slice(0,200)}).catch(()=>{}); }catch{} }
+// ---- the presenter minimized the browser: the phone pauses the video, but for the others the show goes on
+function mtShowBg(v){ return !!((document.hidden||(mt&&mt.away))&&!v.ended&&(v.paused||v._stalled)); }
+function mtShowResume(){
+  const p=document.getElementById('mt-show'), v=p&&p.querySelector('video');
+  if(!v||!mt||!mt.show||!mt.show.mine||!v._bg||document.hidden) return;
+  v._bg=false;
+  const s=mt.show; if(!s.playing) return;
+  const rate=MT_RATES.includes(+s.rate)?+s.rate:1;
+  let want=s.t+Math.max(0,Date.now()/1000+(mt.showSkew||0)-(s.at||Date.now()/1000))*rate;
+  if(isFinite(v.duration)&&v.duration) want=Math.min(want,v.duration-0.1);
+  try{ v.currentTime=want; }catch{}
+  if(v.paused) v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{});
+    if(!p.querySelector('[data-mt-sound]')) p.insertAdjacentHTML('beforeend',`<button class="mt-ghost mt-sound" type="button" data-mt-sound>🔊 ${esc(mtt('soundOn'))}</button>`); });
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) mtShowResume(); });
 function mtShowApply(show,now){
   if(!mt||mt.phase!=='in') return;
   const grid=document.getElementById('mt-grid'); if(!grid) return;
   let panel=document.getElementById('mt-show');
   if(!show){ if(panel){panel.remove(); mtLayout(); grid.classList.toggle('mt-has-screen',!!grid.querySelector('.mt-screen'));} mt.show=null; mtIosShowMic(false); if(mt.showNote||mt.lowSent) mtShowState2(''); mtCamLight(); for(const id of Object.keys(mt.pcs)) mtTile(id); return; }
   const skew=(now||Date.now()/1000)-Date.now()/1000;           // server clock minus this device's clock
+  mt.showSkew=skew;
   const fresh=!mt.show||mt.show.src!==show.src||mt.show.title!==show.title||!panel;
   if(!fresh&&mt.show.v===show.v&&show.mine) return;             // the presenter's own video is the source of truth
   mt.show=show;
@@ -628,7 +644,9 @@ function mtShowApply(show,now){
     if(show.mine){
       // play / pause / seek of THIS video only: once another lesson is chosen, a late event of the old one must not bring it back
       const mySrc=show.src;
-      const push=()=>{ clearTimeout(panel._tm); panel._tm=setTimeout(()=>{ if(mt&&mt.show&&v.isConnected&&mt.show.src===mySrc&&(!mt.showNext||mt.showNext===mySrc)) mtShowSend(mtShowState(v)); },150); };
+      // a pause made by the phone itself (the presenter minimized the browser to open a map, a messenger …) is not sent:
+      // the others keep watching by the server's clock and the presenter's video catches up on return (mtShowResume)
+      const push=()=>{ clearTimeout(panel._tm); panel._tm=setTimeout(()=>{ if(mt&&mt.show&&v.isConnected&&mt.show.src===mySrc&&(!mt.showNext||mt.showNext===mySrc)){ if(mtShowBg(v)){ v._bg=true; return; } mtShowSend(mtShowState(v)); } },v.paused&&!v.ended?700:150); };
       // the presenter's video waiting for data counts as a pause for everyone (otherwise the others ran ahead and were
       // later thrown back — the «repeats»); a reminder every 15 s keeps everyone on the same second
       ['play','pause','seeked','ended','ratechange'].forEach(ev=>v.addEventListener(ev,push));
