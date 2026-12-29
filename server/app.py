@@ -501,6 +501,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(200, self.quiz.create_link(sess, self.bearer(), data))
             if method == 'POST' and name == 'test-submit':
                 return self.send_json(200, self.quiz.submit(data))
+            if method == 'POST' and name == 'test-watch':      # invitation video: how far the person watched
+                return self.send_json(200, self.quiz.watch(data))
             if method == 'GET' and name == 'lessons':       # the admin's own cabinet also sees the unpublished drafts
                 return self.send_json(200, self.admin.lessons(public=True, preview=bool(sess and sess['admin'])))
             if method == 'POST' and name == 'sponsor-ask':

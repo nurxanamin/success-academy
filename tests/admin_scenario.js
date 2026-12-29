@@ -119,12 +119,12 @@
 
       go('lessons');
       await until(() => $$('.lesson').length);
-      check('lessons: 33 lessons + the exam + 6 technical slots listed', $$('.lesson').length === 40, $$('.lesson').length);
-      check('lessons: test steps need no video', $$('.lesson')[0].textContent.includes('video tələb olunmur'));
+      check('lessons: 3 invitation videos + 33 lessons + the exam + 6 technical slots listed', $$('.lesson').length === 43 && !!$('.reels-head') && !!$('[data-up-video="r3"]'), $$('.lesson').length);
+      check('lessons: test steps need no video', $$('.lesson')[3].textContent.includes('video tələb olunmur'));
       check('lessons: uploaded material visible', /Təqdimat\.pdf/.test($('#l-body').textContent));
       check('lessons: uploads wait as drafts (explained at the top)', !!$('.draft-note') && !$('.draft-bar'));
       { const blocks = $$('#l-body > .lesson, #l-body > .exam-head, #l-body > .tech-head'), iExam = blocks.indexOf($('.exam-head')), iM27 = blocks.indexOf($('[data-up-video="m27"]')?.closest('.lesson'));
-        check('lessons: the exam block sits between module 27 and the technical knowledge', iExam > iM27 && iExam < blocks.indexOf($('.tech-head')) && !!$('.exam-block [data-up-cover="exam"]') && /\/img\/exam\/\w\w\.jpg$/.test($('.exam-block .cover-thumb img')?.src || ''), iM27 + ' / ' + iExam);
+        check('lessons: the exam block sits between module 27 and the technical knowledge', iExam > iM27 && iExam < blocks.indexOf($('.tech-head:not(.reels-head)')) && !!$('.exam-block [data-up-cover="exam"]') && /\/img\/exam\/\w\w\.jpg$/.test($('.exam-block .cover-thumb img')?.src || ''), iM27 + ' / ' + iExam);
         await until(() => $('.exam-nums')); $('[data-exam-toggle]').click(); await until(() => $$('.exam-qs > li').length);
         check('lessons: the exam questions with the correct answers', $$('.exam-qs > li').length === 30 && $$('.exam-qs li.ok').length === 30 && /26/.test($('.exam-nums').textContent));
         $('[data-exam-toggle]').click(); await wait(30); }

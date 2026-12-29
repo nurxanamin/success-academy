@@ -579,6 +579,49 @@
       closeModal(); await wait(100);
       check('send-test: link listed as waiting', await until(() => /Ожидает|Gözləyir|Pending|Bekliyor/.test($('#app').textContent)), ($('#app table')?.textContent || 'NO TABLE: ' + $('#app').textContent.slice(-200)));
     }
+    if (phase === 'reels-home') {
+      await until(() => web.ready && activeMember());
+      setPage('dashboard'); await wait(100);
+      const cards = await until(() => $$('.reels .reel').length === 3 && $$('.reels .reel'));
+      check('reels: three invitation videos on the home page', !!cards);
+      check('reels: «Последние результаты» and «Готовность разделов» are gone', !/Готовность разделов/.test($('#app').textContent) && !$('.two.section'));
+      const r3 = await until(() => $('.reel[data-reel="3"] video.reel-video'));
+      check('reels: uploaded video shown in its window', r3 && /r3\.mp4/.test(r3.getAttribute('src')), r3?.outerHTML.slice(0, 150));
+      check('reels: a window without a video cannot send', $('.reel[data-reel="1"] .reel-send')?.disabled === true);
+      $('.reel[data-reel="3"] .reel-send').click();
+      const url = await until(() => $('.modal .linktext')?.textContent);
+      check('reels: personal link created', url && /#take=/.test(url), url);
+      check('reels: WhatsApp and Telegram buttons', !!$('.modal a[href^="https://wa.me/"]') && !!$('.modal a[href^="https://t.me/share/"]'));
+      results.push({ name: 'reel-link', ok: true, detail: url || '' });
+      closeModal();
+    }
+    if (phase === 'take-reel') {
+      const video = await until(() => $('.reel-take video.reel-video'));
+      check('reel candidate: sees the video first', !!video);
+      check('reel candidate: no test questions yet, no cabinet menu', !$('input[name=quiz]') && !$('.sidebar, nav.menu, #nav'));
+      $('.reel-go').click();
+      const first = await until(() => $('input[name=quiz]'));
+      check('reel candidate: the button opens the test', !!first);
+      for (let i = 0; i < 4; i++) { $('input[name=quiz][value="3"]').click(); $('button[onclick="nextQuestion()"]').click(); await wait(30); }
+      const form = await until(() => $('form[onsubmit^="submitCandidate"]'));
+      const phone = form && form.elements.phone;
+      check('reel candidate: phone field, required', phone && phone.required && phone.type === 'tel');
+      fill(form, { name: 'Видео Кандидат', phone: '+994 55 123 45 67' });
+      form.querySelector('input[type=checkbox]').checked = true;
+      form.requestSubmit();
+      check('reel candidate: confirmation shown', await until(() => /✓/.test($('#app').textContent)), $('#app').textContent.slice(0, 150));
+    }
+    if (phase === 'see-reel') {
+      await until(() => web.ready && activeMember());
+      setPage('results'); await wait(100);
+      const row = await until(() => $$('#app tbody tr').find(tr => tr.textContent.includes('Видео Кандидат')));
+      check('reel result: phone in its own column', row && row.querySelector('.rs-phone a[href="tel:+994551234567"]'), row?.innerHTML.slice(0, 300));
+      check('reel result: which video', row && /🎬/.test(row.textContent) && row.textContent.includes(reelt('r3')), row?.textContent);
+      check('reel result: header «Телефон»', $$('#app thead th').length === 6);
+      setPage('dashboard'); await wait(100);
+      const w = await until(() => $$('.reel-watch tbody tr').find(tr => tr.textContent.includes('Видео Кандидат')));
+      check('reel watch: the sender sees the link opened and the test taken', w && !!w.querySelector('.reel-bar') && /16\/16/.test(w.textContent) && w.textContent.includes(reelt('r3')), w?.textContent || $('.reel-watch')?.textContent);
+    }
     if (phase === 'take-online') {
       const first = await until(() => $('input[name=quiz]'));
       check('candidate: test opens on another device', !!first);

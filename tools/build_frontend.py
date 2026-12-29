@@ -151,7 +151,7 @@ function onlineRefresh(key,path,map){
 const testNameRu=id=>(initialTests.find(t=>t.id===Number(id))||{}).name||'';
 function visibleResults(){
   if(!online) return state.results.filter(r=>currentOwner(r));
-  onlineRefresh('results','test-results',d=>d.rows.map(r=>({id:'s'+r.id,token:'',testId:r.testId,testName:testNameRu(r.testId),name:r.name,phone:r.phone,
+  onlineRefresh('results','test-results',d=>d.rows.map(r=>({id:'s'+r.id,token:'',testId:r.testId,testName:testNameRu(r.testId),reel:r.reel||0,name:r.name,phone:r.phone,
     answers:r.answers.map(a=>({question:a.question,option:a.option,score:a.score})),score:r.score,max:r.max,owner:'',created:r.createdAt})).reverse());
   return web.results||[];
 }
@@ -166,7 +166,7 @@ function loadServerTake(token){
   if(web.takePending!==token){
     web.takePending=token;
     callApi('test-take?token='+encodeURIComponent(token))
-      .then(d=>web.serverLinks.set(token,{token,testId:d.testId,used:d.used,server:true}))
+      .then(d=>web.serverLinks.set(token,{token,testId:d.testId,used:d.used,reel:d.reel||0,server:true}))
       .catch(()=>web.badTakes.add(token))
       .finally(()=>{web.takePending=null;if(new URLSearchParams(location.hash.slice(1)).get('take')===token) render();});
   }
@@ -847,8 +847,8 @@ function lessonMaterials(key) {""",
     ('<input type="checkbox" required style="margin-top:2px">Я согласен(на) передать ответы и контактные данные отправителю ссылки для обратной связи.</label>',
      '<input type="checkbox" required style="margin-top:2px">Я согласен(на) передать свои ответы и имя отправителю ссылки для обратной связи.</label>'),
     ("<p>${esc(tx('success'))}</p><button class=\"btn ghost\" onclick=\"location.hash='';render()\">${esc(translatedText('В кабинет'))}</button></div></div>", "<p>${esc(tx('success'))}</p></div></div>"),
-    ("name:form.name.value.trim(),phone:form.phone.value.trim(),answers,score", "name:form.name.value.trim(),phone:'',answers,score"),
-    ("name:form.name.value.trim(),phone:form.phone.value.trim(),consent:true", "name:form.name.value.trim(),phone:'',consent:true"),
+    ("name:form.name.value.trim(),phone:form.phone.value.trim(),answers,score", "name:form.name.value.trim(),phone:(form.elements.phone?form.elements.phone.value.trim():''),answers,score"),
+    ("name:form.name.value.trim(),phone:form.phone.value.trim(),consent:true", "name:form.name.value.trim(),phone:(form.elements.phone?form.elements.phone.value.trim():''),consent:true"),
     # 67. Online meeting, organiser only: «После: <lesson>» buttons in the top bar open a text only the organiser sees
     #     (to read aloud after that lesson). Code and styles: tools/patches/meet_scripts.{js,css}.
     ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'meet_scripts.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
@@ -892,6 +892,14 @@ function lessonMaterials(key) {""",
     ('</style>', (ROOT / 'tools' / 'patches' / 'version_check.css').read_text(encoding='utf-8') + '</style>', 1),
     # 70. Module 19 in Turkish: «Duplikasyon» renamed to «Kopyalama» (matches the new cover).
     ("['Дубликация','Duplikasiya','Duplication','Duplikasyon']", "['Дубликация','Duplikasiya','Duplication','Kopyalama']", 1),
+    # 72. Home page: three invitation videos (reels) instead of «Последние результаты» and «Готовность разделов»;
+    #     a link from a video opens only that video and «Пройти тест», the test asks name, surname and phone.
+    #     «Результаты тестирования» get a «Телефон» column and the video the person watched. Code: tools/patches/reels.{js,css}.
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'reels.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    ('</style>', (ROOT / 'tools' / 'patches' / 'reels.css').read_text(encoding='utf-8') + '</style>', 1),
+    ('<div class="two section"><div class="card"><div class="row"><h2>${esc(tx(\'recent\'))}</h2><button class="btn ghost sm" onclick="setPage(\'results\')">Все отчёты →</button></div>${rs.length?`<div class="tablewrap"><table class="tabled"><thead><tr><th>Кандидат</th><th>Тест</th><th>Балл</th><th></th></tr></thead><tbody>${rs.slice().reverse().slice(0,6).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.testName)}</td><td><b>${r.score}/${r.max}</b></td><td><button class="btn sm ghost" onclick="openReport(\'${esc(r.id)}\')">Открыть</button></td></tr>`).join(\'\')}</tbody></table></div>`:`<div class="empty">Нет анкет. В разделе «Тесты» создайте ссылку на тест и пройдите её для проверки механики.</div>`}</div><div class="card"><h2>Готовность разделов</h2>${state.tests.map(t=>`<div style="margin-bottom:17px"><div class="row small" style="margin-bottom:9px"><b>${esc(t.name)}</b><span class="chip ${t.active?\'green\':\'orange\'}">${t.active?\'В демо доступен\':\'Черновик\'}</span></div><div class="progress"><div style="width:${t.active?\'100\':\'0\'}%"></div></div><div class="micro muted" style="margin-top:5px">${t.questions.length} ${ruQuestions(t.questions.length)} · до ${maxScore(t)} баллов</div></div>`).join(\'\')}</div></div>', '${renderReels()}', 1),
+    ('<th>Кандидат</th><th>Тест</th><th>Дата</th><th>Баллы</th><th></th></tr></thead><tbody>${rs.slice().reverse().map(r=>`<tr><td><b>${esc(r.name)}</b><div class="micro muted">${esc(r.phone)}</div></td><td>${esc(r.testName)}</td>', '<th>Кандидат</th><th>Телефон</th><th>Тест</th><th>Дата</th><th>Баллы</th><th></th></tr></thead><tbody>${rs.slice().reverse().map(r=>`<tr><td><b>${esc(r.name)}</b></td><td class="rs-phone">${r.phone&&r.phone!==\'—\'?`<a href="tel:${esc(String(r.phone).replace(/[^+\\d]/g,\'\'))}" data-preserve>${esc(r.phone)}</a>`:\'—\'}</td><td>${esc(r.testName)}${typeof reelTag===\'function\'?reelTag(r):\'\'}</td>', 1),
+    ('<div class="muted small">${esc(r.phone)} · ${fmtDate(r.created)}</div><div class="small muted" style="margin-top:4px">${esc(r.testName)}</div>', '<div class="muted small"><span data-preserve>${esc(r.phone)}</span> · ${fmtDate(r.created)}</div><div class="small muted" style="margin-top:4px">${esc(r.testName)}${typeof reelTag===\'function\'?reelTag(r):\'\'}</div>', 1),
 ]
 
 

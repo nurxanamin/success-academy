@@ -18,6 +18,8 @@ TESTS = {
                                          [4, 3, 2, 1], [4, 3, 2, 1], [4, 3, 2, 1], [4, 3, 2, 1]]},   # q8: 2 000 / 1 000 / 500 / 200 $ since 2026-12-15
 }
 
+REELS = (0, 1, 2, 3)    # 1 network entrepreneurs, 2 ordinary people, 3 students (videos: lesson keys r1..r3)
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS test_links (
   id              INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -68,6 +70,16 @@ class Quiz:
             if 'self_take' not in {r[1] for r in conn.execute('PRAGMA table_info(test_links)')}:
                 conn.execute('ALTER TABLE test_links ADD COLUMN self_take INTEGER NOT NULL DEFAULT 0')
                 conn.commit()
+            if 'reel' not in {r[1] for r in conn.execute('PRAGMA table_info(test_links)')}:
+                # a link sent from a home-page invitation video (1..3): the person watches it first, then takes the test
+                conn.execute('ALTER TABLE test_links ADD COLUMN reel INTEGER NOT NULL DEFAULT 0')
+                conn.commit()
+            if 'watch_pct' not in {r[1] for r in conn.execute('PRAGMA table_info(test_links)')}:
+                # how far the person watched the invitation video (0..100), when they opened it, when last seen watching
+                conn.execute('ALTER TABLE test_links ADD COLUMN watch_pct INTEGER NOT NULL DEFAULT 0')
+                conn.execute('ALTER TABLE test_links ADD COLUMN opened_at TEXT')
+                conn.execute('ALTER TABLE test_links ADD COLUMN watched_at TEXT')
+                conn.commit()
         finally:
             conn.close()
 
@@ -96,6 +108,9 @@ class Quiz:
         test_id = body.get('testId')
         if test_id not in TESTS:
             raise ApiError(400, 'badForm')
+        reel = body.get('reel') or 0
+        if reel not in REELS or (reel and test_id != 1):
+            raise ApiError(400, 'badForm')
         req = request_key(body, 'requestKey')
         with transaction(self.db) as conn:
             member, issuer = self._sender(conn, sess, bearer)
@@ -103,9 +118,9 @@ class Quiz:
             if same:
                 return {'token': same['token']}
             token = secrets.token_urlsafe(18)
-            conn.execute('INSERT INTO test_links (token, test_id, owner_member_id, issuer, request_key, created_at, self_take) '
-                         'VALUES (?,?,?,?,?,?,?)', (token, test_id, member['id'] if member else None, issuer, req, now_iso(),
-                                                    1 if body.get('self') is True and member else 0))
+            conn.execute('INSERT INTO test_links (token, test_id, owner_member_id, issuer, request_key, created_at, self_take, reel) '
+                         'VALUES (?,?,?,?,?,?,?,?)', (token, test_id, member['id'] if member else None, issuer, req, now_iso(),
+                                                      1 if body.get('self') is True and member else 0, reel))
             if member:
                 conn.execute('UPDATE members SET last_active_at = ? WHERE id = ?', (now_iso(), member['id']))
             return {'token': token}
@@ -114,9 +129,17 @@ class Quiz:
         conn = connect(self.db)
         try:
             member, issuer = self._sender(conn, sess, bearer)
-            rows = conn.execute('SELECT * FROM test_links WHERE issuer = ? ORDER BY id DESC LIMIT 200', (issuer,)).fetchall()
-            return {'rows': [{'token': r['token'], 'testId': r['test_id'], 'createdAt': r['created_at'], 'used': bool(r['used_at'])}
-                             for r in rows]}
+            rows = conn.execute('''SELECT l.*, r.candidate_name, r.score, r.max_score FROM test_links l
+                                   LEFT JOIN test_results r ON r.link_id = l.id WHERE l.issuer = ? ORDER BY l.id DESC LIMIT 200''',
+                                (issuer,)).fetchall()
+            out = []
+            for r in rows:
+                row = {'token': r['token'], 'testId': r['test_id'], 'createdAt': r['created_at'], 'used': bool(r['used_at']), 'reel': r['reel']}
+                if r['reel']:
+                    row.update(watchPct=r['watch_pct'], openedAt=r['opened_at'], watchedAt=r['watched_at'], usedAt=r['used_at'],
+                               name=r['candidate_name'] or '', score=r['score'], max=r['max_score'])
+                out.append(row)
+            return {'rows': out}
         finally:
             conn.close()
 
@@ -124,7 +147,7 @@ class Quiz:
         conn = connect(self.db)
         try:
             member, issuer = self._sender(conn, sess, bearer)
-            rows = conn.execute("""SELECT r.* FROM test_results r JOIN test_links l ON l.id = r.link_id
+            rows = conn.execute("""SELECT r.*, l.reel FROM test_results r JOIN test_links l ON l.id = r.link_id
                                    WHERE l.issuer = ? AND r.owner_hidden = 0 ORDER BY r.id DESC LIMIT 500""", (issuer,)).fetchall()
             return {'rows': [self.result_row(r) for r in rows]}
         finally:
@@ -149,9 +172,23 @@ class Quiz:
         conn = connect(self.db)
         try:
             link = self._link(conn, token)
-            return {'testId': link['test_id'], 'used': bool(link['used_at'])}
+            return {'testId': link['test_id'], 'used': bool(link['used_at']), 'reel': link['reel']}
         finally:
             conn.close()
+
+    def watch(self, body) -> dict:
+        """The person who opened an invitation-video link reports how far they watched (the sender sees it)."""
+        pct = body.get('pct')
+        if not isinstance(pct, int) or isinstance(pct, bool) or not 0 <= pct <= 100:
+            raise ApiError(400, 'badForm')
+        with transaction(self.db) as conn:
+            link = self._link(conn, body.get('token'))
+            if not link['reel']:
+                raise ApiError(400, 'badForm')
+            now = now_iso()
+            conn.execute('UPDATE test_links SET watch_pct = MAX(watch_pct, ?), opened_at = COALESCE(opened_at, ?), watched_at = ? '
+                         'WHERE id = ?', (pct, now, now, link['id']))
+        return {'ok': True}
 
     @staticmethod
     def _link(conn, token):
@@ -176,6 +213,8 @@ class Quiz:
             link = self._link(conn, body.get('token'))
             if link['used_at']:
                 raise ApiError(409, 'inviteUsed')
+            if link['reel'] and len(phone) < 5:               # after an invitation video the phone is required
+                raise ApiError(400, 'badForm')
             table = TESTS[link['test_id']]['scores']
             if not isinstance(picks, list) or len(picks) != len(table) or \
                     any(not isinstance(p, int) or isinstance(p, bool) or not 0 <= p < len(row) for p, row in zip(picks, table)):
@@ -201,7 +240,7 @@ class Quiz:
     def result_row(r, sender=None) -> dict:
         data = {'id': r['id'], 'testId': r['test_id'], 'testName': TESTS[r['test_id']]['name'], 'name': r['candidate_name'],
                 'phone': r['candidate_phone'], 'answers': json.loads(r['answers']), 'score': r['score'], 'max': r['max_score'],
-                'lang': r['lang'], 'createdAt': r['created_at']}
+                'lang': r['lang'], 'createdAt': r['created_at'], 'reel': (r['reel'] or 0) if 'reel' in r.keys() else 0}
         if sender is not None:
             data['sender'] = sender
         return data
@@ -218,8 +257,8 @@ class Quiz:
         if text:
             where.append('(fold(r.candidate_name) LIKE ? OR fold(r.candidate_phone) LIKE ? OR fold(m.last_name) LIKE ? OR fold(m.first_name) LIKE ?)')
             args += [f'%{text}%'] * 4
-        sql = """SELECT r.*, m.id AS m_id, m.last_name, m.first_name, m.middle_name FROM test_results r
-                 LEFT JOIN members m ON m.id = r.owner_member_id"""
+        sql = """SELECT r.*, l.reel, m.id AS m_id, m.last_name, m.first_name, m.middle_name FROM test_results r
+                 LEFT JOIN test_links l ON l.id = r.link_id LEFT JOIN members m ON m.id = r.owner_member_id"""
         if where:
             sql += ' WHERE ' + ' AND '.join(where)
         conn = connect(self.db)
@@ -240,8 +279,9 @@ class Quiz:
     def admin_result(self, result_id: int) -> dict:
         conn = connect(self.db)
         try:
-            r = conn.execute("""SELECT r.*, m.id AS m_id, m.last_name, m.first_name, m.middle_name FROM test_results r
-                                LEFT JOIN members m ON m.id = r.owner_member_id WHERE r.id = ?""", (result_id,)).fetchone()
+            r = conn.execute("""SELECT r.*, l.reel, m.id AS m_id, m.last_name, m.first_name, m.middle_name FROM test_results r
+                                LEFT JOIN test_links l ON l.id = r.link_id LEFT JOIN members m ON m.id = r.owner_member_id
+                                WHERE r.id = ?""", (result_id,)).fetchone()
         finally:
             conn.close()
         if not r:

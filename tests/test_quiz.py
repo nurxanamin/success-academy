@@ -70,7 +70,7 @@ class QuizTest(unittest.TestCase):
     def test_02_take_and_server_side_score(self):
         token = self.link(self.b, 1, 'take-1')
         anon = Client(self.base)                                # candidate on another device, no cookies
-        self.assertEqual(anon.api('test-take?token=' + token), (200, {'testId': 1, 'used': False}))
+        self.assertEqual(anon.api('test-take?token=' + token), (200, {'testId': 1, 'used': False, 'reel': 0}))
         self.assertEqual(anon.api('test-take?token=nope-nope-nope'), (404, {'error': 'invalidReferral'}))
         # the browser cannot set the score: 'score' fields in texts are ignored
         st, d = self.submit(token, D4, texts=[{'q': 'Sual', 'o': 'D', 'score': 99}] * 4)
@@ -133,6 +133,36 @@ class QuizTest(unittest.TestCase):
         self.admin.call(f'/api/admin/members/{c_id}', body={'status': 'blocked'})
         self.assertEqual(self.c.api('test-links', {'testId': 1, 'requestKey': 'blk'}, bearer=self.c.issuer)[0], 403)
         self.admin.call(f'/api/admin/members/{c_id}', body={'status': 'active'})
+
+    def test_08_invitation_video_link(self):
+        # a link from a home-page video (reel 1..3): only with the compliance test, the phone is required
+        self.assertEqual(self.b.api('test-links', {'testId': 2, 'reel': 1, 'requestKey': 'r-bad'}, bearer=self.b.issuer)[1], {'error': 'badForm'})
+        self.assertEqual(self.b.api('test-links', {'testId': 1, 'reel': 4, 'requestKey': 'r-bad2'}, bearer=self.b.issuer)[1], {'error': 'badForm'})
+        st, d = self.b.api('test-links', {'testId': 1, 'reel': 3, 'requestKey': 'r-ok'}, bearer=self.b.issuer)
+        self.assertEqual(st, 200, d)
+        token = d['token']
+        self.assertEqual(Client(self.base).api('test-take?token=' + token), (200, {'testId': 1, 'used': False, 'reel': 3}))
+        # the sender sees how far the person watched the video: not opened -> opened -> 50 % -> to the end (never goes back)
+        mine = lambda: next(x for x in self.b.api('test-links', bearer=self.b.issuer)[1]['rows'] if x['token'] == token)
+        self.assertEqual((mine()['openedAt'], mine()['watchPct']), (None, 0))
+        anon = Client(self.base)
+        for pct, want in ((0, 0), (50, 50), (30, 50), (100, 100)):
+            self.assertEqual(anon.api('test-watch', {'token': token, 'pct': pct}), (200, {'ok': True}))
+            self.assertEqual(mine()['watchPct'], want)
+        self.assertTrue(mine()['openedAt'])
+        for bad in (101, -1, '50', True):
+            self.assertEqual(anon.api('test-watch', {'token': token, 'pct': bad})[0], 400)
+        plain = self.link(self.b, 1, 'no-reel')
+        self.assertEqual(anon.api('test-watch', {'token': plain, 'pct': 10})[0], 400)    # only invitation-video links
+        self.assertNotIn('watchPct', next(x for x in self.b.api('test-links', bearer=self.b.issuer)[1]['rows'] if x['token'] == plain))
+        self.assertEqual(self.submit(token, D4, phone=''), (400, {'error': 'badForm'}))
+        self.assertEqual(self.submit(token, D4, phone='+7 701', name='Студент Бір')[0], 200)
+        r = next(x for x in self.b.api('test-results', bearer=self.b.issuer)[1]['rows'] if x['name'] == 'Студент Бір')
+        self.assertEqual((r['phone'], r['reel'], r['score']), ('+7 701', 3, 16))
+        a = next(x for x in self.admin.call('/api/admin/test-results')[1]['rows'] if x['name'] == 'Студент Бір')
+        self.assertEqual((a['phone'], a['reel']), ('+7 701', 3))
+        self.assertEqual(self.admin.call('/api/admin/test-results/%d' % a['id'])[1]['reel'], 3)
+        self.assertEqual((mine()['reel'], mine()['name'], mine()['score'], mine()['max']), (3, 'Студент Бір', 16, 16))
 
     def test_99_sender_deletes_a_result_from_own_list(self):
         tok = self.link(self.b, 1, 'del-1')
