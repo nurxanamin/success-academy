@@ -9,6 +9,7 @@
 .reel-empty span{position:relative;padding:8px 14px;background:#0009;border-radius:999px;font-size:14px}
 .reel-send{width:100%;justify-content:center;margin-top:auto}
 .reel-take-media{margin:18px 0 12px}.reel-take .reel-video,.reel-take .reel-empty{max-height:70vh}
+.reel-cta{margin:0 0 12px;color:var(--teal-action);font-weight:800;font-size:17px;line-height:1.35;text-align:center}
 .reel-go{width:100%;justify-content:center;font-size:17px;padding:14px}
 .reel-chip{font-size:12px;white-space:nowrap}
 .rs-phone a{color:inherit;text-decoration:none;white-space:nowrap}

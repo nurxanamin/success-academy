@@ -598,6 +598,8 @@
     if (phase === 'take-reel-lang') {
       const video = await until(() => $('.reel-take video.reel-video'));
       check('reel link language: the video of the link language', video && /r3az\.mp4$/.test(video.src), video?.src);
+      const cta = $('.reel-take .reel-cta');
+      check('reel link: bold teal «take a short test» call under the video', cta && cta.textContent === REEL_TX.az.takeLead && getComputedStyle(cta).fontWeight >= 700 && getComputedStyle(cta).color === 'rgb(0, 116, 124)' && /0, 116, 124/.test(getComputedStyle($('.reel-go')).backgroundImage), cta && cta.textContent + ' ' + getComputedStyle(cta).color);
       check('reel link language: the page too (no language picked before)', state.lang === 'az' && $('.reel-go').textContent.includes(REEL_TX.az.take), state.lang + ' ' + $('.reel-go')?.textContent);
     }
     if (phase === 'take-reel') {
