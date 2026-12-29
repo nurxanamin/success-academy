@@ -370,7 +370,7 @@ function mtDraw(){
   mtTile('me'); mtCtl();
 }
 // the organizer switches the language in the meeting: the cabinet, the meeting buttons and the lesson list follow
-const MT_LANGS=['ru','tr'];
+const MT_LANGS=['ru','tr','az'];
 function mtRelabel(){
   if(!mt||mt.phase!=='in') return;
   const s=mtStage(), tmp=document.createElement('div'); tmp.innerHTML=mtHtml();

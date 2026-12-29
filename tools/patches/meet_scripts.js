@@ -884,7 +884,7 @@ function mtScriptOpen(key){
   const close=mtScEl('button','mt-ghost','✕'); close.type='button'; close.setAttribute('data-mt-script-close',''); close.setAttribute('aria-label',u.close); close.setAttribute('data-mt-sc-focus','close');
   head.append(title,mtScEl('span','mt-script-only',u.only),close);
   const tools=mtScEl('div','mt-script-tools'), langs=mtScEl('span','mt-script-langs'); langs.setAttribute('role','group'); langs.setAttribute('aria-label',u.lang);
-  for(const q of ['ru','tr']){ const b=mtScEl('button','mt-ghost'+(l===q?' on':''),q.toUpperCase()); b.type='button'; b.dataset.mtScLang=q; b.setAttribute('aria-pressed',String(l===q)); b.setAttribute('data-mt-sc-focus','q'+q); b.title=MT_SC_NAMES[q]; langs.append(b); }
+  for(const q of ['ru','tr','az']){ const b=mtScEl('button','mt-ghost'+(l===q?' on':''),q.toUpperCase()); b.type='button'; b.dataset.mtScLang=q; b.setAttribute('aria-pressed',String(l===q)); b.setAttribute('data-mt-sc-focus','q'+q); b.title=MT_SC_NAMES[q]; langs.append(b); }
   const sel=mtScEl('select','mt-script-lang'); sel.setAttribute('aria-label',u.lang); sel.setAttribute('data-mt-sc-focus','lang'); sel.setAttribute('data-mt-sc-lang-pick','');
   for(const q of MT_SC_LANGS){ const o=mtScEl('option',null,MT_SC_NAMES[q]); o.value=q; o.lang=q; o.selected=q===l; sel.append(o); }
   langs.append(sel); tools.append(langs);

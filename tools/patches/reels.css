@@ -18,3 +18,5 @@
 .reel-bar{height:8px;border-radius:4px;background:#e3efed;overflow:hidden;margin:2px 0 4px}
 .reel-bar>div{height:100%;background:#14a38b;border-radius:4px}
 .reel-pct{font-size:13px;font-weight:700;color:#4d6b68}.reel-pct.full{color:#169874}
+
+.reel-watch{margin-bottom:18px}.reel-table td{vertical-align:middle}.reel-when{white-space:nowrap}.reel-time{display:block;font-size:12px;color:var(--muted)}.reel-rep{margin-left:6px;padding:4px 9px}.reel-more{margin-top:10px}

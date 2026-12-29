@@ -155,14 +155,13 @@ class QuizTest(unittest.TestCase):
         plain = self.link(self.b, 1, 'no-reel')
         self.assertEqual(anon.api('test-watch', {'token': plain, 'pct': 10})[0], 400)    # only invitation-video links
         self.assertNotIn('watchPct', next(x for x in self.b.api('test-links', bearer=self.b.issuer)[1]['rows'] if x['token'] == plain))
-        self.assertEqual(self.submit(token, D4, phone=''), (400, {'error': 'badForm'}))
-        self.assertEqual(self.submit(token, D4, phone='+7 701', name='Студент Бір')[0], 200)
+        self.assertEqual(self.submit(token, D4, phone='', name='Студент Бір')[0], 200)      # no phone asked any more
         r = next(x for x in self.b.api('test-results', bearer=self.b.issuer)[1]['rows'] if x['name'] == 'Студент Бір')
-        self.assertEqual((r['phone'], r['reel'], r['score']), ('+7 701', 3, 16))
+        self.assertEqual((r['phone'], r['reel'], r['score']), ('', 3, 16))
         a = next(x for x in self.admin.call('/api/admin/test-results')[1]['rows'] if x['name'] == 'Студент Бір')
-        self.assertEqual((a['phone'], a['reel']), ('+7 701', 3))
+        self.assertEqual((a['phone'], a['reel']), ('', 3))
         self.assertEqual(self.admin.call('/api/admin/test-results/%d' % a['id'])[1]['reel'], 3)
-        self.assertEqual((mine()['reel'], mine()['name'], mine()['score'], mine()['max']), (3, 'Студент Бір', 16, 16))
+        self.assertEqual((mine()['reel'], mine()['name'], mine()['score'], mine()['max'], mine()['resultId']), (3, 'Студент Бір', 16, 16, r['id']))
 
     def test_99_sender_deletes_a_result_from_own_list(self):
         tok = self.link(self.b, 1, 'del-1')

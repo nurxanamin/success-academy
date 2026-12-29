@@ -31,6 +31,8 @@ click(qa('.mt-script-row')[2]); click(qa('.mt-script-row')[4]); R.partner=rows()
 const sel=q('[data-mt-sc-lang-pick]'); sel.value='mn'; sel.dispatchEvent(new Event('change',{bubbles:true}));
 R.mn=q('#mt-script').lang+'|'+rows()+'|'+q('#mt-script-title').textContent+'|'+state.lang+'|'+R.buttons[0]+'='+q('.mt-script-btn').textContent;
 click(q('[data-mt-sc-lang="tr"]')); R.tr=q('#mt-script').lang+'|'+rows()+'|'+q('.mt-script-pick').textContent;
+R.quick=[...document.querySelectorAll('[data-mt-sc-lang]')].map(b=>b.dataset.mtScLang).join(',');
+click(q('[data-mt-sc-lang="az"]')); R.az=q('#mt-script').lang; click(q('[data-mt-sc-lang="tr"]'));
 click(q('[data-mt-script="b4"]')); R.b4=q('#mt-script-title').textContent+'|'+qa('.mt-script-row').length;
 click(q('[data-mt-script="p5"]')); R.again=rows();
 const nm=q('[data-mt-sc-name="c"]'); nm.value='<img src=x onerror="window.bad=1">Ayşe'; nm.dispatchEvent(new Event('input',{bubbles:true}));
@@ -117,6 +119,8 @@ class MeetScripts(unittest.TestCase):
         # the prompts change language, the open situation stays, the room (and the candidate) keep theirs
         self.assertEqual(r['mn'], 'mn|false,false,false,false,true|Эхлэх нөхцөлийг үзүүлсний дараа|ru|Знакомство=Знакомство')
         self.assertEqual(r['tr'], 'tr|false,false,false,false,true|Durumu seçin')
+        self.assertEqual(r['quick'], 'ru,tr,az')
+        self.assertEqual(r['az'], 'az')
         # another step opens from its start
         self.assertEqual(r['b4'], 'Karar Görüşmesi Öncesi|0')
         self.assertEqual(r['again'], 'false,false,false,false,false')

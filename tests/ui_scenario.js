@@ -615,9 +615,8 @@
       check('reel candidate: the button opens the test', !!first);
       for (let i = 0; i < 4; i++) { $('input[name=quiz][value="3"]').click(); $('button[onclick="nextQuestion()"]').click(); await wait(30); }
       const form = await until(() => $('form[onsubmit^="submitCandidate"]'));
-      const phone = form && form.elements.phone;
-      check('reel candidate: phone field, required', phone && phone.required && phone.type === 'tel');
-      fill(form, { name: 'Видео Кандидат', phone: '+994 55 123 45 67' });
+      check('reel candidate: only name and surname asked, no phone', form && !form.elements.phone && !!form.elements.name);
+      fill(form, { name: 'Видео Кандидат' });
       form.querySelector('input[type=checkbox]').checked = true;
       form.requestSubmit();
       check('reel candidate: confirmation shown', await until(() => /✓/.test($('#app').textContent)), $('#app').textContent.slice(0, 150));
@@ -625,13 +624,16 @@
     if (phase === 'see-reel') {
       await until(() => web.ready && activeMember());
       setPage('results'); await wait(100);
-      const row = await until(() => $$('#app tbody tr').find(tr => tr.textContent.includes('Видео Кандидат')));
-      check('reel result: phone in its own column', row && row.querySelector('.rs-phone a[href="tel:+994551234567"]'), row?.innerHTML.slice(0, 300));
+      const row = await until(() => $$('#app table:not(.reel-table) tbody tr').find(tr => tr.textContent.includes('Видео Кандидат')));
       check('reel result: which video', row && /🎬/.test(row.textContent) && row.textContent.includes(reelt('r3')), row?.textContent);
-      check('reel result: header «Телефон»', $$('#app thead th').length === 6);
-      setPage('dashboard'); await wait(100);
+      check('reel result: no phone column', !$$('#app thead th').some(th => /Телефон/.test(th.textContent)) && !$('.rs-phone'));
       const w = await until(() => $$('.reel-watch tbody tr').find(tr => tr.textContent.includes('Видео Кандидат')));
-      check('reel watch: the sender sees the link opened and the test taken', w && !!w.querySelector('.reel-bar') && /16\/16/.test(w.textContent) && w.textContent.includes(reelt('r3')), w?.textContent || $('.reel-watch')?.textContent);
+      check('reel watch: in «Результаты» above the tests, link opened, test taken', w && !!w.querySelector('.reel-bar') && /16\/16/.test(w.textContent) && w.textContent.includes(reelt('r3')) && !!($('.reel-watch').compareDocumentPosition($('#app table:not(.reel-table)')) & Node.DOCUMENT_POSITION_FOLLOWING), w?.textContent || $('.reel-watch')?.textContent);
+      check('reel watch: date with time', /\d\d:\d\d/.test(w?.querySelector('.reel-time')?.textContent || ''));
+      w.querySelector('.reel-rep')?.click(); await wait(100);
+      check('reel watch: «Отчёт →» opens the person\'s report', /Видео Кандидат/.test($('#overlay')?.textContent || ''), ($('#overlay')?.textContent || '').slice(0, 120));
+      closeModal(); setPage('dashboard'); await wait(100);
+      check('reel watch: not on the home page any more', !!$('.reels') && !$('.reel-watch'));
     }
     if (phase === 'take-online') {
       const first = await until(() => $('input[name=quiz]'));

@@ -129,7 +129,7 @@ class Quiz:
         conn = connect(self.db)
         try:
             member, issuer = self._sender(conn, sess, bearer)
-            rows = conn.execute('''SELECT l.*, r.candidate_name, r.score, r.max_score FROM test_links l
+            rows = conn.execute('''SELECT l.*, r.id AS result_id, r.candidate_name, r.score, r.max_score FROM test_links l
                                    LEFT JOIN test_results r ON r.link_id = l.id WHERE l.issuer = ? ORDER BY l.id DESC LIMIT 200''',
                                 (issuer,)).fetchall()
             out = []
@@ -137,7 +137,7 @@ class Quiz:
                 row = {'token': r['token'], 'testId': r['test_id'], 'createdAt': r['created_at'], 'used': bool(r['used_at']), 'reel': r['reel']}
                 if r['reel']:
                     row.update(watchPct=r['watch_pct'], openedAt=r['opened_at'], watchedAt=r['watched_at'], usedAt=r['used_at'],
-                               name=r['candidate_name'] or '', score=r['score'], max=r['max_score'])
+                               name=r['candidate_name'] or '', score=r['score'], max=r['max_score'], resultId=r['result_id'])
                 out.append(row)
             return {'rows': out}
         finally:
@@ -213,8 +213,6 @@ class Quiz:
             link = self._link(conn, body.get('token'))
             if link['used_at']:
                 raise ApiError(409, 'inviteUsed')
-            if link['reel'] and len(phone) < 5:               # after an invitation video the phone is required
-                raise ApiError(400, 'badForm')
             table = TESTS[link['test_id']]['scores']
             if not isinstance(picks, list) or len(picks) != len(table) or \
                     any(not isinstance(p, int) or isinstance(p, bool) or not 0 <= p < len(row) for p, row in zip(picks, table)):

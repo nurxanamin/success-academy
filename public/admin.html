@@ -1541,10 +1541,9 @@ async function loadTests(){
   let d; try{ d = await api('test-results?' + new URLSearchParams(app.testsQuery)); }catch(e){ if($('#r-body')) $('#r-body').innerHTML = `<p class="err">${esc(errText(e))}</p>`; return; }
   if(!$('#r-body')) return;
   $('#r-body').innerHTML = `<p class="small muted">Cəmi ${d.total} nəticə · ${d.openLinks} keçid hələ cavablandırılmayıb</p>` + (!d.rows.length ? '<div class="empty">Hələ test nəticəsi yoxdur. Akademiya saytında «Testlər» bölməsindən keçid yaradıb sınayın.</div>' :
-    `<div class="table-wrap"><table class="users-table"><thead><tr><th>Tarix</th><th>Namizəd</th><th>Telefon</th><th>Test</th><th>Bal</th><th>Testi göndərən</th></tr></thead><tbody>${d.rows.map(r=>
+    `<div class="table-wrap"><table class="users-table"><thead><tr><th>Tarix</th><th>Namizəd</th><th>Test</th><th>Bal</th><th>Testi göndərən</th></tr></thead><tbody>${d.rows.map(r=>
       `<tr class="click" data-result="${r.id}" tabindex="0"><td data-label="Tarix" class="muted">${esc(when(r.createdAt))}</td>
        <td data-label="Namizəd"><span class="name">${esc(r.name)}</span></td>
-       <td data-label="Telefon" data-raw>${r.phone ? `<a href="tel:${esc(String(r.phone).replace(/[^+\d]/g,''))}">${esc(r.phone)}</a>` : '—'}</td>
        <td data-label="Test">${esc(r.testName)}${r.reel ? ` <span class="chip">🎬 <span>${esc(REEL_NAMES[r.reel] || '')}</span></span>` : ''}</td>
        <td data-label="Bal"><b>${r.score} / ${r.max}</b><div class="scorebar" aria-hidden="true"><div style="width:${Math.round(r.score/r.max*100)}%"></div></div></td>
        <td data-label="Göndərən">${r.sender.id ? `<button class="linkish" data-member="${r.sender.id}">${esc(r.sender.name)}</button>` : esc(r.sender.name)}</td></tr>`).join('')}</tbody></table></div>`);
