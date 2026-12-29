@@ -57,6 +57,8 @@ class ReelsUi(unittest.TestCase):
         fragment = link.split('#', 1)[1]
         # sent from an Azerbaijani cabinet, opened in a fresh (private) browser: the Azerbaijani video and page
         self.run_phase(f'{self.base}/academy?l=az&uitest=take-reel-lang#{fragment}', 'candidate-az')
+        # the same in a browser whose cabinet is switched to Russian: the page follows the link, the cabinet keeps Russian
+        self.run_phase(f'{self.base}/academy?l=az&uitest=take-reel-lang#{fragment}', 'owner')
         self.run_phase(f'{self.base}/academy?uitest=take-reel#{fragment}', 'candidate')
         self.run_phase(login + quote('/academy?uitest=see-reel'), 'owner')
 

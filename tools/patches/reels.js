@@ -85,17 +85,17 @@ function reelForm(l){
   nm.insertAdjacentHTML('afterend',`<label class="field"><span>${esc(reelt('phone'))}</span><input name="phone" type="tel" inputmode="tel" required minlength="5" maxlength="40" autocomplete="tel" placeholder="${esc(reelt('phonePh'))}" value="${esc(d.phone||'')}" oninput="if(window.__answerDraft)window.__answerDraft.phone=this.value"></label>`);
   const note=document.querySelector('.page-take .note'); if(note) note.textContent=reelt('lastStep');
 }
-// the language the sender's cabinet was in rides in the link (?l=az): the person gets the video the sender chose —
-// also in a private window or on a phone in another language. The page itself follows it too, unless this browser
-// already has a language picked on the site (read before the page start saves one).
+// the language the sender's cabinet was in rides in the link (?l=az): the person gets the video and the whole page in it —
+// also in a private window, on a phone in another language or in a browser that uses the site in another language.
+// Only this page: the language picked for the cabinet ('academy-lang') stays as it was.
 const REEL_LINK_LANG=(()=>{ try{ return new URLSearchParams(location.search).get('l')||''; }catch{ return ''; } })();   // checked on use: the languages list is completed later
-const REEL_SAVED_LANG=(()=>{ try{ return localStorage.getItem('academy-lang')||''; }catch{ return ''; } })();
 function reelLinkLang(){
-  const ok=uiLanguages.includes(REEL_LINK_LANG);
-  if(!ok) return state.lang;
-  if(!REEL_SAVED_LANG&&!reelLinkLang.done&&state.lang!==REEL_LINK_LANG){ reelLinkLang.done=true; state.lang=REEL_LINK_LANG; try{ save(); localStorage.setItem('academy-lang',state.lang); }catch{} }
+  if(!uiLanguages.includes(REEL_LINK_LANG)) return state.lang;
+  if(state.lang!==REEL_LINK_LANG){ state.lang=REEL_LINK_LANG; try{ document.documentElement.lang=state.lang; }catch{} }
   return REEL_LINK_LANG;
 }
+// a signed-in member opening such a link: the site's switch to the language of their country must not change this page
+if(typeof bdApplyLang==='function'){ const reelBd=bdApplyLang; bdApplyLang=function(...a){ if(/^#take=/.test(location.hash)&&uiLanguages.includes(REEL_LINK_LANG)) return; return reelBd(...a); }; }
 const reelBaseTake=renderPublicTake;
 renderPublicTake=function(token){
   const l=typeof findTestLink==='function'?findTestLink(token):null;

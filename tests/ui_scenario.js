@@ -580,6 +580,7 @@
       check('send-test: link listed as waiting', await until(() => /Ожидает|Gözləyir|Pending|Bekliyor/.test($('#app').textContent)), ($('#app table')?.textContent || 'NO TABLE: ' + $('#app').textContent.slice(-200)));
     }
     if (phase === 'reels-home') {
+      localStorage.setItem('academy-lang', 'ru');   // this browser uses the cabinet in Russian (checked later with an Azerbaijani link)
       await until(() => web.ready && activeMember());
       setPage('dashboard'); await wait(100);
       const cards = await until(() => $$('.reels .reel').length === 3 && $$('.reels .reel'));
@@ -596,11 +597,14 @@
       closeModal();
     }
     if (phase === 'take-reel-lang') {
+      const cabinetLang = localStorage.getItem('academy-lang');
+      await wait(1500);   // after the signed-in member's automatic switch to the language of their country would have run
       const video = await until(() => $('.reel-take video.reel-video'));
       check('reel link language: the video of the link language', video && /r3az\.mp4$/.test(video.src), video?.src);
       const cta = $('.reel-take .reel-cta');
       check('reel link: bold teal «take a short test» call under the video', cta && cta.textContent === REEL_TX.az.takeLead && getComputedStyle(cta).fontWeight >= 700 && getComputedStyle(cta).color === 'rgb(0, 116, 124)' && /0, 116, 124/.test(getComputedStyle($('.reel-go')).backgroundImage), cta && cta.textContent + ' ' + getComputedStyle(cta).color);
-      check('reel link language: the page too (no language picked before)', state.lang === 'az' && $('.reel-go').textContent.includes(REEL_TX.az.take), state.lang + ' ' + $('.reel-go')?.textContent);
+      check('reel link language: the cabinet language is not changed', localStorage.getItem('academy-lang') === cabinetLang, localStorage.getItem('academy-lang'));
+      check('reel link language: the page too', state.lang === 'az' && $('.reel-go').textContent.includes(REEL_TX.az.take), state.lang + ' ' + $('.reel-go')?.textContent);
     }
     if (phase === 'take-reel') {
       const video = await until(() => $('.reel-take video.reel-video'));
