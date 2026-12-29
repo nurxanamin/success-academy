@@ -435,6 +435,56 @@ class MeetTest(unittest.TestCase):
         owner.api('meet/cohost', {'code': code, 'peer': host['peer'], 'target': p['peer'], 'on': False})
         self.assertFalse(pp()['me']['host'])
 
+    def test_11_organiser_gone_5_minutes_the_room_goes_back_to_the_start(self):
+        import sqlite3
+        owner = self.owner()
+        code = self.room(owner)
+        host = owner.api('meet/join', {'code': code})[1]
+        guest = Client(self.base)
+        g = guest.api('meet/join', {'code': code, 'name': 'Ждущий'})[1]
+        gp = lambda: guest.api('meet/poll', {'code': code, 'peer': g['peer'], 'guestKey': g['guestKey'], 'signals': []})
+        show = {'src': '/media/' + 'cd' * 16 + '.mp4', 'title': 'Урок 2', 't': 5, 'playing': True}
+        self.assertEqual(owner.api('meet/show', {'code': code, 'peer': host['peer'], 'show': show})[0], 200)
+        db = sqlite3.connect(str(self.db))
+        gone = lambda: db.execute('SELECT host_gone_at FROM meet_rooms WHERE code = ?', (code,)).fetchone()[0]
+        self.assertIsNone(gone())
+        # the organiser leaves with the video open: the countdown starts, the guest still sees the video
+        self.assertEqual(owner.api('meet/leave', {'code': code, 'peer': host['peer']})[0], 200)
+        self.assertTrue(gone())
+        st, d = gp()
+        self.assertEqual(st, 200)
+        self.assertTrue(d['show'])
+        self.assertTrue(295 <= d['hostGone'] <= 300, d['hostGone'])      # the countdown the guest sees
+        # back within 5 minutes: everything as it was, the countdown is cleared
+        host2 = owner.api('meet/join', {'code': code})[1]
+        self.assertEqual(gp()[0], 200)
+        self.assertIsNone(gone())
+        self.assertTrue(gp()[1]['show'])
+        self.assertIsNone(gp()[1]['hostGone'])
+        # leaves again and stays away more than 5 minutes
+        owner.api('meet/leave', {'code': code, 'peer': host2['peer']})
+        db.execute('UPDATE meet_rooms SET host_gone_at = host_gone_at - 301 WHERE code = ?', (code,))
+        db.commit()
+        self.assertEqual(gp(), (410, {'error': 'meetClosed'}))           # the guest is let out with a note
+        self.assertEqual(gp(), (410, {'error': 'meetClosed'}))           # and does not come back by itself
+        row = db.execute('SELECT showing, host_gone_at FROM meet_rooms WHERE code = ?', (code,)).fetchone()
+        self.assertEqual(row, (None, None))                               # no open video, no countdown
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM meet_peers WHERE room = ?', (code,)).fetchone()[0], 0)
+        # the organiser comes back: an empty room without the old video
+        h3 = owner.api('meet/join', {'code': code})[1]
+        self.assertEqual(h3['peers'], [])
+        st, d = owner.api('meet/poll', {'code': code, 'peer': h3['peer'], 'signals': []})
+        self.assertEqual((st, d['show']), (200, None))
+        # guests who came before the organiser and wait are not let out
+        owner.api('meet/leave', {'code': code, 'peer': h3['peer']})
+        db.execute('UPDATE meet_rooms SET host_gone_at = NULL WHERE code = ?', (code,))
+        db.commit()
+        g2 = guest.api('meet/join', {'code': code, 'name': 'Рано пришёл'})[1]
+        db.execute('UPDATE meet_peers SET joined_at = joined_at - 900 WHERE room = ?', (code,))
+        db.commit()
+        self.assertEqual(guest.api('meet/poll', {'code': code, 'peer': g2['peer'], 'guestKey': g2['guestKey'], 'signals': []})[0], 200)
+        db.close()
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -33,6 +33,8 @@ PEER_TIMEOUT = 40.0           # seconds without a poll: the participant has left
                               # joined again, and everyone's picture broke off for a second; the video itself goes
                               # browser to browser and does not need the server, so a longer wait costs nothing
 AWAY_GRACE = 180.0            # a phone that minimized the browser (WhatsApp, Telegram …) stays in the meeting this long
+HOST_GONE_RESET = 300.0       # the organisers left and none came back this long: the room goes back to the start
+                              # (the shown video / «Сайт» close, the participants are let out with a note)
 STALE_PEER = 600.0            # seconds: a participant not seen this long is removed from every room
 SIGNAL_TTL = 120.0            # undelivered connection messages are dropped after this
 MAX_SIGNAL = 64 * 1024        # one offer / answer / candidate (Safari's descriptions are long)
@@ -68,6 +70,9 @@ class Meet:
             if 'showing' not in {r[1] for r in conn.execute('PRAGMA table_info(meet_rooms)')}:
                 # «Показать материал»: the lesson video everyone in the room watches together, JSON or NULL
                 conn.execute('ALTER TABLE meet_rooms ADD COLUMN showing TEXT')
+            if 'host_gone_at' not in {r[1] for r in conn.execute('PRAGMA table_info(meet_rooms)')}:
+                # when the last organiser left the room (NULL: one is here, or nobody has left)
+                conn.execute('ALTER TABLE meet_rooms ADD COLUMN host_gone_at REAL')
             conn.execute('''CREATE TABLE IF NOT EXISTS meet_peers (
                 room      TEXT NOT NULL REFERENCES meet_rooms(code) ON DELETE CASCADE,
                 peer      TEXT NOT NULL,
@@ -149,19 +154,66 @@ class Meet:
         return row
 
     @staticmethod
-    def _sweep(conn, room=None):
+    def _is_host(conn, room, who, co_host):
+        if co_host:
+            return True
+        r = conn.execute('SELECT owner FROM meet_rooms WHERE code = ?', (room,)).fetchone()
+        return bool(r) and r['owner'] == who
+
+    @classmethod
+    def _host_left(cls, conn, room, now=None):
+        """An organiser's window left the room: if no organiser is in it any more, the 5-minute countdown starts."""
+        r = conn.execute('SELECT owner FROM meet_rooms WHERE code = ?', (room,)).fetchone()
+        if not r:
+            return
+        if not conn.execute('SELECT 1 FROM meet_peers WHERE room = ? AND (who = ? OR co_host = 1)', (room, r['owner'])).fetchone():
+            conn.execute('UPDATE meet_rooms SET host_gone_at = COALESCE(host_gone_at, ?) WHERE code = ?', (now or time.time(), room))
+
+    @classmethod
+    def _drop(cls, conn, room, peer):
+        p = conn.execute('SELECT who, co_host FROM meet_peers WHERE room = ? AND peer = ?', (room, peer)).fetchone()
+        conn.execute('DELETE FROM meet_peers WHERE room = ? AND peer = ?', (room, peer))
+        conn.execute('DELETE FROM meet_signals WHERE room = ? AND (to_peer = ? OR from_peer = ?)', (room, peer, peer))
+        if p and cls._is_host(conn, room, p['who'], p['co_host']):
+            cls._host_left(conn, room)
+
+    @staticmethod
+    def _host_reset(conn, room) -> bool:
+        """No organiser came back within HOST_GONE_RESET: the shown video and «Сайт» close, every participant is let out
+        (told so on the next poll, and does not join again by itself). True when the room was reset."""
+        r = conn.execute('SELECT owner, host_gone_at FROM meet_rooms WHERE code = ?', (room,)).fetchone()
+        if not r or r['host_gone_at'] is None:
+            return False
+        if conn.execute('SELECT 1 FROM meet_peers WHERE room = ? AND (who = ? OR co_host = 1)', (room, r['owner'])).fetchone():
+            conn.execute('UPDATE meet_rooms SET host_gone_at = NULL WHERE code = ?', (room,))     # an organiser is back
+            return False
+        now = time.time()
+        if now - r['host_gone_at'] < HOST_GONE_RESET:
+            return False
+        peers = [x['peer'] for x in conn.execute('SELECT peer FROM meet_peers WHERE room = ?', (room,))]
+        conn.execute('DELETE FROM meet_signals WHERE room = ?', (room,))
+        conn.execute('DELETE FROM meet_peers WHERE room = ?', (room,))
+        conn.execute('DELETE FROM meet_sites WHERE room = ?', (room,))
+        conn.execute('UPDATE meet_rooms SET showing = NULL, host_gone_at = NULL WHERE code = ?', (room,))
+        for p in peers:
+            conn.execute('INSERT INTO meet_signals (room, to_peer, from_peer, kind, data, at) VALUES (?,?,?,?,?,?)',
+                         (room, p, '', 'closed', '{}', now))
+        return True
+
+    @classmethod
+    def _sweep(cls, conn, room=None):
         now = time.time()
         if room:
             gone = [r['peer'] for r in conn.execute('SELECT peer FROM meet_peers WHERE room = ? AND seen_at < ?',
                                                    (room, now - PEER_TIMEOUT))]
             for p in gone:
-                conn.execute('DELETE FROM meet_peers WHERE room = ? AND peer = ?', (room, p))
-                conn.execute('DELETE FROM meet_signals WHERE room = ? AND (to_peer = ? OR from_peer = ?)', (room, p, p))
+                cls._drop(conn, room, p)
         # people who left a room nobody polls any more (the last one closed the tab) stayed listed for ever: gone everywhere
         # after STALE_PEER; their room shows them as away already after PEER_TIMEOUT
         for r in conn.execute('SELECT room, peer FROM meet_peers WHERE seen_at < ?', (now - STALE_PEER,)).fetchall():
-            conn.execute('DELETE FROM meet_peers WHERE room = ? AND peer = ?', (r['room'], r['peer']))
-            conn.execute('DELETE FROM meet_signals WHERE room = ? AND (to_peer = ? OR from_peer = ?)', (r['room'], r['peer'], r['peer']))
+            cls._drop(conn, r['room'], r['peer'])
+        if room:
+            cls._host_reset(conn, room)
         conn.execute('DELETE FROM meet_signals WHERE at < ?', (now - SIGNAL_TTL,))
         conn.execute('DELETE FROM meet_sites WHERE NOT EXISTS (SELECT 1 FROM meet_peers p WHERE p.room = meet_sites.room AND p.peer = meet_sites.peer)')
 
@@ -291,7 +343,7 @@ class Meet:
             row = self._room(conn, body.get('code'))
             if row['owner'] != who:
                 raise ApiError(403, 'restricted')
-            conn.execute('UPDATE meet_rooms SET ended_at = ?, showing = NULL WHERE code = ?', (now_iso(), row['code']))
+            conn.execute('UPDATE meet_rooms SET ended_at = ?, showing = NULL, host_gone_at = NULL WHERE code = ?', (now_iso(), row['code']))
             conn.execute('DELETE FROM meet_sites WHERE room = ?', (row['code'],))
             conn.execute('DELETE FROM meet_peers WHERE room = ?', (row['code'],))
             conn.execute('DELETE FROM meet_signals WHERE room = ?', (row['code'],))
@@ -336,6 +388,7 @@ class Meet:
             if row['ended_at']:
                 raise ApiError(410, 'meetEnded')
             self._sweep(conn, row['code'])
+            row = self._room(conn, row['code'])
             peers = self._peers(conn, row['code'], row['owner'])
             if len(peers) >= MAX_PEERS:
                 raise ApiError(409, 'meetFull')
@@ -353,6 +406,8 @@ class Meet:
         if not isinstance(out, list) or len(out) > MAX_BATCH:
             raise ApiError(400, 'badForm')
         with transaction(self.db) as conn:
+            self._sweep(conn, self._room(conn, body.get('code'))['code'])
+        with transaction(self.db) as conn:
             row = self._room(conn, body.get('code'))
             me = conn.execute('SELECT * FROM meet_peers WHERE room = ? AND peer = ?', (row['code'], peer)).fetchone()
             if row['ended_at']:
@@ -361,6 +416,9 @@ class Meet:
                 # removed by the organiser: this browser does not come back by itself (the note expires with SIGNAL_TTL)
                 if conn.execute("SELECT 1 FROM meet_signals WHERE room = ? AND to_peer = ? AND kind = 'kick'", (row['code'], peer)).fetchone():
                     raise ApiError(410, 'meetKicked')
+                # the organisers left more than 5 minutes ago and the room went back to the start
+                if conn.execute("SELECT 1 FROM meet_signals WHERE room = ? AND to_peer = ? AND kind = 'closed'", (row['code'], peer)).fetchone():
+                    raise ApiError(410, 'meetClosed')
                 raise ApiError(410, 'meetGone')          # timed out or never joined: the browser joins again
             now = time.time()
             # minimized on a phone: kept in the room for AWAY_GRACE even if the phone stops the page for a while
@@ -385,7 +443,9 @@ class Meet:
             mine = self._role(who, me['can_present'], row['owner'], me['co_host'])
             show = self._show_public(row['showing'], who, conn)
             site = self._site_public(conn, row['code'], present, peer)
-        return {'now': time.time(), 'title': row['title'], 'me': mine, 'show': show, 'site': site, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
+        # the organisers left: seconds until the room closes (the participants see a countdown)
+        gone = None if row['host_gone_at'] is None else max(0, round(HOST_GONE_RESET - (time.time() - row['host_gone_at'])))
+        return {'now': time.time(), 'hostGone': gone, 'title': row['title'], 'me': mine, 'show': show, 'site': site, 'peers': peers, 'signals': [{'from': g['from_peer'], 'kind': g['kind'], 'data': json.loads(g['data'])} for g in got]}
 
     # ------------------------------------------------------------ «Показать материал»
     @staticmethod
@@ -634,7 +694,7 @@ class Meet:
         peer = self._peer_id(body)
         with transaction(self.db) as conn:
             code = body.get('code')
-            if isinstance(code, str) and CODE_RE.match(code):
-                conn.execute('DELETE FROM meet_peers WHERE room = ? AND peer = ? AND who = ?', (code, peer, who))
-                conn.execute('DELETE FROM meet_signals WHERE room = ? AND (to_peer = ? OR from_peer = ?)', (code, peer, peer))
+            if isinstance(code, str) and CODE_RE.match(code) and conn.execute(
+                    'SELECT 1 FROM meet_peers WHERE room = ? AND peer = ? AND who = ?', (code, peer, who)).fetchone():
+                self._drop(conn, code, peer)
         return {'ok': True}
