@@ -49,11 +49,14 @@ class ReelsUi(unittest.TestCase):
         st, d = owner.api('owner-profile', dict(profile(1, lastName='Sahib'), sponsorCode='', submissionKey='o', issuerKey=owner.issuer))
         self.assertEqual(st, 200, d)
         self.assertEqual(owner.call('/api/admin/lessons/r3', {'videoUrl': 'https://example.com/r3.mp4', 'lang': 'ru'})[0], 200)
+        self.assertEqual(owner.call('/api/admin/lessons/r3', {'videoUrl': 'https://example.com/r3az.mp4', 'lang': 'az'})[0], 200)
         self.assertEqual(owner.call('/api/admin/drafts/publish-all', {})[0], 200)
         login = f'{self.base}/__test/login?account=owner&admin=1&next='
         data = self.run_phase(login + quote('/academy?uitest=reels-home'), 'owner')
         link = next(r['detail'] for r in data['results'] if r['name'] == 'reel-link')
         fragment = link.split('#', 1)[1]
+        # sent from an Azerbaijani cabinet, opened in a fresh (private) browser: the Azerbaijani video and page
+        self.run_phase(f'{self.base}/academy?l=az&uitest=take-reel-lang#{fragment}', 'candidate-az')
         self.run_phase(f'{self.base}/academy?uitest=take-reel#{fragment}', 'candidate')
         self.run_phase(login + quote('/academy?uitest=see-reel'), 'owner')
 

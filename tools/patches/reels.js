@@ -23,10 +23,10 @@ function reelLessons(then){
   if(!reelLoading&&typeof loadLessons==='function') reelLoading=loadLessons().finally(()=>{ reelLoading=null; if(web.lessons) then(); });
   return false;
 }
-function reelSrc(key){ const l=(web.lessons||{})[key]; const v=l&&typeof lessonVideoFor==='function'?lessonVideoFor(l,state.lang):''; return v?new URL(v,location.href).href:''; }
-function reelPoster(key){ const l=(web.lessons||{})[key]; const c=l&&typeof lessonCoverFor==='function'?lessonCoverFor(l,state.lang):''; return c?new URL(c,location.href).href:''; }
-function reelMedia(key){
-  const v=reelSrc(key), c=reelPoster(key);
+function reelSrc(key,lang){ const l=(web.lessons||{})[key]; const v=l&&typeof lessonVideoFor==='function'?lessonVideoFor(l,lang||state.lang):''; return v?new URL(v,location.href).href:''; }
+function reelPoster(key,lang){ const l=(web.lessons||{})[key]; const c=l&&typeof lessonCoverFor==='function'?lessonCoverFor(l,lang||state.lang):''; return c?new URL(c,location.href).href:''; }
+function reelMedia(key,lang){
+  const v=reelSrc(key,lang), c=reelPoster(key,lang);
   if(v&&REEL_FILE.test(v)) return `<video class="reel-video" controls playsinline preload="metadata" src="${esc(v)}"${c?` poster="${esc(c)}"`:''}></video>`;
   if(v) return `<a class="reel-empty" href="${esc(v)}" target="_blank" rel="noopener">${c?`<img src="${esc(c)}" alt="">`:''}<span>▶ ${esc(reelt('open'))}</span></a>`;
   return `<div class="reel-empty">${c?`<img src="${esc(c)}" alt="">`:''}<span>${esc(reelt('soon'))}</span></div>`;
@@ -56,7 +56,7 @@ function reelIntro(token,l){
   const app=document.getElementById('app');
   if(!reelLessons(()=>renderPublicTake(token))){ app.innerHTML=`<div class="page-take"><div class="takebox"><p role="status">${esc(ui('loading'))}</p></div></div>`; return; }
   const key='r'+l.reel;
-  app.innerHTML=`<div class="page-take"><div class="takebox reel-take"><div class="duo"><div class="brandicon" style="height:34px;width:34px">A</div><div class="micro muted">${esc(ui('academy'))}</div></div><div class="reel-take-media">${reelMedia(key)}</div><p class="muted small">${esc(reelt('takeLead'))}</p><button type="button" class="btn reel-go" onclick="reelStart('${esc(token)}')">${esc(reelt('take'))} →</button></div></div>`;
+  app.innerHTML=`<div class="page-take"><div class="takebox reel-take"><div class="duo"><div class="brandicon" style="height:34px;width:34px">A</div><div class="micro muted">${esc(ui('academy'))}</div></div><div class="reel-take-media">${reelMedia(key,reelLinkLang())}</div><p class="muted small">${esc(reelt('takeLead'))}</p><button type="button" class="btn reel-go" onclick="reelStart('${esc(token)}')">${esc(reelt('take'))} →</button></div></div>`;
   reelTrack(token);
 }
 function reelTrack(token){
@@ -85,10 +85,22 @@ function reelForm(l){
   nm.insertAdjacentHTML('afterend',`<label class="field"><span>${esc(reelt('phone'))}</span><input name="phone" type="tel" inputmode="tel" required minlength="5" maxlength="40" autocomplete="tel" placeholder="${esc(reelt('phonePh'))}" value="${esc(d.phone||'')}" oninput="if(window.__answerDraft)window.__answerDraft.phone=this.value"></label>`);
   const note=document.querySelector('.page-take .note'); if(note) note.textContent=reelt('lastStep');
 }
+// the language the sender's cabinet was in rides in the link (?l=az): the person gets the video the sender chose —
+// also in a private window or on a phone in another language. The page itself follows it too, unless this browser
+// already has a language picked on the site (read before the page start saves one).
+const REEL_LINK_LANG=(()=>{ try{ return new URLSearchParams(location.search).get('l')||''; }catch{ return ''; } })();   // checked on use: the languages list is completed later
+const REEL_SAVED_LANG=(()=>{ try{ return localStorage.getItem('academy-lang')||''; }catch{ return ''; } })();
+function reelLinkLang(){
+  const ok=uiLanguages.includes(REEL_LINK_LANG);
+  if(!ok) return state.lang;
+  if(!REEL_SAVED_LANG&&!reelLinkLang.done&&state.lang!==REEL_LINK_LANG){ reelLinkLang.done=true; state.lang=REEL_LINK_LANG; try{ save(); localStorage.setItem('academy-lang',state.lang); }catch{} }
+  return REEL_LINK_LANG;
+}
 const reelBaseTake=renderPublicTake;
 renderPublicTake=function(token){
   const l=typeof findTestLink==='function'?findTestLink(token):null;
   const d=window.__answerDraft;
+  if(l&&l.reel) reelLinkLang();
   if(l&&l.reel&&!l.used&&!(d&&d.token===token&&d.started)) return reelIntro(token,l);
   const out=reelBaseTake(token);
   try{ reelForm(l); }catch{}

@@ -595,6 +595,11 @@
       results.push({ name: 'reel-link', ok: true, detail: url || '' });
       closeModal();
     }
+    if (phase === 'take-reel-lang') {
+      const video = await until(() => $('.reel-take video.reel-video'));
+      check('reel link language: the video of the link language', video && /r3az\.mp4$/.test(video.src), video?.src);
+      check('reel link language: the page too (no language picked before)', state.lang === 'az' && $('.reel-go').textContent.includes(REEL_TX.az.take), state.lang + ' ' + $('.reel-go')?.textContent);
+    }
     if (phase === 'take-reel') {
       const video = await until(() => $('.reel-take video.reel-video'));
       check('reel candidate: sees the video first', !!video);
