@@ -258,6 +258,20 @@
     }
     if (phase === 'struct-shot') { go('tree'); await until(() => $$('#tree-g .node').length); $('#t-s').click(); app.tree.nodes.forEach(n=>app.treeOpen.add(n.id)); drawStruct(); await wait(100); }
     if (phase === 'newregs-shot') { go('newregs'); await until(() => $('#nr-body .nr-item')); await wait(100); }
+    if (phase === 'career-admin') {
+      openMember(1);
+      const g = await until(() => $$('.cr-admin [data-rank]').length === 11);
+      check('career admin: 11 ranks in the member card', g, $$('.cr-admin [data-rank]').length);
+      $('.cr-admin [data-rank="3"]').click();
+      const on = await until(() => $('.cr-admin [data-rank="3"].on'));
+      check('career admin: a tick gives the certificate', on && /C03-/.test(on.title), on?.title);
+      $('.cr-admin [data-rank="3"]').click();
+      (await until(() => $('.ask-back [data-a="1"]')))?.click();
+      const off = await until(() => $('.cr-admin [data-rank="3"]:not(.on)'));
+      check('career admin: removing the tick (after confirm) deletes it', !!off);
+      setLang('ru'); await wait(200);
+      check('career admin: translated', /Карьерный статус/.test($('#drawer').textContent), $('#drawer h2')?.textContent);
+    }
     if (phase === 'drawer-first') { go('users'); await until(() => $('[data-quick-block]')); openMember(+$('[data-quick-block]').dataset.quickBlock); await until(() => $('.steps-grid')); $('#drawer details').open = true; await wait(100); }
     if (phase === 'dark-shot') { document.documentElement.dataset.theme = 'dark'; go('overview'); await until(() => $('#ov-charts .hb')); await wait(150); }
     if (phase === 'dark-tree') { document.documentElement.dataset.theme = 'dark'; go('tree'); await until(() => $$('#tree-g .node').length); await wait(150); }

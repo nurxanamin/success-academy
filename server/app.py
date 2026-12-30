@@ -25,6 +25,7 @@ from store import ApiError, Store  # noqa: E402
 from admin import COVER_EXT, MATERIAL_EXT, VIDEO_EXT, Admin  # noqa: E402
 from quiz import Quiz  # noqa: E402
 from prodshare import ProdShare  # noqa: E402
+from career import Career  # noqa: E402
 from sponsor import Sponsor  # noqa: E402
 from notices import Notices  # noqa: E402
 from birthday import Birthday  # noqa: E402
@@ -519,6 +520,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(200, self.prodshare.watch(data))
             if method == 'POST' and name == 'product-picks':
                 return self.send_json(200, self.prodshare.pick(data))
+            if name in ('career', 'career/seen'):              # career certificates the admin gave this member
+                member, _ = self.quiz._sender_conn(sess, self.bearer())
+                return self.send_json(200, self.career.mine(member) if method == 'GET' else self.career.seen(member))
             if method == 'GET' and name == 'lessons':       # the admin's own cabinet also sees the unpublished drafts
                 return self.send_json(200, self.admin.lessons(public=True, preview=bool(sess and sess['admin'])))
             if method == 'POST' and name == 'sponsor-ask':
@@ -726,7 +730,7 @@ class Handler(BaseHTTPRequestHandler):
                 if name.startswith('test-results/') and name[13:].isdigit():
                     return self.send_json(200, self.quiz.admin_result(int(name[13:])))
                 if m and m.group(1) == 'members' and m.group(2).isdigit() and not m.group(3):
-                    return self.send_json(200, adm.member(int(m.group(2))))
+                    return self.send_json(200, dict(adm.member(int(m.group(2))), career=self.career.admin_get(int(m.group(2)))))
             elif method == 'POST':
                 if name == 'kb/upload':
                     from urllib.parse import unquote
@@ -788,6 +792,8 @@ class Handler(BaseHTTPRequestHandler):
                         return self.send_json(200, adm.delete_member(int(m.group(2)), acc))
                     if m.group(3) == 'progress':
                         return self.send_json(200, self.learning.admin_set(int(m.group(2)), data, acc))
+                    if m.group(3) == 'career':
+                        return self.send_json(200, self.career.admin_set(int(m.group(2)), data, acc))
                     if m.group(3) == 'access':
                         return self.send_json(200, self.store.create_invitation(
                             sess, None, {'purpose': 'access', 'memberId': int(m.group(2)), 'requestKey': data.get('requestKey')}))
@@ -981,6 +987,7 @@ def make_handler(cfg: Config):
     learning.exam = exam
     quiz.learning = learning
     prodshare = ProdShare(cfg.db, quiz)
+    career = Career(cfg.db)
     mstore = MemberStore(cfg.db)
     optimizer = VideoOptimizer(cfg.db, cfg.media_dir)
     optimizer.start()
@@ -992,7 +999,7 @@ def make_handler(cfg: Config):
                                                 'birthday': birthday, 'billing': billing, 'profile': profile,
                                                 'invites': invites, 'learning': learning, 'auth': auth, 'mstore': mstore,
                                                 'optimizer': optimizer, 'exam': exam, 'linkpacks': linkpacks, 'meet': meet,
-                                                'prodshare': prodshare})
+                                                'prodshare': prodshare, 'career': career})
     return handler
 
 

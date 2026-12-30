@@ -913,6 +913,15 @@ function lessonMaterials(key) {""",
     ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'prodshare.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
     ('</style>', (ROOT / 'tools' / 'patches' / 'prodshare.css').read_text(encoding='utf-8') + '</style>', 1),
     ('${renderReels()}', "${renderReels()}${typeof renderProd==='function'?renderProd():''}", 1),
+    # 77. «Карьера»: menu item under the rewards plan; the career ladder with a certificate above every rank (sample
+    #     for everyone, on the member's name for the ranks the admin ticked) and the rank conditions; a congratulation
+    #     once per new rank. Code: tools/patches/career.{js,css}, server/career.py.
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'career.js').read_text(encoding='utf-8')
+     + "\nconst crBaseRender=render;render=function(...a){ const r=crBaseRender.apply(this,a); if(!/[#&](take|prod|access|privacy|meet|room|join)=/.test(location.hash)) setTimeout(()=>crLoad(),1500); return r; };"
+     + '\nfunction renderPage(){', 1),
+    ('</style>', (ROOT / 'tools' / 'patches' / 'career.css').read_text(encoding='utf-8') + '</style>', 1),
+    ("${navItem('marketing','▥')}", "${navItem('marketing','▥')}${crNav()}", 1),
+    ("case'certificate':return renderCertificate();", "case'certificate':return renderCertificate();case'career':return renderCareer();", 1),
 ]
 
 

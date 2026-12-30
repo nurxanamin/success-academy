@@ -545,5 +545,9 @@
  "3 коротких видео на главной странице кабинета. Партнёр отправляет ссылку, человек смотрит видео, проходит тест на соответствие и пишет имя и телефон. Загружайте отдельно для каждого языка.": "Kabinet bosh sahifasida 3 ta qisqa video. Hamkor havolani yuboradi, inson videoni koʻradi, moslik testidan oʻtadi va ismi hamda telefonini yozadi. Har bir til uchun alohida yuklang.",
  "Для сетевых предпринимателей": "Tarmoq tadbirkorlari uchun",
  "Для тех, кто хочет начать своё дело": "Oʻz ishini boshlamoqchi boʻlganlar uchun",
- "Для студентов": "Talabalar uchun"
+ "Для студентов": "Talabalar uchun",
+ "Отметьте статус — в кабинете участника появится сертификат на его имя. Если снять отметку, сертификат удаляется.": "Maqomni belgilang — ishtirokchining kabinetida uning nomiga sertifikat paydo bo‘ladi. Belgini olib tashlasangiz, sertifikat o‘chiriladi.",
+ "Удалить карьерный сертификат?": "Martaba sertifikati o‘chirilsinmi?",
+ "Сертификат удалён": "Sertifikat o‘chirildi",
+ "Сертификат выдан": "Sertifikat berildi"
 }

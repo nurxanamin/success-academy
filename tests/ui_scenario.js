@@ -668,6 +668,42 @@
       results.push({ name: 'prod-link', ok: true, detail: url || '' });
       closeModal();
     }
+    if (phase === 'career') {
+      await until(() => web.ready && activeMember());
+      await until(() => { if (state.lang !== 'ru') setLanguage('ru'); return state.lang === 'ru'; });
+      const nav = $$('.navbutton').find(b => /Карьера/.test(b.textContent));
+      check('career: menu item right under the rewards plan', !!nav && /План вознаграждения/.test(nav.previousElementSibling?.textContent || ''), nav?.previousElementSibling?.textContent);
+      const cg = await until(() => $('.modal .cr-big svg'));
+      check('career: congratulation once for the new rank, on the member name', !!cg && /Gold Star/.test($('#overlay').textContent) && /Sahib/.test(cg.textContent), ($('#overlay')?.textContent || '').slice(0, 160));
+      closeModal();
+      nav.click();
+      await until(() => $('.cr-ladder'));
+      const cols = $$('.cr-col');
+      check('career: 11 steps rising, a certificate above each', cols.length === 11 && $$('.cr-col .cr-cert svg').length === 11 && cols[10].querySelector('.cr-step').offsetHeight > cols[0].querySelector('.cr-step').offsetHeight, cols.length);
+      await wait(1800);
+      const cl = () => $$('.cr-col'), smp = CR_TX[state.lang].sample;
+      check('career: ranks ticked by the admin are marked, the next one is the goal', cl()[0].classList.contains('own') && cl()[3].classList.contains('own') && !cl()[1].classList.contains('own') && cl()[4].classList.contains('goal'), cl().map(c => c.className).join('|'));
+      check('career: sample certificates for ranks not reached', cl()[5].textContent.includes(smp) && !cl()[3].textContent.includes(smp), state.lang + ' ' + cl()[5].textContent.slice(0, 300));
+      check('career: conditions table with PV and awards', $$('.cr-table tbody tr').length === 11 && /15\s000/.test($('.cr-table').textContent) && /50\s000/.test($('.cr-table').textContent), $('.cr-table')?.textContent.slice(0, 300));
+      check('career: my certificates list', $$('.cr-chip').length === 2 && /Gold Star/.test($('.cr-mine h2').textContent));
+      cl()[3].querySelector('.cr-cert').click(); await wait(60);
+      check('career: a certificate opens big, own one with download', !!$('.modal .cr-big svg') && /Sahib/.test($('.modal .cr-big').textContent) && !!$('.modal .btn'));
+      closeModal();
+      for (const l of ['az', 'tr', 'en', 'uk', 'ka', 'uz', 'kk', 'mn', 'ky']) {
+        setLanguage(l); await wait(30);
+        check('career: page in ' + l, $('h1')?.textContent === CR_TX[l].title && $$('.cr-col').length === 11, $('h1')?.textContent);
+      }
+      setLanguage('ru'); await wait(30);
+      const seen = await apiRaw('career');
+      check('career: congratulation marked as seen', seen.awards.every(a => a.seen), JSON.stringify(seen.awards));
+    }
+    if (phase === 'career-shot') {
+      await until(() => web.ready && activeMember());
+      const lang = new URLSearchParams(location.search).get('lang') || 'ru';
+      await until(() => { if (state.lang !== lang) setLanguage(lang); return state.lang === lang; });
+      await wait(2000); closeModal(); setPage('career'); await wait(800);
+      if (new URLSearchParams(location.search).get('open')) crOpen(+new URLSearchParams(location.search).get('open'));
+    }
     if (phase === 'take-prod') {
       const form = await until(() => $('form.prod-name'));
       check('prod guest: name and surname first, no video yet, no cabinet', form && !$('video') && !$('.sidebar, nav.menu, #nav') && !$('.au-pass'), $('#app').textContent.slice(0, 200));
