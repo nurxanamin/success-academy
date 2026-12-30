@@ -203,6 +203,12 @@
       $('#kb-filter').value = '1'; $('#kb-filter').dispatchEvent(new Event('change'));
       await until(() => !/список контактов/.test($('#kb-questions').textContent));
       check('sponsor admin: filter shows only unanswered', $$('#kb-questions .q-item').length === 1);
+      $('#kb-questions [data-q-dismiss]').click();
+      await until(() => $('#kb-questions .q-item.closed'));
+      check('sponsor admin: closed without reply, badge goes out', !$('#kb-questions textarea[data-reply-for]') && $('.nav-badge')?.hidden === true);
+      $('#kb-questions [data-q-reopen]').click();
+      await until(() => $('#kb-questions textarea[data-reply-for]'));
+      check('sponsor admin: reopened, badge back', $('.nav button[data-view="sponsor"] .nav-badge')?.textContent === '1' && !!$('#kb-questions .q-item.open'));
       $('#kb-questions textarea[data-reply-for]').value = 'Погоду не подскажу, но по бизнесу помогу.';
       $('#kb-questions form[data-reply-form]').requestSubmit();
       await until(() => $('#kb-questions .q-item.replied'));

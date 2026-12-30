@@ -350,6 +350,17 @@ class AdminTest(unittest.TestCase):
         self.assertEqual([r['question'] for r in open_], ['Какая погода в Баку?'])
         # the admin answers the unanswered question; the member receives the reply in the cabinet
         self.assertEqual(self.admin.call('/api/admin/sponsor-pending')[1]['pending'], 1)
+        # the admin may close a question without a reply: the badge goes out; it can be opened again
+        qd = f"/api/admin/sponsor-questions/{open_[0]['id']}/dismiss"
+        self.assertEqual(user.call(qd, body={'on': True})[0], 403)
+        self.assertEqual(self.admin.call(qd, body={'on': 'yes'})[0], 400)
+        self.assertEqual(self.admin.call('/api/admin/sponsor-questions/999999/dismiss', body={'on': True})[0], 404)
+        self.assertEqual(self.admin.call(qd, body={'on': True})[0], 200)
+        self.assertEqual(self.admin.call('/api/admin/sponsor-pending')[1]['pending'], 0)
+        self.assertTrue(self.admin.call('/api/admin/sponsor-questions?unanswered=1')[1]['rows'][0]['dismissed'])
+        self.assertEqual(self.b.api('sponsor-replies', bearer=self.b.issuer)[1]['rows'], [])
+        self.assertEqual(self.admin.call(qd, body={'on': False})[0], 200)
+        self.assertEqual(self.admin.call('/api/admin/sponsor-pending')[1]['pending'], 1)
         self.assertEqual(user.call(f"/api/admin/sponsor-questions/{open_[0]['id']}/reply", body={'text': 'x'})[0], 403)
         self.assertEqual(self.admin.call(f"/api/admin/sponsor-questions/{open_[0]['id']}/reply", body={'text': ' '})[0], 400)
         st, d = self.admin.call(f"/api/admin/sponsor-questions/{open_[0]['id']}/reply", body={'text': 'Ответим лично.'})

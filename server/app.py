@@ -756,6 +756,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(200, self.notices.delete(int(nm.group(1)), acc))
                 if name == 'kb/text':
                     return self.send_json(200, self.sponsor.add_text(data, acc))
+                dm = re.match(r'^sponsor-questions/(\d+)/dismiss$', name)
+                if dm:
+                    return self.send_json(200, self.sponsor.dismiss(int(dm.group(1)), data, acc))
                 rm = re.match(r'^sponsor-questions/(\d+)/reply$', name)
                 if rm:
                     return self.send_json(200, self.sponsor.reply(int(rm.group(1)), data, acc))

@@ -617,7 +617,7 @@ class Sponsor:
             if 'lang' not in {r[1] for r in conn.execute('PRAGMA table_info(sponsor_questions)')}:
                 conn.execute("ALTER TABLE sponsor_questions ADD COLUMN lang TEXT NOT NULL DEFAULT ''")
             qcols = {r[1] for r in conn.execute('PRAGMA table_info(sponsor_questions)')}
-            for col, ddl in (('reply', "TEXT NOT NULL DEFAULT ''"), ('replied_at', 'TEXT'), ('replied_by', 'TEXT')):
+            for col, ddl in (('reply', "TEXT NOT NULL DEFAULT ''"), ('replied_at', 'TEXT'), ('replied_by', 'TEXT'), ('dismissed', 'INTEGER NOT NULL DEFAULT 0')):
                 if col not in qcols:
                     conn.execute(f'ALTER TABLE sponsor_questions ADD COLUMN {col} {ddl}')
         finally:
@@ -1008,7 +1008,7 @@ class Sponsor:
         """Questions the knowledge base could not answer and the admin has not replied to yet."""
         conn = connect(self.db)
         try:
-            return conn.execute("SELECT COUNT(*) FROM sponsor_questions WHERE answered = 0 AND reply = ''").fetchone()[0]
+            return conn.execute("SELECT COUNT(*) FROM sponsor_questions WHERE answered = 0 AND reply = '' AND dismissed = 0").fetchone()[0]
         finally:
             conn.close()
 
@@ -1020,13 +1020,13 @@ class Sponsor:
                                     LEFT JOIN members m ON m.id = s.member_id
                                     LEFT JOIN kb_chunks c ON c.id = s.chunk_id LEFT JOIN kb_docs d ON d.id = c.doc_id
                                     {"WHERE s.answered = 0" if only_open else ''} ORDER BY s.id DESC LIMIT 300""").fetchall()
-            pending = conn.execute("SELECT COUNT(*) FROM sponsor_questions WHERE answered = 0 AND reply = ''").fetchone()[0]
+            pending = conn.execute("SELECT COUNT(*) FROM sponsor_questions WHERE answered = 0 AND reply = '' AND dismissed = 0").fetchone()[0]
         finally:
             conn.close()
         return {'pending': pending,
                 'rows': [{'id': r['id'], 'at': r['at'], 'question': r['question'], 'answered': bool(r['answered']),
                           'source': (r['citation'] or r['title'] or '') if r['answered'] else '', 'lang': r['lang'],
-                          'reply': r['reply'], 'repliedAt': r['replied_at'],
+                          'reply': r['reply'], 'repliedAt': r['replied_at'], 'dismissed': bool(r['dismissed']),
                           'who': ' '.join(p for p in (r['last_name'], r['first_name']) if p) or r['asker'],
                           'phone': r['phone'] or ''} for r in rows]}
 
@@ -1042,6 +1042,20 @@ class Sponsor:
                          (text.strip(), now_iso(), account, qid))
             conn.execute('INSERT INTO audit (at, account, action, member_id, detail) VALUES (?,?,?,?,?)',
                          (now_iso(), account, 'sponsor.reply', row['member_id'], f'#{qid}'))
+        return {'ok': True}
+
+    def dismiss(self, qid: int, body: dict, account: str) -> dict:
+        """The admin closes a question without a reply (it stops counting in the badge), or opens it again."""
+        on = body.get('on', True)
+        if not isinstance(on, bool):
+            raise ApiError(400, 'badForm')
+        with transaction(self.db) as conn:
+            row = conn.execute('SELECT id, member_id FROM sponsor_questions WHERE id = ?', (qid,)).fetchone()
+            if not row:
+                raise ApiError(404, 'notFound')
+            conn.execute('UPDATE sponsor_questions SET dismissed = ? WHERE id = ?', (1 if on else 0, qid))
+            conn.execute('INSERT INTO audit (at, account, action, member_id, detail) VALUES (?,?,?,?,?)',
+                         (now_iso(), account, 'sponsor.dismiss' if on else 'sponsor.reopen', row['member_id'], f'#{qid}'))
         return {'ok': True}
 
     def replies_for(self, asker: str) -> dict:
