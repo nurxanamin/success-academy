@@ -99,7 +99,7 @@ class MeetScripts(unittest.TestCase):
             self.assertIn('{C}', whole('p5'), lang)
             self.assertNotIn('TTS International', whole('intro'), lang)
             self.assertIn('19', whole('p3'), lang)
-            # only the products: a separate one-hour meeting, the host is reminded of module 4 (a note, never copied)
+            # only the products: the host sends the module-4 product video link (a note, never copied)
             note = steps['p5']['branches'][1]['body'][-1]
             self.assertTrue(note.startswith('*') and '4' in note, lang)
         tr = self.r['data']['tr']
@@ -128,18 +128,18 @@ class MeetScripts(unittest.TestCase):
 
     def test_copy_takes_only_the_hosts_words(self):
         r = self.r
-        self.assertTrue(r['copyCommon'].startswith('Итак, «имя кандидата», теперь вы знакомы'))
-        self.assertNotIn('Внимательно выслушайте', r['copyCommon'])
+        self.assertTrue(r['copyCommon'].startswith('«имя кандидата», теперь вы знаете продукцию'))
+        self.assertNotIn('Выслушайте и ответьте', r['copyCommon'])
         self.assertNotIn('*', r['copyCommon'])
-        self.assertTrue(r['copyBranch'].startswith('Замечательно!'))
-        self.assertNotIn('Помогите определиться', r['copyBranch'])
-        self.assertIn('отдельную встречу на один час', r['copyBranch'])
+        self.assertTrue(r['copyBranch'].startswith('Отлично!'))
+        self.assertNotIn('Отправьте кандидату', r['copyBranch'])
+        self.assertIn('видео о продукции', r['copyBranch'])
         self.assertNotIn('модуль 4', r['copyBranch'])
-        self.assertNotIn('Итак,', r['copyBranch'])
+        self.assertNotIn('теперь вы знаете', r['copyBranch'])
         self.assertFalse(r['noteCopy'])
 
     def test_names_are_text_and_guests_see_nothing(self):
-        self.assertEqual(self.r['name'], 'Evet <img src=x onerror="window.bad=1">Ayşe, artık ürünleri, iş fırsatlarını, '
+        self.assertEqual(self.r['name'], '<img src=x onerror="window.bad=1">Ayşe, artık ürünleri, işi, '
                                          'Başarı Akademisinin sistemini ve işe başlama koşullarını biliyorsunuz.')
         self.assertEqual(self.r['img'], 0)
         self.assertEqual(self.r['guest'], '')

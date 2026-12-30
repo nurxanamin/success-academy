@@ -1026,6 +1026,10 @@ def main() -> int:
     if 'chatgpt' in text.replace('signInChatGPT', '').lower():
         print('provider reference left in output', file=sys.stderr)
         return 1
+    # az/tr: a web link is «link» everywhere (tools/link_words.py)
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from link_words import link_words
+    text = link_words(text)
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(text, encoding='utf-8')
     print(TARGET.relative_to(ROOT))

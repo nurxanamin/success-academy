@@ -304,6 +304,62 @@ function tdDialog(cls,title,lines,sub){
   }).join('');
   return `<details class="top-invite top-dialog ${cls}"><summary>💬 ${esc(title)}</summary><div class="td-lines">${sub?`<p class="td-sub">${esc(sub)}</p>`:''}${html}<p class="td-note" role="note">📝 ${esc(TD_NOTE[state.lang]||TD_NOTE.en)}</p></div></details>`;
 }
+// Dialogue 1 has two options: A — the test link (the text above), B — the invitation video («Видео-приглашения» below)
+const TD_VB={
+  ru:{va:'Вариант A · Через тест',vb:'Вариант B · Через видеоприглашение',sub:'Ссылку отправьте из блока «Видео-приглашения» ниже на этой странице.',lines:[
+    'Алекс, привет! Есть надёжный бизнес с удобной системой работы и достойным доходом. Тебе интересно?','Да. А что за бизнес?',
+    'Сейчас отправлю тебе ссылку на пятиминутное видео. Посмотри его, а потом пройди короткий тест — он откроется сразу после видео.','Хорошо, посмотрю.',
+    'Отлично! Когда пройдёшь тест, я с тобой свяжусь, и мы назначим время, чтобы я рассказал тебе всё подробнее.']},
+  az:{va:'Variant A · Test vasitəsilə',vb:'Variant B · Video-dəvət vasitəsilə',sub:'Linki bu səhifədə aşağıdakı «Video-dəvətlər» bölməsindən göndərin.',lines:[
+    'Aleks, salam! Etibarlı, iş sistemi rahat və gəliri layiqli olan bir biznes var. Maraqlıdır?','Bəli. Nə biznesdir?',
+    'İndi sənə beş dəqiqəlik videonun linkini göndərirəm. Videoya bax, sonra qısa testdən keç — test videodan dərhal sonra açılacaq.','Yaxşı, baxaram.',
+    'Əla! Testdən keçəndən sonra səninlə əlaqə saxlayacağam və hər şeyi ətraflı danışmaq üçün vaxt təyin edəcəyik.']},
+  en:{va:'Option A · Through the test',vb:'Option B · Through a video invitation',sub:'Send the link from the «Video invitations» block below on this page.',lines:[
+    'Hi, Alex! There’s a reliable business with a convenient way of working and a good income. Are you interested?','Yes. What kind of business?',
+    'I’ll send you a link to a five-minute video now. Watch it, then take a short test — it opens right after the video.','OK, I’ll watch it.',
+    'Great! Once you’ve taken the test, I’ll get in touch and we’ll set a time for me to tell you everything in detail.']},
+  tr:{va:'Seçenek A · Test ile',vb:'Seçenek B · Video davet ile',sub:'Linki bu sayfada aşağıdaki «Video davetler» bölümünden gönderin.',lines:[
+    'Aleks, merhaba! Güvenilir, çalışma sistemi rahat ve kazancı iyi bir iş var. İlgini çeker mi?','Evet. Ne işi?',
+    'Şimdi sana beş dakikalık bir videonun linkini gönderiyorum. Videoyu izle, sonra kısa bir testi çöz — test videodan hemen sonra açılacak.','Tamam, izlerim.',
+    'Harika! Testi çözünce seninle iletişime geçeceğim ve her şeyi ayrıntılı anlatmam için bir zaman belirleyeceğiz.']},
+  uk:{va:'Варіант A · Через тест',vb:'Варіант B · Через відеозапрошення',sub:'Посилання надішліть із блоку «Відеозапрошення» нижче на цій сторінці.',lines:[
+    'Алексе, привіт! Є надійний бізнес зі зручною системою роботи й гідним доходом. Тобі цікаво?','Так. А що за бізнес?',
+    'Зараз надішлю тобі посилання на п’ятихвилинне відео. Подивися його, а потім пройди короткий тест — він відкриється одразу після відео.','Добре, подивлюся.',
+    'Чудово! Коли пройдеш тест, я зв’яжуся з тобою, і ми домовимося про час, щоб я розповів тобі все детальніше.']},
+  ka:{va:'ვარიანტი A · ტესტის გზით',vb:'ვარიანტი B · ვიდეო-მოწვევის გზით',sub:'ბმული გაგზავნეთ ამავე გვერდზე, ქვემოთ მოცემული ბლოკიდან «ვიდეო-მოწვევები».',lines:[
+    'ალექს, გამარჯობა! არის საიმედო ბიზნესი მოსახერხებელი სამუშაო სისტემითა და ღირსეული შემოსავლით. გაინტერესებს?','კი. რა ბიზნესია?',
+    'ახლა გამოგიგზავნი ხუთწუთიანი ვიდეოს ბმულს. ნახე, შემდეგ კი მოკლე ტესტი გაიარე — ის ვიდეოს შემდეგ მაშინვე გაიხსნება.','კარგი, ვნახავ.',
+    'შესანიშნავია! ტესტს რომ გაივლი, დაგიკავშირდები და დროს დავთქვამთ, რომ ყველაფერი დაწვრილებით მოგიყვე.']},
+  uz:{va:'A variant · Test orqali',vb:'B variant · Video-taklif orqali',sub:'Havolani shu sahifadagi pastdagi «Video-takliflar» blokidan yuboring.',lines:[
+    'Aleks, salom! Ishonchli, ish tizimi qulay va daromadi munosib biznes bor. Senga qiziqmi?','Ha. Qanaqa biznes?',
+    'Hozir senga besh daqiqalik video havolasini yuboraman. Uni ko‘r, keyin qisqa testdan o‘t — test videodan so‘ng darhol ochiladi.','Yaxshi, ko‘raman.',
+    'Ajoyib! Testdan o‘tganingdan keyin sen bilan bog‘lanaman va hammasini batafsil aytib berishim uchun vaqt belgilaymiz.']},
+  kk:{va:'A нұсқасы · Тест арқылы',vb:'B нұсқасы · Бейне-шақыру арқылы',sub:'Сілтемені осы беттегі төмендегі «Бейне-шақырулар» блогынан жіберіңіз.',lines:[
+    'Алекс, сәлем! Сенімді, жұмыс жүйесі ыңғайлы және табысы лайықты бизнес бар. Саған қызық па?','Иә. Қандай бизнес?',
+    'Қазір саған бес минуттық бейненің сілтемесін жіберемін. Соны көр, содан кейін қысқа тесттен өт — ол бейнеден кейін бірден ашылады.','Жарайды, көремін.',
+    'Керемет! Тесттен өткен соң саған хабарласамын да, бәрін толық айтып беру үшін уақыт белгілейміз.']},
+  mn:{va:'A хувилбар · Тестээр',vb:'B хувилбар · Видео урилгаар',sub:'Холбоосыг энэ хуудасны доорх «Видео урилга» хэсгээс илгээнэ үү.',lines:[
+    'Алекс, сайн уу! Найдвартай, ажлын тав тухтай системтэй, зохистой орлоготой бизнес байна. Чамд сонирхолтой юу?','Тийм. Ямар бизнес вэ?',
+    'Одоо чамд таван минутын видеоны холбоос илгээе. Үзээд богино тест өгөөрэй — тест видеоны дараа шууд нээгдэнэ.','За, үзье.',
+    'Гайхалтай! Тест өгсний дараа чамтай холбогдож, бүгдийг дэлгэрэнгүй ярих цагаа тохиролцоё.']},
+  ky:{va:'A варианты · Тест аркылуу',vb:'B варианты · Видео-чакыруу аркылуу',sub:'Шилтемени ушул барактагы төмөнкү «Видео-чакыруулар» блогунан жөнөтүңүз.',lines:[
+    'Алекс, салам! Ишенимдүү, иш системасы ыңгайлуу жана кирешеси татыктуу бизнес бар. Сага кызыкпы?','Ооба. Кандай бизнес?',
+    'Азыр сага беш мүнөттүк видеонун шилтемесин жөнөтөм. Аны көрүп, андан кийин кыска тесттен өт — ал видеодон кийин дароо ачылат.','Макул, көрөм.',
+    'Сонун! Тесттен өткөндөн кийин сени менен байланышам, баарын толук айтып берүү үчүн убакыт белгилейбиз.']}
+};
+const tdvb=k=>(TD_VB[state.lang]||TD_VB.en)[k];
+// a dialogue body: «Alex/David» lines, the speaker colours restart in every option
+function tdLines(lines){
+  const who=[tdt('a'),tdt('b')]; let s=-1;
+  return lines.map(x=>{
+    if(x&&x.c) return `<p class="td-line td-cont td-${s%2?'b':'a'}">${esc(x.c)}</p>`;
+    s++; return `<p class="td-line td-${s%2?'b':'a'}"><b>${esc(who[s%2])}:</b> ${esc(x)}</p>`;
+  }).join('');
+}
+function tdDialog1(){
+  const a=tdt('lines'), b=tdvb('lines');
+  return `<details class="top-invite top-dialog td-1"><summary>💬 ${esc(tdt('d1'))}</summary><div class="td-lines"><h4 class="td-var">${esc(tdvb('va'))}</h4>${tdLines(a)}<h4 class="td-var td-var-b">${esc(tdvb('vb'))}</h4><p class="td-sub">${esc(tdvb('sub'))}</p>${tdLines(b)}<p class="td-note" role="note">📝 ${esc(TD_NOTE[state.lang]||TD_NOTE.en)}</p></div></details>`;
+}
 function topDialogsHtml(){
-  return `<div class="top-invites" data-preserve><div class="top-invite-hint" role="note"><p class="td-hint">💡 ${esc(tdt('hint'))}</p><ol class="td-rules">${tdt('rules').map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>${tdDialog('td-1',tdt('d1'),tdt('lines'))}${tdDialog('td-2',tdt('d2'),tdt('lines2'))}${tdDialog('td-3',tdt('d3'),tdt('lines3'))}</div>`;
+  return `<div class="top-invites" data-preserve><div class="top-invite-hint" role="note"><p class="td-hint">💡 ${esc(tdt('hint'))}</p><ol class="td-rules">${tdt('rules').map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>${tdDialog1()}${tdDialog('td-2',tdt('d2'),tdt('lines2'))}${tdDialog('td-3',tdt('d3'),tdt('lines3'))}</div>`;
 }
