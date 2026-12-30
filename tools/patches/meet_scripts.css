@@ -40,3 +40,24 @@
 .mt-script-branch-body{padding:10px 4px 2px 12px;border-left:3px solid #18a39a;margin:6px 0 4px 6px}
 .mt-script-branch-body[hidden]{display:none}
 @media (max-width:640px){.mt-script-tools{padding:6px 10px}.mt-script-body{padding:10px 12px 4px;font-size:15px}.mt-script-name{flex-basis:calc(50% - 5px)}.mt-script-langs{flex-basis:100%}}
+/* compact texts panel (2026-12-30): smaller type and spacing, narrower, more text visible at once */
+.mt-script{width:min(420px,calc(100vw - 24px));max-height:min(66vh,560px);border-radius:12px;top:64px}
+.mt-script-head{padding:8px 8px 7px 12px;gap:8px}
+.mt-script-head b{font-size:13.5px}
+.mt-script-only{font-size:11px}
+.mt-script-head .mt-ghost{padding:3px 8px}
+.mt-script-tools{padding:6px 12px;gap:4px 8px}
+.mt-script-langs .mt-ghost{padding:3px 7px;font-size:11px}
+.mt-script-lang{padding:3px 5px;font-size:11px;max-width:8.5em}
+.mt-script-name{flex:1 1 100px;font-size:10px}
+.mt-script-name input{padding:3px 7px;font-size:12px;border-radius:7px}
+.mt-script-body{padding:8px 12px 2px;font-size:14px;line-height:1.42}
+.mt-script-body p{margin:0 0 7px}
+.mt-script-note{font-size:.85em;margin:0 0 6px}
+.mt-script-pick{margin:8px 0 5px;font-size:11px}
+.mt-script-branches{gap:4px;margin-bottom:8px}
+.mt-script-row{padding:5px 9px;font-size:12.5px;border-radius:8px}
+.mt-script-branch-body{padding:6px 2px 0 10px;margin:4px 0 2px 4px}
+.mt-script-foot{padding:5px 12px 8px}
+.mt-script-foot .mt-ghost{padding:4px 10px;font-size:12px}
+@media (max-width:640px){.mt-script{bottom:84px;right:6px;width:calc(100vw - 12px);max-height:52vh}.mt-script-body{font-size:13.5px;padding:7px 10px 2px}.mt-script-tools{padding:5px 8px}.mt-script-name{flex-basis:calc(50% - 4px)}}

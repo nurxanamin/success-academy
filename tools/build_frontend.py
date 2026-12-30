@@ -907,7 +907,12 @@ function lessonMaterials(key) {""",
     ("  ka: ['იან',", "  az: ['yan','fev','mar','apr','may','iyn','iyl','avq','sen','okt','noy','dek'],\n  ka: ['იან',", 1),
     # 73. Video invitations are tracked in «Результаты» (not on the home page): one compact table above the test results.
     ("<p class=\"lead\">${esc(tx('privacy'))} Кандидат видит лишь подтверждение отправки.</p><div class=\"card\">",
-     "<p class=\"lead\">${esc(tx('privacy'))} Кандидат видит лишь подтверждение отправки.</p>${typeof reelWatchHtml==='function'?reelWatchHtml():''}<div class=\"card\">", 1),
+     "<p class=\"lead\">${esc(tx('privacy'))} Кандидат видит лишь подтверждение отправки.</p>${typeof reelWatchHtml==='function'?reelWatchHtml():''}<div class=\"card\">", 1),    # 76. Home page, under the invitation videos: the module-4 product video with personal links (#prod=<token>): the person
+    #     gives name and surname, watches it and picks products with quantities; the table under it is the report.
+    #     Code: tools/patches/prodshare.{js,css}, server/prodshare.py.
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'prodshare.js').read_text(encoding='utf-8') + '\nfunction renderPage(){', 1),
+    ('</style>', (ROOT / 'tools' / 'patches' / 'prodshare.css').read_text(encoding='utf-8') + '</style>', 1),
+    ('${renderReels()}', "${renderReels()}${typeof renderProd==='function'?renderProd():''}", 1),
 ]
 
 

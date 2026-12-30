@@ -649,6 +649,52 @@
       closeModal(); setPage('dashboard'); await wait(100);
       check('reel watch: not on the home page any more', !!$('.reels') && !$('.reel-watch'));
     }
+    if (phase === 'prod-home') {
+      localStorage.setItem('academy-lang', 'az');
+      await until(() => web.ready && activeMember());
+      await until(() => { if (state.lang !== 'az') setLanguage('az'); return state.lang === 'az'; });
+      setPage('dashboard'); await wait(100);
+      const card = await until(() => $('.prod .prod-video'));
+      check('prod: module-4 video under the invitation videos', card && !!($('.reels').compareDocumentPosition($('.prod')) & Node.DOCUMENT_POSITION_FOLLOWING), $('.prod')?.outerHTML.slice(0, 200));
+      check('prod: az cabinet shows the Turkish video', /m4tr\.mp4$/.test(card.src), card.src);
+      setLanguage('en'); await wait(100);
+      check('prod: en cabinet shows the Russian video', /m4ru\.mp4$/.test($('.prod .prod-video')?.src || ''), $('.prod .prod-video')?.src);
+      setLanguage('az'); await wait(100);
+      check('prod: the report table right under the video', !!$('.prod + .prod-watch'));
+      $('.prod-send').click();
+      const url = await until(() => $('.modal .linktext')?.textContent);
+      check('prod: personal link with the cabinet language', url && /\?l=az.*#prod=/.test(url), url);
+      check('prod: WhatsApp and Telegram buttons', !!$('.modal a[href^="https://wa.me/"]') && !!$('.modal a[href^="https://t.me/share/"]'));
+      results.push({ name: 'prod-link', ok: true, detail: url || '' });
+      closeModal();
+    }
+    if (phase === 'take-prod') {
+      const form = await until(() => $('form.prod-name'));
+      check('prod guest: name and surname first, no video yet, no cabinet', form && !$('video') && !$('.sidebar, nav.menu, #nav') && !$('.au-pass'), $('#app').textContent.slice(0, 200));
+      check('prod guest: page in the sender language', state.lang === 'az' && form.textContent.includes(PROD_TX.az.first), state.lang);
+      fill(form, { first: 'Leyla', last: 'Məmmədova' });
+      form.requestSubmit();
+      const v = await until(() => $('.prod-take video.prod-video'));
+      check('prod guest: the Turkish video for an Azerbaijani link', v && /m4tr\.mp4$/.test(v.src), v?.src);
+      check('prod guest: 15 products with pictures', $$('.prod-item').length === 15 && $$('.prod-item img').every(i => i.getAttribute('src').startsWith('/catalog/media/products/')));
+      render(); await wait(50);
+      check('prod guest: a re-render keeps the same video element', $('.prod-take video.prod-video') === v);
+      $('.prod-submit').click(); await wait(50);
+      check('prod guest: nothing picked -> not sent', $('#prod-done').hidden);
+      const plus = k => $(`.prod-item[data-prod="${k}"] .pl-btn:last-child`).click();
+      plus('smart'); plus('smart'); plus('smart'); $('.prod-item[data-prod="smart"] .pl-btn').click(); plus('coffee');
+      check('prod guest: quantities and total', $('.prod-item[data-prod="smart"] output').textContent === '2' && $('.prod-item[data-prod="smart"]').classList.contains('on') && /3/.test($('#prod-sum').textContent), $('#prod-sum').textContent);
+      $('.prod-submit').click();
+      check('prod guest: thank-you shown', await until(() => !$('#prod-done').hidden), $('#prod-done')?.outerHTML);
+      await callApi('product-watch', { token: prodGuest.token, pct: 55 });   // as after watching a half (the test video cannot play here)
+    }
+    if (phase === 'see-prod') {
+      await until(() => web.ready && activeMember());
+      setPage('dashboard'); await wait(100);
+      const row = await until(() => $$('.prod-watch tbody tr').find(tr => tr.textContent.includes('Leyla Məmmədova')));
+      check('prod report: name, watched part, products and quantities', row && /55%/.test(row.textContent) && /Smart Patch/.test(row.textContent) && /Starmoon Coffee/.test(row.textContent) && /2 əd\./.test(row.textContent) && /3 əd\./.test(row.textContent), row?.textContent);
+      check('prod report: date day/month/year with time', /^\d\d\/\d\d\/\d{4}\d\d:\d\d$/.test(row?.querySelector('.reel-when')?.textContent || ''), row?.querySelector('.reel-when')?.textContent);
+    }
     if (phase === 'take-online') {
       const first = await until(() => $('input[name=quiz]'));
       check('candidate: test opens on another device', !!first);

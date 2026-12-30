@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from store import ApiError, Store  # noqa: E402
 from admin import COVER_EXT, MATERIAL_EXT, VIDEO_EXT, Admin  # noqa: E402
 from quiz import Quiz  # noqa: E402
+from prodshare import ProdShare  # noqa: E402
 from sponsor import Sponsor  # noqa: E402
 from notices import Notices  # noqa: E402
 from birthday import Birthday  # noqa: E402
@@ -503,6 +504,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(200, self.quiz.submit(data))
             if method == 'POST' and name == 'test-watch':      # invitation video: how far the person watched
                 return self.send_json(200, self.quiz.watch(data))
+            # module-4 product video links (home page): the sender's list, the person's page
+            if method == 'GET' and name == 'product-links':
+                return self.send_json(200, self.prodshare.mine(sess, self.bearer()))
+            if method == 'POST' and name == 'product-links':
+                return self.send_json(200, self.prodshare.create(sess, self.bearer(), data))
+            if method == 'POST' and name == 'product-links/hide':
+                return self.send_json(200, self.prodshare.hide(sess, self.bearer(), data))
+            if method == 'GET' and name == 'product-link':
+                return self.send_json(200, self.prodshare.view(data.get('token')))
+            if method == 'POST' and name == 'product-open':
+                return self.send_json(200, self.prodshare.open(data))
+            if method == 'POST' and name == 'product-watch':
+                return self.send_json(200, self.prodshare.watch(data))
+            if method == 'POST' and name == 'product-picks':
+                return self.send_json(200, self.prodshare.pick(data))
             if method == 'GET' and name == 'lessons':       # the admin's own cabinet also sees the unpublished drafts
                 return self.send_json(200, self.admin.lessons(public=True, preview=bool(sess and sess['admin'])))
             if method == 'POST' and name == 'sponsor-ask':
@@ -964,6 +980,7 @@ def make_handler(cfg: Config):
     linkpacks = LinkPacks(cfg.db)
     learning.exam = exam
     quiz.learning = learning
+    prodshare = ProdShare(cfg.db, quiz)
     mstore = MemberStore(cfg.db)
     optimizer = VideoOptimizer(cfg.db, cfg.media_dir)
     optimizer.start()
@@ -974,7 +991,8 @@ def make_handler(cfg: Config):
                                                 'catalog': catalog, 'sponsor': sponsor, 'notices': notices,
                                                 'birthday': birthday, 'billing': billing, 'profile': profile,
                                                 'invites': invites, 'learning': learning, 'auth': auth, 'mstore': mstore,
-                                                'optimizer': optimizer, 'exam': exam, 'linkpacks': linkpacks, 'meet': meet})
+                                                'optimizer': optimizer, 'exam': exam, 'linkpacks': linkpacks, 'meet': meet,
+                                                'prodshare': prodshare})
     return handler
 
 
