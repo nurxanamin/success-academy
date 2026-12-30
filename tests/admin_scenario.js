@@ -271,6 +271,7 @@
       $('.cr-admin [data-rank="3"]').click();
       const on = await until(() => $('.cr-admin [data-rank="3"].on'));
       check('career admin: a tick gives the certificate', on && /C03-/.test(on.title), on?.title);
+      check('career admin: the ranks below are ticked too', !!$('.cr-admin [data-rank="1"].on') && !!$('.cr-admin [data-rank="2"].on') && !$('.cr-admin [data-rank="4"].on'));
       $('.cr-admin [data-rank="3"]').click();
       (await until(() => $('.ask-back [data-a="1"]')))?.click();
       const off = await until(() => $('.cr-admin [data-rank="3"]:not(.on)'));

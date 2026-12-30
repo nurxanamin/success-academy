@@ -44,3 +44,11 @@
 .cr-chip:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .cr-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(150deg,var(--b),var(--a));margin-right:8px;vertical-align:-1px}
 .cr-table tr.cr-own td{background:#ecfdf5}
+.cr-coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:10px}
+.cr-card{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:10px;border-radius:12px;background:linear-gradient(180deg,#fff,var(--b) 260%);border:1px solid #0f3b3a14}
+.cr-card b{color:var(--a);font-size:14px;margin-top:4px}
+.cr-card small{font-size:11px;color:#5b6b70}
+.cr-thumb{all:unset;cursor:zoom-in;display:block;width:100%;border-radius:6px;box-shadow:0 0 0 2px var(--b),0 6px 16px #0f3b3a26;background:#fff}
+.cr-thumb:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.cr-thumb .cr-svg{display:block;width:100%;height:auto;border-radius:6px}
+.cr-card-act{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;justify-content:center}

@@ -78,11 +78,18 @@ class Career:
                 raise ApiError(404, 'notFound')
             have = conn.execute('SELECT id, number FROM career_awards WHERE member_id = ? AND rank = ?', (member_id, rank)).fetchone()
             if on and not have:
-                cur = conn.execute("INSERT INTO career_awards (member_id, rank, number, issued_at, issued_by) VALUES (?,?,'',?,?)",
-                                   (member_id, rank, now_iso(), account))
-                number = f'C{rank:02d}-{datetime.now(timezone.utc).year}-{cur.lastrowid:05d}'
-                conn.execute('UPDATE career_awards SET number = ? WHERE id = ?', (number, cur.lastrowid))
-                detail = f'rank {rank} · {number}'
+                # reaching a rank means every rank below it was passed: the member collects all those certificates too
+                owned = {r[0] for r in conn.execute('SELECT rank FROM career_awards WHERE member_id = ?', (member_id,))}
+                at, made = now_iso(), []
+                for r in range(1, rank + 1):
+                    if r in owned:
+                        continue
+                    cur = conn.execute("INSERT INTO career_awards (member_id, rank, number, issued_at, issued_by) VALUES (?,?,'',?,?)",
+                                       (member_id, r, at, account))
+                    number = f'C{r:02d}-{datetime.now(timezone.utc).year}-{cur.lastrowid:05d}'
+                    conn.execute('UPDATE career_awards SET number = ? WHERE id = ?', (number, cur.lastrowid))
+                    made.append(f'rank {r} · {number}')
+                detail = ', '.join(made)
             elif not on and have:
                 conn.execute('DELETE FROM career_awards WHERE id = ?', (have['id'],))
                 detail = f'rank {rank} removed · {have["number"]}'

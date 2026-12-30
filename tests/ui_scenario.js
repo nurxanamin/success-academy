@@ -682,13 +682,14 @@
       check('career: 11 steps rising, a certificate above each', cols.length === 11 && $$('.cr-col .cr-cert svg').length === 11 && cols[10].querySelector('.cr-step').offsetHeight > cols[0].querySelector('.cr-step').offsetHeight, cols.length);
       await wait(1800);
       const cl = () => $$('.cr-col'), smp = CR_TX[state.lang].sample;
-      check('career: ranks ticked by the admin are marked, the next one is the goal', cl()[0].classList.contains('own') && cl()[3].classList.contains('own') && !cl()[1].classList.contains('own') && cl()[4].classList.contains('goal'), cl().map(c => c.className).join('|'));
+      check('career: ranks ticked by the admin are marked, the next one is the goal', [0, 1, 2, 3].every(i => cl()[i].classList.contains('own')) && !cl()[4].classList.contains('own') && cl()[4].classList.contains('goal'), cl().map(c => c.className).join('|'));
       check('career: sample certificates for ranks not reached', cl()[5].textContent.includes(smp) && !cl()[3].textContent.includes(smp), state.lang + ' ' + cl()[5].textContent.slice(0, 300));
       check('career: one page, no conditions table below the ladder', !$('.cr-table') && !$('.plan-career'));
       check('career: groups under the ladder (trainees 1-2, lecturers 3-4, coordinators 5-7, honorary 8-11)', $$('.cr-group').length === 4 && !$('.cr-role') && $$('.cr-group').map(g => g.style.gridColumn.replace(/\s/g, '')).join(' ') === '1/3 3/5 5/8 8/12' && $$('.cr-group')[0].textContent === CR_TX[state.lang].groups[0], $$('.cr-group').map(g => g.style.gridColumn + ' ' + g.textContent).join('|'));
       check('career: average monthly income under the groups', $$('.cr-inc').length === 7 && /100\s–\s500/.test($$('.cr-inc')[0].textContent) && /2\s000\s–\s5\s000/.test($$('.cr-inc')[2].textContent) && /100\s000\s\$\+|\$100\s000\+/.test($$('.cr-inc')[6].textContent), $$('.cr-inc').map(e => e.textContent).join('|'));
       check('career: note where the income figures come from', $('.cr-inc-note')?.textContent.includes(CR_TX[state.lang].incNote));
-      check('career: my certificates list', $$('.cr-chip').length === 2 && /Gold Star/.test($('.cr-mine h2').textContent));
+      check('career: collection of all certificates up to the rank, with print and PNG', $$('.cr-card').length === 4 && $$('.cr-card .cr-thumb svg').length === 4 && /Sahib/.test($$('.cr-card')[0].textContent + $$('.cr-card .cr-thumb')[0].textContent) && $$('.cr-card-act button').length === 8 && /Gold Star/.test($('.cr-mine h2').textContent), $$('.cr-card').length);
+      check('career: print and download in the big certificate', (() => { $$('.cr-card .cr-thumb')[3].click(); const ok = $$('.modal .btn').length === 2 && /🖨/.test($('.modal').textContent); closeModal(); return ok; })());
       cl()[3].querySelector('.cr-cert').click(); await wait(60);
       check('career: a certificate opens big, own one with download', !!$('.modal .cr-big svg') && /Sahib/.test($('.modal .cr-big').textContent) && !!$('.modal .btn'));
       closeModal();

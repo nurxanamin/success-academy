@@ -546,7 +546,6 @@
  "Для сетевых предпринимателей": "Tarmoq tadbirkorlari uchun",
  "Для тех, кто хочет начать своё дело": "Oʻz ishini boshlamoqchi boʻlganlar uchun",
  "Для студентов": "Talabalar uchun",
- "Отметьте статус — в кабинете участника появится сертификат на его имя. Если снять отметку, сертификат удаляется.": "Maqomni belgilang — ishtirokchining kabinetida uning nomiga sertifikat paydo bo‘ladi. Belgini olib tashlasangiz, sertifikat o‘chiriladi.",
  "Удалить карьерный сертификат?": "Martaba sertifikati o‘chirilsinmi?",
  "Сертификат удалён": "Sertifikat o‘chirildi",
  "Сертификат выдан": "Sertifikat berildi",
@@ -555,5 +554,6 @@
  "Открыть снова": "Qayta ochish",
  "Закрыть без ответа — уведомление погаснет": "Javob bermasdan yopish — bildirishnoma o‘chadi",
  "Вопрос закрыт без ответа": "Savol javobsiz yopildi",
- "Вопрос открыт снова": "Savol qayta ochildi"
+ "Вопрос открыт снова": "Savol qayta ochildi",
+ "Отметьте статус — в кабинете участника появится сертификат на его имя, а также сертификаты всех статусов ниже. Если снять отметку, сертификат удаляется.": "Maqomni belgilang — ishtirokchining kabinetida uning nomiga sertifikat, shuningdek, barcha quyi maqomlarning sertifikatlari paydo bo‘ladi. Belgini olib tashlasangiz, sertifikat o‘chiriladi."
 }
