@@ -1051,12 +1051,12 @@ h1{text-shadow:0 2px 0 rgba(255,255,255,.8),0 6px 14px rgba(0,60,62,.10)}
 .prod-done{margin:0;color:#169874;font-weight:700;text-align:center}
 /* «Карьера»: the ladder rises left to right, a certificate above every step */
 .cr-wrap{overflow:visible}
-.cr-ladder{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;align-items:end;padding:30px 4px 0;min-height:520px}
+.cr-ladder{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;align-items:end;padding:30px 4px 0;min-height:0}
 .cr-col{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:8px}
 .cr-cert{all:unset;cursor:zoom-in;display:block;position:relative;z-index:1;border-radius:6px;box-shadow:0 6px 16px #0f3b3a26;background:#fff;transition:transform .25s ease,box-shadow .25s ease;transform-origin:var(--o)}
 .cr-cert:focus-visible{outline:3px solid var(--b);outline-offset:3px}
 .cr-cert .cr-svg{display:block;width:100%;height:auto;border-radius:6px}
-.cr-step{height:var(--h);border-radius:10px 10px 4px 4px;background:linear-gradient(160deg,var(--b),var(--a) 62%);color:#fff;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center;box-shadow:inset 0 1px 0 #ffffff55,0 4px 10px #0f3b3a22;position:relative}
+.cr-step{height:calc(104px + (var(--smax,420px) - 104px) * var(--i) / 10);border-radius:10px 10px 4px 4px;background:linear-gradient(160deg,var(--b),var(--a) 62%);color:#fff;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center;box-shadow:inset 0 1px 0 #ffffff55,0 4px 10px #0f3b3a22;position:relative}
 .cr-step b{font-size:12.5px;line-height:1.15;text-shadow:0 1px 2px #0005}
 .cr-step small{font-size:11px;opacity:.95}
 .cr-step em{font-style:normal;font-size:11.5px;font-weight:700;background:#ffffff2e;border-radius:999px;padding:1px 7px;margin-top:2px;white-space:nowrap}
@@ -1083,6 +1083,7 @@ h1{text-shadow:0 2px 0 rgba(255,255,255,.8),0 6px 14px rgba(0,60,62,.10)}
   .cr-cert:hover{transform:scale(2.6);z-index:20;box-shadow:0 18px 50px #0f3b3a55}
 }
 @media (max-width:999px){
+  .cr-step{height:calc(150px + var(--i) * 22px)}
   .cr-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .cr-ladder,.cr-groups{grid-template-columns:repeat(11,104px);width:max-content;min-height:0}
 }
@@ -1103,6 +1104,16 @@ h1{text-shadow:0 2px 0 rgba(255,255,255,.8),0 6px 14px rgba(0,60,62,.10)}
 .cr-thumb:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 .cr-thumb .cr-svg{display:block;width:100%;height:auto;border-radius:6px}
 .cr-card-act{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.cr-coll-edu{grid-template-columns:repeat(auto-fill,minmax(320px,420px))}
+.cr-card-edu .ln-cert{margin:0;box-shadow:none;max-width:none;pointer-events:none}
+@media (hover:hover) and (min-width:1000px){
+  .cr-card{position:relative}
+  .cr-thumb{transition:transform .25s ease,box-shadow .25s ease;transform-origin:center top}
+  .cr-card:hover{z-index:20}
+  .cr-card .cr-thumb:hover{transform:scale(2.2);box-shadow:0 18px 50px #0f3b3a55;z-index:20;position:relative}
+  .cr-card-edu .cr-thumb:hover{transform:scale(1.6)}
+  .cr-coll .cr-card:first-child .cr-thumb{transform-origin:left top}
+}
 </style>
 
 
@@ -9388,61 +9399,61 @@ const CR_RANKS=[
   ['Double World Star',0,50000,'#161616','#d9b44a','#f7efd6']
 ];
 const CR_TX={
-  ru:{print:'Печать',collHint:'Ваша коллекция: все сертификаты хранятся здесь, их можно открыть, скачать или напечатать в любое время.',incNote:'Цифры дохода взяты из практики: это средний ежемесячный доход активных партнёров на международном рынке.',incL:'средний доход в месяц',groups:['Практиканты','Лекторы','Координаторы','Почётные звания'],nav:'Карьера',title:'Карьера',lead:'Карьерная лестница TTS International. Каждая ступень — новый статус, сертификат на ваше имя и признание в команде. Выберите свою ближайшую цель.',
+  ru:{print:'Печать',lib:'Мои сертификаты',libLead:'Ваша библиотека сертификатов: за обучение и за каждый карьерный статус. Наведите курсор, чтобы увеличить, нажмите, чтобы открыть, напечатать или скачать.',eduT:'Обучение',libEmpty:'Здесь будут храниться все ваши сертификаты: за обучение и за каждый карьерный статус.',incNote:'Цифры дохода взяты из практики: это средний ежемесячный доход активных партнёров на международном рынке.',incL:'средний доход в месяц',groups:['Практиканты','Лекторы','Координаторы','Почётные звания'],nav:'Карьера',title:'Карьера',lead:'Карьерная лестница TTS International. Каждая ступень — новый статус, сертификат на ваше имя и признание в команде. Выберите свою ближайшую цель.',
     hint:'Наведите курсор на сертификат или нажмите на него, чтобы увеличить.',noBonus:'Сертификат',condTitle:'Условия карьерных статусов',mine:'Ваш карьерный статус',
     myCerts:'Ваши сертификаты',open:'Открыть',download:'Скачать PNG',sample:'ОБРАЗЕЦ',yourName:'Ваше имя и фамилия',certTitle:'СЕРТИФИКАТ',certSub:'карьерного статуса',
     holder:'ВЛАДЕЛЕЦ СЕРТИФИКАТА',body:'Статус достигнут по условиям плана вознаграждения TTS International: {pv} PV в меньшей ветке.',
     bodyD:'Статус достигнут по условиям плана вознаграждения TTS International: два лично приглашённых партнёра World Star — по одному в каждой ветке.',
     congratsT:'Поздравляем!',congrats:'Вам присвоен карьерный статус {r}. Сертификат на ваше имя — в разделе «Карьера».',got:'Получен',goal:'Ближайшая цель'},
-  az:{print:'Çap et',collHint:'Kolleksiyanız: bütün sertifikatlar burada saxlanılır, onları istənilən vaxt açmaq, yükləmək və ya çap etmək olar.',incNote:'Gəlir rəqəmləri təcrübədən götürülüb: bu, beynəlxalq bazarda aktiv partnyorların aylıq orta gəliridir.',incL:'aylıq orta gəlir',groups:['Praktikantlar','Lektorlar','Koordinatorlar','Fəxri adlar'],nav:'Karyera',title:'Karyera',lead:'TTS International karyera nərdivanı. Hər pillə — yeni status, adınıza sertifikat və komandada tanınma. Özünüz üçün ən yaxın hədəfi seçin.',
+  az:{print:'Çap et',lib:'Sertifikatlarım',libLead:'Sertifikat kitabxananız: təhsil və hər karyera statusu üçün. Böyütmək üçün kursoru üzərinə gətirin, açmaq, çap etmək və ya yükləmək üçün toxunun.',eduT:'Təhsil',libEmpty:'Burada bütün sertifikatlarınız saxlanılacaq: təhsil və hər karyera statusu üçün.',incNote:'Gəlir rəqəmləri təcrübədən götürülüb: bu, beynəlxalq bazarda aktiv partnyorların aylıq orta gəliridir.',incL:'aylıq orta gəlir',groups:['Praktikantlar','Lektorlar','Koordinatorlar','Fəxri adlar'],nav:'Karyera',title:'Karyera',lead:'TTS International karyera nərdivanı. Hər pillə — yeni status, adınıza sertifikat və komandada tanınma. Özünüz üçün ən yaxın hədəfi seçin.',
     hint:'Böyütmək üçün kursoru sertifikatın üzərinə gətirin və ya ona toxunun.',noBonus:'Sertifikat',condTitle:'Karyera statuslarının şərtləri',mine:'Karyera statusunuz',
     myCerts:'Sertifikatlarınız',open:'Aç',download:'PNG yüklə',sample:'NÜMUNƏ',yourName:'Adınız və soyadınız',certTitle:'SERTİFİKAT',certSub:'karyera statusu',
     holder:'SERTİFİKATIN SAHİBİ',body:'Status TTS International mükafatlandırma planının şərtləri ilə qazanılıb: kiçik budaqda {pv} PV.',
     bodyD:'Status TTS International mükafatlandırma planının şərtləri ilə qazanılıb: World Star statuslu iki şəxsən dəvət olunmuş partnyor — hər budaqda bir.',
     congratsT:'Təbriklər!',congrats:'Sizə {r} karyera statusu verildi. Adınıza sertifikat «Karyera» bölməsindədir.',got:'Alınıb',goal:'Yaxın hədəf'},
-  en:{print:'Print',collHint:'Your collection: all certificates are kept here, and you can open, download or print them at any time.',incNote:'The income figures come from practice: they show the average monthly income of active partners on the international market.',incL:'average monthly income',groups:['Trainees','Lecturers','Coordinators','Honorary titles'],nav:'Career',title:'Career',lead:'The TTS International career ladder. Every step brings a new rank, a certificate in your name and recognition in the team. Choose your nearest goal.',
+  en:{print:'Print',lib:'My certificates',libLead:'Your certificate library: for the training and for every career rank. Hover to enlarge, click to open, print or download.',eduT:'Training',libEmpty:'All your certificates will be kept here: for the training and for every career rank.',incNote:'The income figures come from practice: they show the average monthly income of active partners on the international market.',incL:'average monthly income',groups:['Trainees','Lecturers','Coordinators','Honorary titles'],nav:'Career',title:'Career',lead:'The TTS International career ladder. Every step brings a new rank, a certificate in your name and recognition in the team. Choose your nearest goal.',
     hint:'Hover over a certificate or tap it to enlarge.',noBonus:'Certificate',condTitle:'Career rank conditions',mine:'Your career rank',
     myCerts:'Your certificates',open:'Open',download:'Download PNG',sample:'SAMPLE',yourName:'Your first and last name',certTitle:'CERTIFICATE',certSub:'of career rank',
     holder:'CERTIFICATE HOLDER',body:'The rank was achieved under the TTS International compensation plan: {pv} PV in the weaker branch.',
     bodyD:'The rank was achieved under the TTS International compensation plan: two personally invited World Star partners, one in each branch.',
     congratsT:'Congratulations!',congrats:'You have been awarded the career rank {r}. Your certificate is in the «Career» section.',got:'Received',goal:'Next goal'},
-  tr:{print:'Yazdır',collHint:'Koleksiyonunuz: tüm sertifikalar burada saklanır, onları istediğiniz zaman açabilir, indirebilir veya yazdırabilirsiniz.',incNote:'Gelir rakamları uygulamadan alınmıştır: uluslararası pazardaki aktif ortakların aylık ortalama gelirini gösterir.',incL:'aylık ortalama gelir',groups:['Stajyerler','Eğitmenler','Koordinatörler','Onur unvanları'],nav:'Kariyer',title:'Kariyer',lead:'TTS International kariyer basamakları. Her basamak yeni bir statü, adınıza bir sertifika ve ekipte takdir demektir. Kendinize en yakın hedefi seçin.',
+  tr:{print:'Yazdır',lib:'Sertifikalarım',libLead:'Sertifika kütüphaneniz: eğitim ve her kariyer statüsü için. Büyütmek için imleci üzerine getirin; açmak, yazdırmak veya indirmek için tıklayın.',eduT:'Eğitim',libEmpty:'Tüm sertifikalarınız burada saklanacak: eğitim ve her kariyer statüsü için.',incNote:'Gelir rakamları uygulamadan alınmıştır: uluslararası pazardaki aktif ortakların aylık ortalama gelirini gösterir.',incL:'aylık ortalama gelir',groups:['Stajyerler','Eğitmenler','Koordinatörler','Onur unvanları'],nav:'Kariyer',title:'Kariyer',lead:'TTS International kariyer basamakları. Her basamak yeni bir statü, adınıza bir sertifika ve ekipte takdir demektir. Kendinize en yakın hedefi seçin.',
     hint:'Büyütmek için imleci sertifikanın üzerine getirin veya sertifikaya dokunun.',noBonus:'Sertifika',condTitle:'Kariyer statülerinin şartları',mine:'Kariyer statünüz',
     myCerts:'Sertifikalarınız',open:'Aç',download:'PNG indir',sample:'ÖRNEK',yourName:'Adınız ve soyadınız',certTitle:'SERTİFİKA',certSub:'kariyer statüsü',
     holder:'SERTİFİKA SAHİBİ',body:'Statü, TTS International kazanç planı şartlarıyla kazanılmıştır: zayıf kolda {pv} PV.',
     bodyD:'Statü, TTS International kazanç planı şartlarıyla kazanılmıştır: her kolda bir tane olmak üzere, şahsen davet edilmiş iki World Star ortak.',
     congratsT:'Tebrikler!',congrats:'Size {r} kariyer statüsü verildi. Adınıza düzenlenen sertifika «Kariyer» bölümünde.',got:'Alındı',goal:'Yakın hedef'},
-  uk:{print:'Друк',collHint:'Ваша колекція: усі сертифікати зберігаються тут, їх можна відкрити, завантажити або надрукувати будь-коли.',incNote:'Цифри доходу взято з практики: це середній щомісячний дохід активних партнерів на міжнародному ринку.',incL:'середній дохід на місяць',groups:['Практиканти','Лектори','Координатори','Почесні звання'],nav:'Кар’єра',title:'Кар’єра',lead:'Кар’єрні сходи TTS International. Кожна сходинка — новий статус, сертифікат на ваше ім’я та визнання в команді. Оберіть свою найближчу ціль.',
+  uk:{print:'Друк',lib:'Мої сертифікати',libLead:'Ваша бібліотека сертифікатів: за навчання і за кожен кар’єрний статус. Наведіть курсор, щоб збільшити, натисніть, щоб відкрити, надрукувати або завантажити.',eduT:'Навчання',libEmpty:'Тут зберігатимуться всі ваші сертифікати: за навчання і за кожен кар’єрний статус.',incNote:'Цифри доходу взято з практики: це середній щомісячний дохід активних партнерів на міжнародному ринку.',incL:'середній дохід на місяць',groups:['Практиканти','Лектори','Координатори','Почесні звання'],nav:'Кар’єра',title:'Кар’єра',lead:'Кар’єрні сходи TTS International. Кожна сходинка — новий статус, сертифікат на ваше ім’я та визнання в команді. Оберіть свою найближчу ціль.',
     hint:'Наведіть курсор на сертифікат або натисніть на нього, щоб збільшити.',noBonus:'Сертифікат',condTitle:'Умови кар’єрних статусів',mine:'Ваш кар’єрний статус',
     myCerts:'Ваші сертифікати',open:'Відкрити',download:'Завантажити PNG',sample:'ЗРАЗОК',yourName:'Ваше ім’я та прізвище',certTitle:'СЕРТИФІКАТ',certSub:'кар’єрного статусу',
     holder:'ВЛАСНИК СЕРТИФІКАТА',body:'Статус досягнуто за умовами плану винагороди TTS International: {pv} PV у меншій гілці.',
     bodyD:'Статус досягнуто за умовами плану винагороди TTS International: два особисто запрошені партнери World Star — по одному в кожній гілці.',
     congratsT:'Вітаємо!',congrats:'Вам присвоєно кар’єрний статус {r}. Сертифікат на ваше ім’я — у розділі «Кар’єра».',got:'Отримано',goal:'Найближча ціль'},
-  ka:{print:'ბეჭდვა',collHint:'თქვენი კოლექცია: ყველა სერტიფიკატი აქ ინახება, მათი გახსნა, ჩამოტვირთვა ან დაბეჭდვა ნებისმიერ დროს შეგიძლიათ.',incNote:'შემოსავლის ციფრები აღებულია პრაქტიკიდან: ეს არის აქტიური პარტნიორების საშუალო თვიური შემოსავალი საერთაშორისო ბაზარზე.',incL:'საშუალო თვიური შემოსავალი',groups:['პრაქტიკანტები','ლექტორები','კოორდინატორები','საპატიო წოდებები'],nav:'კარიერა',title:'კარიერა',lead:'TTS International-ის კარიერული კიბე. ყოველი საფეხური — ახალი სტატუსი, სერტიფიკატი თქვენს სახელზე და აღიარება გუნდში. აირჩიეთ თქვენი უახლოესი მიზანი.',
+  ka:{print:'ბეჭდვა',lib:'ჩემი სერტიფიკატები',libLead:'თქვენი სერტიფიკატების ბიბლიოთეკა: სწავლისთვის და ყოველი კარიერული სტატუსისთვის. გასადიდებლად მიიტანეთ კურსორი, გასახსნელად, დასაბეჭდად ან ჩამოსატვირთად დააჭირეთ.',eduT:'სწავლა',libEmpty:'აქ შეინახება თქვენი ყველა სერტიფიკატი: სწავლისთვის და ყოველი კარიერული სტატუსისთვის.',incNote:'შემოსავლის ციფრები აღებულია პრაქტიკიდან: ეს არის აქტიური პარტნიორების საშუალო თვიური შემოსავალი საერთაშორისო ბაზარზე.',incL:'საშუალო თვიური შემოსავალი',groups:['პრაქტიკანტები','ლექტორები','კოორდინატორები','საპატიო წოდებები'],nav:'კარიერა',title:'კარიერა',lead:'TTS International-ის კარიერული კიბე. ყოველი საფეხური — ახალი სტატუსი, სერტიფიკატი თქვენს სახელზე და აღიარება გუნდში. აირჩიეთ თქვენი უახლოესი მიზანი.',
     hint:'სერტიფიკატის გასადიდებლად მიიტანეთ მასზე კურსორი ან შეეხეთ მას.',noBonus:'სერტიფიკატი',condTitle:'კარიერული სტატუსების პირობები',mine:'თქვენი კარიერული სტატუსი',
     myCerts:'თქვენი სერტიფიკატები',open:'გახსნა',download:'PNG-ის ჩამოტვირთვა',sample:'ნიმუში',yourName:'თქვენი სახელი და გვარი',certTitle:'სერტიფიკატი',certSub:'კარიერული სტატუსის',
     holder:'სერტიფიკატის მფლობელი',body:'სტატუსი მიღწეულია TTS International-ის ანაზღაურების გეგმის პირობებით: {pv} PV მცირე შტოში.',
     bodyD:'სტატუსი მიღწეულია TTS International-ის ანაზღაურების გეგმის პირობებით: ორი პირადად მოწვეული World Star პარტნიორი — თითო თითოეულ შტოში.',
     congratsT:'გილოცავთ!',congrats:'თქვენ მოგენიჭათ კარიერული სტატუსი {r}. სერტიფიკატი თქვენს სახელზე არის განყოფილებაში «კარიერა».',got:'მიღებულია',goal:'უახლოესი მიზანი'},
-  uz:{print:'Chop etish',collHint:'Kolleksiyangiz: barcha sertifikatlar shu yerda saqlanadi, ularni istalgan vaqtda ochish, yuklab olish yoki chop etish mumkin.',incNote:'Daromad raqamlari amaliyotdan olingan: bu xalqaro bozordagi faol hamkorlarning oylik o‘rtacha daromadi.',incL:'oylik o‘rtacha daromad',groups:['Amaliyotchilar','Lektorlar','Koordinatorlar','Faxriy unvonlar'],nav:'Martaba',title:'Martaba',lead:'TTS International martaba zinapoyasi. Har bir pog‘ona — yangi maqom, nomingizga sertifikat va jamoada e’tirof. O‘zingiz uchun eng yaqin maqsadni tanlang.',
+  uz:{print:'Chop etish',lib:'Mening sertifikatlarim',libLead:'Sertifikatlar kutubxonangiz: o‘qish va har bir martaba maqomi uchun. Kattalashtirish uchun kursorni olib boring, ochish, chop etish yoki yuklab olish uchun bosing.',eduT:'O‘qish',libEmpty:'Bu yerda barcha sertifikatlaringiz saqlanadi: o‘qish va har bir martaba maqomi uchun.',incNote:'Daromad raqamlari amaliyotdan olingan: bu xalqaro bozordagi faol hamkorlarning oylik o‘rtacha daromadi.',incL:'oylik o‘rtacha daromad',groups:['Amaliyotchilar','Lektorlar','Koordinatorlar','Faxriy unvonlar'],nav:'Martaba',title:'Martaba',lead:'TTS International martaba zinapoyasi. Har bir pog‘ona — yangi maqom, nomingizga sertifikat va jamoada e’tirof. O‘zingiz uchun eng yaqin maqsadni tanlang.',
     hint:'Kattalashtirish uchun kursorni sertifikat ustiga olib boring yoki unga bosing.',noBonus:'Sertifikat',condTitle:'Martaba maqomlari shartlari',mine:'Martaba maqomingiz',
     myCerts:'Sertifikatlaringiz',open:'Ochish',download:'PNG yuklab olish',sample:'NAMUNA',yourName:'Ismingiz va familiyangiz',certTitle:'SERTIFIKAT',certSub:'martaba maqomi',
     holder:'SERTIFIKAT EGASI',body:'Maqomga TTS International mukofotlash rejasi shartlari bo‘yicha erishildi: kichik shoxda {pv} PV.',
     bodyD:'Maqomga TTS International mukofotlash rejasi shartlari bo‘yicha erishildi: shaxsan taklif qilingan ikki World Star hamkor — har bir shoxda bittadan.',
     congratsT:'Tabriklaymiz!',congrats:'Sizga {r} martaba maqomi berildi. Nomingizga sertifikat «Martaba» bo‘limida.',got:'Olingan',goal:'Yaqin maqsad'},
-  kk:{print:'Басып шығару',collHint:'Сіздің жинағыңыз: барлық сертификаттар осында сақталады, оларды кез келген уақытта ашуға, жүктеп алуға немесе басып шығаруға болады.',incNote:'Табыс сандары тәжірибеден алынған: бұл халықаралық нарықтағы белсенді серіктестердің айлық орташа табысы.',incL:'айлық орташа табыс',groups:['Практиканттар','Лекторлар','Үйлестірушілер','Құрметті атақтар'],nav:'Мансап',title:'Мансап',lead:'TTS International мансап сатысы. Әр саты — жаңа мәртебе, атыңызға сертификат және командада мойындалу. Өзіңізге ең жақын мақсатты таңдаңыз.',
+  kk:{print:'Басып шығару',lib:'Менің сертификаттарым',libLead:'Сертификаттар кітапханаңыз: оқу үшін және әр мансап мәртебесі үшін. Үлкейту үшін курсорды апарыңыз, ашу, басып шығару немесе жүктеп алу үшін басыңыз.',eduT:'Оқу',libEmpty:'Мұнда барлық сертификаттарыңыз сақталады: оқу үшін және әр мансап мәртебесі үшін.',incNote:'Табыс сандары тәжірибеден алынған: бұл халықаралық нарықтағы белсенді серіктестердің айлық орташа табысы.',incL:'айлық орташа табыс',groups:['Практиканттар','Лекторлар','Үйлестірушілер','Құрметті атақтар'],nav:'Мансап',title:'Мансап',lead:'TTS International мансап сатысы. Әр саты — жаңа мәртебе, атыңызға сертификат және командада мойындалу. Өзіңізге ең жақын мақсатты таңдаңыз.',
     hint:'Үлкейту үшін курсорды сертификаттың үстіне апарыңыз немесе оны басыңыз.',noBonus:'Сертификат',condTitle:'Мансап мәртебелерінің шарттары',mine:'Сіздің мансап мәртебеңіз',
     myCerts:'Сіздің сертификаттарыңыз',open:'Ашу',download:'PNG жүктеу',sample:'ҮЛГІ',yourName:'Атыңыз және тегіңіз',certTitle:'СЕРТИФИКАТ',certSub:'мансап мәртебесі',
     holder:'СЕРТИФИКАТ ИЕСІ',body:'Мәртебеге TTS International сыйақы жоспарының шарттары бойынша қол жеткізілді: кіші тармақта {pv} PV.',
     bodyD:'Мәртебеге TTS International сыйақы жоспарының шарттары бойынша қол жеткізілді: әр тармақта біреуден, жеке шақырылған екі World Star серіктесі.',
     congratsT:'Құттықтаймыз!',congrats:'Сізге {r} мансап мәртебесі берілді. Атыңызға сертификат «Мансап» бөлімінде.',got:'Алынды',goal:'Жақын мақсат'},
-  mn:{print:'Хэвлэх',collHint:'Таны цуглуулга: бүх гэрчилгээ энд хадгалагдана, тэдгээрийг хүссэн үедээ нээж, татаж авах эсвэл хэвлэх боломжтой.',incNote:'Орлогын тоог практикаас авсан: энэ нь олон улсын зах зээл дээрх идэвхтэй түншүүдийн сарын дундаж орлого юм.',incL:'сарын дундаж орлого',groups:['Дадлагажигчид','Лекторууд','Зохицуулагчид','Хүндэт цол'],nav:'Карьер',title:'Карьер',lead:'TTS International-ийн карьерийн шат. Шат бүр — шинэ статус, таны нэр дээрх гэрчилгээ, багийн хүлээн зөвшөөрөл. Өөрийн ойрын зорилгоо сонгоорой.',
+  mn:{print:'Хэвлэх',lib:'Миний гэрчилгээнүүд',libLead:'Таны гэрчилгээний сан: сургалт болон карьерийн статус бүрийн төлөө. Томруулахын тулд курсороо аваачиж, нээх, хэвлэх эсвэл татаж авахын тулд дарна уу.',eduT:'Сургалт',libEmpty:'Энд таны бүх гэрчилгээ хадгалагдана: сургалт болон карьерийн статус бүрийн төлөө.',incNote:'Орлогын тоог практикаас авсан: энэ нь олон улсын зах зээл дээрх идэвхтэй түншүүдийн сарын дундаж орлого юм.',incL:'сарын дундаж орлого',groups:['Дадлагажигчид','Лекторууд','Зохицуулагчид','Хүндэт цол'],nav:'Карьер',title:'Карьер',lead:'TTS International-ийн карьерийн шат. Шат бүр — шинэ статус, таны нэр дээрх гэрчилгээ, багийн хүлээн зөвшөөрөл. Өөрийн ойрын зорилгоо сонгоорой.',
     hint:'Томруулахын тулд гэрчилгээн дээр курсороо аваачих эсвэл дарна уу.',noBonus:'Гэрчилгээ',condTitle:'Карьерийн статусын нөхцөл',mine:'Таны карьерийн статус',
     myCerts:'Таны гэрчилгээнүүд',open:'Нээх',download:'PNG татах',sample:'ЖИШЭЭ',yourName:'Таны нэр, овог',certTitle:'ГЭРЧИЛГЭЭ',certSub:'карьерийн статусын',
     holder:'ГЭРЧИЛГЭЭ ЭЗЭМШИГЧ',body:'Статусыг TTS International-ийн урамшууллын төлөвлөгөөний нөхцлөөр авсан: бага салаанд {pv} PV.',
     bodyD:'Статусыг TTS International-ийн урамшууллын төлөвлөгөөний нөхцлөөр авсан: салаа тус бүрт нэг, биечлэн урьсан хоёр World Star түнш.',
     congratsT:'Баяр хүргэе!',congrats:'Танд {r} карьерийн статус олгогдлоо. Таны нэр дээрх гэрчилгээ «Карьер» хэсэгт байна.',got:'Авсан',goal:'Ойрын зорилго'},
-  ky:{print:'Басып чыгаруу',collHint:'Сиздин коллекцияңыз: бардык сертификаттар ушул жерде сакталат, аларды каалаган убакта ачууга, жүктөп алууга же басып чыгарууга болот.',incNote:'Киреше сандары тажрыйбадан алынган: бул эл аралык рыноктогу активдүү өнөктөштөрдүн айлык орточо кирешеси.',incL:'айлык орточо киреше',groups:['Практиканттар','Лекторлор','Координаторлор','Ардактуу наамдар'],nav:'Карьера',title:'Карьера',lead:'TTS International карьералык тепкичи. Ар бир тепкич — жаңы статус, атыңызга сертификат жана командада таанылуу. Өзүңүз үчүн эң жакын максатты тандаңыз.',
+  ky:{print:'Басып чыгаруу',lib:'Менин сертификаттарым',libLead:'Сертификаттар китепканаңыз: окуу үчүн жана ар бир карьералык статус үчүн. Чоңойтуу үчүн курсорду алып барыңыз, ачуу, басып чыгаруу же жүктөп алуу үчүн басыңыз.',eduT:'Окуу',libEmpty:'Бул жерде бардык сертификаттарыңыз сакталат: окуу үчүн жана ар бир карьералык статус үчүн.',incNote:'Киреше сандары тажрыйбадан алынган: бул эл аралык рыноктогу активдүү өнөктөштөрдүн айлык орточо кирешеси.',incL:'айлык орточо киреше',groups:['Практиканттар','Лекторлор','Координаторлор','Ардактуу наамдар'],nav:'Карьера',title:'Карьера',lead:'TTS International карьералык тепкичи. Ар бир тепкич — жаңы статус, атыңызга сертификат жана командада таанылуу. Өзүңүз үчүн эң жакын максатты тандаңыз.',
     hint:'Чоңойтуу үчүн курсорду сертификаттын үстүнө алып барыңыз же аны басыңыз.',noBonus:'Сертификат',condTitle:'Карьералык статустардын шарттары',mine:'Сиздин карьералык статусуңуз',
     myCerts:'Сиздин сертификаттарыңыз',open:'Ачуу',download:'PNG жүктөө',sample:'ҮЛГҮ',yourName:'Атыңыз жана фамилияңыз',certTitle:'СЕРТИФИКАТ',certSub:'карьералык статус',
     holder:'СЕРТИФИКАТТЫН ЭЭСИ',body:'Статус TTS International сый акы планынын шарттары боюнча алынды: кичине бутакта {pv} PV.',
@@ -9481,7 +9492,7 @@ function crCongrats(){
   if(!fresh.length||document.getElementById('overlay').innerHTML) return;
   const a=fresh[fresh.length-1], i=a.rank-1;
   showModal(crt('congratsT'),`<p>🏆 ${esc(crt('congrats').replace('{r}',CR_RANKS[i][0]))}</p><div class="cr-big">${crSvg(i,{name:crName(),number:a.number,issuedAt:a.issuedAt})}</div>`,
-    `<button class="btn ghost" onclick="crDownload(${i})">${esc(crt('download'))}</button><button class="btn" onclick="closeModal();setPage('career')">${esc(crt('open'))}</button>`);
+    `<button class="btn ghost" onclick="crDownload(${i})">${esc(crt('download'))}</button><button class="btn" onclick="closeModal();setPage('certificate')">${esc(crt('open'))}</button>`);
   apiRaw('career/seen',{}).catch(()=>{});
   for(const x of fresh) x.seen=true;
 }
@@ -9553,19 +9564,42 @@ function renderCareer(){
   const col=(r,i)=>{
     const [nm,pv,bonus,a,b]=r, o=own[i];
     const ox=i<2?'left':i>8?'right':'center', oy=i<4?'bottom':i<7?'center':'top';
-    return `<div class="cr-col${o?' own':''}${i===goal&&top<10?' goal':''}" style="--h:${160+i*26}px;--a:${a};--b:${b};--o:${ox} ${oy}">
+    return `<div class="cr-col${o?' own':''}${i===goal&&top<10?' goal':''}" style="--i:${i};--a:${a};--b:${b};--o:${ox} ${oy}">
       ${i===goal&&top<10?`<span class="cr-goal">🎯 ${esc(crt('goal'))}</span>`:''}
       <button type="button" class="cr-cert" onclick="crOpen(${i})" aria-label="${esc(crt('certTitle')+' · '+r[0])}">${crSvg(i,crCertFor(i))}</button>
       <div class="cr-step"><span class="cr-no">${i+1}</span><b>${esc(nm)}</b><small>${i===10?'World Star × 2':crNum(pv)+' PV'}</small><em>${bonus?crMoney(bonus):esc(crt('noBonus'))}</em>${o?`<span class="cr-got" title="${esc(crt('got'))}">✓</span>`:''}</div>
     </div>`;
   };
-  const mine=Object.keys(own).length?`<section class="card section cr-mine"><h2>🏆 ${esc(crt('mine'))}: <span style="color:${CR_RANKS[top][3]}">${esc(CR_RANKS[top][0])}</span></h2>
-    <p class="muted small">${esc(crt('collHint'))}</p><div class="cr-coll">${Object.keys(own).map(Number).sort((x,y)=>x-y).map(i=>`<div class="cr-card" style="--a:${CR_RANKS[i][3]};--b:${CR_RANKS[i][4]}"><button type="button" class="cr-thumb" onclick="crOpen(${i})" aria-label="${esc(CR_RANKS[i][0])}">${crSvg(i,crCertFor(i))}</button><b>${esc(CR_RANKS[i][0])}</b><small>${esc(own[i].number)}<br>${esc(certDate(own[i].issuedAt))}</small><div class="cr-card-act"><button type="button" class="btn ghost sm" onclick="crPrint(${i})">🖨 ${esc(crt('print'))}</button><button type="button" class="btn ghost sm" onclick="crDownload(${i})">PNG</button></div></div>`).join('')}</div></section>`:'';
-  return `<h1>${esc(crt('title'))}</h1><p class="lead">${esc(crt('lead'))}</p>${mine}
+  return `<h1>${esc(crt('title'))}</h1><p class="lead">${esc(crt('lead'))}</p>
   <section class="card section cr-wrap"><div class="cr-ladder">${CR_RANKS.map(col).join('')}</div><div class="cr-groups">${CR_GROUPS.map(([f,l,k],n)=>`<div class="cr-group g${n}" style="grid-column:${f+1}/${l+2}"><span>${esc(crt('groups')[k])}</span></div>`).join('')}${CR_INCOME.map(([f,l,a,b])=>`<div class="cr-inc" style="grid-column:${f+1}/${l+2}"><b>${esc(crRange(a,b))}</b><small>${esc(crt('incL'))}</small></div>`).join('')}</div><p class="cr-inc-note">ⓘ ${esc(crt('incNote'))}</p><p class="muted small cr-hint">🔍 ${esc(crt('hint'))}</p></section>`;
 }
 
-const crBaseRender=render;render=function(...a){ const r=crBaseRender.apply(this,a); if(!/[#&](take|prod|access|privacy|meet|room|join)=/.test(location.hash)) setTimeout(()=>crLoad(),1500); return r; };
+// one screen: the tallest step takes what is left of the window height (desktop only)
+function crFit(){
+  const lad=document.querySelector('.cr-ladder'); if(state.active!=='career'||!lad) return;
+  if(innerWidth<1000){ lad.style.removeProperty('--smax'); return; }
+  lad.style.setProperty('--smax','420px');
+  const m=document.querySelector('.main'), last=(m&&m.lastElementChild)||lad.closest('.cr-wrap'), over=last.getBoundingClientRect().bottom+scrollY+(m?parseFloat(getComputedStyle(m).paddingBottom)||0:24)+2-innerHeight;
+  lad.style.setProperty('--smax',Math.max(150,Math.min(560,420-over-2))+'px');
+}
+addEventListener('resize',()=>{ clearTimeout(crFit.t); crFit.t=setTimeout(crFit,120); });
+// «My certificates»: the library of every certificate the member has — the training one and each career rank
+function lnCertNav(){ return `<button class="navbutton ${state.active==='certificate'?'active':''}" onclick="setPage('certificate')"><span class="ic">🎓</span>${esc(crt('lib'))}</button>`; }
+const crBaseCert=renderCertificate;
+function crOpenEdu(){ if(!web.cert) return; showModal('🎓 '+crt('eduT'),`<div class="ln-cert ln-cert-modal">${lnCertView(web.cert)}</div>${lnCertButtons()}`); }
+renderCertificate=function(){
+  crLoad(); if(!web.cert&&typeof lnLoad==='function') lnLoad();
+  const own=crOwned(), ranks=Object.keys(own).map(Number).sort((x,y)=>x-y);
+  const edu=web.cert?`<div class="cr-card cr-card-edu" style="--a:#0f6e6a;--b:#7fd3c9"><button type="button" class="cr-thumb" onclick="crOpenEdu()" aria-label="${esc(crt('eduT'))}"><div class="ln-cert">${lnCertView(web.cert)}</div></button><b>🎓 ${esc(crt('eduT'))}</b><small>${esc(web.cert.number)}<br>${esc(certDate(web.cert.issuedAt))}</small><div class="cr-card-act"><button type="button" class="btn ghost sm" onclick="lnPrint()">🖨 ${esc(crt('print'))}</button><button type="button" class="btn ghost sm" onclick="lnDownload()">PNG</button></div></div>`:'';
+  const car=ranks.map(i=>`<div class="cr-card" style="--a:${CR_RANKS[i][3]};--b:${CR_RANKS[i][4]}"><button type="button" class="cr-thumb" onclick="crOpen(${i})" aria-label="${esc(CR_RANKS[i][0])}">${crSvg(i,crCertFor(i))}</button><b>${esc(CR_RANKS[i][0])}</b><small>${esc(own[i].number)}<br>${esc(certDate(own[i].issuedAt))}</small><div class="cr-card-act"><button type="button" class="btn ghost sm" onclick="crPrint(${i})">🖨 ${esc(crt('print'))}</button><button type="button" class="btn ghost sm" onclick="crDownload(${i})">PNG</button></div></div>`).join('');
+  const head=`<h1>🎓 ${esc(crt('lib'))}</h1>`;
+  if(!edu&&!car) return head+`<div class="empty">${esc(crt('libEmpty'))}</div>`;
+  return head+`<p class="lead">${esc(crt('libLead'))}</p>
+    ${car?`<section class="card section"><h2>🏆 ${esc(crt('nav'))}${ranks.length?`: <span style="color:${CR_RANKS[ranks[ranks.length-1]][3]}">${esc(CR_RANKS[ranks[ranks.length-1]][0])}</span>`:''}</h2><div class="cr-coll">${car}</div></section>`:''}
+    ${edu?`<section class="card section"><h2>🎓 ${esc(crt('eduT'))}</h2><div class="cr-coll cr-coll-edu">${edu}</div></section>`:''}`;
+};
+
+const crBaseRender=render;render=function(...a){ const r=crBaseRender.apply(this,a); setTimeout(crFit,0); requestAnimationFrame(()=>setTimeout(crFit,60)); if(!/[#&](take|prod|access|privacy|meet|room|join)=/.test(location.hash)) setTimeout(()=>crLoad(),1500); return r; };
 function ruFixPairs(){return [["пока не делает четкого шага", "пока не делает чёткого шага"], ["Я принимаю быстрые, четкие и взвешенные решения", "Я принимаю быстрые, чёткие и взвешенные решения"], ["Его все устраивает в жизни", "Его всё устраивает в жизни"], ["взвешиваю все за и против", "взвешиваю всё за и против"], ["сделаю все возможное", "сделаю всё возможное"], ["Если бы я нашел клад", "Если бы я нашёл клад"], ["попадет в серьезную аварию", "попадёт в серьёзную аварию"], ["что-то действительно серьезное", "что-то действительно серьёзное"], ["чтобы быстрее продвинуться вперед", "чтобы быстрее продвинуться вперёд"], ["Я двигаюсь вперед, если меня направляют", "Я двигаюсь вперёд, если меня направляют"], ["Я уделяю 4+ часа в день, я серьезен", "Я уделяю 4+ часа в день, я серьёзен"], ["Я бы позвал его только если бы был вынужден", "Я бы позвал его, только если бы был вынужден"], ["В модели бинарного маркетинга, что является", "В модели бинарного маркетинга что является"], ["данная бизнес возможность", "данная бизнес-возможность"], ["получить доступ к всем трём рычагам на стоимость более чем 3 миллиона долларов", "получить доступ ко всем трём рычагам общей стоимостью более 3 миллионов долларов"], ["требуется более чем 1 миллион долларов", "требуется более 1 миллиона долларов"], ["Вариант на 2 балл.", "Вариант на 2 балла."], ["Вариант на 4 балл.", "Вариант на 4 балла."], ["Administrator может внести URL видео в разделе «Administrator».", "Администратор может добавить ссылку на видео в разделе «Администратор»."], ["Возможно, но сложно верится.", "Возможно, но в это сложно поверить."], ["Заманчиво, у меня сейчас нет таких денег, но я могу организовать в короткие сроки.", "Заманчиво. Сейчас у меня нет таких денег, но я смогу найти их в короткие сроки."], ["желание есть, но собрать такую сумму может занять некоторое время.", "желание есть, но на то, чтобы собрать такую сумму, может уйти некоторое время."], ["Calendar: встречи и действия. AI и Virtual Sponsor: платные модули позднего этапа.", "Календарь: встречи и действия. ИИ и виртуальный спонсор: платные модули следующего этапа."], ["только в свободное мне время", "только в своё свободное время"], ["Я попробую, и если получится, продолжу", "Я попробую и, если получится, продолжу"], ["подключение в следующем этапе", "подключение на следующем этапе"]];}
 function ruFixText(s){if(typeof s!=='string'||!s)return s;for(const [o,n] of ruFixPairs())if(s.includes(o))s=s.split(o).join(n);return s;}
 function ruFixQuestions(qs){return (qs||[]).map(q=>({...q,text:ruFixText(q.text),short:ruFixText(q.short),opts:Array.isArray(q.opts)?q.opts.map(ruFixText):q.opts}));}

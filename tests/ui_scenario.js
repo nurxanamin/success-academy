@@ -688,8 +688,13 @@
       check('career: groups under the ladder (trainees 1-2, lecturers 3-4, coordinators 5-7, honorary 8-11)', $$('.cr-group').length === 4 && !$('.cr-role') && $$('.cr-group').map(g => g.style.gridColumn.replace(/\s/g, '')).join(' ') === '1/3 3/5 5/8 8/12' && $$('.cr-group')[0].textContent === CR_TX[state.lang].groups[0], $$('.cr-group').map(g => g.style.gridColumn + ' ' + g.textContent).join('|'));
       check('career: average monthly income under the groups', $$('.cr-inc').length === 7 && /100\s–\s500/.test($$('.cr-inc')[0].textContent) && /2\s000\s–\s5\s000/.test($$('.cr-inc')[2].textContent) && /100\s000\s\$\+|\$100\s000\+/.test($$('.cr-inc')[6].textContent), $$('.cr-inc').map(e => e.textContent).join('|'));
       check('career: note where the income figures come from', $('.cr-inc-note')?.textContent.includes(CR_TX[state.lang].incNote));
-      check('career: collection of all certificates up to the rank, with print and PNG', $$('.cr-card').length === 4 && $$('.cr-card .cr-thumb svg').length === 4 && /Sahib/.test($$('.cr-card')[0].textContent + $$('.cr-card .cr-thumb')[0].textContent) && $$('.cr-card-act button').length === 8 && /Gold Star/.test($('.cr-mine h2').textContent), $$('.cr-card').length);
-      check('career: print and download in the big certificate', (() => { $$('.cr-card .cr-thumb')[3].click(); const ok = $$('.modal .btn').length === 2 && /🖨/.test($('.modal').textContent); closeModal(); return ok; })());
+      check('career: the career page is the ladder only, no collection there', !$('.cr-card') && !$('.cr-mine'));
+      check('career: one screen, no page scroll on a desktop window', innerWidth < 1000 || (document.scrollingElement.scrollHeight <= innerHeight + 2), document.scrollingElement.scrollHeight + ' / ' + innerHeight);
+      setPage('certificate'); await wait(300);
+      check('library: My certificates holds every career certificate up to the rank, with print and PNG', $('h1')?.textContent.includes(CR_TX[state.lang].lib) && $$('.cr-card').length >= 4 && $$('.cr-card .cr-thumb svg').length >= 4 && /Sahib/.test($$('.cr-card .cr-thumb')[0].textContent) && $$('.cr-card-act button').length >= 8 && /Gold Star/.test($('.card h2').textContent), $$('.cr-card').length);
+      check('library: menu item «My certificates» is always there', [...$$('.navbutton')].some(b => b.textContent.includes(CR_TX[state.lang].lib)));
+      check('library: print and download in the big certificate', (() => { $$('.cr-card .cr-thumb')[3].click(); const ok = $$('.modal .btn').length === 2 && /🖨/.test($('.modal').textContent); closeModal(); return ok; })());
+      setPage('career'); await wait(300);
       cl()[3].querySelector('.cr-cert').click(); await wait(60);
       check('career: a certificate opens big, own one with download', !!$('.modal .cr-big svg') && /Sahib/.test($('.modal .cr-big').textContent) && !!$('.modal .btn'));
       closeModal();
@@ -705,7 +710,7 @@
       await until(() => web.ready && activeMember());
       const lang = new URLSearchParams(location.search).get('lang') || 'ru';
       await until(() => { if (state.lang !== lang) setLanguage(lang); return state.lang === lang; });
-      await wait(2000); closeModal(); setPage('career'); await wait(800);
+      await wait(2000); closeModal(); setPage(new URLSearchParams(location.search).get('page') || 'career'); await wait(800);
       if (new URLSearchParams(location.search).get('open')) crOpen(+new URLSearchParams(location.search).get('open'));
     }
     if (phase === 'take-prod') {
