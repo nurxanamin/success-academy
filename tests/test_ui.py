@@ -294,7 +294,7 @@ class UiTest(unittest.TestCase):
     def test_3_layout_at_390_1024_1440(self):
         """No horizontal page scroll; phone: scrolling menu, contact cards, ladder scrolls inside."""
         for width in (390, 1024, 1440):
-            for phase in ('measure', 'measure-contacts', 'measure-marketing'):
+            for phase in ('measure', 'measure-contacts', 'measure-marketing', 'measure-career', 'measure-certificate'):
                 with self.subTest(width=width, phase=phase):
                     data = scenario_results(chrome(self.page_url(f'?uitest={phase}', width),
                                                    TMP / f'layout-{width}-{phase}', size=(max(width, 500), 1100)))

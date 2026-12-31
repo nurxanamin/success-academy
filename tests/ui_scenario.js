@@ -407,7 +407,8 @@
       results.push({ name: 'invite-link', ok: true, detail: link || '' });
     }
 
-    if (phase === 'measure' || phase === 'measure-contacts' || phase === 'measure-marketing') {
+    if (phase === 'measure' || phase === 'measure-contacts' || phase === 'measure-marketing' || phase === 'measure-career' || phase === 'measure-certificate') {
+      if (phase === 'measure-career' || phase === 'measure-certificate') { await until(() => web.ready); setPage(phase.slice(8)); await wait(400); }
       if (phase === 'measure-contacts') {
         state.contacts = Array.from({ length: 6 }, (_, i) => ({ id: 'c' + i, owner: owner(), name: 'Kontakt ' + (i + 1), phone: '+994 50 000 00 0' + i, status: 'Новый', note: '', stars: [4, 4, 4, 4] }));
         save(); setPage('contacts'); await wait(50);
@@ -848,7 +849,7 @@
       };
       state.contacts = [{ id: 'c1', owner: owner(), name: 'Test', phone: '', status: 'Новый', note: '', stars: [3, 3, 3, 3] }];
       makeDemoResult(); save();
-      const pages = ['dashboard', 'registrations', 'academy', 'products', 'marketing', 'tests', 'results', 'contacts', 'sponsor', 'ai', 'admin'];
+      const pages = ['dashboard', 'registrations', 'academy', 'products', 'marketing', 'tests', 'results', 'contacts', 'sponsor', 'ai', 'certificate', 'career', 'admin'];
       const RU_ONLY = /[ЫыЭэЪъЁё]/, raw = {};
       for (const lang of ['az', 'en', 'tr', 'ka', 'ru', 'uk']) {
         setLanguage(lang); await wait(30);
@@ -959,7 +960,7 @@
           if (RULES[lang](t)) ((found[lang] ||= {})[t.slice(0, 120)] = where);
         }
       };
-      const pages = ['dashboard','academy','marketing','tests','results','contacts','invites','sponsor','ai','profile','certificate','notices'];
+      const pages = ['dashboard','academy','marketing','tests','results','contacts','invites','sponsor','ai','profile','certificate','career','notices'];
       const ref = new URLSearchParams(location.search).get('ref');
       for (const lang of ['ru','az','en','tr','uk','ka','uz','kk','mn','ky']) {
         setLanguage(lang); await wait(80);

@@ -327,6 +327,7 @@
       const deep = $$('#tree-g .node').at(-3); deep.dispatchEvent(new PointerEvent('pointermove', centre(deep))); }
     if (phase === 'drawer-shot') { go('tree'); await until(() => $$('#tree-g .node').length >= 5); fitTree(); openMember(+node('Budaqov').dataset.node); await until(() => $('.crumbs')); }
     if (phase === 'lessons-shot') { go('lessons'); await until(() => $$('.lesson').length); }
+    if (phase === 'member1-shot') { setLang('ru'); openMember(1); await until(() => $$('.cr-admin [data-rank]').length === 11); await wait(200); $('.cr-admin').scrollIntoView(); }
     if (phase === 'sponsor-shot') { go('sponsor'); await until(() => $('#kb-questions .q-item')); await wait(300); }
   } catch (err) {
     check('scenario crashed', false, err && (err.stack || err.message));
