@@ -778,8 +778,17 @@
       else if (act === 'trformfill' || act === 'trsend') { trForm(q.get('role') || 'candidate'); await wait(200); $('#tr-country').value = q.get('country') || 'Azərbaycan'; $('#tr-region').value = q.get('region') || 'Bakı'; $('#tr-agree').checked = true; if (act === 'trsend') { await trSend(); await wait(800); } }
       else if (act === 'popup') { await until(() => trData && (trData.invitees || []).length, 8000); closeModal(); trData.invitees.forEach(x => x.seen = false); trInvitePopup(); }
       await wait(900);
-      if (el) { const t = document.querySelector(el); if (t) { t.scrollIntoView({ block: 'start' }); window.scrollBy(0, -16); } }
-      if (q.get('y')) window.scrollTo(0, +q.get('y'));
+      // keep the wanted block in view: the page re-renders when data arrives, so the scroll is applied again after every render
+      // headless screenshots are taken from the top of the page, so the content is moved up instead of scrolled
+      const ovScroll = () => {
+        const m = document.querySelector('.main'); if (!m) return;
+        m.style.transform = ''; let off = 0;
+        if (el) { const t = document.querySelector(el); if (t) off = t.getBoundingClientRect().top - m.getBoundingClientRect().top - (+q.get('pad') || 24); }
+        if (q.get('y')) off = +q.get('y');
+        m.style.transform = off > 0 ? `translateY(-${off}px)` : '';
+      };
+      if (el || q.get('y')) { const r0 = render; render = function (...a) { const x = r0.apply(this, a); setTimeout(ovScroll, 30); return x; };
+        for (let i = 0; i < 12; i++) { ovScroll(); await wait(300); } }
       if (pg === 'products') await wait(6000);
       { const local = location.origin, real = 'https://successacademy.community';   // the screenshots show the real address
         document.querySelectorAll('input,textarea').forEach(i => { if (i.value && i.value.includes(local)) i.value = i.value.split(local).join(real); });
