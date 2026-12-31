@@ -731,7 +731,7 @@
       $('#tr-country').value = ''; await trSend(); await wait(50);
       check('training: empty fields are not sent', !$('#tr-err').hidden && !!$('#tr-form'));
       $('#tr-country').value = 'Azərbaycan'; $('#tr-region').value = 'Bakı'; $('#tr-phone').value = '+994 50 000 00 01';
-      check('training: the request letter names the date and asks to be accepted', /Прошу принять меня на обучение/.test($('#tr-agree-t').textContent) && $('#tr-agree-t').textContent.includes(trWhen()) && /новым партнёром/.test($('#tr-agree-t').textContent), $('#tr-agree-t')?.textContent);
+      check('training: the request letter names the date and asks to be accepted', /Прошу принять меня на обучение/.test($('#tr-agree-t').textContent) && $('#tr-agree-t').textContent.includes(trWhen()) && /Обязуюсь участвовать вместе со своим новым партнёром, который записался на это обучение: Ali Budaq/.test($('#tr-agree-t').textContent), $('#tr-agree-t')?.textContent);
       await trSend(); await wait(50);
       check('training: without the tick the request is not sent', !!$('#tr-form') && /галочку/.test($('#tr-err').textContent) && !$('#tr-err').hidden);
       $('#tr-agree').checked = true;
