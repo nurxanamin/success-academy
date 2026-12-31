@@ -21,7 +21,7 @@ chmod 700 "$DEST" "$DEST/config"
 $SSH "$HOST" "cd /opt/academy && sudo -u academy python3 -I -c \"import sqlite3;s=sqlite3.connect('data/academy.sqlite3');d=sqlite3.connect('/tmp/academy-pull.sqlite3');s.backup(d);d.close()\""
 scp -q -i $KEY -o BatchMode=yes -o UserKnownHostsFile=.deploy-key/known_hosts "$HOST:/tmp/academy-pull.sqlite3" "$DEST/db/academy-$TS.sqlite3"
 $SSH "$HOST" "rm -f /tmp/academy-pull.sqlite3"
-python3 -I -c "import sqlite3,sys;c=sqlite3.connect(sys.argv[1]);r=c.execute('pragma integrity_check').fetchone()[0];print('db', r, c.execute('select count(*) from members').fetchone()[0], 'members');sys.exit(r!='ok')" "$DEST/db/academy-$TS.sqlite3"
+python3 -I -c "import sqlite3,sys;c=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro&immutable=1',uri=True);r=c.execute('pragma integrity_check').fetchone()[0];print('db', r, c.execute('select count(*) from members').fetchone()[0], 'members');sys.exit(r!='ok')" "$DEST/db/academy-$TS.sqlite3"
 ls -1t "$DEST"/db/academy-*.sqlite3 | tail -n +31 | while read -r f; do rm -f "$f"; done
 
 # 2. media: mirror (new and changed files only; files removed on the server stay here)
