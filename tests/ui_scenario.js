@@ -743,6 +743,53 @@
     }
     if (phase === 'training-form-shot') { await until(() => web.ready && activeMember()); await wait(1500); closeModal(); setLanguage('ru'); setPage('dashboard'); await until(() => trData); closeModal(); trForm('candidate'); await wait(300); }
     if (phase === 'training-notices-shot') { await until(() => web.ready && activeMember()); await wait(1500); closeModal(); setLanguage('ru'); await until(() => trData); setPage('notices'); await wait(400); closeModal(); }
+    // cabinet overview package: one screen per call (page, language, action, element to scroll to)
+    if (phase === 'ov') {
+      const q = new URLSearchParams(location.search), lang = q.get('lang') || 'ru', pg = q.get('page') || 'dashboard', act = q.get('act') || '', el = q.get('el') || '';
+      await wait(1500);
+      if (!activeMember() && q.get('email')) {                    // a regular partner: signs in with e-mail and password (local demo data)
+        const lf = await until(() => $('#au-login'), 8000);
+        if (lf) { lf.email.value = q.get('email'); lf.password.value = q.get('pw'); lf.requestSubmit(); }
+      }
+      await until(() => web.ready && activeMember(), 15000);
+      await wait(2500); closeModal(); document.querySelectorAll('.nt-pop').forEach(x => x.remove());
+      setLanguage(lang); await wait(200);
+      if (q.get('contacts')) { const n = ['Rauf Məmmədov','Nigar Əliyeva','Kamran Hüseynov','Aytən Quliyeva','Orxan Babayev','Səbinə Rzayeva'];
+        state.contacts = n.map((name, i) => ({ id: 'c' + i, owner: owner(), name, phone: '+994 50 555 0' + (10 + i), status: i < 2 ? 'Приглашён' : 'Новый', note: '', stars: i < 4 ? [5 - i % 3, 4, 3 + i % 2, 4] : [0, 0, 0, 0] })); save(); }
+      setPage(pg); await wait(1500); closeModal(); document.querySelectorAll('.nt-pop').forEach(x => x.remove());
+      if (act === 'trform') { trForm(q.get('role') || 'candidate'); }
+      else if (act === 'menu') { $('[data-mnav=menu]')?.click(); }
+      else if (act === 'addcontact') { addContact(); }
+      else if (act === 'evaluate') { evaluateContact('c0'); }
+      else if (act === 'listeval') { startListEvaluation(); }
+      else if (act === 'testpreview') { previewTest(+(q.get('n') || 1)); }
+      else if (act === 'testlink') { createTestLink(+(q.get('n') || 1)); }
+      else if (act === 'report') { const r = visibleResults().find(x => x.testId === 1) || visibleResults()[0];
+        if (r) { const t = state.tests.find(x => x.id === r.testId), qs = (t && (t.questions || t.items)) || [];
+          r.answers.forEach((an, i) => { const qq = qs[i]; if (!qq) return; an.question = qq.q || qq.question || qq.text || an.question;
+            const o = (qq.opts || qq.options || qq.answers || [])[an.pick]; if (o) an.option = typeof o === 'string' ? o : (o.text || o.label || o.o || an.option); });
+          openReport(r.id); } }
+      else if (act === 'cropen') { crOpen(+(q.get('n') || 1)); }
+      else if (act === 'lesson') { openLessonVideo(q.get('n') || 'm6'); }
+      else if (act === 'click') { document.querySelector(q.get('sel'))?.click(); }
+      else if (act === 'reelsend') { await reelSend(1); }
+      else if (act === 'prodsend') { await prodSend(); }
+      else if (act === 'ask') { spAskExample(+(q.get('n') || 0)); await wait(3500); }
+      else if (act === 'trformfill' || act === 'trsend') { trForm(q.get('role') || 'candidate'); await wait(200); $('#tr-country').value = q.get('country') || 'Azərbaycan'; $('#tr-region').value = q.get('region') || 'Bakı'; $('#tr-agree').checked = true; if (act === 'trsend') { await trSend(); await wait(800); } }
+      else if (act === 'popup') { await until(() => trData && (trData.invitees || []).length, 8000); closeModal(); trData.invitees.forEach(x => x.seen = false); trInvitePopup(); }
+      await wait(900);
+      if (el) { const t = document.querySelector(el); if (t) { t.scrollIntoView({ block: 'start' }); window.scrollBy(0, -16); } }
+      if (q.get('y')) window.scrollTo(0, +q.get('y'));
+      if (pg === 'products') await wait(6000);
+      { const local = location.origin, real = 'https://successacademy.community';   // the screenshots show the real address
+        document.querySelectorAll('input,textarea').forEach(i => { if (i.value && i.value.includes(local)) i.value = i.value.split(local).join(real); });
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) if (n.nodeValue.includes(local)) n.nodeValue = n.nodeValue.split(local).join(real); }
+      if (q.get('my')) { const m = document.querySelector('.modal .modalbody, .modal'); if (m) m.scrollTop = +q.get('my'); }
+      await wait(600);
+      if (q.get('dump')) { const pre = document.createElement('pre'); pre.id = 'ov-dump'; pre.hidden = true;
+        pre.textContent = JSON.stringify({ nav: [...document.querySelectorAll('.navarea .navbutton')].map(b => b.textContent.trim()), main: (document.querySelector('.main')?.innerText || '').slice(0, 12000), modal: (document.querySelector('#overlay')?.innerText || '').slice(0, 6000) });
+        document.body.append(pre); }
+    }
     if (phase === 'career-shot') {
       await until(() => web.ready && activeMember());
       const lang = new URLSearchParams(location.search).get('lang') || 'ru';
