@@ -25,7 +25,7 @@ python3 -I -c "import sqlite3,sys;c=sqlite3.connect('file:'+sys.argv[1]+'?mode=r
 ls -1t "$DEST"/db/academy-*.sqlite3 | tail -n +31 | while read -r f; do rm -f "$f"; done
 
 # 2. media: mirror (new and changed files only; files removed on the server stay here)
-rsync -a --partial --exclude '.up-*' -e "$SSH" "$HOST:/opt/academy/data/media/" "$DEST/media/"
+rsync -a --partial --exclude '.up-*' -e "$SSH" "$HOST:/opt/academy/data/media/" "$DEST/media/" || [ $? -eq 24 ]   # 24: a file was removed on the server during the copy - fine
 echo "media $(du -sh "$DEST/media" | cut -f1)"
 
 # 3. the running code and the settings
