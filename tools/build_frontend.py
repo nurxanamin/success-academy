@@ -774,7 +774,7 @@ function lessonMaterials(key) {""",
     ("${lnCertNav()}", "${lnCertNav()}${lpNav()}", 1),
     ('</style>', '.lp-links{display:grid;gap:8px;width:100%;max-width:640px}.lp-count{margin:0 0 2px}.lp-row{display:flex;gap:10px;align-items:center}.lp-row .lp-value{flex:1;min-width:0}.lp-mark{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;color:#0b6b66;background:#e2f5f3;border:2px solid #18a39a}.lp-used .lp-text{color:var(--muted);font-size:13px}.lp-used .lp-mark{opacity:.55}.lp-card{margin-bottom:16px}.lp-pending{padding:12px 14px;border-left:4px solid #18a39a;background:#e2f5f3;color:#0b6b66;border-radius:8px;font-weight:700}.lp-why{margin:8px 0 0}.lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.lp-form select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.btn[disabled]{opacity:.5;cursor:not-allowed}' + '</style>', 1),
     ('<div class="topnote"><span class="chip green">● ${esc(tx(state.active))}</span></div>',
-     '<div class="topnote">${state.active===\'dashboard\'&&typeof topDialogsHtml===\'function\'?topDialogsHtml():\'\'}</div>', 1),   # the section name pill is gone: two invitation lines come first, one under the other
+     '<div class="topnote"></div>', 1),   # 78: the dialogues moved down on the home page, above the invitation videos   # the section name pill is gone: two invitation lines come first, one under the other
     ("<section class=\"course-part\"><h2>${esc(ui('modules'))} <small>${modules.length}</small></h2><div class=\"lesson-grid\">${modules.map(item=>renderLesson(item,true)).join('')}</div></section>",
      "<section class=\"course-part course-modules\"><h2>${esc(ui('modules'))} <small>${modules.length}</small></h2><p class=\"exam-warn\" role=\"note\">⚠️ ${esc(ext('warn'))}</p><div class=\"lesson-grid\">${modules.map(item=>renderLesson(item,true)).join('')}${examCard()}</div></section>", 1),
     ("function openLessonVideo(key){\n  const url=state.videoLinks[key]||'';",
@@ -922,6 +922,16 @@ function lessonMaterials(key) {""",
     ('</style>', (ROOT / 'tools' / 'patches' / 'career.css').read_text(encoding='utf-8') + '</style>', 1),
     ("${navItem('marketing','▥')}", "${navItem('marketing','▥')}${crNav()}", 1),
     ("case'certificate':return renderCertificate();", "case'certificate':return renderCertificate();case'career':return renderCareer();", 1),
+    # 78. Home page: sign-up for the Monday training «Система Академии Успеха» instead of the three counters (invited /
+    #     answers / contacts); the sponsor gets a request once. Code: tools/patches/training.{js,css}, server/training.py.
+    ('function renderPage(){', (ROOT / 'tools' / 'patches' / 'training.js').read_text(encoding='utf-8')
+     + "\nconst trBaseRender=render;render=function(...a){ const r=trBaseRender.apply(this,a); if(!/[#&](take|prod|access|privacy|meet|room|join)=/.test(location.hash)) setTimeout(()=>{ trLoad(); if(trData) trInvitePopup(); },1800); return r; };"
+     + '\nfunction renderPage(){', 1),
+    ('</style>', (ROOT / 'tools' / 'patches' / 'training.css').read_text(encoding='utf-8') + '</style>', 1),
+    #     The training block is the first line of the home page; the invitation dialogues (yellow note) sit above the videos.
+    ("return `${online&&typeof lpBanner==='function'?lpBanner()", "return `${online&&typeof renderTraining==='function'?renderTraining():''}${online&&typeof lpBanner==='function'?lpBanner()", 1),
+    ('${referralPanel()}<div class="grid">', "${referralPanel()}${online?'':`<div class=\"grid\">", 1),
+    ('</div></div></div>${renderReels()}', "</div></div></div>`}${typeof topDialogsHtml==='function'?`<div class=\"td-dash\">${topDialogsHtml()}</div>`:''}${renderReels()}", 1),
 ]
 
 

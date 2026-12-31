@@ -264,6 +264,22 @@
     }
     if (phase === 'struct-shot') { go('tree'); await until(() => $$('#tree-g .node').length); $('#t-s').click(); app.tree.nodes.forEach(n=>app.treeOpen.add(n.id)); drawStruct(); await wait(100); }
     if (phase === 'newregs-shot') { go('newregs'); await until(() => $('#nr-body .nr-item')); await wait(100); }
+    if (phase === 'training-admin') {
+      const b0 = await until(() => $('#tr-badge') && !$('#tr-badge').hidden && $('#tr-badge').textContent, 4000);
+      check('training admin: a new request shows a red count on the menu', b0 === '1', String(b0));
+      go('training');
+      const row = await until(() => $('#tr-body .tr-pair'));
+      check('training admin: candidate shown with the sponsor, sponsor not applied', !!row && /Ali/.test(row.textContent) && !!row.querySelector('.chip.revoked') && row.classList.contains('miss') && /\+994 50 000 00 01/.test(row.textContent), row?.textContent.slice(0, 300));
+      check('training admin: WhatsApp link to the candidate and to the sponsor', $$('#tr-body .tr-pair a[href^="https://wa.me/"]').length >= 2);
+      check('training admin: the new request is marked, opening the section clears the count', !!row.querySelector('.nr-chip') && !!(await until(() => $('#tr-badge').hidden, 3000)), $('#tr-badge')?.outerHTML);
+      setLang('ru'); await wait(150);
+      check('training admin: translated', /Заявки на обучение/.test($('h1').textContent) && /Не подал заявку/.test($('#tr-body').textContent), $('h1').textContent);
+      setLang('az'); await wait(100);
+      document.documentElement.dataset.theme = 'dark'; await wait(50);
+      { const st = getComputedStyle($('.tr-stats > span')), card = getComputedStyle($('.tr-pair'));
+        check('training admin: counters and cards readable in the dark theme', st.backgroundColor !== st.color && st.backgroundColor !== 'rgb(255, 255, 255)' && card.backgroundColor !== card.color, st.backgroundColor + ' / ' + st.color); }
+      document.documentElement.dataset.theme = '';
+    }
     if (phase === 'career-admin') {
       openMember(1);
       const g = await until(() => $$('.cr-admin [data-rank]').length === 11);

@@ -1,0 +1,41 @@
+/* «Система Академии Успеха»: sign-up for the Monday training on the home page */
+.tr-box{margin-bottom:18px;border:1px solid #0f6e6a26;background:linear-gradient(135deg,#ffffff 55%,#e3f6f3)}
+.tr-top{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.tr-txt{flex:1 1 360px;min-width:0}
+.tr-txt h2{margin:4px 0 6px}
+.tr-txt p{margin:0}
+.tr-kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.3px;color:#0f6e6a;background:#e3f6f3;border-radius:999px;padding:3px 10px}
+.tr-date{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;text-align:center;background:#0f6e6a;color:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 8px 20px #0f6e6a33}
+.tr-date small{opacity:.85;font-size:12px}
+.tr-date b{font-size:17px}
+.tr-date span{font-size:13px;font-weight:700}
+.tr-apply{margin-top:14px}
+.tr-note{margin-top:14px;padding:10px 14px;border-radius:12px;background:#fef3c7;color:#7c4a03;font-size:14px}
+.tr-note.ok{background:#ecfdf5;color:#065f46}
+.tr-note div{margin-top:3px;font-weight:700}
+.tr-mine{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.tr-ok{font-weight:800;color:#065f46;background:#ecfdf5;border-radius:10px;padding:8px 12px}
+.tr-ok small{font-weight:600;color:#3f6f5e}
+.tr-sp{font-size:14px;font-weight:700;border-radius:10px;padding:8px 12px}
+.tr-sp.yes{color:#065f46;background:#ecfdf5}
+.tr-sp.no{color:#9a3412;background:#ffedd5}
+.tr-act{display:flex;gap:8px;flex-wrap:wrap}
+.tr-form fieldset{border:1px solid #0f3b3a1f;border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.tr-form legend{font-weight:800;font-size:14px;padding:0 6px}
+.tr-when{font-weight:800;color:#0f6e6a;margin:0 0 10px}
+.tr-role{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tr-f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;min-width:0}
+.tr-f input{font:inherit;font-weight:400;font-size:15px;padding:9px 11px;border:1px solid #c9d6d4;border-radius:10px;min-width:0}
+.tr-msgs{display:flex;gap:14px;padding:8px 0}
+.tr-msg{display:flex;gap:6px;align-items:center;font-weight:600;cursor:pointer}
+.tr-err{color:#b91c1c;font-weight:700;margin:0}
+@media (max-width:640px){
+  .tr-grid{grid-template-columns:1fr}
+  .tr-date{width:100%}
+}
+.td-dash{margin:0 0 18px;display:grid;gap:8px}
+.tr-letter{background:#f0faf8}
+.tr-agree{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.45}
+.tr-agree input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.tr-nt .nt-text{white-space:pre-line}

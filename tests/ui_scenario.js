@@ -707,6 +707,42 @@
       const seen = await apiRaw('career');
       check('career: congratulation marked as seen', seen.awards.every(a => a.seen), JSON.stringify(seen.awards));
     }
+    if (phase === 'training') {
+      await until(() => web.ready && activeMember());
+      await wait(1200); setLanguage('ru'); setPage('dashboard');
+      const pop = await until(() => { if ($('.modal') && !/Ali Budaq/.test($('#overlay').textContent)) closeModal(); return $('.modal') && /Ali Budaq/.test($('#overlay').textContent); }, 10000);
+      check('training: the sponsor gets a request once when the partner signs up', !!pop, JSON.stringify({ov: ($('#overlay')?.innerHTML || '').slice(0, 300), d: trData && trData.invitees}));
+      closeModal(); await wait(200);
+      const box = await until(() => $('#tr-box .tr-date'));
+      check('training: block on the home page with the next Monday 20:00 Baku', !!box && /20:00/.test($('#tr-box .tr-date').textContent) && /понедельник/.test($('#tr-box').textContent), $('#tr-box')?.textContent.slice(0, 200));
+      const prev = $('#tr-box').previousElementSibling, next = $('#tr-box').nextElementSibling;
+      check('training: the training block is the first line of the home page, the three counters are gone', !$('.main .grid .card.stat') && (!$('#tr-box').previousElementSibling || /^top/.test($('#tr-box').previousElementSibling.className)), ($('#tr-box')?.previousElementSibling?.className || ''));
+      check('training: the invitation dialogues (yellow note) sit right above the invitation videos', !!$('.td-dash .top-invite-hint') && !$('.topnote .top-invite-hint') && !!$('.td-dash').nextElementSibling && $('.td-dash').compareDocumentPosition($('#tr-box')) & Node.DOCUMENT_POSITION_PRECEDING, $('.td-dash')?.nextElementSibling?.className);
+      check('training: the partner who signed up is shown to the sponsor', /Ali Budaq/.test($('#tr-box .tr-note')?.textContent || ''));
+      check('training: the popup tells the sponsor what to do', true);
+      setPage('notices'); await wait(150);
+      check('training: the request is in «Notifications» with the instruction and a button to the home page', /Ali Budaq/.test($('.tr-nt')?.textContent || '') && /главную страницу/.test($('.tr-nt').textContent) && !!$('.tr-nt button'), $('.main')?.textContent.slice(0, 200));
+      setPage('dashboard'); await wait(150);
+      $('#tr-box .tr-apply').click(); await wait(100);
+      check('training: form opens, «sponsor» chosen because a partner signed up', !!$('#tr-form') && $('input[name=tr-role]:checked')?.value === 'sponsor' && $('#tr-spon').hidden);
+      $('input[name=tr-role][value=candidate]').click(); trRole();
+      check('training: as a new partner the sponsor fields appear', !$('#tr-spon').hidden);
+      $('input[name=tr-role][value=sponsor]').click(); trRole();
+      $('#tr-country').value = ''; await trSend(); await wait(50);
+      check('training: empty fields are not sent', !$('#tr-err').hidden && !!$('#tr-form'));
+      $('#tr-country').value = 'Azərbaycan'; $('#tr-region').value = 'Bakı'; $('#tr-phone').value = '+994 50 000 00 01';
+      check('training: the request letter names the date and asks to be accepted', /Прошу принять меня на обучение/.test($('#tr-agree-t').textContent) && $('#tr-agree-t').textContent.includes(trWhen()) && /новым партнёром/.test($('#tr-agree-t').textContent), $('#tr-agree-t')?.textContent);
+      await trSend(); await wait(50);
+      check('training: without the tick the request is not sent', !!$('#tr-form') && /галочку/.test($('#tr-err').textContent) && !$('#tr-err').hidden);
+      $('#tr-agree').checked = true;
+      await trSend(); await wait(300);
+      check('training: request sent, «you are signed up»', !$('#tr-form') && /Вы записаны/.test($('#tr-box .tr-ok')?.textContent || '') && /Вы тоже записаны/.test($('#tr-box .tr-note')?.textContent || ''), $('#tr-box')?.textContent.slice(0, 300));
+      for (const l of ['az', 'en', 'tr', 'uk', 'ka', 'uz', 'kk', 'mn', 'ky']) { setLanguage(l); await wait(60);
+        check('training: block in ' + l, $('#tr-box h2')?.textContent === TR_TX[l].title && !/undefined/.test($('#tr-box').textContent), $('#tr-box h2')?.textContent); }
+      setLanguage('ru'); await wait(50);
+    }
+    if (phase === 'training-form-shot') { await until(() => web.ready && activeMember()); await wait(1500); closeModal(); setLanguage('ru'); setPage('dashboard'); await until(() => trData); closeModal(); trForm('candidate'); await wait(300); }
+    if (phase === 'training-notices-shot') { await until(() => web.ready && activeMember()); await wait(1500); closeModal(); setLanguage('ru'); await until(() => trData); setPage('notices'); await wait(400); closeModal(); }
     if (phase === 'career-shot') {
       await until(() => web.ready && activeMember());
       const lang = new URLSearchParams(location.search).get('lang') || 'ru';

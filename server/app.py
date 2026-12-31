@@ -26,6 +26,7 @@ from admin import COVER_EXT, MATERIAL_EXT, VIDEO_EXT, Admin  # noqa: E402
 from quiz import Quiz  # noqa: E402
 from prodshare import ProdShare  # noqa: E402
 from career import Career  # noqa: E402
+from training import Training  # noqa: E402
 from sponsor import Sponsor  # noqa: E402
 from notices import Notices  # noqa: E402
 from birthday import Birthday  # noqa: E402
@@ -520,6 +521,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(200, self.prodshare.watch(data))
             if method == 'POST' and name == 'product-picks':
                 return self.send_json(200, self.prodshare.pick(data))
+            if name in ('training', 'training/apply', 'training/cancel', 'training/seen'):   # sign-up for the Monday training
+                member, _ = self.quiz._sender_conn(sess, self.bearer())
+                if method == 'GET':
+                    return self.send_json(200, self.training.mine(member))
+                act = name.split('/', 1)[1] if '/' in name else ''
+                if act == 'apply':
+                    return self.send_json(200, self.training.apply(member, data))
+                if act == 'cancel':
+                    return self.send_json(200, self.training.cancel(member))
+                if act == 'seen':
+                    return self.send_json(200, self.training.seen(member))
             if name in ('career', 'career/seen'):              # career certificates the admin gave this member
                 member, _ = self.quiz._sender_conn(sess, self.bearer())
                 return self.send_json(200, self.career.mine(member) if method == 'GET' else self.career.seen(member))
@@ -704,6 +716,10 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(200, self.sponsor.document(int(name[3:])))
                 if name == 'sponsor-questions':
                     return self.send_json(200, self.sponsor.questions(data))
+                if name == 'training-requests':
+                    return self.send_json(200, self.training.admin_list(data))
+                if name == 'training-pending':
+                    return self.send_json(200, {'pending': self.training.admin_pending()})
                 if name == 'sponsor-pending':
                     return self.send_json(200, {'pending': self.sponsor.pending()})
                 if name == 'tree':
@@ -756,6 +772,11 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(200, self.notices.delete(int(nm.group(1)), acc))
                 if name == 'kb/text':
                     return self.send_json(200, self.sponsor.add_text(data, acc))
+                if name == 'training-requests/seen':
+                    return self.send_json(200, self.training.admin_seen())
+                tm = re.match(r'^training-requests/(\d+)/delete$', name)
+                if tm:
+                    return self.send_json(200, self.training.admin_delete(int(tm.group(1)), acc))
                 dm = re.match(r'^sponsor-questions/(\d+)/dismiss$', name)
                 if dm:
                     return self.send_json(200, self.sponsor.dismiss(int(dm.group(1)), data, acc))
@@ -991,6 +1012,7 @@ def make_handler(cfg: Config):
     quiz.learning = learning
     prodshare = ProdShare(cfg.db, quiz)
     career = Career(cfg.db)
+    training = Training(cfg.db)
     mstore = MemberStore(cfg.db)
     optimizer = VideoOptimizer(cfg.db, cfg.media_dir)
     optimizer.start()
@@ -1002,7 +1024,7 @@ def make_handler(cfg: Config):
                                                 'birthday': birthday, 'billing': billing, 'profile': profile,
                                                 'invites': invites, 'learning': learning, 'auth': auth, 'mstore': mstore,
                                                 'optimizer': optimizer, 'exam': exam, 'linkpacks': linkpacks, 'meet': meet,
-                                                'prodshare': prodshare, 'career': career})
+                                                'prodshare': prodshare, 'career': career, 'training': training})
     return handler
 
 

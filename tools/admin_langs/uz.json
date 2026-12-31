@@ -555,5 +555,21 @@
  "Закрыть без ответа — уведомление погаснет": "Javob bermasdan yopish — bildirishnoma o‘chadi",
  "Вопрос закрыт без ответа": "Savol javobsiz yopildi",
  "Вопрос открыт снова": "Savol qayta ochildi",
- "Отметьте статус — в кабинете участника появится сертификат на его имя, а также сертификаты всех статусов ниже. Если снять отметку, сертификат удаляется.": "Maqomni belgilang — ishtirokchining kabinetida uning nomiga sertifikat, shuningdek, barcha quyi maqomlarning sertifikatlari paydo bo‘ladi. Belgini olib tashlasangiz, sertifikat o‘chiriladi."
+ "Отметьте статус — в кабинете участника появится сертификат на его имя, а также сертификаты всех статусов ниже. Если снять отметку, сертификат удаляется.": "Maqomni belgilang — ishtirokchining kabinetida uning nomiga sertifikat, shuningdek, barcha quyi maqomlarning sertifikatlari paydo bo‘ladi. Belgini olib tashlasangiz, sertifikat o‘chiriladi.",
+ "Заявки на обучение": "O‘qishga arizalar",
+ "Обучение «Система Академии Успеха» проходит каждый понедельник в 20:00 по Баку. Каждый кандидат показан в паре со своим спонсором: если спонсор не подал заявку, свяжитесь с ним.": "«Muvaffaqiyat akademiyasi tizimi» o‘qishi har dushanba Boku vaqti bilan 20:00 da o‘tadi. Har bir nomzod homiysi bilan juft ko‘rsatiladi: agar homiy ariza bermagan bo‘lsa, u bilan bog‘laning.",
+ "Дата обучения": "O‘qish sanasi",
+ "ближайшее": "eng yaqin",
+ "Подал заявку": "Ariza bergan",
+ "Не подал заявку": "Ariza bermagan",
+ "Указал кандидат": "Nomzod ko‘rsatgan",
+ "Спонсор в системе": "Tizimdagi homiy",
+ "Записались только как спонсоры": "Faqat homiy sifatida yozilganlar",
+ "На эту дату заявок пока нет.": "Bu sanaga hali arizalar yo‘q.",
+ "Удалить заявку?": "Ariza o‘chirilsinmi?",
+ "Заявка удалена": "Ariza o‘chirildi",
+ "Кандидаты": "Nomzodlar",
+ "Спонсор записан": "Homiy yozilgan",
+ "Спонсор не записан": "Homiy yozilmagan",
+ "📅 Заявки на обучение": "📅 O‘qishga arizalar"
 }

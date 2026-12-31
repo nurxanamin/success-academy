@@ -236,7 +236,7 @@ class Admin:
             run('test_results', 'DELETE FROM test_results WHERE owner_member_id = ?', member_id)
             run('test_links', 'DELETE FROM test_links WHERE owner_member_id = ?', member_id)
             for table, col in (('issuer_keys', 'member_id'), ('invite_marks', 'owner_id'), ('invite_marks', 'member_id'),
-                               ('lesson_progress', 'member_id'), ('lesson_watch', 'member_id'), ('certificates', 'member_id'), ('career_awards', 'member_id'),
+                               ('lesson_progress', 'member_id'), ('lesson_watch', 'member_id'), ('certificates', 'member_id'), ('career_awards', 'member_id'), ('training_requests', 'member_id'),
                                ('notice_recipients', 'member_id'), ('partner_birthdays_seen', 'sponsor_id'),
                                ('partner_birthdays_seen', 'partner_id'), ('payments', 'member_id'), ('subscriptions', 'member_id'),
                                ('member_store', 'member_id'), ('sponsor_questions', 'member_id')):
