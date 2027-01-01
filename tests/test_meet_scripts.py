@@ -80,7 +80,7 @@ class MeetScripts(unittest.TestCase):
         self.assertEqual((panels, branches), (60, 40))
         for lang in LANGS:                                # decided to become a partner: first, with the Monday training cycle in bold
             dec = data[lang]['p5']['branches'][0]['body']
-            self.assertEqual(sum(x.startswith('!') for x in dec), 3, lang)
+            self.assertEqual(sum(x.startswith('!') for x in dec), 4, lang)
             self.assertEqual([x.startswith('!') for x in dec], [x.startswith('!') for x in ru['p5']['branches'][0]['body']], lang)
 
     def test_no_russian_left_in_translations(self):
@@ -120,9 +120,10 @@ class MeetScripts(unittest.TestCase):
         self.assertEqual(r['open2'], 'false,false,true,false|1')
         self.assertEqual(r['closed'], 'false,false,false,false|0')
         self.assertEqual(r['partner'], 'true,false,false,false')
-        self.assertEqual(len(r['keys']), 3)
-        self.assertIn('понедельник', r['keys'][0])
-        self.assertIn('визитная карточка', r['keys'][2])
+        self.assertEqual(len(r['keys']), 4)
+        self.assertIn('визитная карточка', r['keys'][0])       # a successful start = which pack + how fast
+        self.assertIn('понедельник', r['keys'][1])
+        self.assertIn('пакет', r['keys'][3])
         self.assertIn('последний шанс', r['copyPartner'])
         self.assertNotIn('\n!', '\n' + r['copyPartner'])
         # the prompts change language, the open situation stays, the room (and the candidate) keep theirs
