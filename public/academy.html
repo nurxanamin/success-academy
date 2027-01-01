@@ -975,6 +975,14 @@ h1{text-shadow:0 2px 0 rgba(255,255,255,.8),0 6px 14px rgba(0,60,62,.10)}
 .mt-script-foot{padding:5px 12px 8px}
 .mt-script-foot .mt-ghost{padding:4px 10px;font-size:12px}
 @media (max-width:640px){.mt-script{bottom:84px;right:6px;width:calc(100vw - 12px);max-height:52vh}.mt-script-body{font-size:13.5px;padding:7px 10px 2px}.mt-script-tools{padding:5px 8px}.mt-script-name{flex-basis:calc(50% - 4px)}}
+/* taller texts panel (2027-01-01): about 40% higher so a step fits without scrolling, bigger type */
+.mt-script{width:min(460px,calc(100vw - 24px));max-height:min(calc(100vh - 180px),820px)}
+.mt-script-body{font-size:15.5px;line-height:1.5;padding:10px 14px 4px}
+.mt-script-body p{margin:0 0 8px}
+.mt-script-row{font-size:13.5px;padding:7px 10px}
+.mt-script-head b{font-size:14.5px}
+.mt-script-key{font-weight:800;color:#fff;background:#18a39a33;border-left:3px solid #4fd1c5;border-radius:6px;padding:5px 8px}
+@media (max-width:640px){.mt-script{max-height:64vh}.mt-script-body{font-size:14.5px}}
 .lesson-min{position:absolute;right:8px;bottom:8px;background:rgba(0,40,44,.78);color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;pointer-events:none;letter-spacing:.2px}.top-invite-hint .td-hint{margin:0}
 .top-invite-hint .td-rules{margin:6px 0 0;padding-left:22px;font-weight:600}
 .top-invite-hint .td-rules li{margin:3px 0}
@@ -7881,7 +7889,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') mnavOpen(null); })
 
 function ruQuestions(n){if(typeof state!=='undefined'&&state.lang!=='ru')return 'вопросов';const a=n%10,b=n%100;return a===1&&b!==11?'вопрос':a>=2&&a<=4&&(b<12||b>14)?'вопроса':'вопросов';}
 // Host-only prompts of a meeting room: six steps, ten languages. Seen only by the organiser, never sent to the room.
-// A line "*…*" is a note for the host (muted italics, never copied). {C} = candidate's name, {I} = inviter's name.
+// A line "*…*" is a note for the host (muted italics, never copied). A line starting with "!" is a key line (bold, highlighted). {C} = candidate's name, {I} = inviter's name.
 // Step p5 has a common part and five situations (branches); the first four are the candidate's possible answers.
 const MT_SC_LANGS=['ru','tr','az','en','uk','ka','uz','kk','mn','ky'];
 const MT_SC_KEYS=['intro','p2','p3','b4','p4','p5'];
@@ -7926,12 +7934,20 @@ p5:{label:"После условий старта бизнеса",body:[
 "Мы сами пользуемся продукцией, строим этот бизнес и ищем тех, с кем расти вместе.",
 "Что вам ближе: продукция для себя или свой бизнес вместе с нами?"],
 branches:[
-{t:"Если заинтересован в бизнесе",body:[
+{t:"Если принял решение стать партнёром",body:[
+"Поздравляю с решением! Добро пожаловать в команду!",
+"Мы поддержим вас на старте и поможем расти.",
+"!Раз в неделю, каждый понедельник, начинается новый цикл обучения для новичков — «Система Академии Успеха».",
+"!Первое ближайшее обучение — отличный результат. Второе — хороший результат. Третье — последний шанс.",
+"Например, встреча была в пятницу: в субботу, воскресенье или в понедельник до начала обучения вы выбираете продукцию, покупаете пакет и попадаете на первое обучение. Не успели — делаете покупку в течение следующей недели и попадаете на следующий понедельник. Упустили и это — остаётся третий понедельник, последний шанс.",
+"!Отличный результат — это ваша визитная карточка.",
+"Он сразу становится вашей историей: вы будете рассказывать её везде, и это будет правда. Чем лучше ваш старт, тем эффективнее вы будете — новые партнёры будут повторять ваши действия по вашему примеру. Это ускорит ваш рост.",
+"Если вам важна скорость в бизнесе — выбирайте отличный результат. Если скорость не так важна — хороший результат. А если как получится, так и получится — успеете и на последний шанс: в уходящий поезд тоже можно запрыгнуть.",
+"Какой результат выбираете вы?",
 "Какой из четырёх вариантов старта вы выбираете?",
 "*Уточните причину выбора.*",
 "Подберём вариант под ваши цели и бюджет.",
-"Если готовы, регистрируемся сейчас: я помогу на каждом шаге и дам план первых действий.",
-"Начинаем?"]},
+"Приступаем к регистрации!"]},
 {t:"Если интересует только продукция",body:[
 "Отлично! Многие наши партнёры начинали с продукции.",
 "Сейчас пришлю вам видео о продукции: посмотрите и отметьте, что вас интересует.",
@@ -7944,11 +7960,7 @@ branches:[
 "Если решим этот вопрос, начнёте с нами?"]},
 {t:"Если хочет подумать",body:[
 "Конечно. Над чем именно хотите подумать? Возможно, разберёмся сразу.",
-"*Если нужно время, договоритесь о дате и времени следующего разговора.*"]},
-{t:"Если принял решение стать партнёром",body:[
-"Поздравляю с решением! Добро пожаловать в команду!",
-"Мы поддержим вас на старте и поможем расти.",
-"Приступаем к регистрации!"]}]}},
+"*Если нужно время, договоритесь о дате и времени следующего разговора.*"]}]}},
 tr:{
 intro:{label:"Tanışma",body:[
 "Merhaba {C}! Başarı Akademisi iş görüşmesine hoş geldiniz.",
@@ -7988,12 +8000,20 @@ p5:{label:"İşe Başlama Koşulları Sonrası",body:[
 "Ürünleri kendimiz kullanıyor, bu işi kuruyor ve birlikte büyüyebileceğimiz insanları arıyoruz.",
 "Size hangisi daha yakın: kendiniz için ürünler mi, yoksa bizimle birlikte kendi işiniz mi?"],
 branches:[
-{t:"İşle ilgileniyorsa",body:[
+{t:"Ortak olmaya karar verdiyse",body:[
+"Kararınız için tebrikler! Ekibimize hoş geldiniz!",
+"Başlangıçta size destek olacak ve büyümenize yardımcı olacağız.",
+"!Haftada bir, her pazartesi yeni başlayanlar için yeni bir eğitim dönemi başlar: «Başarı Akademisi Sistemi».",
+"!En yakın ilk eğitim mükemmel sonuçtur. İkincisi iyi sonuç. Üçüncüsü son şans.",
+"Örneğin görüşme cuma günüydü: cumartesi, pazar ya da pazartesi eğitim başlamadan önce ürünleri seçip paketinizi alırsınız ve ilk eğitime katılırsınız. Yetişemezseniz alışverişi sonraki hafta yaparsınız ve bir sonraki pazartesiye katılırsınız. Onu da kaçırırsanız üçüncü pazartesi kalır: son şans.",
+"!Mükemmel sonuç sizin kartvizitinizdir.",
+"Bu hemen sizin hikâyeniz olur: onu her yerde anlatacaksınız ve doğru olacak. Başlangıcınız ne kadar iyi olursa o kadar etkili olursunuz; yeni ortaklar sizin örneğinizle aynı adımları atar. Bu, büyümenizi hızlandırır.",
+"İşte hız sizin için önemliyse mükemmel sonucu seçin. Hız o kadar önemli değilse iyi sonucu. «Ne olursa olsun» diyorsanız son şansa da yetişirsiniz: kalkan trene de atlanabilir.",
+"Siz hangi sonucu seçiyorsunuz?",
 "Dört başlangıç seçeneğinden hangisini seçiyorsunuz?",
 "*Seçimin nedenini sorun.*",
 "Hedeflerinize ve bütçenize uygun seçeneği birlikte belirleyelim.",
-"Hazırsanız şimdi kaydolalım: her adımda yardımcı olacağım ve ilk adımlarınızın planını vereceğim.",
-"Başlayalım mı?"]},
+"Kayda başlayalım!"]},
 {t:"Sadece ürünlerle ilgileniyorsa",body:[
 "Harika! Ortaklarımızın çoğu ürünlerle başladı.",
 "Şimdi size ürün videosunu göndereceğim: izleyin ve ilginizi çekenleri işaretleyin.",
@@ -8006,11 +8026,7 @@ branches:[
 "Bu konuyu çözersek bizimle başlar mısınız?"]},
 {t:"Düşünmek istiyorsa",body:[
 "Elbette. Tam olarak neyi düşünmek istiyorsunuz? Belki hemen netleştirebiliriz.",
-"*Zamana ihtiyacı varsa, bir sonraki konuşma için tarih ve saat belirleyin.*"]},
-{t:"Ortak olmaya karar verdiyse",body:[
-"Kararınız için tebrikler! Ekibimize hoş geldiniz!",
-"Başlangıçta size destek olacak ve büyümenize yardımcı olacağız.",
-"Kayda başlayalım!"]}]}},
+"*Zamana ihtiyacı varsa, bir sonraki konuşma için tarih ve saat belirleyin.*"]}]}},
 az:{
 intro:{label:"Tanışlıq",body:[
 "Salam, {C}! Uğur Akademiyasının biznes müsahibəsinə xoş gəlmisiniz.",
@@ -8050,12 +8066,20 @@ p5:{label:"Başlanğıc şərtlərindən sonra",body:[
 "Biz məhsullardan özümüz istifadə edir, bu biznesi qurur və birlikdə böyüyəcəyimiz insanları axtarırıq.",
 "Sizə hansı daha yaxındır: özünüz üçün məhsullar, yoxsa bizimlə birlikdə öz biznesiniz?"],
 branches:[
-{t:"Biznesə maraq göstərirsə",body:[
+{t:"Tərəfdaş olmağa qərar veribsə",body:[
+"Qərarınız münasibətilə təbrik edirəm! Komandaya xoş gəlmisiniz!",
+"Başlanğıcda sizə dəstək olacaq və böyüməyinizə kömək edəcəyik.",
+"!Həftədə bir dəfə, hər bazar ertəsi yeni başlayanlar üçün yeni təlim dövrü başlayır — «Uğur Akademiyası Sistemi».",
+"!Ən yaxın birinci təlim — əla nəticə. İkinci — yaxşı nəticə. Üçüncü — son şans.",
+"Məsələn, görüş cümə günü olub: şənbə, bazar və ya bazar ertəsi təlim başlamazdan əvvəl məhsulları seçir, paket alır və birinci təlimə düşürsünüz. Çatdırmasanız, alışı növbəti həftə edirsiniz və növbəti bazar ertəsinə düşürsünüz. Bunu da buraxsanız, üçüncü bazar ertəsi qalır — son şans.",
+"!Əla nəticə — sizin vizit kartınızdır.",
+"Bu, dərhal sizin hekayənizə çevrilir: onu hər yerdə danışacaqsınız və bu, həqiqət olacaq. Başlanğıcınız nə qədər yaxşı olsa, bir o qədər effektiv olacaqsınız — yeni partnyorlar sizin nümunənizlə eyni addımları atacaq. Bu, böyüməyinizi sürətləndirəcək.",
+"Biznesdə sürət sizin üçün vacibdirsə — əla nəticəni seçin. Sürət o qədər də vacib deyilsə — yaxşı nəticəni. Yox, əgər «necə alınsa, elə olsun» deyirsinizsə — son şansa da çatarsınız: gedən qatara da tullanmaq olar.",
+"Siz hansı nəticəni seçirsiniz?",
 "Dörd başlanğıc variantından hansını seçirsiniz?",
 "*Seçimin səbəbini dəqiqləşdirin.*",
 "Məqsədlərinizə və büdcənizə uyğun variantı birlikdə seçək.",
-"Hazırsınızsa, indi qeydiyyatdan keçək: hər addımda kömək edəcəyəm və ilk addımlarınızın planını verəcəyəm.",
-"Başlayaq?"]},
+"Qeydiyyata başlayaq!"]},
 {t:"Yalnız məhsullar maraqlandırırsa",body:[
 "Əla! Tərəfdaşlarımızın çoxu məhsullardan başlayıb.",
 "İndi sizə məhsullar haqqında video göndərəcəyəm: baxın və sizi maraqlandıranları qeyd edin.",
@@ -8068,11 +8092,7 @@ branches:[
 "Bu məsələni həll etsək, bizimlə başlayarsınızmı?"]},
 {t:"Düşünmək istəyirsə",body:[
 "Əlbəttə. Məhz nə barədə düşünmək istəyirsiniz? Bəlkə elə indi aydınlaşdıraq.",
-"*Vaxta ehtiyacı varsa, növbəti söhbət üçün tarix və saat razılaşdırın.*"]},
-{t:"Tərəfdaş olmağa qərar veribsə",body:[
-"Qərarınız münasibətilə təbrik edirəm! Komandaya xoş gəlmisiniz!",
-"Başlanğıcda sizə dəstək olacaq və böyüməyinizə kömək edəcəyik.",
-"Qeydiyyata başlayaq!"]}]}},
+"*Vaxta ehtiyacı varsa, növbəti söhbət üçün tarix və saat razılaşdırın.*"]}]}},
 en:{
 intro:{label:"Welcome",body:[
 "Hello, {C}! Welcome to your Success Academy business interview.",
@@ -8112,12 +8132,20 @@ p5:{label:"After the starting conditions",body:[
 "We use the products ourselves, build this business and look for people to grow with.",
 "What is closer to you: the products for yourself, or your own business together with us?"],
 branches:[
-{t:"If interested in the business",body:[
+{t:"If they decided to become a partner",body:[
+"Congratulations on your decision! Welcome to the team!",
+"We will support you at the start and help you grow.",
+"!Once a week, every Monday, a new training cycle for newcomers starts: «Success Academy System».",
+"!The first nearest training is an excellent result. The second is a good result. The third is the last chance.",
+"For example, the meeting was on Friday: on Saturday, Sunday or Monday before the training starts you choose the products, buy a pack and join the first training. If you miss it, you buy during the next week and join the following Monday. If you miss that too, the third Monday is left: the last chance.",
+"!An excellent result is your business card.",
+"It becomes your story right away: you will tell it everywhere, and it will be true. The better your start, the more effective you will be, because new partners will repeat your steps after your example. This speeds up your growth.",
+"If speed in business matters to you, choose the excellent result. If speed is not that important, the good result. And if you say «whatever happens, happens», you can still make the last chance: you can jump on a leaving train too.",
+"Which result do you choose?",
 "Which of the four starting options do you choose?",
 "*Ask why they chose it.*",
 "Let’s pick the option that fits your goals and budget.",
-"If you are ready, let’s register now: I will help at every step and give you a plan for your first actions.",
-"Shall we begin?"]},
+"Let’s get you registered!"]},
 {t:"If interested only in the products",body:[
 "Great! Many of our partners started with the products.",
 "I’ll send you a video about the products now: watch it and mark what interests you.",
@@ -8130,11 +8158,7 @@ branches:[
 "If we solve this, will you start with us?"]},
 {t:"If they want to think it over",body:[
 "Of course. What exactly would you like to think over? Maybe we can sort it out right away.",
-"*If they need time, agree on a date and time for the next talk.*"]},
-{t:"If they decided to become a partner",body:[
-"Congratulations on your decision! Welcome to the team!",
-"We will support you at the start and help you grow.",
-"Let’s get you registered!"]}]}},
+"*If they need time, agree on a date and time for the next talk.*"]}]}},
 uk:{
 intro:{label:"Знайомство",body:[
 "Вітаю, {C}! Ласкаво просимо на бізнес-співбесіду Академії успіху.",
@@ -8174,12 +8198,20 @@ p5:{label:"Після умов старту",body:[
 "Ми самі користуємося продукцією, будуємо цей бізнес і шукаємо тих, із ким рости разом.",
 "Що вам ближче: продукція для себе чи власний бізнес разом із нами?"],
 branches:[
-{t:"Якщо зацікавлений у бізнесі",body:[
+{t:"Якщо вирішив стати партнером",body:[
+"Вітаю з рішенням! Ласкаво просимо до команди!",
+"Ми підтримаємо вас на старті й допоможемо зростати.",
+"!Раз на тиждень, щопонеділка, починається новий цикл навчання для новачків — «Система Академії Успіху».",
+"!Перше найближче навчання — відмінний результат. Друге — добрий результат. Третє — останній шанс.",
+"Наприклад, зустріч була в п’ятницю: у суботу, неділю або в понеділок до початку навчання ви обираєте продукцію, купуєте пакет і потрапляєте на перше навчання. Не встигли — купуєте протягом наступного тижня й потрапляєте на наступний понеділок. Пропустили й це — лишається третій понеділок, останній шанс.",
+"!Відмінний результат — це ваша візитна картка.",
+"Він одразу стає вашою історією: ви розповідатимете її всюди, і це буде правда. Що кращий ваш старт, то ефективнішими ви будете — нові партнери повторюватимуть ваші дії за вашим прикладом. Це пришвидшить ваше зростання.",
+"Якщо вам важлива швидкість у бізнесі — обирайте відмінний результат. Якщо швидкість не така важлива — добрий результат. А якщо як вийде, так і вийде — встигнете й на останній шанс: у потяг, що вже рушає, теж можна заскочити.",
+"Який результат обираєте ви?",
 "Який із чотирьох варіантів старту ви обираєте?",
 "*Уточніть причину вибору.*",
 "Підберемо варіант під ваші цілі та бюджет.",
-"Якщо готові, реєструємося зараз: я допоможу на кожному кроці й дам план перших дій.",
-"Почнімо?"]},
+"Переходимо до реєстрації!"]},
 {t:"Якщо цікавить лише продукція",body:[
 "Чудово! Багато наших партнерів починали з продукції.",
 "Зараз надішлю вам відео про продукцію: перегляньте й позначте, що вас цікавить.",
@@ -8192,11 +8224,7 @@ branches:[
 "Якщо вирішимо це питання, почнете з нами?"]},
 {t:"Якщо хоче подумати",body:[
 "Звісно. Над чим саме хочете подумати? Можливо, розберемося одразу.",
-"*Якщо потрібен час, домовтеся про дату й час наступної розмови.*"]},
-{t:"Якщо вирішив стати партнером",body:[
-"Вітаю з рішенням! Ласкаво просимо до команди!",
-"Ми підтримаємо вас на старті й допоможемо зростати.",
-"Переходимо до реєстрації!"]}]}},
+"*Якщо потрібен час, домовтеся про дату й час наступної розмови.*"]}]}},
 ka:{
 intro:{label:"გაცნობა",body:[
 "გამარჯობა, {C}! კეთილი იყოს თქვენი მობრძანება წარმატების აკადემიის ბიზნეს-გასაუბრებაზე.",
@@ -8236,12 +8264,20 @@ p5:{label:"დაწყების პირობების ჩვენე�
 "ჩვენ თვითონ ვიყენებთ პროდუქციას, ვაშენებთ ამ ბიზნესს და ვეძებთ ადამიანებს, ვისთან ერთადაც გავიზრდებით.",
 "რა არის თქვენთვის უფრო ახლოს: პროდუქცია საკუთარი თავისთვის თუ საკუთარი ბიზნესი ჩვენთან ერთად?"],
 branches:[
-{t:"თუ ბიზნესით არის დაინტერესებული",body:[
+{t:"თუ პარტნიორობა გადაწყვიტა",body:[
+"გილოცავთ გადაწყვეტილებას! კეთილი იყოს თქვენი მობრძანება გუნდში!",
+"დაწყებისას მხარს დაგიჭერთ და ზრდაში დაგეხმარებით.",
+"!კვირაში ერთხელ, ყოველ ორშაბათს, ახალბედებისთვის იწყება სწავლების ახალი ციკლი — «წარმატების აკადემიის სისტემა».",
+"!პირველი უახლოესი სწავლება შესანიშნავი შედეგია. მეორე — კარგი შედეგი. მესამე — ბოლო შანსი.",
+"მაგალითად, შეხვედრა პარასკევს იყო: შაბათს, კვირას ან ორშაბათს სწავლების დაწყებამდე ირჩევთ პროდუქციას, ყიდულობთ პაკეტს და ხვდებით პირველ სწავლებაზე. თუ ვერ მოასწარით, ყიდვას შემდეგ კვირაში აკეთებთ და ხვდებით შემდეგ ორშაბათს. თუ ესეც გამოგრჩათ, რჩება მესამე ორშაბათი — ბოლო შანსი.",
+"!შესანიშნავი შედეგი თქვენი სავიზიტო ბარათია.",
+"ის მაშინვე თქვენს ისტორიად იქცევა: ყველგან მოყვებით და ეს სიმართლე იქნება. რაც უკეთესია თქვენი სტარტი, მით უფრო ეფექტური იქნებით — ახალი პარტნიორები თქვენს მაგალითზე გაიმეორებენ თქვენს ნაბიჯებს. ეს დააჩქარებს თქვენს ზრდას.",
+"თუ ბიზნესში სიჩქარე გიმნიშვნელოვანია — აირჩიეთ შესანიშნავი შედეგი. თუ სიჩქარე არც ისე მნიშვნელოვანია — კარგი შედეგი. ხოლო თუ «როგორც გამოვა, ისე იყოს» — ბოლო შანსსაც მოასწრებთ: მიმავალ მატარებელშიც შეიძლება ახტომა.",
+"რომელ შედეგს ირჩევთ თქვენ?",
 "დაწყების ოთხი ვარიანტიდან რომელს ირჩევთ?",
 "*დააზუსტეთ არჩევანის მიზეზი.*",
 "შევარჩიოთ ვარიანტი თქვენი მიზნებისა და ბიუჯეტის მიხედვით.",
-"თუ მზად ხართ, ახლავე დავრეგისტრირდეთ: ყოველ ნაბიჯზე დაგეხმარებით და პირველი მოქმედებების გეგმას მოგცემთ.",
-"დავიწყოთ?"]},
+"გადავიდეთ რეგისტრაციაზე!"]},
 {t:"თუ მხოლოდ პროდუქცია აინტერესებს",body:[
 "შესანიშნავია! ჩვენი ბევრი პარტნიორი პროდუქციით დაიწყო.",
 "ახლა გამოგიგზავნით ვიდეოს პროდუქციის შესახებ: ნახეთ და მონიშნეთ, რაც გაინტერესებთ.",
@@ -8254,11 +8290,7 @@ branches:[
 "თუ ამ საკითხს მოვაგვარებთ, დაიწყებთ ჩვენთან ერთად?"]},
 {t:"თუ სურს დაფიქრება",body:[
 "რა თქმა უნდა. კონკრეტულად რაზე გსურთ დაფიქრება? შესაძლოა, ახლავე გავარკვიოთ.",
-"*თუ დრო სჭირდება, შეუთანხმდით შემდეგი საუბრის თარიღსა და დროს.*"]},
-{t:"თუ პარტნიორობა გადაწყვიტა",body:[
-"გილოცავთ გადაწყვეტილებას! კეთილი იყოს თქვენი მობრძანება გუნდში!",
-"დაწყებისას მხარს დაგიჭერთ და ზრდაში დაგეხმარებით.",
-"გადავიდეთ რეგისტრაციაზე!"]}]}},
+"*თუ დრო სჭირდება, შეუთანხმდით შემდეგი საუბრის თარიღსა და დროს.*"]}]}},
 uz:{
 intro:{label:"Tanishuv",body:[
 "Assalomu alaykum, {C}! Muvaffaqiyat akademiyasining biznes-suhbatiga xush kelibsiz.",
@@ -8298,12 +8330,20 @@ p5:{label:"Boshlash shartlaridan keyin",body:[
 "Biz mahsulotlardan o‘zimiz foydalanamiz, bu biznesni quramiz va birga o‘sadigan insonlarni izlaymiz.",
 "Sizga qaysi biri yaqinroq: o‘zingiz uchun mahsulotlarmi yoki biz bilan birga o‘z biznesingizmi?"],
 branches:[
-{t:"Agar biznesga qiziqsa",body:[
+{t:"Agar hamkor bo‘lishga qaror qilsa",body:[
+"Qaroringiz bilan tabriklayman! Jamoaga xush kelibsiz!",
+"Boshlanishda sizni qo‘llab-quvvatlaymiz va o‘sishingizga yordam beramiz.",
+"!Haftada bir marta, har dushanba yangi boshlovchilar uchun yangi o‘qish sikli boshlanadi — «Muvaffaqiyat akademiyasi tizimi».",
+"!Eng yaqin birinchi o‘qish — a’lo natija. Ikkinchisi — yaxshi natija. Uchinchisi — so‘nggi imkoniyat.",
+"Masalan, uchrashuv juma kuni bo‘lgan: shanba, yakshanba yoki dushanba kuni o‘qish boshlanishidan oldin mahsulotlarni tanlaysiz, paket sotib olasiz va birinchi o‘qishga tushasiz. Ulgurmasangiz, xaridni keyingi hafta qilasiz va keyingi dushanbaga tushasiz. Buni ham o‘tkazib yuborsangiz, uchinchi dushanba qoladi — so‘nggi imkoniyat.",
+"!A’lo natija — sizning tashrif qog‘ozingiz.",
+"U darhol sizning hikoyangizga aylanadi: uni hamma joyda aytib berasiz va bu haqiqat bo‘ladi. Boshlanishingiz qanchalik yaxshi bo‘lsa, shunchalik samarali bo‘lasiz — yangi hamkorlar sizning misolingizda harakatlaringizni takrorlaydi. Bu o‘sishingizni tezlashtiradi.",
+"Biznesda tezlik siz uchun muhim bo‘lsa — a’lo natijani tanlang. Tezlik unchalik muhim bo‘lmasa — yaxshi natijani. Agar «qanday bo‘lsa, shunday bo‘laversin» desangiz — so‘nggi imkoniyatga ham ulgurasiz: jo‘nab ketayotgan poyezdga ham sakrab chiqish mumkin.",
+"Siz qaysi natijani tanlaysiz?",
 "Boshlashning to‘rt variantidan qaysi birini tanlaysiz?",
 "*Tanlov sababini aniqlang.*",
 "Maqsadlaringiz va byudjetingizga mos variantni birga tanlaymiz.",
-"Tayyor bo‘lsangiz, hozir ro‘yxatdan o‘tamiz: har qadamda yordam beraman va dastlabki harakatlar rejasini beraman.",
-"Boshladikmi?"]},
+"Ro‘yxatdan o‘tishni boshlaymiz!"]},
 {t:"Agar faqat mahsulotlar qiziqtirsa",body:[
 "Ajoyib! Ko‘plab hamkorlarimiz mahsulotlardan boshlagan.",
 "Hozir sizga mahsulotlar haqida video yuboraman: ko‘ring va sizni qiziqtirganlarini belgilang.",
@@ -8316,11 +8356,7 @@ branches:[
 "Agar bu masalani hal qilsak, biz bilan boshlaysizmi?"]},
 {t:"Agar o‘ylab ko‘rmoqchi bo‘lsa",body:[
 "Albatta. Aynan nima haqida o‘ylab ko‘rmoqchisiz? Balki hoziroq aniqlab olarmiz.",
-"*Agar vaqt kerak bo‘lsa, keyingi suhbat uchun sana va vaqtni kelishib oling.*"]},
-{t:"Agar hamkor bo‘lishga qaror qilsa",body:[
-"Qaroringiz bilan tabriklayman! Jamoaga xush kelibsiz!",
-"Boshlanishda sizni qo‘llab-quvvatlaymiz va o‘sishingizga yordam beramiz.",
-"Ro‘yxatdan o‘tishni boshlaymiz!"]}]}},
+"*Agar vaqt kerak bo‘lsa, keyingi suhbat uchun sana va vaqtni kelishib oling.*"]}]}},
 kk:{
 intro:{label:"Танысу",body:[
 "Сәлеметсіз бе, {C}! Табыс академиясының бизнес-сұхбатына қош келдіңіз.",
@@ -8360,12 +8396,20 @@ p5:{label:"Бастау шарттарынан кейін",body:[
 "Біз өнімдерді өзіміз қолданамыз, осы бизнесті құрамыз және бірге өсетін адамдарды іздейміз.",
 "Сізге қайсысы жақын: өзіңізге арналған өнімдер ме, әлде бізбен бірге өз бизнесіңіз бе?"],
 branches:[
-{t:"Бизнеске қызығушылық танытса",body:[
+{t:"Серіктес болуға шешім қабылдаса",body:[
+"Шешіміңізбен құттықтаймын! Командаға қош келдіңіз!",
+"Бастауда сізге қолдау көрсетеміз және өсуіңізге көмектесеміз.",
+"!Аптасына бір рет, әр дүйсенбі сайын жаңадан бастаушыларға арналған жаңа оқу циклі басталады — «Табыс академиясының жүйесі».",
+"!Ең жақын бірінші оқу — тамаша нәтиже. Екіншісі — жақсы нәтиже. Үшіншісі — соңғы мүмкіндік.",
+"Мысалы, кездесу жұма күні болды: сенбі, жексенбі немесе дүйсенбі күні оқу басталғанға дейін өнімдерді таңдап, пакет сатып аласыз да, бірінші оқуға қатысасыз. Үлгермесеңіз, сатып алуды келесі аптада жасайсыз да, келесі дүйсенбіге қатысасыз. Оны да өткізіп алсаңыз, үшінші дүйсенбі қалады — соңғы мүмкіндік.",
+"!Тамаша нәтиже — сіздің визит картаңыз.",
+"Ол бірден сіздің тарихыңызға айналады: оны барлық жерде айтып бересіз және бұл шындық болады. Бастауыңыз неғұрлым жақсы болса, соғұрлым тиімді боласыз — жаңа серіктестер сіздің үлгіңізбен әрекеттеріңізді қайталайды. Бұл өсуіңізді жеделдетеді.",
+"Бизнесте жылдамдық сіз үшін маңызды болса — тамаша нәтижені таңдаңыз. Жылдамдық онша маңызды болмаса — жақсы нәтижені. Ал «қалай болса, солай болсын» десеңіз — соңғы мүмкіндікке де үлгересіз: кетіп бара жатқан пойызға да секіріп мінуге болады.",
+"Сіз қай нәтижені таңдайсыз?",
 "Бастаудың төрт нұсқасының қайсысын таңдайсыз?",
 "*Таңдау себебін нақтылаңыз.*",
 "Мақсаттарыңыз бен бюджетіңізге сай нұсқаны бірге таңдайық.",
-"Дайын болсаңыз, қазір тіркелейік: әр қадамда көмектесемін және алғашқы әрекеттер жоспарын беремін.",
-"Бастайық па?"]},
+"Тіркелуге кірісейік!"]},
 {t:"Тек өнімдер қызықтырса",body:[
 "Керемет! Көптеген серіктестеріміз өнімдерден бастаған.",
 "Қазір сізге өнімдер туралы бейне жіберемін: көріп, қызықтырғанын белгілеңіз.",
@@ -8378,11 +8422,7 @@ branches:[
 "Егер осы мәселені шешсек, бізбен бірге бастайсыз ба?"]},
 {t:"Ойланғысы келсе",body:[
 "Әрине. Нақты не туралы ойланғыңыз келеді? Мүмкін, бірден анықтап аламыз.",
-"*Уақыт қажет болса, келесі әңгіменің күні мен уақытын келісіңіз.*"]},
-{t:"Серіктес болуға шешім қабылдаса",body:[
-"Шешіміңізбен құттықтаймын! Командаға қош келдіңіз!",
-"Бастауда сізге қолдау көрсетеміз және өсуіңізге көмектесеміз.",
-"Тіркелуге кірісейік!"]}]}},
+"*Уақыт қажет болса, келесі әңгіменің күні мен уақытын келісіңіз.*"]}]}},
 mn:{
 intro:{label:"Танилцах",body:[
 "Сайн байна уу, {C}! Амжилтын академийн бизнес ярилцлагад тавтай морилно уу.",
@@ -8422,12 +8462,20 @@ p5:{label:"Эхлэх нөхцөлийг үзүүлсний дараа",body:[
 "Бид бүтээгдэхүүнийг өөрсдөө хэрэглэж, энэ бизнесийг байгуулж, хамт өсөх хүмүүсийг хайж байна.",
 "Танд аль нь илүү ойр вэ: өөртөө зориулсан бүтээгдэхүүн үү, эсвэл бидэнтэй хамт өөрийн бизнес үү?"],
 branches:[
-{t:"Бизнес сонирхож байвал",body:[
+{t:"Түнш болохоор шийдсэн бол",body:[
+"Шийдвэрт тань баяр хүргэе! Багт тавтай морил!",
+"Эхлэхэд тань дэмжиж, өсөхөд тусална.",
+"!Долоо хоногт нэг удаа, Даваа гараг бүр шинэ хүмүүст зориулсан сургалтын шинэ мөчлөг эхэлдэг — «Амжилтын академийн систем».",
+"!Хамгийн ойрын эхний сургалт — маш сайн үр дүн. Хоёр дахь нь — сайн үр дүн. Гурав дахь нь — сүүлчийн боломж.",
+"Жишээ нь, уулзалт Баасан гарагт болсон: Бямба, Ням эсвэл Даваа гарагт сургалт эхлэхээс өмнө бүтээгдэхүүнээ сонгож, багцаа худалдаж аваад эхний сургалтад хамрагдана. Амжихгүй бол дараагийн долоо хоногт худалдан авалтаа хийж, дараагийн Даваа гарагт хамрагдана. Үүнийг ч алдвал гурав дахь Даваа гараг үлдэнэ — сүүлчийн боломж.",
+"!Маш сайн үр дүн бол таны нэрийн хуудас.",
+"Энэ нь шууд таны түүх болно: та үүнийг хаа сайгүй ярих бөгөөд энэ нь үнэн байх болно. Таны эхлэл хэдий чинээ сайн байна, та төдий чинээ үр дүнтэй байна — шинэ түншүүд таны жишээгээр алхмуудыг тань давтана. Энэ нь таны өсөлтийг хурдасгана.",
+"Бизнест хурд танд чухал бол маш сайн үр дүнг сонгоорой. Хурд тийм ч чухал биш бол сайн үр дүнг. Харин «яаж ч болсон яахав» гэвэл сүүлчийн боломжид ч амжина: хөдөлж буй галт тэргэнд ч үсэрч сууж болно.",
+"Та аль үр дүнг сонгох вэ?",
 "Эхлэх дөрвөн хувилбараас алийг нь сонгох вэ?",
 "*Сонголтын шалтгааныг тодруулаарай.*",
 "Таны зорилго, төсөвт тохирох хувилбарыг хамт сонгоё.",
-"Бэлэн бол одоо бүртгүүлье: алхам бүрт тусалж, эхний алхмуудын төлөвлөгөөг өгнө.",
-"Эхэлцгээе юу?"]},
+"Бүртгэлээ эхэлье!"]},
 {t:"Зөвхөн бүтээгдэхүүн сонирхож байвал",body:[
 "Гайхалтай! Манай олон түнш бүтээгдэхүүнээс эхэлсэн.",
 "Одоо танд бүтээгдэхүүний тухай видео илгээнэ: үзээд сонирхсон зүйлээ тэмдэглээрэй.",
@@ -8440,11 +8488,7 @@ branches:[
 "Энэ асуудлыг шийдвэл бидэнтэй хамт эхлэх үү?"]},
 {t:"Бодож үзэхийг хүсвэл",body:[
 "Мэдээж. Яг юуны талаар бодохыг хүсч байна вэ? Магадгүй шууд тодруулж болно.",
-"*Хэрэв цаг хэрэгтэй бол дараагийн ярианы өдөр, цагийг тохиролцоорой.*"]},
-{t:"Түнш болохоор шийдсэн бол",body:[
-"Шийдвэрт тань баяр хүргэе! Багт тавтай морил!",
-"Эхлэхэд тань дэмжиж, өсөхөд тусална.",
-"Бүртгэлээ эхэлье!"]}]}},
+"*Хэрэв цаг хэрэгтэй бол дараагийн ярианы өдөр, цагийг тохиролцоорой.*"]}]}},
 ky:{
 intro:{label:"Таанышуу",body:[
 "Саламатсызбы, {C}! Ийгилик академиясынын бизнес-маегине кош келиңиз.",
@@ -8484,12 +8528,20 @@ p5:{label:"Баштоо шарттарынан кийин",body:[
 "Биз өнүмдөрдү өзүбүз колдонобуз, бул бизнести курабыз жана бирге өсө турган адамдарды издейбиз.",
 "Сизге кайсынысы жакын: өзүңүз үчүн өнүмдөрбү же биз менен бирге өз бизнесиңизби?"],
 branches:[
-{t:"Бизнеске кызыкса",body:[
+{t:"Өнөктөш болууну чечсе",body:[
+"Чечимиңиз менен куттуктайм! Командага кош келиңиз!",
+"Баштоодо сизди колдойбуз жана өсүүгө жардам беребиз.",
+"!Жумасына бир жолу, ар дүйшөмбүдө жаңы баштагандар үчүн окуунун жаңы цикли башталат — «Ийгилик академиясынын системасы».",
+"!Эң жакынкы биринчи окуу — эң сонун натыйжа. Экинчиси — жакшы натыйжа. Үчүнчүсү — акыркы мүмкүнчүлүк.",
+"Мисалы, жолугушуу жума күнү болду: ишемби, жекшемби же дүйшөмбү күнү окуу башталганга чейин продукцияны тандап, пакет сатып аласыз жана биринчи окууга катышасыз. Үлгүрбөсөңүз, сатып алууну кийинки жумада жасайсыз жана кийинки дүйшөмбүгө катышасыз. Аны да өткөрүп жиберсеңиз, үчүнчү дүйшөмбү калат — акыркы мүмкүнчүлүк.",
+"!Эң сонун натыйжа — сиздин визиттик картаңыз.",
+"Ал дароо сиздин тарыхыңызга айланат: аны бардык жерде айтып бересиз жана бул чындык болот. Башталышыңыз канчалык жакшы болсо, ошончолук натыйжалуу болосуз — жаңы өнөктөштөр сиздин мисалыңыз менен аракеттериңизди кайталашат. Бул өсүшүңүздү тездетет.",
+"Бизнесте ылдамдык сиз үчүн маанилүү болсо — эң сонун натыйжаны тандаңыз. Ылдамдык анча маанилүү болбосо — жакшы натыйжаны. Ал эми «кандай болсо, ошондой болсун» десеңиз — акыркы мүмкүнчүлүккө да үлгүрөсүз: жөнөп бараткан поездге да секирип чыгууга болот.",
+"Сиз кайсы натыйжаны тандайсыз?",
 "Баштоонун төрт вариантынын кайсынысын тандайсыз?",
 "*Тандоонун себебин тактаңыз.*",
 "Максаттарыңызга жана бюджетиңизге ылайык вариантты бирге тандайлы.",
-"Даяр болсоңуз, азыр катталалы: ар бир кадамда жардам берем жана алгачкы аракеттердин планын берем.",
-"Баштадыкпы?"]},
+"Каттоону баштайлы!"]},
 {t:"Продукция гана кызыктырса",body:[
 "Сонун! Көптөгөн өнөктөштөрүбүз өнүмдөрдөн башташкан.",
 "Азыр сизге өнүмдөр тууралуу видео жөнөтөм: көрүп, кызыктырганын белгилеңиз.",
@@ -8502,11 +8554,7 @@ branches:[
 "Эгер бул маселени чечсек, биз менен баштайсызбы?"]},
 {t:"Ойлонгусу келсе",body:[
 "Албетте. Так эмне жөнүндө ойлонгуңуз келет? Балким, дароо эле тактап алабыз.",
-"*Эгер убакыт керек болсо, кийинки сүйлөшүүнүн күнүн жана убактысын макулдашыңыз.*"]},
-{t:"Өнөктөш болууну чечсе",body:[
-"Чечимиңиз менен куттуктайм! Командага кош келиңиз!",
-"Баштоодо сизди колдойбуз жана өсүүгө жардам беребиз.",
-"Каттоону баштайлы!"]}]}}
+"*Эгер убакыт керек болсо, кийинки сүйлөшүүнүн күнүн жана убактысын макулдашыңыз.*"]}]}}
 };
 const MT_SCRIPT_UI={
   ru:{only:'🔒 Видите только вы',empty:'Текст для этого этапа пока не добавлен.',close:'Закрыть',copy:'Скопировать',copied:'Скопировано',bar:'Тексты для организатора',pick:'Выберите ситуацию',lang:'Язык подсказок',cand:'Имя кандидата',inv:'Имя пригласившего',candPh:'«имя кандидата»',invPh:'«имя пригласившего»'},
@@ -8529,10 +8577,10 @@ function mtScLabel(k,l){ const s=mtScStep(k,l||state.lang); return s?s.label:k; 
 function mtScNote(s){ return s.length>2&&s[0]==='*'&&s[s.length-1]==='*'; }
 function mtScFill(s,l){
   const u=mtScUi(l), n=(mt&&mt.scNames)||{}, c=String(n.c||'').trim(), i=String(n.i||'').trim();
-  return s.replace(/\{C\}/g,c||u.candPh).replace(/\{I\}/g,i||u.invPh);
+  return s.replace(/^!/,'').replace(/\{C\}/g,c||u.candPh).replace(/\{I\}/g,i||u.invPh);
 }
 function mtScEl(tag,cls,text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
-function mtScParas(lines,l){ return lines.map(s=>mtScNote(s)?mtScEl('p','mt-script-note',s.slice(1,-1)):mtScEl('p',null,mtScFill(s,l))); }
+function mtScParas(lines,l){ return lines.map(s=>mtScNote(s)?mtScEl('p','mt-script-note',s.slice(1,-1)):s[0]==='!'?mtScEl('p','mt-script-key',mtScFill(s.slice(1),l)):mtScEl('p',null,mtScFill(s,l))); }
 // what «Copy» takes: the host's words only (no notes); on the last step the open situation, or the common part when all are closed
 function mtScCopyText(key,l){
   const s=mtScStep(key,l); if(!s) return '';

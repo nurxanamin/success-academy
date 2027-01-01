@@ -61,3 +61,11 @@
 .mt-script-foot{padding:5px 12px 8px}
 .mt-script-foot .mt-ghost{padding:4px 10px;font-size:12px}
 @media (max-width:640px){.mt-script{bottom:84px;right:6px;width:calc(100vw - 12px);max-height:52vh}.mt-script-body{font-size:13.5px;padding:7px 10px 2px}.mt-script-tools{padding:5px 8px}.mt-script-name{flex-basis:calc(50% - 4px)}}
+/* taller texts panel (2027-01-01): about 40% higher so a step fits without scrolling, bigger type */
+.mt-script{width:min(460px,calc(100vw - 24px));max-height:min(calc(100vh - 180px),820px)}
+.mt-script-body{font-size:15.5px;line-height:1.5;padding:10px 14px 4px}
+.mt-script-body p{margin:0 0 8px}
+.mt-script-row{font-size:13.5px;padding:7px 10px}
+.mt-script-head b{font-size:14.5px}
+.mt-script-key{font-weight:800;color:#fff;background:#18a39a33;border-left:3px solid #4fd1c5;border-radius:6px;padding:5px 8px}
+@media (max-width:640px){.mt-script{max-height:64vh}.mt-script-body{font-size:14.5px}}

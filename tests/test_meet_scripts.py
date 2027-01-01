@@ -1,4 +1,4 @@
-"""The host's meeting texts: six steps and five situations in all ten languages, the panel's branches, copy and language."""
+"""The host's meeting texts: six steps and four situations in all ten languages, the panel's branches, copy and language."""
 import json
 import re
 import tempfile
@@ -27,7 +27,7 @@ click(qa('.mt-script-row')[1]); R.open1=rows()+'|'+shown();
 R.copyBranch=mtScCopyText('p5','ru');
 click(qa('.mt-script-row')[2]); R.open2=rows()+'|'+shown();
 click(qa('.mt-script-row')[2]); R.closed=rows()+'|'+shown();
-click(qa('.mt-script-row')[2]); click(qa('.mt-script-row')[4]); R.partner=rows();
+click(qa('.mt-script-row')[2]); click(qa('.mt-script-row')[0]); R.partner=rows(); R.keys=qa('.mt-script-branch-body:not([hidden]) .mt-script-key').map(p=>p.textContent); R.copyPartner=mtScCopyText('p5','ru');
 const sel=q('[data-mt-sc-lang-pick]'); sel.value='mn'; sel.dispatchEvent(new Event('change',{bubbles:true}));
 R.mn=q('#mt-script').lang+'|'+rows()+'|'+q('#mt-script-title').textContent+'|'+state.lang+'|'+R.buttons[0]+'='+q('.mt-script-btn').textContent;
 click(q('[data-mt-sc-lang="tr"]')); R.tr=q('#mt-script').lang+'|'+rows()+'|'+q('.mt-script-pick').textContent;
@@ -70,14 +70,18 @@ class MeetScripts(unittest.TestCase):
                 self.assertTrue(all(x.strip() for x in s['body']), (lang, key))
                 panels += 1
                 if key == 'p5':
-                    self.assertEqual(len(s['branches']), 5, lang)
+                    self.assertEqual(len(s['branches']), 4, lang)
                     for b, rb in zip(s['branches'], base['branches']):
                         self.assertTrue(b['t'].strip(), lang)
                         self.assertEqual([x.startswith('*') for x in b['body']], [x.startswith('*') for x in rb['body']], (lang, b['t']))
                         branches += 1
                 else:
                     self.assertNotIn('branches', s)
-        self.assertEqual((panels, branches), (60, 50))
+        self.assertEqual((panels, branches), (60, 40))
+        for lang in LANGS:                                # decided to become a partner: first, with the Monday training cycle in bold
+            dec = data[lang]['p5']['branches'][0]['body']
+            self.assertEqual(sum(x.startswith('!') for x in dec), 3, lang)
+            self.assertEqual([x.startswith('!') for x in dec], [x.startswith('!') for x in ru['p5']['branches'][0]['body']], lang)
 
     def test_no_russian_left_in_translations(self):
         data = self.r['data']
@@ -111,19 +115,24 @@ class MeetScripts(unittest.TestCase):
         r = self.r
         self.assertEqual(r['buttons'], ['Знакомство', 'После истории успеха', 'После презентации', 'До итоговой встречи',
                                         'После итоговой встречи', 'После условий старта бизнеса'])
-        self.assertEqual(r['first'], 'false,false,false,false,false|0|Выберите ситуацию')
-        self.assertEqual(r['open1'], 'false,true,false,false,false|1')
-        self.assertEqual(r['open2'], 'false,false,true,false,false|1')
-        self.assertEqual(r['closed'], 'false,false,false,false,false|0')
-        self.assertEqual(r['partner'], 'false,false,false,false,true')
+        self.assertEqual(r['first'], 'false,false,false,false|0|Выберите ситуацию')
+        self.assertEqual(r['open1'], 'false,true,false,false|1')
+        self.assertEqual(r['open2'], 'false,false,true,false|1')
+        self.assertEqual(r['closed'], 'false,false,false,false|0')
+        self.assertEqual(r['partner'], 'true,false,false,false')
+        self.assertEqual(len(r['keys']), 3)
+        self.assertIn('понедельник', r['keys'][0])
+        self.assertIn('визитная карточка', r['keys'][2])
+        self.assertIn('последний шанс', r['copyPartner'])
+        self.assertNotIn('\n!', '\n' + r['copyPartner'])
         # the prompts change language, the open situation stays, the room (and the candidate) keep theirs
-        self.assertEqual(r['mn'], 'mn|false,false,false,false,true|Эхлэх нөхцөлийг үзүүлсний дараа|ru|Знакомство=Знакомство')
-        self.assertEqual(r['tr'], 'tr|false,false,false,false,true|Durumu seçin')
+        self.assertEqual(r['mn'], 'mn|true,false,false,false|Эхлэх нөхцөлийг үзүүлсний дараа|ru|Знакомство=Знакомство')
+        self.assertEqual(r['tr'], 'tr|true,false,false,false|Durumu seçin')
         self.assertEqual(r['quick'], 'ru,tr,az')
         self.assertEqual(r['az'], 'az')
         # another step opens from its start
         self.assertEqual(r['b4'], 'Karar Görüşmesi Öncesi|0')
-        self.assertEqual(r['again'], 'false,false,false,false,false')
+        self.assertEqual(r['again'], 'false,false,false,false')
         self.assertTrue(r['closedPanel'])
 
     def test_copy_takes_only_the_hosts_words(self):

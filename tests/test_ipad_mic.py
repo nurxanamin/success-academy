@@ -52,7 +52,8 @@ const live=()=>opened.filter(t=>t.readyState==='live').length, sleep=ms=>new Pro
 class IPadMic(unittest.TestCase):
     def test_microphone_is_off_during_every_lesson(self):
         src = (ROOT / 'tools/patches/meet.js').read_text('utf-8')
-        code = src[src.index('function mtIosShowMic('):src.index('function mtVolAttach(')]
+        helpers = src[src.index('function mtAskMedia('):src.index('async function mtGetMedia(')]   # the timeout around getUserMedia
+        code = helpers + src[src.index('function mtIosShowMic('):src.index('function mtVolAttach(')]
         with tempfile.TemporaryDirectory() as tmp:
             page = Path(tmp) / 'p.html'
             page.write_text(PAGE % code, 'utf-8')
@@ -61,7 +62,8 @@ class IPadMic(unittest.TestCase):
 
     def test_microphone_button_always_works(self):
         src = (ROOT / 'tools/patches/meet.js').read_text('utf-8')
-        code = (src[src.index('function mtIosShowMic('):src.index('function mtVolAttach(')]
+        helpers = src[src.index('function mtAskMedia('):src.index('async function mtGetMedia(')]   # the timeout around getUserMedia
+        code = (helpers + src[src.index('function mtIosShowMic('):src.index('function mtVolAttach(')]
                 + src[src.index('async function mtMicWake('):src.index('function mtToggle(')])
         self.assertIn("mtt('mic'),false);", src, 'the microphone button is never greyed out')
         page_js = WAKE % code
