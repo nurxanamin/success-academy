@@ -57,13 +57,15 @@ class TrainingTest(unittest.TestCase):
         self.assertEqual(d['prefill']['sponsorName'].split()[-1], 'Sahib')            # the direct sponsor is suggested
         self.assertTrue(d['startsAt'].endswith('T16:00:00Z'))
         form = dict(role='candidate', firstName='Ali', lastName='Budaq', country='Azərbaycan', region='Bakı',
-                    phone='+994 50 111 22 33', messenger='whatsapp', sponsorName='Sahib', sponsorPhone='+994 50 000 00 01', agree=True)
+                    phone='+994 50 111 22 33', messenger='whatsapp', sponsorName='Sahib', sponsorPhone='+994 50 000 00 01', agree=True, langs=['ru', 'az'])
         for bad in (dict(form, role='x'), dict(form, messenger='sms'), dict(form, country=''), dict(form, phone='12'),
-                    dict(form, sponsorPhone=''), dict(form, firstName='x' * 500), dict(form, agree=False), {k: v for k, v in form.items() if k != 'agree'}):
+                    dict(form, sponsorPhone=''), dict(form, firstName='x' * 500), dict(form, agree=False), {k: v for k, v in form.items() if k != 'agree'},
+                    dict(form, langs=[]), dict(form, langs=['ru', 'ru']), dict(form, langs=['en']), dict(form, langs='ru')):
             self.assertEqual(self.b.call(T + '/apply', bad, bearer=self.b.issuer)[0], 400, bad)
         st, d = self.b.call(T + '/apply', form, bearer=self.b.issuer)
         self.assertEqual(st, 200, d)
         self.assertEqual((d['mine']['role'], d['mine']['region'], d['sponsorApplied']), ('candidate', 'Bakı', False))
+        self.assertEqual(d['mine']['langs'], ['ru', 'az'])                      # priority kept in order
         # the sponsor sees «your partner signed up» once
         st, s = self.admin.call(T)
         self.assertEqual([(i['name'], i['seen']) for i in s['invitees']], [('Ali Budaq', False)])
@@ -76,16 +78,18 @@ class TrainingTest(unittest.TestCase):
         self.assertEqual(len(a['pairs']), 1)
         p = a['pairs'][0]
         self.assertEqual((p['candidate']['firstName'], p['candidate']['sponsorPhone'], p['sponsor']['applied']), ('Ali', '+994 50 000 00 01', False))
+        self.assertEqual(p['candidate']['langs'], ['ru', 'az'])
         self.assertEqual(self.admin.call('/api/admin/training-pending')[1]['pending'], 1)     # one new request
         self.assertTrue(p['candidate']['new'])
         self.assertEqual(self.admin.call('/api/admin/training-requests/seen', {})[1]['pending'], 0)
         self.assertEqual(self.admin.call('/api/admin/training-pending')[1]['pending'], 0)
         # the sponsor applies: the pair is complete
-        st, s = self.admin.call(T + '/apply', dict(form, role='sponsor', firstName='Kamran', lastName='Sahib', sponsorName='', sponsorPhone=''))
+        st, s = self.admin.call(T + '/apply', dict(form, role='sponsor', firstName='Kamran', lastName='Sahib', sponsorName='', sponsorPhone='', langs=['tr']))
         self.assertEqual(st, 200, s)
         self.assertTrue(self.b.call(T, bearer=self.b.issuer)[1]['sponsorApplied'])
         a = self.admin.call('/api/admin/training-requests')[1]
         self.assertTrue(a['pairs'][0]['sponsor']['applied'])
+        self.assertEqual(a['pairs'][0]['sponsor']['request']['langs'], ['tr'])   # the admin sees the sponsor's languages too
         self.assertEqual((a['sponsorsAlone'], a['missing']), ([], 0))
         self.assertEqual(self.admin.call('/api/admin/training-pending')[1]['pending'], 1)     # the sponsor's request is new
         # editing keeps one request; cancel removes it
@@ -106,7 +110,7 @@ class TrainingTest(unittest.TestCase):
     def test_02_browser(self):
         from urllib.parse import quote
         form = dict(role='candidate', firstName='Ali', lastName='Budaq', country='Azərbaycan', region='Bakı',
-                    phone='+994 50 111 22 33', messenger='whatsapp', sponsorName='Sahib', sponsorPhone='+994 50 000 00 01', agree=True)
+                    phone='+994 50 111 22 33', messenger='whatsapp', sponsorName='Sahib', sponsorPhone='+994 50 000 00 01', agree=True, langs=['ru', 'az'])
         self.assertEqual(self.b.call('/api/academy/training/apply', form, bearer=self.b.issuer)[0], 200)
         login = f'{self.base}/__test/login?account=owner&admin=1&next='
         for url, prof in (('/admin?uitest=training-admin', 'adm'), ('/academy?uitest=training', 'cab')):

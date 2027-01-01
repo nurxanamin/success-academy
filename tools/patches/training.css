@@ -39,3 +39,10 @@
 .tr-agree{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.45}
 .tr-agree input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
 .tr-nt .nt-text{white-space:pre-line}
+.tr-langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tr-lang{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14px;padding:8px 14px 8px 8px;border-radius:999px;border:1.5px solid #c9d6d4;background:#fff;color:#0f3b3a;cursor:pointer}
+.tr-lang b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #c9d6d4;font-size:13px;color:#fff}
+.tr-lang.on{border-color:#0f6e6a;background:#e3f6f3}
+.tr-lang.on b{background:#0f6e6a;border-color:#0f6e6a}
+.tr-langline{font-size:13px;font-weight:700;color:#0f3b3a;background:#f0faf8;border-radius:10px;padding:8px 12px}
+.tr-langsum{margin:8px 0 0;font-size:14px;color:#0f3b3a;min-height:1.2em}

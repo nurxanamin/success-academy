@@ -270,6 +270,7 @@
       go('training');
       const row = await until(() => $('#tr-body .tr-pair'));
       check('training admin: candidate shown with the sponsor, sponsor not applied', !!row && /Ali/.test(row.textContent) && !!row.querySelector('.chip.revoked') && row.classList.contains('miss') && /\+994 50 000 00 01/.test(row.textContent), row?.textContent.slice(0, 300));
+      check('training admin: the candidate\'s training languages by priority', /1\. RU · 2\. AZ/.test(row.querySelector('.tr-langs-adm')?.textContent || ''), row.querySelector('.tr-langs-adm')?.textContent);
       check('training admin: WhatsApp link to the candidate and to the sponsor', $$('#tr-body .tr-pair a[href^="https://wa.me/"]').length >= 2);
       check('training admin: the new request is marked, opening the section clears the count', !!row.querySelector('.nr-chip') && !!(await until(() => $('#tr-badge').hidden, 3000)), $('#tr-badge')?.outerHTML);
       setLang('ru'); await wait(150);

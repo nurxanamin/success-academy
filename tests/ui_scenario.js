@@ -732,10 +732,16 @@
       check('training: empty fields are not sent', !$('#tr-err').hidden && !!$('#tr-form'));
       $('#tr-country').value = 'Azərbaycan'; $('#tr-region').value = 'Bakı'; $('#tr-phone').value = '+994 50 000 00 01';
       check('training: the request letter names the date and asks to be accepted', /Прошу принять меня на обучение/.test($('#tr-agree-t').textContent) && $('#tr-agree-t').textContent.includes(trWhen()) && /Обязуюсь участвовать вместе со своим новым партнёром, который записался на это обучение: Ali Budaq/.test($('#tr-agree-t').textContent), $('#tr-agree-t')?.textContent);
-      await trSend(); await wait(50);
+      trPick = ['ru']; await trSend(); await wait(50);
       check('training: without the tick the request is not sent', !!$('#tr-form') && /галочку/.test($('#tr-err').textContent) && !$('#tr-err').hidden);
       $('#tr-agree').checked = true;
+      trPick = []; await trSend(); await wait(50);
+      check('training: without a language the request is not sent', !!$('#tr-form') && /язык/.test($('#tr-err').textContent), $('#tr-err').textContent);
+      trLangTap('az'); trLangTap('ru');
+      check('training: languages numbered in the order they are tapped, summary shown', $('.tr-lang[data-lang=az] b').textContent === '1' && $('.tr-lang[data-lang=ru] b').textContent === '2' && !$('.tr-lang[data-lang=tr] b').textContent && /1\. Азербайджанский · 2\. Русский/.test($('#tr-langsum').textContent), $('#tr-langsum').textContent);
+      trLangTap('tr'); trLangTap('tr');
       await trSend(); await wait(300);
+      check('training: chosen languages shown in the status', /1\. Азербайджанский · 2\. Русский/.test($('#tr-box .tr-langline')?.textContent || ''), $('#tr-box .tr-langline')?.textContent);
       check('training: request sent, «you are signed up»', !$('#tr-form') && /Вы записаны/.test($('#tr-box .tr-ok')?.textContent || '') && /Вы тоже записаны/.test($('#tr-box .tr-note')?.textContent || ''), $('#tr-box')?.textContent.slice(0, 300));
       for (const l of ['az', 'en', 'tr', 'uk', 'ka', 'uz', 'kk', 'mn', 'ky']) { setLanguage(l); await wait(60);
         check('training: block in ' + l, $('#tr-box h2')?.textContent === TR_TX[l].title && !/undefined/.test($('#tr-box').textContent), $('#tr-box h2')?.textContent); }
@@ -775,7 +781,7 @@
       else if (act === 'reelsend') { await reelSend(1); }
       else if (act === 'prodsend') { await prodSend(); }
       else if (act === 'ask') { spAskExample(+(q.get('n') || 0)); await wait(3500); }
-      else if (act === 'trformfill' || act === 'trsend') { trForm(q.get('role') || 'candidate'); await wait(200); $('#tr-country').value = q.get('country') || 'Azərbaycan'; $('#tr-region').value = q.get('region') || 'Bakı'; $('#tr-agree').checked = true; if (act === 'trsend') { await trSend(); await wait(800); } }
+      else if (act === 'trformfill' || act === 'trsend') { trForm(q.get('role') || 'candidate'); await wait(200); $('#tr-country').value = q.get('country') || 'Azərbaycan'; $('#tr-region').value = q.get('region') || 'Bakı'; trLangTap('ru'); trLangTap('az'); $('#tr-agree').checked = true; if (act === 'trsend') { await trSend(); await wait(800); } }
       else if (act === 'popup') { await until(() => trData && (trData.invitees || []).length, 8000); closeModal(); trData.invitees.forEach(x => x.seen = false); trInvitePopup(); }
       await wait(900);
       // keep the wanted block in view: the page re-renders when data arrives, so the scroll is applied again after every render

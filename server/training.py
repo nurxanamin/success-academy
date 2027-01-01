@@ -33,12 +33,14 @@ CREATE TABLE IF NOT EXISTS training_requests (
   updated_at    TEXT NOT NULL,
   sponsor_seen  TEXT,                              -- the sponsor saw "your partner signed up"
   admin_seen    TEXT,                              -- the admin opened the section after this request came
+  langs         TEXT NOT NULL DEFAULT '',          -- training languages the person understands, by priority: 'ru,az'
   UNIQUE (member_id, session)
 );
 CREATE INDEX IF NOT EXISTS training_requests_session ON training_requests(session, id);
 """
 
 FIELDS = ('firstName', 'lastName', 'country', 'region', 'phone')
+LANGS = ('ru', 'tr', 'az')                         # training languages for now
 LIMIT = 120
 
 
@@ -63,7 +65,7 @@ def _row(r) -> dict:
     return {'id': r['id'], 'session': r['session'], 'role': r['role'], 'firstName': r['first_name'],
             'lastName': r['last_name'], 'country': r['country'], 'region': r['region'], 'phone': r['phone'],
             'messenger': r['messenger'], 'sponsorName': r['sponsor_name'], 'sponsorPhone': r['sponsor_phone'],
-            'at': r['created_at'], 'new': not r['admin_seen']}
+            'at': r['created_at'], 'new': not r['admin_seen'], 'langs': [x for x in (r['langs'] or '').split(',') if x]}
 
 
 class Training:
@@ -72,8 +74,11 @@ class Training:
         conn = connect(db)
         try:
             conn.executescript(SCHEMA)
-            if 'admin_seen' not in {r[1] for r in conn.execute('PRAGMA table_info(training_requests)')}:
+            cols = {r[1] for r in conn.execute('PRAGMA table_info(training_requests)')}
+            if 'admin_seen' not in cols:
                 conn.execute('ALTER TABLE training_requests ADD COLUMN admin_seen TEXT')
+            if 'langs' not in cols:
+                conn.execute("ALTER TABLE training_requests ADD COLUMN langs TEXT NOT NULL DEFAULT ''")
             conn.commit()
         finally:
             conn.close()
@@ -118,6 +123,9 @@ class Training:
                 raise ApiError(400, 'badForm')
             vals[k] = ' '.join(v.split())
         role, messenger = body.get('role'), body.get('messenger')
+        langs = body.get('langs')                         # by priority: the first is the most comfortable one
+        if not isinstance(langs, list) or not 1 <= len(langs) <= len(LANGS) or len(set(langs)) != len(langs) or any(x not in LANGS for x in langs):
+            raise ApiError(400, 'badForm')
         if body.get('agree') is not True:                 # the member ticked «please accept me to the training»
             raise ApiError(400, 'badForm')
         if role not in ('candidate', 'sponsor') or messenger not in ('whatsapp', 'telegram') or not all(vals[k] for k in FIELDS):
@@ -131,13 +139,14 @@ class Training:
         session, at = next_session(), now_iso()
         with transaction(self.db) as conn:
             conn.execute("""INSERT INTO training_requests (member_id, session, role, first_name, last_name, country, region, phone,
-                              messenger, sponsor_name, sponsor_phone, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+                              messenger, sponsor_name, sponsor_phone, created_at, updated_at, langs) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                             ON CONFLICT(member_id, session) DO UPDATE SET role = excluded.role, first_name = excluded.first_name,
                               last_name = excluded.last_name, country = excluded.country, region = excluded.region,
                               phone = excluded.phone, messenger = excluded.messenger, sponsor_name = excluded.sponsor_name,
-                              sponsor_phone = excluded.sponsor_phone, updated_at = excluded.updated_at, admin_seen = NULL""",
+                              sponsor_phone = excluded.sponsor_phone, updated_at = excluded.updated_at, admin_seen = NULL,
+                              langs = excluded.langs""",
                          (member['id'], session, role, vals['firstName'], vals['lastName'], vals['country'], vals['region'],
-                          vals['phone'], messenger, vals['sponsorName'], vals['sponsorPhone'], at, at))
+                          vals['phone'], messenger, vals['sponsorName'], vals['sponsorPhone'], at, at, ','.join(langs)))
         return self.mine(member)
 
     def cancel(self, member) -> dict:
